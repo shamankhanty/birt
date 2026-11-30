@@ -14,7 +14,7 @@ test("promotion advances current snapshot while historical baseline remains byte
   const app = path.join(temp, "app"); const candidate = path.join(temp, "candidate", "app"); const baseline = path.join(temp, "baseline");
   copyTree("app", app); copyTree("app", candidate); fs.mkdirSync(baseline, { recursive: true });
   const historical = ["baseline/reference-v4.6.0-manifest.json", "baseline/semantic-snapshot.json", "baseline/calculation-runtime-snapshot.json", "baseline/mo-registry-runtime-snapshot.json"].map((file) => [file, sha(file)]);
-  const report = { state: "PARTIAL", statistics: { preparedIndicators: 27, retainedInvalidIndicators: 2, missingSourceIndicators: 5 }, unknownSources: [{}, {}, {}, {}, {}, {}, {}], changedFiles: ["operational-mo.json"], formalValidation: { summary: { FAIL: 0, blocking: 0 } } };
+  const report = { state: "PARTIAL", statistics: { preparedIndicators: 27, retainedInvalidIndicators: 2, missingSourceIndicators: 5 }, unknownSources: [{}, {}, {}, {}, {}, {}, {}], changedFiles: ["operational-mo.json"], publicationAllowed: true, historicalReplay: { status: "PASS", unverifiedMetrics: [] }, formalValidation: { summary: { FAIL: 0, blocking: 0 } } };
   fs.writeFileSync(path.join(temp, "report.json"), JSON.stringify(report));
   const data = JSON.parse(fs.readFileSync(path.join(candidate, "operational-mo.json"), "utf8")); data.__promotionProbe = { date: "17.09.2026" }; fs.writeFileSync(path.join(candidate, "operational-mo.json"), JSON.stringify(data, null, 2));
   const manifest = path.join(baseline, "current-production-manifest.json"); fs.writeFileSync(manifest, JSON.stringify({ schemaVersion: 1, kind: "current-production", files: {} }));

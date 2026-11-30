@@ -86,9 +86,9 @@ def preserve_same_slice_dynamics(canonical_app:Path,staging_app:Path,target_metr
                 row['change']=old.get('change') if share==old.get('share') else (None if previous is None or share is None else share-previous)
             staged_path.write_text(json.dumps(staged,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
-def stage(input_dir:Path,output_dir:Path):
+def stage(input_dir:Path,output_dir:Path,rating_month=None,replay_manifest=None):
     from transactional_stage import stage as transactional_stage
-    return transactional_stage(input_dir,output_dir)
+    return transactional_stage(input_dir,output_dir,replay_manifest=replay_manifest,rating_month=rating_month)
 
 
 if __name__=='__main__':

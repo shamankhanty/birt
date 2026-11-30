@@ -5,8 +5,8 @@ import fs from 'node:fs';
 const read = (name) => JSON.parse(fs.readFileSync(`app/${name}.json`, 'utf8'));
 
 test('ASU SMP registrations reconcile by MO and exclude pending and rejected cards', () => {
-  const statuses = read('smp-statuses');
   const current = read('mo-data').smp;
+  const statuses = read('smp-statuses');
   assert.equal(statuses.rows.length, 43);
   for (const key of Object.keys(statuses.total)) {
     assert.equal(statuses.rows.reduce((sum, row) => sum + row[key], 0), statuses.total[key]);
@@ -35,8 +35,8 @@ test('TVSP composition changes are distinct from current plan and retain OID evi
 test('Zelenodolsk FAP discrepancy remains explicit and is not classified as an MO violation', () => {
   const fap = read('operational-mo').fapSemdCount;
   const row = fap.rows.find((item) => item.name.includes('Зеленодольская ЦРБ'));
-  assert.equal(row.previous, 100164);
-  assert.equal(row.fact, 100603);
+  assert.equal(row.previous, 100603);
+  assert.equal(row.fact, 101741);
   assert.equal(row.units, 41);
   assert.equal(row.zeroUnits, 0);
   assert.equal(row.sourceWarning, undefined);

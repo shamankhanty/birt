@@ -43,15 +43,52 @@ def _matches_allowance(mismatch, rule):
  if 'actualType' in rule and not _type_matches(mismatch.get('actual'),rule['actualType']): return False
  return True
 
-def run(expected:Path,candidate:Path,files,allowed_differences=None):
+def _json_pointer(value, pointer):
+ if pointer == '': return value
+ if not isinstance(pointer,str) or not pointer.startswith('/'):
+  raise ValueError('Selector must be an RFC 6901 JSON pointer')
+ current=value
+ for raw in pointer[1:].split('/'):
+  token=raw.replace('~1','/').replace('~0','~')
+  if isinstance(current,dict): current=current[token]
+  elif isinstance(current,list): current=current[int(token)]
+  else: raise KeyError(pointer)
+ return current
+
+def _display_pointer(pointer):
+ if pointer=='': return '$'
+ return '$'+''.join('.'+part.replace('~1','/').replace('~0','~') for part in pointer[1:].split('/'))
+
+def _normalize_oid_rows(value):
+ if isinstance(value,dict): return {k:_normalize_oid_rows(v) for k,v in value.items()}
+ if isinstance(value,list):
+  rows=[_normalize_oid_rows(v) for v in value]
+  oids=[row.get('oid') for row in rows if isinstance(row,dict)]
+  if len(rows)>0 and len(oids)==len(rows) and all(isinstance(oid,str) and oid for oid in oids) and len(set(oids))==len(oids):
+   return sorted(rows,key=lambda row:row['oid'])
+  return rows
+ return value
+
+def run(expected:Path,candidate:Path,files,allowed_differences=None,selectors=None):
  raw=[];checked=[]
+ if selectors is not None:
+  if not isinstance(selectors,dict) or set(selectors)!=set(files) or any(not isinstance(v,list) or not v for v in selectors.values()):
+   raise ValueError('Selectors must provide nonempty JSON pointers for every checked file')
  for name in files:
   ep,cp=expected/name,candidate/name
   if not ep.exists() or not cp.exists():
    raw.append({'file':name,'path':'$','expectedExists':ep.exists(),'actualExists':cp.exists()});continue
-  e=json.loads(ep.read_text(encoding='utf-8'));c=json.loads(cp.read_text(encoding='utf-8'));ds=diff(e,c)
+  e=json.loads(ep.read_text(encoding='utf-8'));c=json.loads(cp.read_text(encoding='utf-8'));ds=diff(e,c) if selectors is None else None
   checked.append(name)
-  for d in ds:raw.append({'file':name,**d})
+  if selectors is None:
+   for d in ds:raw.append({'file':name,**d})
+  else:
+   for pointer in selectors[name]:
+    try: ev,cv=_json_pointer(e,pointer),_json_pointer(c,pointer)
+    except (KeyError,IndexError,ValueError,TypeError) as error:
+     raw.append({'file':name,'path':_display_pointer(pointer),'selectorError':str(error)});continue
+    for d in diff(_normalize_oid_rows(ev),_normalize_oid_rows(cv),_display_pointer(pointer)):
+     raw.append({'file':name,**d})
  rules=allowed_differences or []
  allowed=[];mismatches=[];counts=[0 for _ in rules]
  for mismatch in raw:

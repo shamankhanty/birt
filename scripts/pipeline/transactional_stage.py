@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import re
 
 from adapters import (SPECIALTIES, adapt_egpu, adapt_max, adapt_short_input,
                       adapt_physicians, adapt_preventive, adapt_hospital, adapt_hospital_count, run_family, parse_iso)
@@ -45,6 +46,28 @@ def read(path):
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+
+
+def freeze_rating_month(base: Path, generated: Path, rating_month: str | None):
+    """Keep the accepted monthly rating snapshot independent of operational imports."""
+    if rating_month is None:
+        return
+    if not re.fullmatch(r'20\d{2}-(0[1-9]|1[0-2])', rating_month):
+        raise ValueError('Месяц рейтинга должен иметь формат YYYY-MM')
+    source, target = base/'monthly-mo.json', generated/'monthly-mo.json'
+    if not source.is_file() or not target.is_file():
+        raise SystemicError('Невозможно сохранить месячный рейтинг: отсутствует monthly-mo.json')
+    from source_catalog import month_hint
+    year, month = map(int, rating_month.split('-'))
+    monthly = read(source)
+    confirmed = any(
+        (parsed := month_hint(str(item.get('currentLabel') or item.get('period') or ''), year))
+        and (parsed.year, parsed.month) == (year, month)
+        for item in monthly.values() if isinstance(item, dict)
+    )
+    if not confirmed:
+        raise SystemicError(f'В текущем monthly-mo.json нет подтверждённого среза {rating_month}')
+    shutil.copy2(source, target)
 
 
 def hashes(folder):
@@ -262,7 +285,7 @@ def historical_replay(output, manifest_path=None):
                 'expected':hashes(Path(case['expectedApp'])),
                 'sources':{str(path):hashlib.sha256(path.read_bytes()).hexdigest() for path in source_paths}})
         fingerprint=hashlib.sha256(json.dumps(evidence,sort_keys=True).encode('utf-8')).hexdigest()
-        receipt_path=ROOT/'REPORTS/historical-qualification.json'
+        receipt_path=Path(output).parent/'historical-qualification.json'
         if receipt_path.is_file():
             try: receipt=read(receipt_path)
             except (ValueError,OSError): receipt={}
@@ -271,15 +294,35 @@ def historical_replay(output, manifest_path=None):
                 write(output/'historical-replay.json',result)
                 return result
         for case in manifest.get('cases',[]):
-            if not case.get('files'): raise ValueError('Historical replay: не указан перечень проверяемых файлов')
+            if not case.get('files') or not case.get('selectors'):
+                raise ValueError('Historical replay: для source replay нужны файлы и точные JSON selectors показателя')
             baseline=Path(case['baselineApp']); source=case['source']; metric=case['metric']
+            if set(case['files'])!=set(case['selectors']):
+                raise ValueError(f'Historical replay {metric}: список файлов не совпадает с selectors')
+            pointer_tokens=[token.replace('~1','/').replace('~0','~') for pointers in case['selectors'].values() for pointer in pointers for token in str(pointer).split('/')]
+            if metric not in pointer_tokens and metric not in ('remdErrors','remdErrorsCumulative'):
+                raise ValueError(f'Historical replay {metric}: selectors не ограничены веткой показателя')
             source_path=Path(source['path'])
             if hashlib.sha256(source_path.read_bytes()).hexdigest()!=case['sourceSha256']:
                 raise RuntimeError('Historical replay: хеш источника не совпадает')
+            if case.get('partner'):
+                partner_path=Path(case['partner']['path'])
+                expected_partner_hash=case['partner'].get('sha256')
+                if not expected_partner_hash or hashlib.sha256(partner_path.read_bytes()).hexdigest()!=expected_partner_hash:
+                    raise RuntimeError('Historical replay: хеш парного источника не совпадает')
             target=output/('case-'+str(len(cases)))
             shutil.copytree(baseline,target)
             invoke(target,source['family'],metric,source,case.get('partner'))
-            result_case=compare_trees(Path(case['expectedApp']),target,case['files'])
+            from staging_runner import compact_error_payload, preserve_same_slice_dynamics
+            compact_error_payload(target)
+            preserve_same_slice_dynamics(baseline,target,metric)
+            project_metric(baseline,target,metric,source)
+            if source['family']=='egpu_attachment':
+                refresh_attachment_volume_snapshots(baseline,target,metric)
+            retain_operational_cut(baseline,target,metric)
+            freeze_rating_month(baseline,target,manifest.get('ratingMonth'))
+            result_case=compare_trees(Path(case['expectedApp']),target,case['files'],
+                case.get('allowedDifferences'),selectors=case['selectors'])
             cases.append({'metric':metric,**result_case})
         result={'status':'PASS' if cases and all(c['status']=='PASS' for c in cases) else 'FAIL','cases':cases}
         if result['status']=='PASS':
@@ -289,7 +332,7 @@ def historical_replay(output, manifest_path=None):
     return result
 
 
-def stage(input_dir, output_dir, replay_manifest=None):
+def stage(input_dir, output_dir, replay_manifest=None, rating_month=None):
     from staging_runner import compact_error_payload, preserve_same_slice_dynamics
     input_dir,output_dir=Path(input_dir).resolve(),Path(output_dir).resolve()
     if output_dir.exists(): raise ValueError('Каталог кандидата уже существует; требуется новый каталог запуска')
@@ -377,6 +420,7 @@ def stage(input_dir, output_dir, replay_manifest=None):
                 compact_error_payload(raw)
                 preserve_same_slice_dynamics(base,raw,metric)
                 project_metric(base,raw,metric,item)
+                freeze_rating_month(base,raw,rating_month)
                 if family == 'egpu_attachment':
                     refresh_attachment_volume_snapshots(base, raw, metric)
                 retain_operational_cut(base,raw,metric)
@@ -387,6 +431,7 @@ def stage(input_dir, output_dir, replay_manifest=None):
                 invoke(replay,family,metric,item,partner)
                 compact_error_payload(replay); preserve_same_slice_dynamics(base,replay,metric)
                 project_metric(base,replay,metric,item)
+                freeze_rating_month(base,replay,rating_month)
                 if family == 'egpu_attachment':
                     refresh_attachment_volume_snapshots(base, replay, metric)
                 retain_operational_cut(base,replay,metric)
@@ -420,12 +465,22 @@ def stage(input_dir, output_dir, replay_manifest=None):
     prepared={r['metric'] for r in results if r['state']=='PREPARED'}
     historical['unverifiedMetrics']=sorted(prepared-covered)
     state='PARTIAL' if active_retained or unknown or historical['status']!='PASS' or prepared-covered or not intake['files'] else 'READY'
+    publication_allowed=(
+        historical.get('status')=='PASS'
+        and not historical['unverifiedMetrics']
+        and not unknown
+        and formal['overallStatus']!='FAIL'
+        and formal['summary'].get('FAIL',0)==0
+        and formal['summary'].get('blocking',0)==0
+        and bool(prepared)
+    )
     changed=sorted(n for n,v in hashes(current).items() if before.get(n)!=v)
     manifest={'schemaVersion':2,'state':state,'status':'WARNING' if state=='PARTIAL' else 'PASS',
               'statistics':indicator_statistics(results),
               'sourceCount':len(intake['files']),'indicators':results,'unknownSources':unknown,
               'changedFiles':changed,'canonicalAppChanged':False,'stagingApp':str(current),
               'formalValidation':{'status':formal['overallStatus'],'summary':formal['summary']},
-              'historicalReplay':historical,'publicationAllowed':False,'adapters':results}
+              'ratingMonth':rating_month,
+              'historicalReplay':historical,'publicationAllowed':publication_allowed,'adapters':results}
     write(output_dir/'staging-manifest.json',manifest)
     return manifest

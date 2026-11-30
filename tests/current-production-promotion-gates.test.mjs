@@ -25,6 +25,8 @@ function fixture(reportOverrides = {}) {
     statistics: { preparedIndicators: 1 },
     indicators: [{ metric: "probe", state: "PREPARED" }],
     changedFiles: ["a.json"],
+    publicationAllowed: true,
+    historicalReplay: { status: "PASS", unverifiedMetrics: [] },
     formalValidation: { summary: { FAIL: 0, blocking: 0 } },
     ...reportOverrides,
   };
@@ -59,6 +61,19 @@ for (const formalValidation of [
 ]) {
   test("FAIL or blocking validation rejects candidate without changing production", () => {
     const item = fixture({ formalValidation });
+    const result = run(item);
+    assert.notEqual(result.status, 0);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(item.production, "a.json"))).changed, "old");
+  });
+}
+
+for (const gateOverride of [
+  { publicationAllowed: false },
+  { historicalReplay: { status: "FAIL", unverifiedMetrics: [] } },
+  { historicalReplay: { status: "PASS", unverifiedMetrics: ["probe"] } },
+]) {
+  test("promotion rejects candidates without a verified replay publication gate", () => {
+    const item = fixture(gateOverride);
     const result = run(item);
     assert.notEqual(result.status, 0);
     assert.equal(JSON.parse(fs.readFileSync(path.join(item.production, "a.json"))).changed, "old");

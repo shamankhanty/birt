@@ -16,7 +16,7 @@ import subprocess
 import tempfile
 from collections import Counter, defaultdict
 from dataclasses import dataclass, asdict
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Iterable
 
@@ -157,6 +157,20 @@ def parse_iso(s: str | None) -> date | None:
 
 def date_ru(d: date) -> str:
     return d.strftime("%d.%m.%Y")
+
+
+def parse_ru_date(value: str) -> date:
+    return datetime.strptime(value, "%d.%m.%Y").date()
+
+
+def assert_cumulative_not_decreased(metric: str, previous_rows: list[dict], current_rows: list[dict]) -> None:
+    previous_total = sum((row.get('count') or 0) for row in previous_rows)
+    current_total = sum((row.get('count') or 0) for row in current_rows)
+    if current_total < previous_total:
+        raise ValueError(
+            f'{metric}: накопительный итог снизился с {previous_total} до {current_total}; '
+            'подтвердите состав источника и реорганизации МО'
+        )
 
 
 def archived_oids_for_date(value: date) -> set[str]:
@@ -664,6 +678,9 @@ def parse_certificates(path: Path) -> list[dict]:
 
 def adapt_certificates(app: Path, source: Path, end: date, metric: str, family: str) -> AdapterResult:
     mo,details,monthly=(load(app,x) for x in ["mo-data.json","mo-details.json","monthly-mo.json"]); cur=source_rows(parse_certificates(source),metric); prev=previous_resolved(mo.get(metric,{}),metric); rows=[]; dn={}
+    previous_date=mo.get(metric,{}).get('date')
+    if not previous_date or end > parse_ru_date(previous_date):
+        assert_cumulative_not_decreased(metric, list(prev.values()), cur)
     for x in cur:
         old=prev.get(x.get('oid') or norm(x["name"]))
         previous=old.get("fact") if old else None
@@ -702,6 +719,8 @@ def adapt_max(app: Path, source: Path, end: date, only_metric=None) -> AdapterRe
         if only_metric and metric!=only_metric: continue
         base=operational.get(metric,{})
         cur=source_rows(parse_max(source,col),metric); prev=previous_resolved(base,metric); rows=[]
+        if base.get('date') and end > parse_ru_date(base['date']):
+            assert_cumulative_not_decreased(metric, list(prev.values()), cur)
         same_cut=base.get("date")==date_ru(end)
         for x in cur:
             old=prev.get(x.get('oid') or norm(x["name"])); pv,trend=previous_fields(old,same_cut,x["fact"]); rows.append({**x,"previous":pv,"trend":trend})
@@ -1348,23 +1367,37 @@ def _asu_rows(path: Path):
 
 def adapt_asu_smp(app: Path, source: Path, end: date) -> AdapterResult:
     mo,details=(load(app,x) for x in ["mo-data.json","mo-details.json"]);base=mo.get("smp",{});prev=previous_rows_from_dataset(base);rows=[];same_cut=base.get("date")==date_ru(end)
-    source_totals=None
+    source_totals=None;status_rows=[];status_totals=None
+    status_fields={2:"ready",3:"awaitingCompletion",6:"awaitingSignature",7:"sentAwaitingRegistration",8:"notSent",9:"rejected",10:"registered",11:"notForTransmission"}
+    def status_values(r):
+        if len(r)<12:return None
+        return {"cards":n(r[1]),**{key:n(r[index]) for index,key in status_fields.items()}}
     for r,bold in _asu_rows(source):
         if is_total(r[0]) and len(r)>10 and isinstance(r[1],(int,float)):
             source_totals=(n(r[1]),n(r[10]))
+            status_totals=status_values(r)
         if len(r)<=10 or not bold or not str(r[0] or "").strip() or is_total(r[0]):continue
         name=str(r[0]).strip();vol=n(r[1]);reg=n(r[10]);fact=reg/vol*100 if vol else 0;old=prev.get(norm(name));pv,trend=previous_fields(old,same_cut,fact)
         rows.append({"name":name,"fact":fact,"count":reg,"volume":vol,"registered":reg,"previous":pv,"trend":trend})
+        status=status_values(r)
+        if status is not None:status_rows.append({"name":name,**status})
     if not rows:raise ValueError("АСУ СМП: не найдено итоговых строк организаций")
     base=mo.get("smp",{})
     current_numerator=sum(r["registered"] for r in rows); current_denominator=sum(r["volume"] for r in rows)
     if source_totals is None or (current_denominator,current_numerator)!=source_totals:
         raise ValueError(f"АСУ СМП: сумма МО {current_denominator}/{current_numerator} не совпадает с итогом источника {source_totals}")
+    if status_totals is None or not status_rows:
+        raise ValueError("АСУ СМП: в источнике отсутствуют итоги или строки по статусам карт вызова")
+    for field in status_totals:
+        reconciled=sum(row[field] for row in status_rows)
+        if reconciled!=status_totals[field]:
+            raise ValueError(f"АСУ СМП: статусы по МО не сходятся с итогом источника ({field}: {reconciled} != {status_totals[field]})")
+    statuses={"source":"АСУ ССМП, РЭМД 74 — передача карты вызова","period":period_cumulative(end),"date":date_ru(end),"total":status_totals,"rows":status_rows}
     mo["smp"]={**base,"date":date_ru(end),"period":period_cumulative(end),
                **previous_cut_metadata(base,end),**previous_summary_metadata(base,end),
                "numerator":current_numerator,"denominator":current_denominator,
-               "note":"Числитель — статус «Принято» АСУ СМП, принимаемый как регистрация в РЭМД; знаменатель — количество карт вызова АСУ СМП за тот же период.","rows":rows};details["smp"]={norm(r["name"]):{"volume":r["volume"],"registered":r["registered"]} for r in rows};save(app,"mo-data.json",mo);save(app,"mo-details.json",details)
-    return AdapterResult("federal",["asu_smp"],"PASS",["mo-data.json","mo-details.json"],[source.name],{"organizations":len(rows),"volume":sum(r["volume"] for r in rows),"registered":sum(r["registered"] for r in rows)},[],[])
+               "note":"Числитель — статус «Принято» АСУ СМП, принимаемый как регистрация в РЭМД; знаменатель — количество карт вызова АСУ СМП за тот же период.","rows":rows};details["smp"]={norm(r["name"]):{"volume":r["volume"],"registered":r["registered"]} for r in rows};save(app,"mo-data.json",mo);save(app,"mo-details.json",details);save(app,"smp-statuses.json",statuses)
+    return AdapterResult("federal",["asu_smp"],"PASS",["mo-data.json","mo-details.json","smp-statuses.json"],[source.name],{"organizations":len(rows),"volume":sum(r["volume"] for r in rows),"registered":sum(r["registered"] for r in rows)},[],[])
 
 SUPPORTED_FAMILIES={
     "egpu_attachment","hospital_cases","ambulatory_cases","preventive_remd","preventive_foms","birth_certificates","death_certificates","max_tmk_eln","physicians","remd_errors","electronic_waybill",

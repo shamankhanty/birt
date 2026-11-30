@@ -23,6 +23,10 @@ const reportPath = path.join(candidate, "..", "..", "report.json");
 if (!fs.existsSync(reportPath)) throw new Error(`candidate report is missing: ${reportPath}`);
 const report = read(reportPath);
 const stats = report.statistics ?? {};
+if (report.publicationAllowed !== true) throw new Error("candidate acceptance gate failed: publicationAllowed must be true");
+if (report.historicalReplay?.status !== "PASS" || (report.historicalReplay?.unverifiedMetrics ?? []).length) {
+  throw new Error("candidate acceptance gate failed: historical replay must PASS with no unverified prepared metrics");
+}
 if (!["PARTIAL", "READY"].includes(report.state) || !(stats.preparedIndicators > 0)) {
   throw new Error("candidate acceptance gate failed: expected PARTIAL/READY with at least one prepared indicator");
 }

@@ -110,7 +110,12 @@ def build_sources(d:Path):
  def fapw(ws):ws.cell(5,1,name);ws.cell(5,4,12);ws.cell(6,1,name);ws.cell(6,4,0)
  wb_save(fap,[('Лист1',fapw)])
  asu=d/f'АСУ_ССМП_{end}.xlsx'
- wb=Workbook();ws=wb.active;ws.cell(5,1,"Станция СМП");ws.cell(5,2,"Количество карт");ws.cell(7,1,"Всего");ws.cell(7,2,120);ws.cell(7,11,111);ws.cell(8,1,name);ws.cell(8,1).font=openpyxl.styles.Font(bold=True);ws.cell(8,2,20);ws.cell(8,11,19);ws.cell(9,1,name+" 2");ws.cell(9,1).font=openpyxl.styles.Font(bold=True);ws.cell(9,2,100);ws.cell(9,11,92);wb.save(asu)
+ wb=Workbook();ws=wb.active;ws.cell(5,1,"Станция СМП");ws.cell(5,2,"Количество карт")
+ for col,value in {1:"Всего",2:120,3:0,4:5,5:1,6:1,7:2,8:1,9:0,10:1,11:111,12:0}.items():ws.cell(7,col,value)
+ for row,label,cards,completion,signature,sent,rejected,registered in [(8,name,20,1,1,0,0,18),(9,name+" 2",100,4,1,1,1,93)]:
+  ws.cell(row,1,label);ws.cell(row,1).font=openpyxl.styles.Font(bold=True);ws.cell(row,2,cards)
+  for col,value in {3:0,4:completion,5:0,6:0,7:signature,8:sent,9:0,10:rejected,11:registered,12:0}.items():ws.cell(row,col,value)
+ wb.save(asu)
  return {'egpu':p,'hospital':h,'ambulatory':a,'birth':b,'death':de,'max':mx,'errors':er,'remd':rem,'foms':fo,'combined':comb,'physicians':ph,'waybill':way,
  'tvspa':tvspa,'tvsps':tvsps,'tvspl':tvspl,'diag':diag,'smpt':smpt,'tmk':tmk,'elmk':elmk,'short':short,'fap':fap,'asu':asu}
 
