@@ -91,13 +91,13 @@ export default function VitrinaDashboard() {
             <span><b>ID {row[10]}</b><b className={row[11] === 1 ? "v213-good" : "v213-bad"}>{row[11] === 1 ? "Да" : "Нет"}</b></span>
             <strong>{row[3] || "Специальность не указана"}</strong>
             <small>{row[1] || "Филиал не указан"}</small>
-            <small>{row[5] || row[6] || "Сотрудник и кабинет не указаны"}</small>
+            <small>Врач / сотрудник: {row[5] || "не указан"}{row[6] ? ` · Кабинет: ${row[6]}` : ""}</small>
           </button>)}
         </div>
         <div className={`v213-resource-card ${activeResource === null ? "v213-mobile-hidden" : ""}`}>
           <button type="button" className="v213-back v213-mobile-back" onClick={() => setActiveResource(null)}>К списку ресурсов</button>
           <div className="v213-resource-card-head"><div><h4>ID {active[10]}</h4><p>{active[3]} · {active[1]}</p></div><b className={active[11] === 1 ? "v213-good" : "v213-bad"}>{active[11] === 1 ? "Соответствует" : "Требует исправления"}</b></div>
-          <div className="v213-resource-fields">{details.columns.slice(1).map((label, index) => <div key={label}><span>{label}</span><strong>{index === 10 ? (active[11] === 1 ? "Да" : "Нет") : active[index + 1] || "Не указано"}</strong></div>)}</div>
+          <div className="v213-resource-fields">{details.columns.slice(1).map((label, index) => <div key={label}><span>{index === 4 ? "Врач / сотрудник (в отчёте — «Должность»)" : label}</span><strong>{index === 10 ? (active[11] === 1 ? "Да" : "Нет") : active[index + 1] || "Не указано"}</strong></div>)}</div>
           <div className="v213-resource-nav"><button type="button" disabled={activeIndex === 0} onClick={() => setActiveResource(activeIndex - 1)}>← Предыдущий</button><span>{activeIndex + 1} из {filteredResources.length}</span><button type="button" disabled={activeIndex === filteredResources.length - 1} onClick={() => setActiveResource(activeIndex + 1)}>Следующий →</button></div>
         </div>
       </div> : <p className="v213-empty">По выбранным условиям ресурсы не найдены.</p>}
