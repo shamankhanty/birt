@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import reportData from "./vitrina-resource-report.json";
 import "./vitrina-dashboard.css";
-import { importResourceReport, reportDay } from "../lib/vitrina-resource-import";
+import { importResourceReport } from "../lib/vitrina-resource-import";
 
 type Branch = { name: string; yes: number; no: number };
 type Specialty = { name: string; yes: number; no: number; branches: Branch[] };
@@ -32,34 +32,11 @@ export default function VitrinaDashboard() {
   ).sort((a, b) => sort === "name" ? a.name.localeCompare(b.name, "ru-RU")
     : sort === "share" ? (a.yes / (a.yes + a.no) - b.yes / (b.yes + b.no)) || b.no - a.no
     : sort === "yes" ? b.yes - a.yes : b.no - a.no), [government, incident, query, sort]);
-  const previous = [...imports].filter(item => reportDay(report.date) - reportDay(item.date) >= 5 &&
-    item.resources.some(row => organizations.some(o => o.code === row.code)))
-    .sort((a, b) => reportDay(b.date) - reportDay(a.date))[0];
-  const previousCounts = useMemo(() => {
-    const counts = new Map<string, { yes: number; no: number }>();
-    for (const row of previous?.resources ?? []) {
-      const count = counts.get(row.code) ?? { yes: 0, no: 0 };
-      count[row.matches ? "yes" : "no"]++;
-      counts.set(row.code, count);
-    }
-    return counts;
-  }, [previous]);
   const totals = useMemo(() => organizations.reduce((a, o) => ({ yes: a.yes + o.yes, no: a.no + o.no }), { yes: 0, no: 0 }), [organizations]);
   const org = organizations.find(o => o.code === selected);
   const resources = current?.resources.filter(row => row.code === org?.code);
   const verified = !!org && !!resources && resources.filter(row => row.matches).length === org.yes &&
     resources.filter(row => !row.matches).length === org.no;
-  const comparable = organizations.filter(o => previousCounts.has(o.code));
-  const comparison = comparable.reduce((sum, o) => {
-    const earlier = previousCounts.get(o.code)!;
-    return { currentYes: sum.currentYes + o.yes, currentNo: sum.currentNo + o.no,
-      previousYes: sum.previousYes + earlier.yes, previousNo: sum.previousNo + earlier.no };
-  }, { currentYes: 0, currentNo: 0, previousYes: 0, previousNo: 0 });
-  const delta = (a: number, b: number, c: number, d: number) => {
-    if (!(a + b) || !(c + d)) return "—";
-    const change = Math.round(1000 * (a / (a + b) - c / (c + d))) / 10;
-    return `${change > 0 ? "+" : ""}${change.toLocaleString("ru-RU")} п. п.`;
-  };
   async function loadReports(files: File[]) {
     setError("");
     try {
@@ -97,23 +74,8 @@ export default function VitrinaDashboard() {
       <article><span>Не соответствуют</span><strong className="v213-bad">{fmt(totals.no)}</strong></article>
     </div>
     <p className="v213-note">Доля = «Да» / («Да» + «Нет») по исходному отчёту. Это оценка настройки ресурсов, и не наличие свободных слотов или фактическая запись. Фильтры меняют состав сводки.</p>
-    <section className="v213-panel">
-      <h2>Динамика между отчётами</h2>
-      {previous && comparable.length ? <>
-        <p>{previous.date} → {report.date} · {reportDay(report.date) - reportDay(previous.date)} дн. · {comparable.length} из {organizations.length} МО присутствуют в обоих отчётах</p>
-        <div className="v213-tablewrap"><table>
-          <thead><tr><th>Срез</th><th>Соответствуют</th><th>Не соответствуют</th><th>Доля</th></tr></thead>
-          <tbody>
-            <tr><td>{previous.date}</td><td>{fmt(comparison.previousYes)}</td><td>{fmt(comparison.previousNo)}</td><td>{pct(comparison.previousYes, comparison.previousNo)}</td></tr>
-            <tr><td>{report.date}</td><td>{fmt(comparison.currentYes)}</td><td>{fmt(comparison.currentNo)}</td><td>{pct(comparison.currentYes, comparison.currentNo)}</td></tr>
-            <tr><td>Изменение</td><td>{fmt(comparison.currentYes - comparison.previousYes)}</td><td>{fmt(comparison.currentNo - comparison.previousNo)}</td><td>{delta(comparison.currentYes, comparison.currentNo, comparison.previousYes, comparison.previousNo)}</td></tr>
-          </tbody>
-        </table></div>
-      </> : <p>Для сравнения нужен отчёт И_38.13 минимум за 5 дней до {report.date} с МО из текущей выборки.</p>}
-    </section>
     <div>
-      <section className="v213-panel"><h2>Медицинские организации</h2><div className="v213-tablewrap"><table><thead><tr><th>МО</th><th>Соответствуют</th><th>Не соответствуют</th><th>Доля</th><th>Динамика доли</th></tr></thead><tbody>{organizations.map(o => <tr key={o.code} className={selected === o.code ? "v213-active" : ""}><td><button onClick={() => { setSelected(o.code); setResourceQuery(""); setLevel("organization"); }}>{short(o.name)}<small>Код {o.code}</small></button></td><td>{fmt(o.yes)}</td><td className={o.no ? "v213-bad" : ""}>{fmt(o.no)}</td><td>{pct(o.yes, o.no)}</td><td>{previousCounts.has(o.code)
-        ? delta(o.yes, o.no, previousCounts.get(o.code)!.yes, previousCounts.get(o.code)!.no) : "—"}</td></tr>)}</tbody></table>{!organizations.length && <p className="v213-empty">МО по фильтрам не найдены.</p>}</div></section>
+      <section className="v213-panel"><h2>Медицинские организации</h2><div className="v213-tablewrap"><table><thead><tr><th>МО</th><th>Соответствуют</th><th>Не соответствуют</th><th>Доля</th></tr></thead><tbody>{organizations.map(o => <tr key={o.code} className={selected === o.code ? "v213-active" : ""}><td><button onClick={() => { setSelected(o.code); setResourceQuery(""); setLevel("organization"); }}>{short(o.name)}<small>Код {o.code}</small></button></td><td>{fmt(o.yes)}</td><td className={o.no ? "v213-bad" : ""}>{fmt(o.no)}</td><td>{pct(o.yes, o.no)}</td></tr>)}</tbody></table>{!organizations.length && <p className="v213-empty">МО по фильтрам не найдены.</p>}</div></section>
     </div></>}
     {level === "organization" && <section className="v213-panel v213-detail">
       <div className="v213-filters"><label>Медицинская организация
