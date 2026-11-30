@@ -1,3 +1,4 @@
+import { createActiveDoctorsAllCumulativeDatasets } from "../lib/physician-doctors-all-cumulative.js";
 import fs from "node:fs";
 import { createIndicatorCalculationRuntime } from "../lib/calculation-engine.js";
 
@@ -5,7 +6,10 @@ const read = (path) => JSON.parse(fs.readFileSync(path, "utf8"));
 const checkOnly = process.argv.includes("--check");
 const semantic = read("baseline/semantic-snapshot.json");
 const expected = read("baseline/calculation-runtime-snapshot.json");
-const physicianMetrics = read("app/physician-metrics.json");
+const rawPhysicianMetrics = read("app/physician-metrics.json");
+const cumulativeSource = read("app/physician-doctors-all-cumulative-2026-10.json");
+const cumulative = createActiveDoctorsAllCumulativeDatasets(cumulativeSource,read("app/monthly-mo.json").doctorsAll,rawPhysicianMetrics.datasets.doctorsAll);
+const physicianMetrics={...rawPhysicianMetrics,datasets:{...rawPhysicianMetrics.datasets,doctorsAll:cumulative.physician}};
 const moDetails = read("app/mo-details.json");
 const moDetailOids = read("app/mo-detail-oids.json");
 const preventiveSemdAudit = read("app/preventive-semd-audit.json");
