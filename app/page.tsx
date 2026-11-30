@@ -49,7 +49,7 @@ import tvspCompositionChangesRaw from "./tvsp-composition-changes.json";
 import smpStatusesRaw from "./smp-statuses.json";
 import organizationStatusRaw from "./organization-status.json";
 import moRegistryRaw from "./mo-registry.json";
-import { filterActiveDatasetMap } from "../lib/mo-reorganization.js";
+import { filterActiveDatasetMap, filterActiveMonthlyDatasetMap, filterActiveOrganizationRows, filterActiveOidDetails, filterActivePhysicianSnapshot, isArchivedOrganizationOid } from "../lib/mo-reorganization.js";
 import { activeMaxPlanMetric, maxPlanTone } from "../lib/max-active-control.js";
 import electronicWaybillRaw from "./electronic-waybill.json";
 import electronicWaybillWeeklyRaw from "./electronic-waybill-weekly.json";
@@ -75,7 +75,7 @@ import {
 } from "../lib/mo-registry.js";
 import type { MoRegistry, RegistryOrganization } from "../lib/mo-registry.js";
 import { createIndicatorRegistryRuntime } from "../lib/indicator-registry.js";
-import { createDoctorsAllCumulativeDatasets } from "../lib/physician-doctors-all-cumulative.js";
+import { createActiveDoctorsAllCumulativeDatasets } from "../lib/physician-doctors-all-cumulative.js";
 import { createCurrentOperationalRuntime } from "../lib/current-operational-runtime.js";
 import { selectOperationalComparison } from "../lib/operational-comparison.js";
 import { estimateAttachmentInflow } from "../lib/egpu-attachment-inflow.js";
@@ -597,9 +597,10 @@ const baselineIndicators: Indicator[] = [
 // Operational facts are always read from the accepted production datasets. The
 // table above contains stable presentation fallbacks only; it is never the
 // source of a current date, period, total, numerator or denominator.
-const activeMoDataRaw = filterActiveDatasetMap(moDataRaw as Record<string, any>);
+const activeMoDataRaw = filterActiveDatasetMap(moDataRaw as Record<string, any>, {detailsByMetric: moDetailOidsRaw});
 const activeOperationalMoRaw = filterActiveDatasetMap(operationalMoRaw as Record<string, any>);
 const activeOrganizationStatusRaw = filterActiveDatasetMap(organizationStatusRaw as Record<string, any>);
+const activeOperationalHistory = Object.fromEntries(Object.entries(operationalHistoryRaw).map(([id,cuts]) => [id, cuts.map(cut=>filterActiveOrganizationRows(cut)).filter(cut=>!cut.activeComparisonUnavailable)])) as Record<string, MoDataset[]>;
 const operationalDatasets = {
   ...activeMoDataRaw,
   ...activeOperationalMoRaw,
@@ -631,7 +632,7 @@ const runtimeIndicator = (item: Indicator): Indicator => {
   const rawSource = operationalDatasets[item.id];
   const source = rawSource?.rows && rawSource?.date && !isPhysicianMetric(item.id)
     ? selectOperationalComparison(rawSource,
-        (operationalHistoryRaw as Record<string, MoDataset[]>)[item.id] ?? [])
+        activeOperationalHistory[item.id] ?? [])
     : rawSource;
   const metadata = currentOperationalRuntime[item.id];
   if (!source) return item;
@@ -769,10 +770,10 @@ type PhysicianWeeklySnapshot = {
   previousDatasets?: Record<string, PhysicianWeeklyRow[]>;
   previousSummary?: Record<string, { numerator: number; denominator: number; fact: number | null }>;
 };
-const physicianWeeklySnapshot = physicianWeeklySnapshotRaw as PhysicianWeeklySnapshot;
+const physicianWeeklySnapshot = filterActivePhysicianSnapshot(physicianWeeklySnapshotRaw) as PhysicianWeeklySnapshot;
 // Closed 31.10 cumulative 1+ SEMD: unique signers matched to the current FRMR roster.
 // Keep the accepted month-only BI export intact for audit; do not rewrite September.
-const doctorsAllCumulative = createDoctorsAllCumulativeDatasets(
+const doctorsAllCumulative = createActiveDoctorsAllCumulativeDatasets(
   doctorsAllCumulativeRaw,
   monthlyMoRaw.doctorsAll,
   physicianMetricsSource.datasets.doctorsAll,
@@ -780,11 +781,11 @@ const doctorsAllCumulative = createDoctorsAllCumulativeDatasets(
 const physicianMetrics = {
   ...physicianMetricsSource,
   datasets: indicatorRegistry.applyToDatasetMap({
-    ...physicianMetricsSource.datasets,
+    ...filterActiveDatasetMap(physicianMetricsSource.datasets),
     doctorsAll: doctorsAllCumulative.physician,
   }),
 } as PhysicianMetricsData;
-const moData = indicatorRegistry.applyToDatasetMap({
+const moData = indicatorRegistry.applyToDatasetMap(filterActiveDatasetMap({
   ...(activeMoDataRaw as Record<string, MoDataset>),
   ...(activeOperationalMoRaw as Record<string, MoDataset>),
   ...(activeOrganizationStatusRaw as Record<string, MoDataset>),
@@ -803,7 +804,7 @@ const moData = indicatorRegistry.applyToDatasetMap({
       sourceWarning: "Нет данных: ожидается выгрузка фактических записей по МО.",
     })),
   },
-}) as Record<string, MoDataset>;
+})) as Record<string, MoDataset>;
 moData.tvspDiagnostic.note =
   moRegistryRaw.diagnosticDenominatorDecision.message;
 if (preventiveSemdAudit.summary.status === "blocked") {
@@ -849,7 +850,7 @@ type UnitDataset = {
   rows: UnitRow[];
 };
 type UnitMoSummary = { date: string; total: number; good: number; partial: number; none: number };
-const unitData = unitDataRaw as Record<string, UnitDataset>;
+const unitData = filterActiveDatasetMap(unitDataRaw) as Record<string, UnitDataset>;
 const unitMoSnapshots = unitMoSnapshotsRaw as Record<string, { previous: UnitMoSummary }>;
 const moRegistry = moRegistryRaw as MoRegistry;
 const {
@@ -950,7 +951,7 @@ function displayWaybillMoName(name: string) {
   return cleanMoName(name);
 }
 
-const monthlyMoData = { ...filterActiveDatasetMap(monthlyMoRaw as Record<string, any>), doctorsAll: doctorsAllCumulative.monthly } as Record<string, MonthlyMoDataset>;
+const monthlyMoData = { ...filterActiveMonthlyDatasetMap(monthlyMoRaw as Record<string, any>, 2026), doctorsAll: doctorsAllCumulative.monthly } as Record<string, MonthlyMoDataset>;
 const maxAppointmentsMunicipal = maxAppointmentsMunicipalRaw as MaxAppointmentMunicipalData;
 const maxTargets = maxTargetsRaw as {
   months: string[];
@@ -3564,7 +3565,7 @@ function buildOrganizationRating(): RankRow[] {
     { registry: RegistryOrganization; details: RankDetail[] }
   >();
   moRegistry.organizations
-    .filter((org) => org.type !== "Вне рейтинга")
+    .filter((org) => org.type !== "Вне рейтинга" && !isArchivedOrganizationOid(org.oid, {date:"31.10.2026"}))
     .forEach((org) => byOrg.set(org.oid, { registry: org, details: [] }));
   Object.entries(monthlyMoData).forEach(([id, dataset]) => {
     if (!eligibleIds.has(id)) return;
@@ -3833,7 +3834,7 @@ export default function Home() {
       { registry: RegistryOrganization; metrics: HearingMetric[] }
     >();
     moRegistry.organizations
-      .filter((org) => org.type !== "Вне рейтинга")
+      .filter((org) => org.type !== "Вне рейтинга" && !isArchivedOrganizationOid(org.oid, {date:"31.10.2026"}))
       .forEach((registry) =>
         byOrg.set(registry.oid, { registry, metrics: [] }),
       );
@@ -4895,7 +4896,7 @@ export default function Home() {
   const selectedDataset = dynamicsMode === "operational" && !isPhysicianMetric(matrixMetric)
     ? selectOperationalComparison(
         moData[matrixMetric],
-        (operationalHistoryRaw as Record<string, MoDataset[]>)[matrixMetric] ?? [],
+        activeOperationalHistory[matrixMetric] ?? [],
       ) as MoDataset
     : moData[matrixMetric];
   // Two attachment indicators share the same pool of incoming EPGU applications.
@@ -4947,7 +4948,7 @@ export default function Home() {
           ...row,
           previous: physicianWeeklySnapshot.previousDatasets?.[matrixMetric]?.find((old) => old.oid === row.oid)?.fact ?? null,
         })),
-      }, (operationalHistoryRaw as Record<string, MoDataset[]>)[matrixMetric] ?? [])
+      }, activeOperationalHistory[matrixMetric] ?? [])
     : null;
   const physicianOperationalSummary = isOperationalPhysicianSnapshot
     ? physicianCurrentSummary
@@ -5185,7 +5186,10 @@ export default function Home() {
     (r) => r.trend !== null && (lowerIsBetter ? r.trend > 0 : r.trend < 0),
   ).length;
   const rtIndicator = calculatedIndicatorById[matrixMetric];
-  const detailRows = Object.values(moDetails[matrixMetric] ?? {});
+  const rawOidDetails = moDetailOids[matrixMetric];
+  const detailRows = Object.keys(rawOidDetails ?? {}).length
+    ? Object.values(filterActiveOidDetails(rawOidDetails, selectedDataset)) as MoDetail[]
+    : Object.values(moDetails[matrixMetric] ?? {});
   const detailAggregate = aggregateComponents(detailRows);
   const regionalFact = isCountMetric
     ? (rtIndicator?.fact ?? aggregateCountRows(indicatorRows))
@@ -5669,7 +5673,7 @@ export default function Home() {
       ((a.forecastAchievement ?? a.achievement) ?? Number.POSITIVE_INFINITY) - ((b.forecastAchievement ?? b.achievement) ?? Number.POSITIVE_INFINITY) ||
       a.row.name.localeCompare(b.row.name, "ru"),
     );
-  const octoberMonthly = octoberMonthlyRaw as Record<string, MonthlyMoDataset>;
+  const octoberMonthly = filterActiveMonthlyDatasetMap(octoberMonthlyRaw, 2026) as Record<string, MonthlyMoDataset>;
   const originalMonthly = monthlyMoData[matrixMetric];
   const monthlyDataset = octoberMonthly[matrixMetric] ??
     (["Октябрь 2026", "На 31.10"].includes(originalMonthly?.currentLabel ?? "") ? originalMonthly : null);
