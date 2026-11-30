@@ -11,7 +11,7 @@ from types import SimpleNamespace
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts/pipeline'))
 import transactional_stage as tx
-from adapters import parse_foms, parse_max, parse_remd, source_rows
+from adapters import assert_cumulative_not_decreased, parse_foms, parse_max, parse_remd, source_rows
 from source_catalog import classify, scan
 from openpyxl import Workbook
 spec=importlib.util.spec_from_file_location('updater',ROOT/'scripts/local_updater_v2.py')
@@ -87,6 +87,11 @@ class WorkbookTests(unittest.TestCase):
         p=self.book('bad.xlsx',[[],[],['МО',0,0,5,2],['Итого',0,0,6,2]])
         with self.assertRaisesRegex(ValueError,'Итого'): parse_max(p,3)
 
+    def test_cumulative_count_decline_is_rejected(self):
+        with self.assertRaisesRegex(ValueError,'снизился'):
+            assert_cumulative_not_decreased('tmkMaxCount',[{'count':85826}],[{'count':55218}])
+        assert_cumulative_not_decreased('tmkMaxCount',[{'count':51962}],[{'count':55218}])
+
     def test_foms_modern_and_legacy_columns(self):
         modern=self.book('modern.xlsx',[[],[],[],['Наименование МО','OID организации','Количество обращений'],['МО','1.2.3',100,80]])
         legacy=self.book('legacy.xlsx',[[],[],[],['№','Наименование МО','OID','Количество обращений'],[1,'МО','1.2.3',100]])
@@ -117,6 +122,7 @@ class TransactionTests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name); self.app=self.root/'app'; self.app.mkdir()
         for name in tx.MAPS: tx.write(self.app/name,{})
+        tx.write(self.app/'physician-weekly-snapshot.json',{})
         self.original={'egpu':{'date':'11.09.2026','period':'old','rows':[{'name':'old','fact':90}]},'egpu2days':{'date':'11.09.2026','period':'old','rows':[{'name':'old','fact':70}]}}
         tx.write(self.app/'mo-data.json',self.original)
         self.item={'family':'egpu_attachment','name':'source.xlsx','path':'source.xlsx','status':'PASS','endDate':'2026-09-17','startDate':'2026-01-01'}
@@ -149,6 +155,24 @@ class TransactionTests(unittest.TestCase):
 
     def test_missing_history_not_fabricated_pass(self):
         self.assertEqual(tx.historical_replay(self.root/'replay')['status'],'UNAVAILABLE')
+
+    def test_metric_selector_compares_exact_subtree_and_ignores_siblings(self):
+        expected=self.root/'expected-selector'; candidate=self.root/'candidate-selector'
+        expected.mkdir(); candidate.mkdir()
+        tx.write(expected/'mo-data.json',{'egpu':{'fact':1},'egpu2days':{'fact':2}})
+        tx.write(candidate/'mo-data.json',{'egpu':{'fact':9},'egpu2days':{'fact':2}})
+        result=tx.compare_trees(expected,candidate,['mo-data.json'],selectors={'mo-data.json':['/egpu2days']})
+        self.assertEqual(result['status'],'PASS')
+        result=tx.compare_trees(expected,candidate,['mo-data.json'],selectors={'mo-data.json':['/egpu']})
+        self.assertEqual(result['status'],'FAIL')
+
+    def test_metric_selector_matches_organization_rows_by_oid_not_array_order(self):
+        expected=self.root/'expected-oid-order'; candidate=self.root/'candidate-oid-order'
+        expected.mkdir(); candidate.mkdir()
+        tx.write(expected/'mo-data.json',{'semd228':{'rows':[{'oid':'1.2.3','count':1},{'oid':'1.2.4','count':2}]}})
+        tx.write(candidate/'mo-data.json',{'semd228':{'rows':[{'oid':'1.2.4','count':2},{'oid':'1.2.3','count':1}]}})
+        result=tx.compare_trees(expected,candidate,['mo-data.json'],selectors={'mo-data.json':['/semd228']})
+        self.assertEqual(result['status'],'PASS')
 
     def test_statistics_separate_missing_invalid_and_unchanged(self):
         rows=[{'state':'PREPARED','sources':['ok.xlsx']},
@@ -196,7 +220,8 @@ class TransactionTests(unittest.TestCase):
         manifest=self.root/'history.json'
         tx.write(manifest,{'cases':[{'metric':'egpu2days','baselineApp':str(self.app),'expectedApp':str(expected),
                                   'sourceSha256':hashlib.sha256(source.read_bytes()).hexdigest(),
-                                  'source':{**self.item,'path':str(source)},'files':['mo-data.json']}]})
+                                  'source':{**self.item,'path':str(source)},'files':['mo-data.json'],
+                                  'selectors':{'mo-data.json':['/egpu2days']}}]})
         with patch.object(tx,'invoke',side_effect=self.invoke):
             self.assertEqual(tx.historical_replay(self.root/'replay',manifest)['status'],'PASS')
         with patch.object(tx,'invoke') as invoke:
@@ -207,7 +232,7 @@ class TransactionTests(unittest.TestCase):
             self.assertEqual(tx.historical_replay(self.root/'replay2',manifest)['status'],'FAIL')
             invoke.assert_called_once()
 
-    def test_historical_batch_qualification_covers_metrics_with_exact_allowances(self):
+    def test_prebuilt_candidate_batch_cannot_claim_historical_replay_pass(self):
         import hashlib
         source=self.root/'history.xlsx'; source.write_bytes(b'fixture')
         expected=self.root/'expected'; candidate=self.root/'candidate-app'
@@ -222,9 +247,8 @@ class TransactionTests(unittest.TestCase):
                                    'expected':'<missing>','actual':'reviewed','count':1}]
         }]})
         result=tx.historical_replay(self.root/'batch-replay',manifest)
-        self.assertEqual(result['status'],'PASS')
-        self.assertEqual(result['cases'][0]['metric'],'egpu2days')
-        self.assertEqual(result['batchResults'][0]['allowedMismatchCount'],1)
+        self.assertEqual(result['status'],'FAIL')
+        self.assertFalse(result.get('cases'))
 
 
 if __name__=='__main__': unittest.main()

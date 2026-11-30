@@ -21,13 +21,15 @@ def main():
     ap.add_argument('input',type=Path)
     ap.add_argument('--report',type=Path,default=ROOT/'validation/pipeline/latest-scan.json')
     ap.add_argument('--stage',action='store_true',help='создать staging-кандидат; канонический app/ не изменяется')
+    ap.add_argument('--rating-month',help='сохранить утвержденный месячный рейтинг YYYY-MM')
+    ap.add_argument('--historical-replay-manifest',type=Path,help='локальный манифест для независимой source replay квалификации')
     ap.add_argument('--staging-dir',type=Path,default=ROOT/'validation/pipeline/staging-latest')
     ap.add_argument('--apply',action='store_true',help='боевое применение остаётся заблокированным до historical replay')
     ap.add_argument('--skip-refactor-gate',action='store_true')
     a=ap.parse_args(); before=hashes(); result=scan(a.input)
     result['mode']='apply-requested' if a.apply else ('staging' if a.stage else 'shadow'); result['protectedBefore']=before
     if a.stage and not a.apply:
-        staged=stage(a.input,a.staging_dir)
+        staged=stage(a.input,a.staging_dir,a.rating_month,a.historical_replay_manifest)
         result['staging']=staged
     else:
         result['staging']={'status':'SKIPPED'}

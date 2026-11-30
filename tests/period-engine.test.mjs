@@ -46,6 +46,21 @@ test("period engine ignores an incomplete newer month when choosing the full mon
   assert.equal(withOctoberOperational.hasPartialNewerMonth, true);
 });
 
+test("month-end operational snapshots do not advance the approved rating month", () => {
+  const withNovemberCut = resolveReportingPeriods({
+    monthlyDatasets: monthlyRuntime,
+    datasets: [...Object.values(mergedData), {
+      date: "30.11.2026",
+      period: "01.01–30.11.2026",
+      periodKind: "cumulative",
+    }],
+    physicianMetrics: { formed: "30.11.2026", period: "01.11.2026–30.11.2026", periodKind: "operational" },
+  });
+  assert.equal(withNovemberCut.latestFullMonth.label, "сентябрь 2026");
+  assert.equal(withNovemberCut.latestObservedDate, "30.11.2026");
+  assert.equal(withNovemberCut.hasPartialNewerMonth, true);
+});
+
 test("period engine advances automatically when a new full calendar month appears", () => {
   const future = resolveReportingPeriods({
     monthlyDatasets: {

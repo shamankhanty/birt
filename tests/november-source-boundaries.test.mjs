@@ -110,7 +110,7 @@ test('January-October reports cannot replace standalone September EPGU or the ap
  const rating=read('app/rating/september-v2-inputs.json');
  assert.equal(rating.month,'2026-09');
  assert.equal(app('month-closure-2026-10').ratingStatus,'deferred');
- const periods=resolveReportingPeriods({physicianMetrics:app('physician-metrics'),datasets:Object.values(app('mo-data'))});
+ const periods=resolveReportingPeriods({monthlyDatasets:app('monthly-mo'),physicianMetrics:app('physician-metrics'),datasets:Object.values(app('mo-data'))});
  assert.equal(periods.latestFullMonth.label,'октябрь 2026');
  const page=fs.readFileSync('app/page.tsx','utf8');
  assert.match(page,/ratingPeriod: "октябрь 2026"/);
