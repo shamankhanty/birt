@@ -18,3 +18,8 @@
 .v213-detail > .v213-filters {
   margin-bottom: 12px;
 }
+.v213-resources{max-height:560px;overflow:auto;border:1px solid #e6eee8;border-radius:8px;margin-top:12px}
+.v213-resources table{width:max-content;min-width:100%}
+.v213-resources th,.v213-resources td{text-align:left!important;white-space:normal!important;min-width:115px;max-width:230px}
+.v213-resources th:first-child,.v213-resources td:first-child{position:sticky;left:0;background:#fff;z-index:2}
+.v213-resources th:first-child{background:#edf5f0;z-index:3}
