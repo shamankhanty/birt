@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "current-production",
-  "promotedFrom": "Regional private MO data 19.11.2026 and AI imaging January–September 2026",
-  "promotedAt": "2026-11-30T07:47:00+03:00",
+  "promotedFrom": "Active legal entity perimeter 01.10.2026; physician and ambulatory corrections",
+  "promotedAt": "2026-11-30",
   "files": {
     "app/contract-semd-monitoring.json": "0c1880605fb5f27758be179cbc39e237eccdb188f6ff0eb0b0aefb43d0e5097d",
     "app/egpu-attachment-volume-snapshots.json": "4c25d4a91661a4e64dca048deeaa19c67d3739b8fb047158a81dcceea22f8f28",
@@ -59,7 +59,7 @@
     "app/unit-data.json": "b4474910a901a98e7eae9de093cd13c33da2d19c91b929c12553deb75d1168f1",
     "app/unit-mo-snapshots.json": "4314c6f0a0f6061a4307c528f8d405728c718bdff8382c100117cb480ba1a516",
     "app/vitrina-snapshots.json": "4757716ba09d3b7df64bc0655a3bb581dcd0ab431d1a0c7a45077c6106e28b8a",
-    "baseline/calculation-runtime-snapshot.json": "39cb020c963c04a064039acd99b3baeaf9a747865a0f15146aa7719df4d4082e",
+    "baseline/calculation-runtime-snapshot.json": "accab28796ec84abdacb957f19abfd34ba81576215760d9b6174ea6f2eb89132",
     "baseline/validation-snapshot.json": "d8236877e1af799f177e406eb595c2a4f51c6f78030d6ba9af1f132b5fa31d3c",
     "baseline/indicator-metadata-snapshot.json": "44c9779b954ec750609c15d904b8478738f141566dc3dd19806f0012746a9fa2",
     "validation/calculation-equivalence.json": "f706e01d20072641a6cc5f687ce408ed9ee4898ae96b01acb8676d64d02e28a2",
