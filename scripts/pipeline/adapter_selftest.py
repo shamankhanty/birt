@@ -151,6 +151,43 @@ def main():
     assert payload['detail']['vehicles']==12 and payload['detail']['vehiclesWithMovement']==9
     assert len(payload['rows'])==1 and len(payload['rows'][0]['components'])==2
    results.append({'adapter':label,'changed':r.changedFiles,'facts':r.facts})
+  # Missing numerator is unknown, even for an external provider. An explicit
+  # numeric zero remains a valid observation in the same source perimeter.
+  external_oid='1.2.643.5.1.13.13.12.2.99.9001'
+  for value in (None,0):
+   source=d/('ambulatory-external-' + str(value) + '.xlsx')
+   book=openpyxl.load_workbook(src['ambulatory']);sheet=book.active
+   sheet.cell(6,1,'Частная медицинская организация');sheet.cell(6,2,external_oid)
+   sheet.cell(6,3,12);sheet.cell(6,4,value);book.save(source);book.close()
+   app=fresh(d,'app-ambulatory-external-' + str(value))
+   if value is None:
+    before=sha_tree(app)
+    try:adapt_ambulatory_cases(app,source,end)
+    except ValueError as error:
+     assert external_oid in str(error) and 'пустой числитель' in str(error),str(error)
+    else:raise AssertionError('Missing external numerator must fail')
+    assert sha_tree(app)==before,'Failed ambulatory import changed candidate'
+   else:
+    adapted=adapt_ambulatory_cases(app,source,end)
+    assert adapted.status=='PASS',adapted
+  # An out-of-region FOMS row must be audited but never included in either
+  # side of the regional fraction, even if both source reports contain it.
+  izhevsk_oid='1.2.643.5.1.13.13.12.2.18.1384'
+  remd_izhevsk=d/'preventive-izhevsk-remd.xlsx'
+  book=openpyxl.load_workbook(src['combined']);sheet=book.active
+  sheet.cell(6,2,'Тестовая МО Ижевска');sheet.cell(6,3,izhevsk_oid)
+  sheet.cell(6,10,7);sheet.cell(6,14,9);book.save(remd_izhevsk);book.close()
+  foms_izhevsk=d/'preventive-izhevsk-foms.xlsx'
+  book=openpyxl.load_workbook(src['foms']);sheet=book.active
+  sheet.cell(6,2,'Тестовая МО Ижевска');sheet.cell(6,3,izhevsk_oid)
+  sheet.cell(6,4,13);book.save(foms_izhevsk);book.close()
+  app=fresh(d,'app-preventive-izhevsk')
+  adapted=adapt_preventive(app,remd_izhevsk,foms_izhevsk,end,ROOT/'app/mo-registry.json')
+  assert adapted.status=='PASS' and adapted.facts['numerator']==80 and adapted.facts['denominator']==100,adapted
+  audit=json.loads((app/'preventive-semd-audit.json').read_text(encoding='utf-8'))
+  assert audit['excluded']==[{'oid':izhevsk_oid,'name':'Тестовая МО Ижевска','denominator':13,'reason':'out_of_region_organization'}],audit['excluded']
+  assert all(row['oid']!=izhevsk_oid for row in audit['rows']),audit['rows']
+  assert izhevsk_oid not in json.loads((app/'mo-detail-oids.json').read_text(encoding='utf-8'))['semd228']
   # A missing child value or a broken grand total must not become a healthy zero.
   for label in ['blank-child','bad-total']:
    bad=d/(label+'.xlsx');book=openpyxl.load_workbook(src['waybill'])
