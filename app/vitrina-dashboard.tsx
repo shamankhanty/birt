@@ -57,7 +57,7 @@ export default function VitrinaDashboard() {
     <div className="v213-filters">
       <button type="button" aria-pressed={level === "ministry"} onClick={() => setLevel("ministry")}>МЗ РТ</button>
       <button type="button" aria-pressed={level === "organization"} onClick={() => setLevel("organization")}>МО</button>
-      <a className="v213-instruction" href="https://chatgpt.com/library?file_id=libfile_66c5b462ce2481918f39bf1f8d823a43&account_id=personal" target="_blank" rel="noopener noreferrer">Инструкция по настройке записи ↗ <small>Письмо МЗ РТ с приложением · PDF, 61 стр.</small></a>
+      <a className="v213-instruction" href="https://github.com/shamankhanty/birt/raw/refs/heads/main/instructions/vitrina-recording-2026.pdf" target="_blank" rel="noopener noreferrer">Инструкция по настройке записи ↗ <small>Письмо МЗ РТ с приложением · PDF, 61 стр.</small></a>
     </div>
     <div className="v213-filters">
       <label>МО <select value={government} onChange={e => { setGovernment(e.target.value); setSelected(null); }}><option value="Да">Государственные</option><option value="Нет">Негосударственные</option><option value="unknown">Тип не указан</option><option value="all">Все</option></select></label>
