@@ -42,11 +42,18 @@ test("Vitrina quality preserves source values and ties while sorting", () => {
   assert.deepEqual(sortVitrinaQualityRows(result.rows).map(row => row.id), ["a", "b"]);
 });
 
-test("Vitrina quality keeps presence tracking and quality tracking independent", () => {
-  const src = readFileSync("app/vitrina-dashboard.tsx", "utf8");
-  assert.match(src, /МО с расписанием/);
-  assert.match(src, /Что исправить \/ проверить/);
-  const snapshots = JSON.parse(readFileSync("app/vitrina-snapshots.json", "utf8"));
-  assert.equal(snapshots.previous.date, null);
-  assert.equal(snapshots.current.date, "23.11.2026");
+test("I38.13 source totals reconcile at organization and specialty levels",()=>{
+  const report=JSON.parse(readFileSync("app/vitrina-resource-report.json","utf8"));
+  assert.equal(report.organizations.length,278);
+  assert.equal(report.organizations.reduce((n,o)=>n+o.yes,0),1622);
+  assert.equal(report.organizations.reduce((n,o)=>n+o.no,0),11463);
+  assert.equal(report.organizations.filter(o=>o.government===null).length,42);
+  for(const org of report.organizations){
+    assert.equal(org.specialties.reduce((n,s)=>n+s.yes,0),org.yes,org.code);
+    assert.equal(org.specialties.reduce((n,s)=>n+s.no,0),org.no,org.code);
+    for(const specialty of org.specialties){
+      assert.equal(specialty.branches.reduce((n,b)=>n+b.yes,0),specialty.yes);
+      assert.equal(specialty.branches.reduce((n,b)=>n+b.no,0),specialty.no);
+    }
+  }
 });

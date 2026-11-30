@@ -40,15 +40,12 @@ test("Vitrina sorting is stable, non-mutating and preserves original MO names", 
   assert.deepEqual(sortVitrinaRows(ties, "delta", "asc").map(row => row.id), ["a", "z"]);
 });
 
-test("Vitrina retains full source names as title and sortable registry headers", () => {
-  const view = readFileSync("app/vitrina-dashboard.tsx", "utf8");
-  assert.match(view, /title=\{e\.name\}/u);
-  assert.match(view, /<OrganizationSignal issues=\{e\.issues\}\/>/u);
-  assert.match(view, /onClick=\{\(\)=>changeSort\(h\.k\)\}/u);
-  assert.match(view, /aria-sort=\{sort\.key===h\.k/);
-  for (const column of ["name","before","now","delta","confirmed","issues"]) assert.ok(view.includes('k:"'+column+'"'));
+test("Vitrina offers searchable organizations and source backed sorts",()=>{
+  const view=readFileSync("app/vitrina-dashboard.tsx","utf8");
+  assert.match(view,/Название или код/);
+  for(const option of ["Больше несоответствий","Ниже доля соответствия","Больше соответствий","По названию"])assert.ok(view.includes(option));
+  assert.match(view,/short\(o\.name\)/);
 });
-
 test("Vitrina source grouping and region totals are unchanged", () => {
   const snapshots = JSON.parse(readFileSync("app/vitrina-snapshots.json", "utf8"));
   const key = value => value.toUpperCase().replace(/Ё/gu, "Е").replace(/\s+/gu, " ").trim();

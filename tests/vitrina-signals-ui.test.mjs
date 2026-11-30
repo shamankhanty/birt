@@ -3,15 +3,13 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {findVitrinaQualityIssues} from "../lib/vitrina-quality.js";
 
-test("quality dashboard shows a risk signal before the untouched organization name",()=>{
-  const quality=readFileSync("app/vitrina-quality-dashboard.tsx","utf8");
-  const presence=readFileSync("app/vitrina-dashboard.tsx","utf8");
-  assert.match(quality, /<OrganizationSignal issues=\{org\.issues\}\/>\s*<span>\{org\.name\}<\/span>/);
-  assert.match(quality, /<OrganizationSignal issues=\{selected\.issues\}\/>/);
-  assert.match(presence, /<OrganizationSignal issues=\{e\.issues\}\/>\s*<span>\{short\(e\.name\)\}/);
-  assert.match(quality, /aria-label=\{"Сигнал качества: " \+ message\}/);
-  assert.match(readFileSync("app/vitrina-quality-dashboard.css","utf8"),/\.vitrinaQSignalConfirmed/);
-  assert.match(readFileSync("app/vitrina-quality-dashboard.css","utf8"),/\.vitrinaQSignalReview/);
+test("resource dashboard presents source status without personnel data",()=>{
+  const view=readFileSync("app/vitrina-dashboard.tsx","utf8");
+  const data=readFileSync("app/vitrina-resource-report.json","utf8");
+  assert.match(view,/Соответствуют/);
+  assert.match(view,/Не соответствуют/);
+  assert.match(view,/Тип не указан/);
+  assert.doesNotMatch(data,/"(?:person|doctor|employee|resourceId|position|cabinet)"\s*:/);
 });
 test("unverified data are flagged for review, missing fields confirmed",()=>{
   const issues=findVitrinaQualityIssues({id:"oid",name:"ГАУЗ ГП № 1",now:2,rows:[
