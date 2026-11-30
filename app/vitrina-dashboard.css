@@ -23,3 +23,13 @@
 .v213-resources th,.v213-resources td{text-align:left!important;white-space:normal!important;min-width:115px;max-width:230px}
 .v213-resources th:first-child,.v213-resources td:first-child{position:sticky;left:0;background:#fff;z-index:2}
 .v213-resources th:first-child{background:#edf5f0;z-index:3}
+.v213-workspace{display:grid;grid-template-columns:minmax(260px,32%) minmax(0,1fr);gap:12px;min-height:520px}
+.v213-resource-list{max-height:620px;overflow-y:auto;border:1px solid #dce7df;border-radius:10px}
+.v213-resource-item{display:grid;gap:4px;width:100%;padding:12px;text-align:left;background:white;border:0;border-bottom:1px solid #e6eee8;color:#19382c;cursor:pointer;font:inherit}
+.v213-resource-item:hover,.v213-resource-item.v213-current{background:#edf5f0}
+.v213-resource-item>span{display:flex;justify-content:space-between;font-size:13px}.v213-resource-item strong{font-size:13px}.v213-resource-item small{color:#60766a;font-size:12px}
+.v213-resource-card{min-width:0;padding:18px;border:1px solid #dce7df;border-radius:10px;align-self:start}
+.v213-resource-card-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.v213-resource-card-head h4{margin:0;font-size:20px}.v213-resource-card-head p{margin:5px 0;color:#60766a;font-size:13px}
+.v213-resource-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:18px}.v213-resource-fields>div{display:grid;gap:4px;padding:10px 0;border-top:1px solid #e6eee8;min-width:0}.v213-resource-fields span{color:#60766a;font-size:12px}.v213-resource-fields strong{overflow-wrap:anywhere;font-size:14px}
+.v213-resource-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:20px}.v213-resource-nav button{border:1px solid #ccdcd2;background:#fff;border-radius:8px;padding:8px;cursor:pointer}.v213-resource-nav button:disabled{opacity:.45;cursor:default}.v213-mobile-back{display:none}
+@media(max-width:700px){.v213-workspace{display:block;min-height:0}.v213-resource-list{max-height:none}.v213-resource-card{margin-top:8px}.v213-mobile-hidden{display:none}.v213-mobile-back{display:block}.v213-resource-fields{grid-template-columns:1fr}}
