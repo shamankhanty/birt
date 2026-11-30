@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "baselineVersion": "5.4.10",
-  "rule": "Контрольный снимок подтверждённых расчётов. Каждый показатель сохраняет дату своего источника; опубликованный месячный рейтинг зафиксирован отдельно.",
+  "rule": "Контрольный снимок подтверждённых расчётов. Текущий периметр по OID с датами реорганизации; накопительный doctorsAll по уникальным врачам ФРМР. Исторические исходники сохранены.",
   "allIndicators": {
     "ambulatoryCase": {
-      "fact": 92.64449520115126,
+      "fact": 92.65729659770373,
       "plan": 95,
       "date": "25.11.2026",
       "previous": null,
       "trend": null,
-      "quantity": 14965965,
-      "numerator": 14965965,
-      "denominator": 16154187,
+      "quantity": 14707779,
+      "numerator": 14707779,
+      "denominator": 15873309,
       "method": "ratio_components",
       "source": "mo-details"
     },
@@ -40,74 +40,74 @@
       "source": "mo-details"
     },
     "doctor500_cardiologist": {
-      "fact": 58.21596244131455,
+      "fact": 58.767772511848335,
       "plan": 50,
       "date": "31.10.2026",
       "previous": null,
       "trend": null,
       "quantity": 124,
       "numerator": 124,
-      "denominator": 213,
+      "denominator": 211,
       "method": "source_summary",
       "source": "physician-metrics"
     },
     "doctor500_dentist": {
-      "fact": 57.02054794520548,
+      "fact": 58.01393728222997,
       "plan": 50,
       "date": "31.10.2026",
       "previous": null,
       "trend": null,
       "quantity": 333,
       "numerator": 333,
-      "denominator": 584,
+      "denominator": 574,
       "method": "source_summary",
       "source": "physician-metrics"
     },
     "doctor500_gp": {
-      "fact": 85.09933774834437,
+      "fact": 87.11864406779661,
       "plan": 50,
       "date": "31.10.2026",
       "previous": null,
       "trend": null,
       "quantity": 257,
       "numerator": 257,
-      "denominator": 302,
+      "denominator": 295,
       "method": "source_summary",
       "source": "physician-metrics"
     },
     "doctor500_obgyn": {
-      "fact": 66.11374407582939,
+      "fact": 66.270783847981,
       "plan": 50,
       "date": "31.10.2026",
       "previous": null,
       "trend": null,
       "quantity": 279,
       "numerator": 279,
-      "denominator": 422,
+      "denominator": 421,
       "method": "source_summary",
       "source": "physician-metrics"
     },
     "doctor500_oncologist": {
-      "fact": 65.23605150214593,
+      "fact": 65.80086580086581,
       "plan": 50,
       "date": "31.10.2026",
       "previous": null,
       "trend": null,
       "quantity": 152,
       "numerator": 152,
-      "denominator": 233,
+      "denominator": 231,
       "method": "source_summary",
       "source": "physician-metrics"
     },
     "doctor500_ophthalmologist": {
-      "fact": 61.440677966101696,
+      "fact": 61.965811965811966,
       "plan": 50,
       "date": "31.10.2026",
       "previous": null,
       "trend": null,
       "quantity": 145,
       "numerator": 145,
-      "denominator": 236,
+      "denominator": 234,
       "method": "source_summary",
       "source": "physician-metrics"
     },
@@ -124,38 +124,38 @@
       "source": "physician-metrics"
     },
     "doctor500_surgeon": {
-      "fact": 61.56583629893239,
+      "fact": 62.23021582733813,
       "plan": 50,
       "date": "31.10.2026",
       "previous": null,
       "trend": null,
       "quantity": 173,
       "numerator": 173,
-      "denominator": 281,
+      "denominator": 278,
       "method": "source_summary",
       "source": "physician-metrics"
     },
     "doctor500_therapist": {
-      "fact": 66.31799163179917,
+      "fact": 66.87763713080169,
       "plan": 50,
       "date": "31.10.2026",
       "previous": null,
       "trend": null,
       "quantity": 951,
       "numerator": 951,
-      "denominator": 1434,
+      "denominator": 1422,
       "method": "source_summary",
       "source": "physician-metrics"
     },
     "doctorsAll": {
-      "fact": 81.95164706741656,
+      "fact": 87.75315526856473,
       "plan": 80,
       "date": "31.10.2026",
       "previous": null,
       "trend": null,
-      "quantity": 11220,
-      "numerator": 11220,
-      "denominator": 13691,
+      "quantity": 11959,
+      "numerator": 11959,
+      "denominator": 13628,
       "method": "source_summary",
       "source": "physician-metrics"
     },
@@ -462,12 +462,12 @@
   },
   "regional": {
     "ambulatoryCase": {
-      "fact": 92.64449520115126,
+      "fact": 92.65729659770373,
       "plan": 95,
       "date": "25.11.2026",
-      "quantity": 14965965,
-      "numerator": 14965965,
-      "denominator": 16154187,
+      "quantity": 14707779,
+      "numerator": 14707779,
+      "denominator": 15873309,
       "method": "ratio_components",
       "source": "mo-details"
     },
@@ -664,11 +664,11 @@
   },
   "physician": {
     "doctorsAll": {
-      "fact": 81.95164706741656,
+      "fact": 87.75315526856473,
       "plan": 80,
       "date": "31.10.2026",
-      "numerator": 11220,
-      "denominator": 13691,
+      "numerator": 11959,
+      "denominator": 13628,
       "method": "source_summary"
     },
     "doctorsLevel3": {
@@ -680,43 +680,43 @@
       "method": "source_summary"
     },
     "doctor500_obgyn": {
-      "fact": 66.11374407582939,
+      "fact": 66.270783847981,
       "plan": 50,
       "date": "31.10.2026",
       "numerator": 279,
-      "denominator": 422,
+      "denominator": 421,
       "method": "source_summary"
     },
     "doctor500_gp": {
-      "fact": 85.09933774834437,
+      "fact": 87.11864406779661,
       "plan": 50,
       "date": "31.10.2026",
       "numerator": 257,
-      "denominator": 302,
+      "denominator": 295,
       "method": "source_summary"
     },
     "doctor500_cardiologist": {
-      "fact": 58.21596244131455,
+      "fact": 58.767772511848335,
       "plan": 50,
       "date": "31.10.2026",
       "numerator": 124,
-      "denominator": 213,
+      "denominator": 211,
       "method": "source_summary"
     },
     "doctor500_oncologist": {
-      "fact": 65.23605150214593,
+      "fact": 65.80086580086581,
       "plan": 50,
       "date": "31.10.2026",
       "numerator": 152,
-      "denominator": 233,
+      "denominator": 231,
       "method": "source_summary"
     },
     "doctor500_ophthalmologist": {
-      "fact": 61.440677966101696,
+      "fact": 61.965811965811966,
       "plan": 50,
       "date": "31.10.2026",
       "numerator": 145,
-      "denominator": 236,
+      "denominator": 234,
       "method": "source_summary"
     },
     "doctor500_pediatrician": {
@@ -728,27 +728,27 @@
       "method": "source_summary"
     },
     "doctor500_dentist": {
-      "fact": 57.02054794520548,
+      "fact": 58.01393728222997,
       "plan": 50,
       "date": "31.10.2026",
       "numerator": 333,
-      "denominator": 584,
+      "denominator": 574,
       "method": "source_summary"
     },
     "doctor500_therapist": {
-      "fact": 66.31799163179917,
+      "fact": 66.87763713080169,
       "plan": 50,
       "date": "31.10.2026",
       "numerator": 951,
-      "denominator": 1434,
+      "denominator": 1422,
       "method": "source_summary"
     },
     "doctor500_surgeon": {
-      "fact": 61.56583629893239,
+      "fact": 62.23021582733813,
       "plan": 50,
       "date": "31.10.2026",
       "numerator": 173,
-      "denominator": 281,
+      "denominator": 278,
       "method": "source_summary"
     }
   },

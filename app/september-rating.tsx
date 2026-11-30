@@ -8,7 +8,7 @@ import octoberMonthly from './monthly-2026-10.json';
 import monthly from './monthly-mo.json';
 import doctorsAllCumulativeRaw from './physician-doctors-all-cumulative-2026-10.json';
 import physicianMetricsRaw from './physician-metrics.json';
-import {createDoctorsAllCumulativeDatasets} from '../lib/physician-doctors-all-cumulative.js';
+import {createActiveDoctorsAllCumulativeDatasets} from '../lib/physician-doctors-all-cumulative.js';
 import {buildOctoberRating} from '../lib/october-rating.js';
 import {buildSeptemberRating, metricScore} from '../lib/september-rating.js';
 import {monthlyRatingBranchKeys, excludeMonthlyRatingBranches} from '../lib/monthly-rating-scope.js';
@@ -26,7 +26,7 @@ const blockWeights:Record<string,string> = {care:'70%',services:'20%',readiness:
 const ratingBranchKeys = monthlyRatingBranchKeys(moRegistry, spasskIdentity);
 const eligibleInputs = {...inputs, organizations: excludeMonthlyRatingBranches(inputs.organizations, ratingBranchKeys)};
 const eligibleLegacy = {...legacy, rows: excludeMonthlyRatingBranches(legacy.rows, ratingBranchKeys)};
-const cumulativeDoctorsAll = createDoctorsAllCumulativeDatasets(doctorsAllCumulativeRaw, monthly.doctorsAll, physicianMetricsRaw.datasets.doctorsAll);
+const cumulativeDoctorsAll = createActiveDoctorsAllCumulativeDatasets(doctorsAllCumulativeRaw, monthly.doctorsAll, physicianMetricsRaw.datasets.doctorsAll);
 
 export default function SeptemberRating({ october = false }: { october?: boolean }){
   const rows=useMemo(()=>october ? buildOctoberRating(inputs,{...monthly,...octoberMonthly,doctorsAll:cumulativeDoctorsAll.monthly},policy) : buildSeptemberRating(eligibleInputs,eligibleLegacy,policy),[october]);
