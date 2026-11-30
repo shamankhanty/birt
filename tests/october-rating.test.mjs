@@ -9,8 +9,14 @@ test("October uses closed data in the existing rating and preserves missing comp
   const months = read("app/monthly-2026-10.json");
   const september = read("app/rating/september-v2-inputs.json");
   const rows = buildOctoberRating(september, { ...read("app/monthly-mo.json"), ...months }, read("config/september-rating-v2.json"));
-  assert.equal(rows.length, september.organizations.length);
-  assert.equal(rows.filter(row => row.complete).length, 106);
+  assert.equal(september.organizations.length,124);
+  assert.equal(rows.length,120);
+  for (const suffix of ["1107","1146","1100","1128"]) {
+    const oid="1.2.643.5.1.13.13.12.2.16."+suffix;
+    assert.ok(september.organizations.some(row=>row.key===oid));
+    assert.ok(!rows.some(row=>row.key===oid));
+  }
+  assert.equal(rows.filter(row => row.complete).length, 104);
   assert.ok(rows.filter(row => !row.complete).every(row => row.place === null && row.score === null));
   const agryz = rows.find(row => row.key.endsWith(".1088"));
   const preventive = agryz.metrics.find(metric => metric.id === "semd228");
@@ -40,7 +46,7 @@ test("October MAX uses January–October cumulative actual and approved October 
     assert.equal(september.organizations.find(org => org.key === agryz.key).metrics.some(item => item.id === id), false);
   }
   assert.ok(rows.some(row => row.metrics.find(item => item.id === "tmkMax").status === "not_applicable"));
-  assert.equal(rows.filter(row => row.complete).length, 106);
+  assert.equal(rows.filter(row => row.complete).length, 104);
 });
 
 test("doctors with any SEMD use a cumulative source only; the October-only export is reference data", () => {
@@ -127,7 +133,7 @@ test("DGB №8 ambulatory TVSP: October rating reconstructs the one transmitting
   assert.match(tvsp.reason, /\.0\.72464/);
   assert.equal(hospital.complete, true);
   assert.ok(hospital.place > 0);
-  assert.equal(rows.filter(row => row.complete).length, 106);
+  assert.equal(rows.filter(row => row.complete).length, 104);
   const supplied = { ...datasets, tvspAmbulatory: { ...monthly.tvspAmbulatory, rows: monthly.tvspAmbulatory.rows.map(row =>
     row.oid === oid ? { ...row, julyQuantity: "0 / 1", july: 0 } : row) } };
   const actual = buildOctoberRating(september, supplied, read("config/september-rating-v2.json"))
