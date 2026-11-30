@@ -25,6 +25,8 @@ export default function VitrinaDashboard() {
   const [specialty, setSpecialty] = useState("");
   const [branch, setBranch] = useState("");
   const [department, setDepartment] = useState("");
+  const [vitrinaMode, setVitrinaMode] = useState("");
+  const [federalBooking, setFederalBooking] = useState("");
   const [activeResource, setActiveResource] = useState<number | null>(null);
   const [level, setLevel] = useState<"ministry" | "organization">("ministry");
   const organizations = useMemo(() => report.organizations.filter(o =>
@@ -38,11 +40,14 @@ export default function VitrinaDashboard() {
   const specialties = [...new Set(resources.map(row => String(row[3])))].sort((a, b) => a.localeCompare(b, "ru-RU"));
   const branches = [...new Set(resources.filter(row => !specialty || row[3] === specialty).map(row => String(row[1])))].sort((a, b) => a.localeCompare(b, "ru-RU"));
   const departments = [...new Set(resources.filter(row => (!specialty || row[3] === specialty) && (!branch || row[1] === branch)).map(row => String(row[2])))].sort((a, b) => a.localeCompare(b, "ru-RU"));
+  const vitrinaModes = [...new Set(resources.map(row => String(row[4])))].sort((a, b) => a.localeCompare(b, "ru-RU"));
+  const federalOptions = [...new Set(resources.map(row => String(row[8])))].sort((a, b) => a.localeCompare(b, "ru-RU"));
   const filteredResources = useMemo(() => resources.filter(row =>
+    (!vitrinaMode || row[4] === vitrinaMode) && (!federalBooking || row[8] === federalBooking) &&
     (!specialty || row[3] === specialty) && (!branch || row[1] === branch) && (!department || row[2] === department) &&
     (!issuesOnly || row[11] === 0) &&
     (!resourceQuery.trim() || row.some(value => String(value).toLocaleLowerCase("ru-RU").includes(resourceQuery.trim().toLocaleLowerCase("ru-RU"))))
-  ), [resources, issuesOnly, resourceQuery, specialty, branch, department]);
+  ), [resources, issuesOnly, resourceQuery, specialty, branch, department, vitrinaMode, federalBooking]);
   const activeIndex = activeResource !== null && activeResource < filteredResources.length ? activeResource : 0;
   const active = filteredResources[activeIndex];
   const totals = useMemo(() => organizations.reduce((a, o) => ({ yes: a.yes + o.yes, no: a.no + o.no }), { yes: 0, no: 0 }), [organizations]);
@@ -68,19 +73,21 @@ export default function VitrinaDashboard() {
     </div>
     <p className="v213-note">Доля = «Да» / («Да» + «Нет») по исходному отчёту. Это оценка настройки ресурсов, и не наличие свободных слотов или фактическая запись. Фильтры меняют состав сводки.</p>
     <div>
-      <section className="v213-panel"><h2>Медицинские организации</h2><div className="v213-tablewrap"><table><thead><tr><th>МО</th><th>Соответствуют</th><th>Не соответствуют</th><th>Доля</th></tr></thead><tbody>{organizations.map(o => <tr key={o.code} className={selected === o.code ? "v213-active" : ""}><td><button onClick={() => { setSelected(o.code); setResourceQuery(""); setSpecialty(""); setBranch(""); setDepartment(""); setActiveResource(null); setLevel("organization"); }}>{short(o.name)}<small>Код {o.code}</small></button></td><td>{fmt(o.yes)}</td><td className={o.no ? "v213-bad" : ""}>{fmt(o.no)}</td><td>{pct(o.yes, o.no)}</td></tr>)}</tbody></table>{!organizations.length && <p className="v213-empty">МО по фильтрам не найдены.</p>}</div></section>
+      <section className="v213-panel"><h2>Медицинские организации</h2><div className="v213-tablewrap"><table><thead><tr><th>МО</th><th>Соответствуют</th><th>Не соответствуют</th><th>Доля</th></tr></thead><tbody>{organizations.map(o => <tr key={o.code} className={selected === o.code ? "v213-active" : ""}><td><button onClick={() => { setSelected(o.code); setResourceQuery(""); setSpecialty(""); setBranch(""); setDepartment(""); setVitrinaMode(""); setFederalBooking(""); setActiveResource(null); setLevel("organization"); }}>{short(o.name)}<small>Код {o.code}</small></button></td><td>{fmt(o.yes)}</td><td className={o.no ? "v213-bad" : ""}>{fmt(o.no)}</td><td>{pct(o.yes, o.no)}</td></tr>)}</tbody></table>{!organizations.length && <p className="v213-empty">МО по фильтрам не найдены.</p>}</div></section>
     </div></>}
     {level === "organization" && <section className="v213-panel v213-detail">
       <div className="v213-filters"><label>Медицинская организация
-        <select value={org?.code ?? ""} onChange={e => { setSelected(e.target.value); setResourceQuery(""); setSpecialty(""); setBranch(""); setDepartment(""); setActiveResource(null); }}>
+        <select value={org?.code ?? ""} onChange={e => { setSelected(e.target.value); setResourceQuery(""); setSpecialty(""); setBranch(""); setDepartment(""); setVitrinaMode(""); setFederalBooking(""); setActiveResource(null); }}>
           <option value="">Выберите МО</option>
           {organizations.map(o => <option key={o.code} value={o.code}>{short(o.name)} · {o.code}</option>)}
         </select>
       </label></div>{org ? <><button className="v213-back" onClick={() => setLevel("ministry")}>К сводке МЗ РТ</button><h2>{short(org.name)}</h2><p className="v213-muted">Код {org.code} · государственная МО: {org.government ?? "не указано"} · И38: {org.incident ?? "не указано"}</p><div className="v213-summary"><b>{fmt(org.yes)} соответствуют</b><b>{fmt(org.no)} не соответствуют</b><b>{pct(org.yes, org.no)}</b></div><h3>Ресурсы для проверки</h3>
       <div className="v213-filters">
-        <label>Специальность <select value={specialty} onChange={e => { setSpecialty(e.target.value); setBranch(""); setDepartment(""); setActiveResource(null); }}><option value="">Все</option>{specialties.map(value => <option key={value} value={value}>{value || "Не указана"}</option>)}</select></label>
-        <label>Филиал <select value={branch} onChange={e => { setBranch(e.target.value); setDepartment(""); setActiveResource(null); }}><option value="">Все</option>{branches.map(value => <option key={value} value={value}>{value || "Не указан"}</option>)}</select></label>
+        <label>Специальность <select value={specialty} onChange={e => { setSpecialty(e.target.value); setBranch(""); setDepartment(""); setVitrinaMode(""); setFederalBooking(""); setActiveResource(null); }}><option value="">Все</option>{specialties.map(value => <option key={value} value={value}>{value || "Не указана"}</option>)}</select></label>
+        <label>Филиал <select value={branch} onChange={e => { setBranch(e.target.value); setDepartment(""); setVitrinaMode(""); setFederalBooking(""); setActiveResource(null); }}><option value="">Все</option>{branches.map(value => <option key={value} value={value}>{value || "Не указан"}</option>)}</select></label>
         <label>Отделение <select value={department} onChange={e => { setDepartment(e.target.value); setActiveResource(null); }}><option value="">Все</option>{departments.map(value => <option key={value} value={value}>{value || "Не указано"}</option>)}</select></label>
+        <label>Установка для витрины данных <select value={vitrinaMode} onChange={e => { setVitrinaMode(e.target.value); setActiveResource(null); }}><option value="">Все</option>{vitrinaModes.map(value => <option key={value} value={value}>{value || "Не указано"}</option>)}</select></label>
+        <label>Запись через федеральный сервис <select value={federalBooking} onChange={e => { setFederalBooking(e.target.value); setActiveResource(null); }}><option value="">Все</option>{federalOptions.map(value => <option key={value} value={value}>{value || "Не указано"}</option>)}</select></label>
         <label>Результат <select value={issuesOnly ? "issues" : "all"} onChange={e => { setIssuesOnly(e.target.value === "issues"); setActiveResource(null); }}><option value="issues">Требуют исправления</option><option value="all">Все ресурсы</option></select></label>
         <label>Поиск по ID или сотруднику<input value={resourceQuery} onChange={e => { setResourceQuery(e.target.value); setActiveResource(null); }} placeholder="ID, сотрудник, кабинет…" /></label>
       </div>
