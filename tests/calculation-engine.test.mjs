@@ -1,3 +1,4 @@
+import { createActiveDoctorsAllCumulativeDatasets } from "../lib/physician-doctors-all-cumulative.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -13,7 +14,10 @@ import {
 const read = (path) => JSON.parse(fs.readFileSync(path, "utf8"));
 const semantic = read("baseline/semantic-snapshot.json");
 const runtimeSnapshot = read("baseline/calculation-runtime-snapshot.json");
-const physicianMetrics = read("app/physician-metrics.json");
+const rawPhysicianMetrics = read("app/physician-metrics.json");
+const cumulativeSource = read("app/physician-doctors-all-cumulative-2026-10.json");
+const cumulative = createActiveDoctorsAllCumulativeDatasets(cumulativeSource,read("app/monthly-mo.json").doctorsAll,rawPhysicianMetrics.datasets.doctorsAll);
+const physicianMetrics={...rawPhysicianMetrics,datasets:{...rawPhysicianMetrics.datasets,doctorsAll:cumulative.physician}};
 const moDetails = read("app/mo-details.json");
 const moDetailOids = read("app/mo-detail-oids.json");
 const preventiveSemdAudit = read("app/preventive-semd-audit.json");
@@ -65,15 +69,19 @@ const staticIndicators = Object.entries(semantic.regionalCards).map(([id, card])
   reverse: card.direction === "lower",
 }));
 
+const archived=new Set(["1107","1146","1100","1057","1128"].map(s=>"1.2.643.5.1.13.13.12.2.16."+s));
 function legacyRuntime() {
-  const physician = Object.entries(physicianMetrics.datasets).map(([id, dataset]) => ({
+  const physician = Object.entries(physicianMetrics.datasets).map(([id, dataset]) => {
+    const numerator=dataset.rows.filter(r=>!archived.has(r.oid)).reduce((sum,r)=>sum+(r.count??0),0);
+    const denominator=dataset.rows.filter(r=>!archived.has(r.oid)).reduce((sum,r)=>sum+(r.volume??0),0);
+    return ({
     id,
-    fact: dataset.summary.fact,
+    fact: numerator/denominator*100,
     plan: dataset.plan,
     date: dataset.date,
-    quantity: dataset.summary.numerator,
-    lag: Math.max(0, Math.ceil(dataset.summary.denominator * (dataset.plan ?? 0) / 100) - dataset.summary.numerator),
-  }));
+    quantity: numerator,
+    lag: Math.max(0, Math.ceil(denominator * (dataset.plan ?? 0) / 100) - numerator),
+  });});
   return Object.fromEntries([...staticIndicators, ...physician].map((indicator) => {
     if (indicator.id === "elmk" || indicator.id === "tmkRemd") {
       const dataset = moData[indicator.id];
@@ -84,7 +92,7 @@ function legacyRuntime() {
       }
     }
     if (sourceBackedIds.has(indicator.id)) {
-      const oidDetails = Object.values(moDetailOids[indicator.id] ?? {});
+      const oidDetails = Object.entries(moDetailOids[indicator.id] ?? {}).filter(([oid])=>!archived.has(oid)).map(([,v])=>v);
       const details = oidDetails.length ? oidDetails : Object.values(moDetails[indicator.id] ?? {});
       const dataset = moData[indicator.id];
       if (details.length && dataset) {
@@ -112,7 +120,7 @@ const runtime = createIndicatorCalculationRuntime({
   includeDatasetRow,
 });
 
-test("calculation runtime reproduces every pre-stage5 regional/physician runtime value", () => {
+test("calculation runtime matches independent current OID perimeter sums", () => {
   const legacy = legacyRuntime();
   assert.equal(Object.keys(runtime.byId).length, Object.keys(legacy).length);
   for (const [id, expected] of Object.entries(legacy)) {

@@ -46,8 +46,14 @@ test("September and October ranks only count eligible medical organizations", ()
     ...read("app/monthly-mo.json"),
     ...read("app/monthly-2026-10.json"),
   }, policy);
+  assert.equal(september.length, 111, "Historical September perimeter stays unchanged");
+  assert.equal(october.length, 107, "Four archived independent organizations leave October");
+  for (const suffix of ["1107","1146","1100","1128"]) {
+    const oid="1.2.643.5.1.13.13.12.2.16."+suffix;
+    assert.ok(september.some(row=>row.key===oid));
+    assert.ok(!october.some(row=>row.key===oid));
+  }
   for (const dataset of [september, october]) {
-    assert.equal(dataset.length, 111);
     assert.ok(dataset.every(row => !keys.has(row.key) && !isMonthlyBranchName(row.name)));
     for (const type of new Set(dataset.map(row => row.type))) {
       const official = dataset.filter(row => row.type === type && row.complete);
