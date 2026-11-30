@@ -32,3 +32,26 @@ test("invalid regional 200 percent plan does not replace the federal plan",()=>{
   assert.equal(row.plan,"20%");
   assert.match(row.sourceNote,/200%/u);
 });
+
+test("30 November regional update keeps private MO denominator and confirmed plan distinct",()=>{
+  const row=data.collegium.find(item=>item.id==="1.25");
+  assert.equal(row.regionalFact,"218 из 1 660 · 13,13%");
+  assert.equal(row.regionalPeriod,"на 19.11.2026");
+  assert.equal(row.plan,"20%");
+  assert.equal(row.federal,"11%");
+  assert.match(row.sourceNote,/340 ЧМО/u);
+  assert.match(row.sourceNote,/122/u);
+  assert.match(row.sourceNote,/20,48%/u);
+  assert.equal((218/1660*100).toFixed(2),"13.13");
+});
+
+test("AI regional imaging percentages are reported through September without synthetic components",()=>{
+  const expected={"41":"3,91%","42":"4,96%","43":"8,70%"};
+  for(const [id,fact] of Object.entries(expected)){
+    const row=data.agreement.find(item=>item.id===id);
+    assert.equal(row.regionalFact,fact);
+    assert.equal(row.regionalPeriod,"январь–сентябрь 2026");
+    assert.match(row.plan,/^25%/u);
+    assert.match(row.sourceNote,/числитель и знаменатель за новый период не представлены/u);
+  }
+});

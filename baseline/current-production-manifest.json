@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "current-production",
-  "promotedFrom": "November physicians operational snapshot, 26.11.2026 (BI export 27.11.2026)",
-  "promotedAt": "2026-11-27T15:55:00Z",
+  "promotedFrom": "Regional private MO data 19.11.2026 and AI imaging January–September 2026",
+  "promotedAt": "2026-11-30T07:47:00+03:00",
   "files": {
     "app/contract-semd-monitoring.json": "0c1880605fb5f27758be179cbc39e237eccdb188f6ff0eb0b0aefb43d0e5097d",
     "app/egpu-attachment-volume-snapshots.json": "4c25d4a91661a4e64dca048deeaa19c67d3739b8fb047158a81dcceea22f8f28",
@@ -12,7 +12,7 @@
     "app/error-cumulative.json": "020980511941304033c8ffb294f92e8b15a34ce8b93ddf1907b78c59d88f0094",
     "app/error-guidance.json": "460b271d119f5b38a701a7a3eb0e85bdfb9dab9bac0ef2b36de0fbedb5fb12da",
     "app/error-organizations.json": "799f5f0c57a5f19f680189e7ec5fc81a46c487af2d9e0ccca8992c0d3b68436a",
-    "app/federal-control.json": "ae8303283467c9e372d42cefdc96d9e463159f9dcdb74156b8cfae6ee791be11",
+    "app/federal-control.json": "f08b24d76379c7eb5433ec7d828f36a5682d68ff2ee5dd3c3ffaaf575d255549",
     "app/frllo-october-2026.json": "b410c0eaeb571330d3dd76a0d8aac810be2cb251e89a2aa8c76f745af9bc5e55",
     "app/frloz-types.json": "efd7375b07bc815b9d1b59532eb2810ddcc067f2ec61a7e9cc27f2268cb6870a",
     "app/frmo-linkage-data.json": "efe007ff14d9e0895d9be2f5f6c72caf84ea75c75edbd87026ce6ede2839cc0d",
