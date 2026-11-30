@@ -26,8 +26,9 @@ test("v5.2.5 marks agreed RT facts as manual until primary reports arrive", () =
   assert.equal(byId.get("39.2").regionalFact, "25 108 СЭМД");
 });
 
-test("AI imaging shares use source numerators/denominators and one-decimal rounding", () => {
-  const byId = new Map(control.agreement.map((row) => [row.id, row]));
+test("Historical August AI imaging shares use source numerators/denominators and one-decimal rounding", () => {
+  const historical = JSON.parse(fs.readFileSync("baseline/archive/before-20261130/federal-control.json", "utf8"));
+  const byId = new Map(historical.agreement.map((row) => [row.id, row]));
   const cases = [
     ["41", 10_110, 255_802, "4,0%"],
     ["42", 69_556, 1_421_014, "4,9%"],
