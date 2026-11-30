@@ -1002,6 +1002,10 @@ def adapt_preventive(app: Path, remd: Path, foms_path: Path, end: date, registry
     attribution=json.loads((Path(__file__).resolve().parents[2]/'config/rkb-spassk-branch.json').read_text(encoding='utf-8')).get('preventiveAttribution',{})
     for oid,v in ff.items():
         source_name=v['name']
+        if oid == '1.2.643.5.1.13.13.12.2.18.1384':
+            excluded.append({"oid":oid,"name":source_name,"denominator":v["den"],
+                             "reason":"out_of_region_organization"})
+            continue
         if oid == attribution.get('sourceOid'):
             v={**v,'name':attribution['name']}
         rv=rr.get(oid)
@@ -1019,7 +1023,8 @@ def adapt_preventive(app: Path, remd: Path, foms_path: Path, end: date, registry
     # present only in the FOMS denominator.  Keep it visible in the audit as
     # missing data; never turn that absence into a synthetic zero numerator.
     unapproved = [r for r in excluded
-                  if r['oid'] not in approved_missing_oids
+                  if r.get('reason') != 'out_of_region_organization'
+                  and r['oid'] not in approved_missing_oids
                   and not is_external_source_name(r['name'])]
     if unapproved: raise ValueError(f'СЭМД 122/228: отсутствует числитель для {len(unapproved)} МО; показатель сохранен целиком')
     assessed=len(rows); num=sum(r["selected"] for r in audit_rows); den=sum(r["foms"] for r in audit_rows); share=num/den*100 if den else None
@@ -1031,7 +1036,12 @@ def adapt_preventive(app: Path, remd: Path, foms_path: Path, end: date, registry
     cur=[{"name":r["name"],"oid":r["oid"],"fact":r["share"] or 0,"count":r["selected"],"volume":r["foms"]} for r in audit_rows]
     if is_full_month(end): monthly["semd228"]=monthly_payload(prev,cur,end)
     for name,data in [("preventive-semd-audit.json",audit),("mo-data.json",mo),("mo-details.json",details),("mo-detail-oids.json",oids),("monthly-mo.json",monthly)]:save(app,name,data)
-    return AdapterResult("preventive_pair",["preventive_remd","preventive_foms"],"PASS",["preventive-semd-audit.json","mo-data.json","mo-details.json","mo-detail-oids.json","monthly-mo.json"],[remd.name,foms_path.name],{"organizations":assessed,"numerator":num,"denominator":den,"share":share,"excluded":len(excluded)},["Есть строки ФОМС без РЭМД; сохранены в audit" ] if excluded else [],[])
+    warnings=[]
+    if any(r.get('reason') == 'out_of_region_organization' for r in excluded):
+        warnings.append('Внерегиональная МО исключена из расчета и сохранена в audit')
+    if any(r.get('reason') != 'out_of_region_organization' for r in excluded):
+        warnings.append('Есть строки ФОМС без РЭМД; сохранены в audit')
+    return AdapterResult("preventive_pair",["preventive_remd","preventive_foms"],"PASS",["preventive-semd-audit.json","mo-data.json","mo-details.json","mo-detail-oids.json","monthly-mo.json"],[remd.name,foms_path.name],{"organizations":assessed,"numerator":num,"denominator":den,"share":share,"excluded":len(excluded)},warnings,[])
 
 
 def extract_waybill(path: Path, period: str) -> dict:
