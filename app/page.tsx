@@ -41,7 +41,7 @@ import errorGuidanceRaw from "./error-guidance.json";
 import monthlyMoRaw from "./monthly-mo.json";
 import maxAppointmentsMunicipalRaw from "./max-appointments-municipal.json";
 import maxPeriodViewsRaw from "./max-period-views.json";
-import maxSemd40Raw from "./max-semd40-20261127.json";
+import maxSemd40Raw from "./max-semd40-20261130.json";
 import maxAppointmentPlanRaw from "./max-appointment-plan.json";
 import unitDataRaw from "./unit-data.json";
 import unitMoSnapshotsRaw from "./unit-mo-snapshots.json";
@@ -1343,7 +1343,7 @@ const operational = [
   const id = runtimeIds[index];
   const metadata = currentOperationalRuntime[id];
   const dataset = operationalDatasets[id] as any;
-  if (id === "tmkMaxCount") return { ...card, value: maxSemd40Raw.operational.metrics.tmk.sourceTotal, period: maxSemd40Raw.operational.period, note: `СЭМД 40 · новая методика. ЛВН после ТМК: ${format(maxSemd40Raw.operational.metrics.eln.sourceTotal, 0)}. Накопительный факт ожидается.`, source: maxSemd40Raw.operational.source };
+  if (id === "tmkMaxCount") return { ...card, value: maxSemd40Raw.operational.metrics.tmk.sourceTotal, period: maxSemd40Raw.operational.period, note: `СЭМД 40 · оперативная выгрузка ноября. ЛВН после ТМК: ${format(maxSemd40Raw.operational.metrics.eln.sourceTotal, 0)}. Накопительный факт на 30.11: ${format(maxHearingNovemberRaw.coverage.audit.tmk.cumulativeSourceTotal, 0)} ТМК / ${format(maxHearingNovemberRaw.coverage.audit.eln.cumulativeSourceTotal, 0)} ЛВН.`, source: maxSemd40Raw.operational.source };
   return {
     ...card,
     value: metadata?.fact ?? metadata?.derivedFact ?? metadata?.total ?? card.value,
@@ -3024,9 +3024,18 @@ const hearingSnapshots = hearingSnapshotsRaw as HearingSnapshotData;
 const maxHearingNovember = maxHearingNovemberRaw as {
   date: string;
   period: string;
+  monthlyPeriod: string;
   source: string;
+  monthlySource: string;
   metrics: { tmk: string; eln: string };
-  organizations: Record<string, { name: string; oid: string; tmk?: number; eln?: number }>;
+  organizations: Record<string, {
+    name: string;
+    oid: string;
+    tmk: number | null;
+    eln: number | null;
+    tmkNovember: number | null;
+    elnNovember: number | null;
+  }>;
 };
 
 type HearingBlockCode = "care" | "services" | "readiness";
@@ -3063,6 +3072,10 @@ const isMonthlyWorkforceMetric = (id: string) =>
   hearingPriorityPolicy.monthlyWorkforce.prefixes.some((prefix) => id.startsWith(prefix));
 
 function hearingMetricChange(rowKey: string, metric: HearingMetric) {
+  // The November MAX source uses a new SЭМД 40 extraction rule; the old
+  // snapshots are not a valid baseline for an operational trend comparison.
+  if (gdb1MaxMetricIds.has(metric.id))
+    return { baseline: undefined, change: null, direction: "na" as const };
   const baseline = hearingSnapshots.organizations[rowKey]?.metrics[metric.id];
   if (!baseline || baseline.fact === null || metric.fact === null)
     return { baseline, change: null, direction: "na" as const };
@@ -3107,12 +3120,12 @@ const hearingDisplayGroups: Record<HearingDisplayGroup["code"], HearingDisplayGr
   doctors: { code: "doctors", label: "Врачи / электронная подпись / 500+", order: 3 },
   egpu: { code: "egpu", label: "ЕПГУ и цифровые сервисы", order: 4 },
   technology: { code: "technology", label: "Прочие количественные / технологические показатели", order: 5 },
-  max: { code: "max", label: "МАХ · оперативные данные ноября (справочно)", order: 6 },
+  max: { code: "max", label: "МАХ · оперативный контроль", order: 6 },
   reference: { code: "reference", label: "Справочные / неприменимые / без сопоставимого плана / без необходимых данных", order: 7 },
 };
 
 function hearingDisplayGroup(metric: HearingMetric): HearingDisplayGroup {
-  if (["tmkMaxNov", "elnMaxNov"].includes(metric.id)) return hearingDisplayGroups.max;
+  if (["tmkMaxCount", "elnMaxCount"].includes(metric.id)) return hearingDisplayGroups.max;
   if (metric.id.startsWith("operational500_")) return hearingDisplayGroups.doctors;
   if (
     metric.applicable === false ||
@@ -3124,7 +3137,7 @@ function hearingDisplayGroup(metric: HearingMetric): HearingDisplayGroup {
   if (["hospital", "ambulatoryCase", "semd228", "smp"].includes(metric.id)) return hearingDisplayGroups.semd;
   if (["tvspStationary", "tvspAmbulatory", "tvspLaboratory", "tvspDiagnostic", "smpFederal"].includes(metric.id)) return hearingDisplayGroups.tvsp;
   if (metric.id === "doctorsLevel3" || metric.id === "doctorsAll" || metric.id.startsWith("doctor500_")) return hearingDisplayGroups.doctors;
-  if (["egpu", "egpu2days", "tmkMaxCount", "elnMaxCount"].includes(metric.id)) return hearingDisplayGroups.egpu;
+  if (["egpu", "egpu2days"].includes(metric.id)) return hearingDisplayGroups.egpu;
   return hearingDisplayGroups.technology;
 }
 
@@ -3942,29 +3955,42 @@ export default function Home() {
       const owner = byOrg.get(oid);
       if (!owner) return;
       ([
-        ["tmkMaxNov", maxHearingNovember.metrics.tmk, source.tmk],
-        ["elnMaxNov", maxHearingNovember.metrics.eln, source.eln],
-      ] as const).forEach(([id, name, fact]) => {
-        if (typeof fact !== "number") return;
+        { id: "tmkMaxCount", name: maxHearingNovember.metrics.tmk, fact: source.tmk, monthlyFact: source.tmkNovember },
+        { id: "elnMaxCount", name: maxHearingNovember.metrics.eln, fact: source.eln, monthlyFact: source.elnNovember },
+      ] as const).forEach(({ id, name, fact, monthlyFact }) => {
+        const maxPlan = maxHearingPlan(maxTargets, id, oid, maxHearingNovember.date, maxHearingNovember.period);
+        const applicable = maxPlan?.assigned ?? true;
+        const plan = maxPlan?.plan ?? null;
+        const hasFact = typeof fact === "number" && Number.isFinite(fact);
+        const passed = hasFact && plan !== null ? fact >= plan : null;
+        const score = !hasFact || plan === null
+          ? null
+          : plan === 0
+            ? 100
+            : Math.min(100, (fact / Math.max(plan, 0.0001)) * 100);
+        const monthlyDetail = typeof monthlyFact === "number"
+          ? `Оперативная часть ноября: ${format(monthlyFact, 0)} ${name.toLowerCase()} · ${maxHearingNovember.monthlySource}`
+          : `За ноябрь нет сопоставимой строки источника · ${maxHearingNovember.monthlySource}`;
         owner.metrics.push({
           id,
           name,
-          fact,
+          fact: hasFact ? fact : null,
           previous: null,
-          plan: null,
+          plan,
+          planLabel: maxPlan?.label,
           unit: "шт.",
           date: maxHearingNovember.date,
           period: maxHearingNovember.period,
-          count: fact,
+          count: hasFact ? fact : null,
           volume: null,
-          applicable: true,
-          affectsPriority: false,
-          passed: null,
+          applicable,
+          affectsPriority: hasFact && applicable && isOperationalHearingMetric(id) && plan !== null,
+          passed,
           persistent: false,
           adverseChange: false,
-          score: null,
-          detail: maxHearingNovember.source,
-          status: "reference",
+          score,
+          detail: `${monthlyDetail} · Накопительный источник: ${maxHearingNovember.source}`,
+          status: !hasFact ? (applicable ? "missing" : "reference") : plan !== null && applicable ? (passed ? "good" : "bad") : "reference",
         });
       });
     });
