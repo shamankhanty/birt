@@ -32,6 +32,7 @@ import remdRegistrationTime from "./remd-registration-time.json";
 import contractSemdRaw from "./contract-semd-monitoring.json";
 import methodologyAudit from "./methodology-audit.json";
 import operationalMoRaw from "./operational-mo.json";
+import maxHearingNovemberRaw from "./max-hearing-november-202611.json";
 import operationalHistoryRaw from "./operational-history.json";
 import errorCategoriesRaw from "./error-categories.json";
 import errorOrganizationsRaw from "./error-organizations.json";
@@ -3020,6 +3021,13 @@ type HearingSnapshotData = {
   >;
 };
 const hearingSnapshots = hearingSnapshotsRaw as HearingSnapshotData;
+const maxHearingNovember = maxHearingNovemberRaw as {
+  date: string;
+  period: string;
+  source: string;
+  metrics: { tmk: string; eln: string };
+  organizations: Record<string, { name: string; oid: string; tmk?: number; eln?: number }>;
+};
 
 type HearingBlockCode = "care" | "services" | "readiness";
 type HearingPriorityPolicy = {
@@ -3088,7 +3096,7 @@ function hearingSnapshotSummary(row: HearingRow) {
 
 type HearingChangeFilter = "all" | "worsened" | "improved" | "same";
 type HearingDisplayGroup = {
-  code: "semd" | "tvsp" | "doctors" | "egpu" | "technology" | "reference";
+  code: "semd" | "tvsp" | "doctors" | "egpu" | "technology" | "max" | "reference";
   label: string;
   order: number;
 };
@@ -3099,10 +3107,12 @@ const hearingDisplayGroups: Record<HearingDisplayGroup["code"], HearingDisplayGr
   doctors: { code: "doctors", label: "Врачи / электронная подпись / 500+", order: 3 },
   egpu: { code: "egpu", label: "ЕПГУ и цифровые сервисы", order: 4 },
   technology: { code: "technology", label: "Прочие количественные / технологические показатели", order: 5 },
-  reference: { code: "reference", label: "Справочные / неприменимые / без сопоставимого плана / без необходимых данных", order: 6 },
+  max: { code: "max", label: "МАХ · оперативные данные ноября (справочно)", order: 6 },
+  reference: { code: "reference", label: "Справочные / неприменимые / без сопоставимого плана / без необходимых данных", order: 7 },
 };
 
 function hearingDisplayGroup(metric: HearingMetric): HearingDisplayGroup {
+  if (["tmkMaxNov", "elnMaxNov"].includes(metric.id)) return hearingDisplayGroups.max;
   if (metric.id.startsWith("operational500_")) return hearingDisplayGroups.doctors;
   if (
     metric.applicable === false ||
@@ -3928,6 +3938,36 @@ export default function Home() {
         });
       }),
     );
+    Object.entries(maxHearingNovember.organizations).forEach(([oid, source]) => {
+      const owner = byOrg.get(oid);
+      if (!owner) return;
+      ([
+        ["tmkMaxNov", maxHearingNovember.metrics.tmk, source.tmk],
+        ["elnMaxNov", maxHearingNovember.metrics.eln, source.eln],
+      ] as const).forEach(([id, name, fact]) => {
+        if (typeof fact !== "number") return;
+        owner.metrics.push({
+          id,
+          name,
+          fact,
+          previous: null,
+          plan: null,
+          unit: "шт.",
+          date: maxHearingNovember.date,
+          period: maxHearingNovember.period,
+          count: fact,
+          volume: null,
+          applicable: true,
+          affectsPriority: false,
+          passed: null,
+          persistent: false,
+          adverseChange: false,
+          score: null,
+          detail: maxHearingNovember.source,
+          status: "reference",
+        });
+      });
+    });
     byOrg.forEach((owner) => {
       const present = new Set(owner.metrics.map((metric) => metric.id));
       Object.keys(moData).forEach((id) => {
