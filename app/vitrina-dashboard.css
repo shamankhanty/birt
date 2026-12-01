@@ -51,3 +51,5 @@
 .v213-detail>.v213-resource-card{margin-top:10px}
 .v213-criterion button{display:block;margin-top:6px;padding:3px 0;font-size:12px}
 @media(max-width:700px){.v213-tablewrap{overflow-x:auto}.v213-tablewrap td:first-child{min-width:120px}.v213-criterion>div:first-child{align-items:flex-start}}
+
+.v213-resource-table td:nth-child(2),.v213-resource-table td:nth-child(3),.v213-resource-table td:nth-child(5),.v213-resource-table td:nth-child(6){text-align:left;white-space:normal;overflow-wrap:anywhere}.v213-resource-table th:nth-child(2),.v213-resource-table th:nth-child(3),.v213-resource-table th:nth-child(5),.v213-resource-table th:nth-child(6){text-align:left;white-space:normal}.v213-resource-table td:nth-child(4){font-variant-numeric:tabular-nums}
