@@ -12,7 +12,7 @@
     "app/error-cumulative.json": "816b07d76da120fbe0ca8c8be8c97d876e7329d163676df4208e395e02699345",
     "app/error-guidance.json": "460b271d119f5b38a701a7a3eb0e85bdfb9dab9bac0ef2b36de0fbedb5fb12da",
     "app/error-organizations.json": "4c1c203ed3dab4a7fb5a73ba28bcaa5f4e289c1908ad869ca02841c48ef32f31",
-    "app/federal-control.json": "f08b24d76379c7eb5433ec7d828f36a5682d68ff2ee5dd3c3ffaaf575d255549",
+    "app/federal-control.json": "390c151c435d5b21ccf7aceb85caca12f5ab77eacd05e4ac3173a08e25a3f8c0",
     "app/frllo-october-2026.json": "b410c0eaeb571330d3dd76a0d8aac810be2cb251e89a2aa8c76f745af9bc5e55",
     "app/frloz-types.json": "efd7375b07bc815b9d1b59532eb2810ddcc067f2ec61a7e9cc27f2268cb6870a",
     "app/frmo-linkage-data-20261030.json": "efe007ff14d9e0895d9be2f5f6c72caf84ea75c75edbd87026ce6ede2839cc0d",
@@ -62,8 +62,8 @@
     "app/tvsp-excluded-objects.json": "b89f904d350e910dc034ba66c797f03a59d6c78f2fd650cc78f658622eeb9fc3",
     "app/unit-data.json": "e3dab5104f62b4f335315f058f468fdb985f80d3f59db264ad6d434b5b568327",
     "app/unit-mo-snapshots.json": "44a1519f5a52dcdcd3e1e950c65cf2bf0befb9aeb75f195d27c89d8b37b1f1a6",
-    "app/vitrina-resource-details.json": "5b66a46a38d368482ba5a2344b32b0d68ee660626d58222cfea4cd3ff6cbfff4",
-    "app/vitrina-resource-report.json": "3ab928d28d23c655e26f5566781e977d535d24701c7107311a961c9d6e33ec19",
+    "app/vitrina-resource-details.json": "9bf7533f1ea20ace78ae7bc1443b9995e7a9fadc12e048a30c75af7c8f007936",
+    "app/vitrina-resource-report.json": "ec4d3efac4924b246664c420567ae0afceb245d5707027d2f4f1810abd56bbc7",
     "app/vitrina-snapshots.json": "4757716ba09d3b7df64bc0655a3bb581dcd0ab431d1a0c7a45077c6106e28b8a",
     "baseline/calculation-runtime-snapshot.json": "be1da822417b5d48741542e7284d8ef36054d1542f870c64de00eb0431ac58de",
     "baseline/validation-snapshot.json": "d8236877e1af799f177e406eb595c2a4f51c6f78030d6ba9af1f132b5fa31d3c",
@@ -72,5 +72,10 @@
     "validation/indicator-metadata-equivalence.json": "a32e80294600921408b3c94a850a303145adb413ed6e7e780c5386fd8488c5bf",
     "validation/validation-report.json": "857a91dd3bb93f337a44fd64505b67cd6799d0e032edc1ec4c2e821f566a3d46",
     "validation/ai-review.json": "ae25119fefcadcfc4fc39961a5b26830169932afc2419efe8dd484042850d104"
+  },
+  "vitrinaSourceRefresh": {
+    "source": "И_38.13 Контроль ресурсов для Витрины. 14 спец. 30.11.2026. Версия 4.xlsx",
+    "sourceSha256": "ebe5c67c2efd82ab879f0889b7328896f2828185076e04585baced7c95bddc35",
+    "note": "Версия 4 — новый базовый срез. Предыдущие выгрузки исключены. Обновлён также хеш уже объединённого пояснения КТ/МРТ PR #286, без изменения его данных."
   }
 }
