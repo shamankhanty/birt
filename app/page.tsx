@@ -3047,6 +3047,9 @@ const operationalHearingMetric = new Map(
   ),
 );
 const isOperationalHearingMetric = (id: string) => operationalHearingMetric.has(id);
+const gdb1MaxMetricIds = new Set(["tmkMaxCount", "elnMaxCount"]);
+const gdb1MaxSourceName = 'ГАУЗ "Городская детская больница №1 имени М.Ш.Уразаевой" г. Казани';
+const gdb1MaxOid = "1.2.643.5.1.13.13.12.2.16.1148";
 const isMonthlyWorkforceMetric = (id: string) =>
   hearingPriorityPolicy.monthlyWorkforce.metrics.includes(id) ||
   hearingPriorityPolicy.monthlyWorkforce.prefixes.some((prefix) => id.startsWith(prefix));
@@ -3823,9 +3826,6 @@ export default function Home() {
     setMaxAppointmentSortDirection(key === "municipality" ? "asc" : "desc");
   };
   const selectedMaxRow = augustMaxRows.find((row) => row.name === maxSelectedMo) ?? null;
-  const gdb1MaxMetricIds = new Set(["tmkMaxCount", "elnMaxCount"]);
-  const gdb1MaxSourceName = 'ГАУЗ "Городская детская больница №1 имени М.Ш.Уразаевой" г. Казани';
-  const gdb1MaxOid = "1.2.643.5.1.13.13.12.2.16.1148";
   const hearingRows = useMemo<HearingRow[]>(() => {
     const registrationErrorsByOid = new Map(
       (errorCategories.organizationBreakdown?.organizations ?? [])
