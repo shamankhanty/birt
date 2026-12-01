@@ -26,7 +26,7 @@ test("current production is byte-locked separately from historical rules", () =>
       assert.equal(sha256(path), expected, `baseline drift in ${path}`);
     }
   }
-  const sourceRefresh = new Set(["app/frmr-all-specialties.json", "app/frmr-previous-control.json", "app/frmr-sp-types.json", "app/frmo-linkage-data.json"]);
+  const sourceRefresh = new Set(["app/frmr-all-specialties.json", "app/frmr-previous-control.json", "app/frmr-sp-types.json", "app/frmo-linkage-data.json", "app/federal-control.json", "app/semd-summary.json"]);
   for (const [path, expected] of Object.entries(current.files)) if (!sourceRefresh.has(path)) assert.equal(sha256(path), expected, `current production drift in ${path}`);
 });
 

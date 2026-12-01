@@ -5,15 +5,19 @@ import fs from "node:fs";
 const control = JSON.parse(fs.readFileSync(new URL("../app/federal-control.json", import.meta.url), "utf8"));
 const agreement = new Map(control.agreement.map((row) => [row.id, row]));
 
-test("confirmed v5.2.4 facts remain traceable after v5.2.5 manual additions", () => {
+test("November REMD source refresh preserves the earlier confirmed cut and current fact status", () => {
+  const historicalControl = JSON.parse(fs.readFileSync(new URL("../baseline/archive/before-20261130/federal-control.json", import.meta.url), "utf8"));
+  const historicalAgreement = new Map(historicalControl.agreement.map((row) => [row.id, row]));
   const firstDay = agreement.get("22");
   assert.equal(firstDay.regionalFact, "959 973 из 6 653 066 · 14,43%");
   assert.equal(firstDay.regionalPeriod, "01.08–31.08.2026");
   assert.match(firstDay.sourceNote, /числитель и знаменатель сверены/u);
 
   const prescription = agreement.get("39.1");
-  assert.equal(prescription.regionalFact, "1 438 921 СЭМД");
-  assert.equal(prescription.regionalPeriod, "01.01–13.11.2026");
+  assert.equal(historicalAgreement.get("39.1").regionalFact, "1 438 921 СЭМД");
+  assert.equal(historicalAgreement.get("39.1").regionalPeriod, "01.01–13.11.2026");
+  assert.equal(prescription.regionalFact, "1 513 796 СЭМД");
+  assert.equal(prescription.regionalPeriod, "01.01–30.11.2026");
   assert.equal(prescription.status, "Справочно");
 });
 
