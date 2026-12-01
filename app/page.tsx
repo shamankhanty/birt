@@ -3047,6 +3047,9 @@ const operationalHearingMetric = new Map(
   ),
 );
 const isOperationalHearingMetric = (id: string) => operationalHearingMetric.has(id);
+const gdb1MaxMetricIds = new Set(["tmkMaxCount", "elnMaxCount"]);
+const gdb1MaxSourceName = 'ГАУЗ "Городская детская больница №1 имени М.Ш.Уразаевой" г. Казани';
+const gdb1MaxOid = "1.2.643.5.1.13.13.12.2.16.1148";
 const isMonthlyWorkforceMetric = (id: string) =>
   hearingPriorityPolicy.monthlyWorkforce.metrics.includes(id) ||
   hearingPriorityPolicy.monthlyWorkforce.prefixes.some((prefix) => id.startsWith(prefix));
@@ -3840,8 +3843,30 @@ export default function Home() {
       );
     Object.entries(moData).forEach(([id, dataset]) =>
       dataset.rows.forEach((row) => {
-        if (isTechnicalRow(row.name) || excludedFromAttention(row.name)) return;
-        const registry = registryOrganizationForMetric(id, row);
+        const isGdb1MaxSourceRow =
+          gdb1MaxMetricIds.has(id) &&
+          row.name === gdb1MaxSourceName &&
+          !row.oid &&
+          typeof row.fact === "number";
+        const hasGdb1MaxSourceRow =
+          gdb1MaxMetricIds.has(id) &&
+          dataset.rows.some(
+            (sourceRow) =>
+              sourceRow.name === gdb1MaxSourceName &&
+              typeof sourceRow.fact === "number",
+          );
+        if (
+          isTechnicalRow(row.name) ||
+          excludedFromAttention(row.name) ||
+          (gdb1MaxMetricIds.has(id) &&
+            row.oid === gdb1MaxOid &&
+            isUnavailableSourceRow(row) &&
+            hasGdb1MaxSourceRow)
+        )
+          return;
+        const registry = isGdb1MaxSourceRow
+          ? moRegistry.organizations.find((organization) => organization.oid === gdb1MaxOid)
+          : registryOrganizationForMetric(id, row);
         if (!registry || registry.type === "Вне рейтинга") return;
         const owner = byOrg.get(registry.oid);
         if (!owner) return;
