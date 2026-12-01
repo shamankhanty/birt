@@ -51,5 +51,5 @@ test("Vitrina source-only registry uses the version 4 roster",()=>{
   assert.equal(report.organizations.length,137);
   assert.equal(report.organizations.filter(o=>o.yes+o.no===0).length,28);
   const view=readFileSync("app/vitrina-dashboard.tsx","utf8");
-  assert.doesNotMatch(view,/vitrina-snapshots\\.json/);
+  assert.doesNotMatch(view,/vitrina-snapshots\.json/);
 });
