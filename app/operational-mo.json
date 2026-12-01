@@ -206,8 +206,7 @@
         "fact": 902,
         "count": 902,
         "previous": 903,
-        "trend": -1,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1148"
+        "trend": -1
       },
       {
         "name": "ДГП № 6 г.Казань",
@@ -789,6 +788,16 @@
       {
         "name": "ГАУЗ \"Городская детская больница №1 им. М.Ш.Уразаевой\"  г. Казани",
         "oid": null,
+        "fact": null,
+        "count": null,
+        "previous": null,
+        "trend": null,
+        "sourceStatus": "no_source_row",
+        "sourceWarning": "Нет строки в актуальной выгрузке; значение не заменено нулём."
+      },
+      {
+        "name": "ДГБ № 1 г.Казань",
+        "oid": "1.2.643.5.1.13.13.12.2.16.1148",
         "fact": null,
         "count": null,
         "previous": null,
@@ -4036,8 +4045,7 @@
         "fact": 585,
         "count": 585,
         "previous": 572,
-        "trend": 13,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1148"
+        "trend": 13
       },
       {
         "name": "ДГП № 6 г.Казань",
@@ -4619,6 +4627,16 @@
       {
         "name": "ГАУЗ \"Городская детская больница №1 им. М.Ш.Уразаевой\"  г. Казани",
         "oid": null,
+        "fact": null,
+        "count": null,
+        "previous": null,
+        "trend": null,
+        "sourceStatus": "no_source_row",
+        "sourceWarning": "Нет строки в актуальной выгрузке; значение не заменено нулём."
+      },
+      {
+        "name": "ДГБ № 1 г.Казань",
+        "oid": "1.2.643.5.1.13.13.12.2.16.1148",
         "fact": null,
         "count": null,
         "previous": null,
