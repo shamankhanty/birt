@@ -8,7 +8,8 @@ test("resource dashboard presents source status without personnel data",()=>{
   const data=readFileSync("app/vitrina-resource-report.json","utf8");
   assert.match(view,/Соответствуют/);
   assert.match(view,/Не соответствуют/);
-  assert.match(view,/Тип не указан/);
+  assert.match(view,/Нет данных/);
+  assert.match(view,/Фамилии сотрудников, персонализированные кабинеты и даты увольнения не публикуются/);
   assert.doesNotMatch(data,/"(?:person|doctor|employee|resourceId|position|cabinet)"\s*:/);
 });
 test("unverified data are flagged for review, missing fields confirmed",()=>{
