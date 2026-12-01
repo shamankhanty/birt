@@ -8,8 +8,12 @@ test("resource dashboard presents source status without personnel data",()=>{
   const data=readFileSync("app/vitrina-resource-report.json","utf8");
   assert.match(view,/Соответствуют/);
   assert.match(view,/Не соответствуют/);
-  assert.match(view,/Тип не указан/);
-  assert.doesNotMatch(data,/"(?:person|doctor|employee|resourceId|position|cabinet)"\s*:/);
+  assert.match(view,/Нет данных/);
+  assert.match(view,/Фамилии сотрудников, персонализированные кабинеты и даты увольнения не публикуются/);
+  assert.doesNotMatch(data,/"(?:person|doctor|employee|resourceId|cabinet)"\s*:/);
+  assert.doesNotMatch(data,/"position"\s*:\s*"/);
+  const detail=JSON.parse(readFileSync("app/vitrina-resource-details.json","utf8"));
+  assert.deepEqual(Object.keys(detail.dictionaries).sort(),["branch","department","mode","specialty"]);
 });
 test("unverified data are flagged for review, missing fields confirmed",()=>{
   const issues=findVitrinaQualityIssues({id:"oid",name:"ГАУЗ ГП № 1",now:2,rows:[

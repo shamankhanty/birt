@@ -36,3 +36,18 @@
 .v213-instruction{display:grid;gap:2px;margin-left:auto;padding:8px 12px;border:1px solid #b6d7c4;border-radius:8px;background:#eaf5ee;color:#145a3d;font-size:13px;font-weight:700;text-decoration:none}
 .v213-instruction:hover{text-decoration:underline}.v213-instruction small{font-size:11px;font-weight:400;color:#526a5e}
 @media(max-width:700px){.v213-instruction{margin-left:0;width:100%}}
+
+.v213-criterion{padding:10px 0;border-bottom:1px solid #e6eee8}
+.v213-criterion>div:first-child,.v213-mode{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+.v213-criterion>div:first-child strong{font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v213-criterion small,.v213-mode small{color:#60766a;font-size:12px;line-height:1.45}
+.v213-track{height:7px;background:#e6eee8;border-radius:4px;margin:6px 0;overflow:hidden}
+.v213-track i{height:100%;display:block;background:#b63b3b;border-radius:4px}
+.v213-mode{padding:7px 0;border-bottom:1px solid #e6eee8}
+.v213-resource-table{margin-top:8px;border:1px solid #e6eee8;border-radius:8px}
+.v213-resource-table td:nth-child(2),.v213-resource-table td:nth-child(3){text-align:left;white-space:normal;overflow-wrap:anywhere}
+.v213-resource-table th:nth-child(2),.v213-resource-table th:nth-child(3){text-align:left}
+.v213-detail>.v213-layout{margin-top:12px}
+.v213-detail>.v213-resource-card{margin-top:10px}
+.v213-criterion button{display:block;margin-top:6px;padding:3px 0;font-size:12px}
+@media(max-width:700px){.v213-tablewrap{overflow-x:auto}.v213-tablewrap td:first-child{min-width:120px}.v213-criterion>div:first-child{align-items:flex-start}}

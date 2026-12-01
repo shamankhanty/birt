@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { scheduleIdentity } from "../lib/vitrina-management.js";
 import { sortVitrinaRows } from "../lib/vitrina-sort.js";
 
 const rows = [
@@ -46,39 +45,11 @@ test("Vitrina offers searchable organizations and source backed sorts",()=>{
   for(const option of ["Больше несоответствий","Ниже доля соответствия","Больше соответствий","По названию"])assert.ok(view.includes(option));
   assert.match(view,/short\(o\.name\)/);
 });
-test("Vitrina source grouping and region totals are unchanged", () => {
-  const snapshots = JSON.parse(readFileSync("app/vitrina-snapshots.json", "utf8"));
-  const key = value => value.toUpperCase().replace(/Ё/gu, "Е").replace(/\s+/gu, " ").trim();
-  const parentKey = value => scheduleIdentity(key(value))
-    .replace(/ ИМЕНИ М\.Ш\.УРАЗАЕВОЙ/u, "")
-    .replace(/ Г\. НАБЕРЕЖНЫЕ ЧЕЛНЫ$/u, "")
-    .replace(/ Г\. НАБЕРЕЖНЫЕ ЧЕЛНЫ(?=")/u, "")
-    .replace(/"РЕСПУБЛИКАНСКАЯ СТОМАТОЛОГИЧЕСКАЯ/u, "РЕСПУБЛИКАНСКАЯ СТОМАТОЛОГИЧЕСКАЯ")
-    .replace(/ПОЛИКЛИНИКА МИНИСТЕРСТВА ЗДРАВООХРАНЕНИЯ РЕСПУБЛИКИ ТАТАРСТАН"/u, "ПОЛИКЛИНИКА МИНИСТЕРСТВА ЗДРАВООХРАНЕНИЯ РЕСПУБЛИКИ ТАТАРСТАН");
-  const grouped = source => {
-    const map = new Map();
-    for (const row of source.rows) {
-      const id = parentKey(row.parent);
-      const entry = map.get(id) ?? { label: row.parent, count: 0 };
-      entry.count += 1;
-      map.set(id, entry);
-    }
-    return map;
-  };
-  const old = grouped(snapshots.previous);
-  const current = grouped(snapshots.current);
-  const scope = [...new Set([...old.keys(), ...current.keys()])].map(id => ({
-    id,
-    name: (current.get(id) ?? old.get(id)).label,
-    before: old.get(id)?.count ?? 0,
-    now: current.get(id)?.count ?? 0,
-  })).filter(row =>
-    !/ТЕСТОВОЕ ЛПУ|НЕИЗВЕСТНАЯ МО/iu.test(row.name) &&
-    /^(?:ГОСУДАРСТВЕННОЕ|ГАУЗ|ГБУЗ|ФЕДЕРАЛЬНОЕ|ФИЛИАЛ ГОСУДАРСТВЕННОГО)/iu.test(row.name),
-  );
-  assert.equal(scope.filter(row => row.now > 0).length, 109);
-  assert.equal(scope.reduce((sum, row) => sum + row.before, 0), 624);
-  assert.equal(scope.reduce((sum, row) => sum + row.now, 0), 640);
-  assert.equal(scope.filter(row => row.now > row.before).length, 11);
-  assert.equal(scope.filter(row => row.now < row.before).length, 1);
+test("Vitrina source-only registry uses the version 4 roster",()=>{
+  const report=JSON.parse(readFileSync("app/vitrina-resource-report.json","utf8"));
+  assert.equal(report.version,4);
+  assert.equal(report.organizations.length,137);
+  assert.equal(report.organizations.filter(o=>o.yes+o.no===0).length,28);
+  const view=readFileSync("app/vitrina-dashboard.tsx","utf8");
+  assert.doesNotMatch(view,/vitrina-snapshots\.json/);
 });

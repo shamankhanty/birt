@@ -32,6 +32,12 @@ test("Grouping of observed causes preserves absence and distinguishes punctuatio
 });
 
 test("Vitrina has expandable specialty and methodology panels",()=>{
-  assert.match(view,/<details key=\{s\.name\}>/);
+  assert.match(view,/<details open key=\{s\.name\}>/);
   assert.match(view,/Как читать отчёт и что проверить/);
+});
+test("Vitrina only reads the new resources, without legacy comparisons or incident imports",()=>{
+assert.doesNotMatch(view,/vitrina-snapshots\.json|incident38-dashboard|Инцидент 38|org\.incident/);
+assert.match(view,/Предыдущие выгрузки исключены из расчётов/);
+assert.match(view,/Базовый срез/);
+assert.match(view,/N = O × P × Q/);
 });
