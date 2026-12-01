@@ -1282,6 +1282,51 @@ def adapt_presence(app: Path, source: Path, end: date, family: str) -> AdapterRe
     return AdapterResult("status_detail",[family],"PASS",["organization-status.json"],[source.name],{"planOrganizations":total,"transmitting":positive},[],[])
 
 
+def adapt_semd_summary(app: Path, source: Path, end: date) -> AdapterResult:
+    """Refresh the aggregate REMD summary and the federal-control facts derived from it."""
+    ws=_sheet(open_workbook(source,read_only=True,data_only=True),["Отчет РЭМД"])
+    rows=list(ws.iter_rows(values_only=True))
+    title=next((str(r[0]) for r in rows if r and r[0] and "Отчет РЭМД за период" in str(r[0])),"")
+    formed=next((str(r[0]) for r in rows if r and r[0] and str(r[0]).startswith("Дата формирования:")),"")
+    hi=next((i for i,r in enumerate(rows) if r and r[0] and "Наименование субъекта" in str(r[0])),None)
+    pm=re.search(r"(\d{2}\.\d{2}\.20\d{2})\s*[-–]\s*(\d{2}\.\d{2}\.20\d{2})",title)
+    fm=re.search(r"(\d{2}\.\d{2}\.20\d{2}\s+\d{2}:\d{2})",formed)
+    if hi is None or not pm or not fm: raise ValueError("Сводка РЭМД: не найдены заголовки таблицы, периода или даты формирования")
+    d1,d2=pm.groups(); src_end=date(int(d2[6:]),int(d2[3:5]),int(d2[:2]))
+    if src_end!=end: raise ValueError("Сводка РЭМД: дата источника не совпадает с датой поступившего среза")
+    header,formats=rows[hi],rows[hi+1]
+    region=next((r for r in rows[hi+2:] if r and str(r[0] or "").strip()=="Республика Татарстан"),None)
+    if region is None: raise ValueError("Сводка РЭМД: отсутствует строка Республики Татарстан")
+    total=n(region[2]); items=[]; name=None
+    for col in range(3,min(len(header),len(region))):
+        if header[col]: name=str(header[col]).strip()
+        if not name or region[col] is None: continue
+        try: count=int(float(region[col]))
+        except (ValueError,TypeError): raise ValueError(f"Сводка РЭМД: некорректное значение в столбце {col+1}")
+        item=next((x for x in items if x["name"]==name),None)
+        if item is None: item={"name":name,"count":0,"formats":[]};items.append(item)
+        item["count"]+=count
+        fmt=str(formats[col]).strip() if col<len(formats) and formats[col] else "—"
+        if fmt!="—" and fmt not in item["formats"]: item["formats"].append(fmt)
+    if total<=0 or sum(x["count"] for x in items)!=total: raise ValueError("Сводка РЭМД: сумма видов СЭМД не равна региональному итогу")
+    registered=n(region[1]) or sum(x["count"]>0 for x in items)
+    period=f"{d1}–{d2}"; short_period=f"{d1[:5]}–{d2[:5]}.{d2[6:]}"
+    summary={"period":period,"formed":fm.group(1),"source":f"BI ЕГИСЗ: 1. Отчёт СЭМД РЭМД, строка «Республика Татарстан», период {short_period}, сформирован {fm.group(1)[:10]}, {registered} зарегистрированных видов СЭМД","total":total,"registeredTypes":registered,"items":[{"name":x["name"],"count":x["count"],"format":" / ".join(x["formats"]) or "—"} for x in items]}
+    save(app,"semd-summary.json",summary)
+    control=load(app,"federal-control.json"); by_id={str(x.get("id")):x for x in control.get("agreement",[])}
+    targets={"37":"экстренное извещение об инфекционном заболевании","38":"выписка из протокола решения врачебной комиссии","39":"льготный рецепт на лекарственный препарат","39.1":"льготный рецепт на лекарственный препарат","39.2":"рецепт на лекарственный препарат"}
+    names={norm(x["name"]):x["count"] for x in items}
+    for ident,needle in targets.items():
+        row=by_id.get(ident)
+        if row is None: raise ValueError(f"Сводка РЭМД: в федеральном контроле отсутствует строка {ident}")
+        count=next((v for k,v in names.items() if (k.startswith(needle) if ident=="39.2" else needle in k)),None)
+        if count is None: raise ValueError(f"Сводка РЭМД: не найден тип СЭМД для строки {ident}")
+        row["regionalFact"]=f"{count:,} СЭМД".replace(","," "); row["regionalPeriod"]=short_period
+        row["sourceNote"]=f"Источник: отчёт РЭМД ЕГИСЗ за {short_period}, сформирован {fm.group(1)}; зарегистрированные СЭМД указанного вида. Автоматизированный способ формирования отдельно не верифицирован."
+    save(app,"federal-control.json",control)
+    return AdapterResult("semd_summary",["elmk"],"PASS",["semd-summary.json","federal-control.json"],[source.name],{"total":total,"registeredTypes":registered,"types":len(items),"linkedControlRows":len(targets)},[],[])
+
+
 def adapt_short_input(app: Path, source: Path, end: date, only_metric=None) -> AdapterResult:
     wb=open_workbook(source,read_only=True,data_only=True);ws=_sheet(wb,["Краткий ввод"]);grouped={}
     for r in ws.iter_rows(min_row=7,values_only=True):

@@ -23,7 +23,14 @@ test("v5.2.5 marks agreed RT facts as manual until primary reports arrive", () =
   assert.match(byId.get("29").sourceNote, /Ручной ввод по сообщённому значению/u);
   assert.match(byId.get("29").sourceNote, /без первичной регулярной выгрузки/u);
   assert.match(byId.get("39.2").sourceNote, /зарегистрированные СЭМД/u);
-  assert.equal(byId.get("39.2").regionalFact, "25 108 СЭМД");
+  assert.equal(byId.get("39.2").regionalFact, "29 026 СЭМД");
+  assert.equal(byId.get("39.2").regionalPeriod, "01.01–30.11.2026");
+  assert.equal(byId.get("39.2").status, "Справочно");
+  assert.equal(byId.get("39.2").regionalManualStatus, "reference");
+  const historicalControl = JSON.parse(fs.readFileSync("baseline/archive/before-20261130/federal-control.json", "utf8"));
+  const historical39_2 = historicalControl.agreement.find((row) => row.id === "39.2");
+  assert.equal(historical39_2.regionalFact, "25 108 СЭМД");
+  assert.equal(historical39_2.regionalPeriod, "01.01–13.11.2026");
 });
 
 test("Historical August AI imaging shares use source numerators/denominators and one-decimal rounding", () => {

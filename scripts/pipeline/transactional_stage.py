@@ -26,7 +26,7 @@ METRICS = {
     'remd_errors': ['remdErrors', 'remdErrorsCumulative'], 'electronic_waybill': ['electronicWaybill'],
     'tvsp_ambulatory': ['tvspAmbulatory'], 'tvsp_stationary': ['tvspStationary'],
     'tvsp_laboratory': ['tvspLaboratory'], 'tvsp_diagnostic': ['tvspDiagnostic'],
-    'smp_tvsp': ['smpFederal'], 'tmk_remd': ['tmkRemd'], 'elmk': ['elmk'],
+    'smp_tvsp': ['smpFederal'], 'tmk_remd': ['tmkRemd'], 'elmk': ['elmk', 'semdSummary'],
     'short_input': ['shortInput', 'shortInputAmb', 'shortInputHosp'],
     'fap_fp': ['fapSemdCount'], 'asu_smp': ['smp'],
 }
@@ -94,6 +94,8 @@ def gate_errors(report):
 
 
 def period_metadata(app, metric):
+    if metric=='semdSummary':
+        data=read(app/'semd-summary.json'); formed=data.get('formed') or ''; return {'date':formed[:10],'period':data.get('period')}
     if metric in ('remdErrors', 'remdErrorsCumulative'):
         data=read(app/('error-cumulative.json' if metric == 'remdErrorsCumulative' else 'error-categories.json')); return {'date':data.get('shareDate'),'period':data.get('period')}
     if metric=='electronicWaybill':
@@ -108,7 +110,7 @@ def period_metadata(app, metric):
 
 
 def metric_label(app,metric):
-    labels={'remdErrorsCumulative':'Ошибки регистрации СЭМД накопительно', 'remdErrors':'Ошибки регистрации СЭМД','electronicWaybill':'Электронный путевой лист'}
+    labels={'semdSummary':'Сводка зарегистрированных СЭМД в РЭМД','remdErrorsCumulative':'Ошибки регистрации СЭМД накопительно', 'remdErrors':'Ошибки регистрации СЭМД','electronicWaybill':'Электронный путевой лист'}
     if metric in labels: return labels[metric]
     for filename in MAPS[:3]+['physician-metrics.json']:
         if not (app/filename).exists(): continue
@@ -175,6 +177,7 @@ def invoke(app, family, metric, item, partner):
         return adapt_preventive(app,source,Path(partner['path']),end,ROOT/'app/mo-registry.json',approved_missing_oids)
     if family=='hospital_cases':
         return adapt_hospital_count(app, source, end) if metric == 'hospitalCount' else adapt_hospital(app, source, end)
+    if family=='elmk' and metric=='semdSummary': return __import__('adapters').adapt_semd_summary(app,source,end)
     if family=='electronic_waybill' and item.get('previous'):
         previous=item['previous']
         if previous['status']=='FAIL': raise ValueError('ЭЛП: предыдущий недельный источник поврежден')
@@ -300,7 +303,9 @@ def historical_replay(output, manifest_path=None):
             if set(case['files'])!=set(case['selectors']):
                 raise ValueError(f'Historical replay {metric}: список файлов не совпадает с selectors')
             pointer_tokens=[token.replace('~1','/').replace('~0','~') for pointers in case['selectors'].values() for pointer in pointers for token in str(pointer).split('/')]
-            if metric not in pointer_tokens and metric not in ('remdErrors','remdErrorsCumulative'):
+            standalone_summary=(metric=='semdSummary' and case['files']==['semd-summary.json']
+                and case['selectors'].get('semd-summary.json')==['/period','/formed','/source','/total','/registeredTypes','/items'])
+            if metric not in pointer_tokens and metric not in ('remdErrors','remdErrorsCumulative') and not standalone_summary:
                 raise ValueError(f'Historical replay {metric}: selectors не ограничены веткой показателя')
             source_path=Path(source['path'])
             if hashlib.sha256(source_path.read_bytes()).hexdigest()!=case['sourceSha256']:
