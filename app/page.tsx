@@ -3806,7 +3806,7 @@ export default function Home() {
     "all" | "mandatory" | "control" | "heard"
   >("all");
   const [hearingQueue, setHearingQueue] = useState<
-    "operational" | "monthly" | "heard"
+    "operational" | "monthly" | "heard" | "all"
   >("operational");
   const [hearingType, setHearingType] = useState("Все типы МО");
   const [hearingQuery, setHearingQuery] = useState("");
@@ -3851,7 +3851,7 @@ export default function Home() {
     setMaxAppointmentSortDirection(key === "municipality" ? "asc" : "desc");
   };
   const selectedMaxRow = augustMaxRows.find((row) => row.name === maxSelectedMo) ?? null;
-  const hearingRows = useMemo<HearingRow[]>(() => {
+  const hearingProfiles = useMemo<HearingRow[]>(() => {
     const registrationErrorsByOid = new Map(
       (errorCategories.organizationBreakdown?.organizations ?? [])
         .filter((organization) => organization.oid)
@@ -4359,7 +4359,6 @@ export default function Home() {
           };
         },
       )
-      .filter((row) => row.failedCount > 0 || row.monthlyFailedCount > 0 || row.heard)
       .sort(
         (a, b) =>
           b.priority - a.priority ||
@@ -4368,6 +4367,11 @@ export default function Home() {
           a.name.localeCompare(b.name, "ru"),
       );
   }, []);
+  // Keep the hearing queues and their counts unchanged; the directory is broader.
+  const hearingRows = useMemo(
+    () => hearingProfiles.filter((row) => row.failedCount > 0 || row.monthlyFailedCount > 0 || row.heard),
+    [hearingProfiles],
+  );
   const hearingImpactSummary = useMemo(() => {
     const ranked = hearingRows
       .filter((row) => row.operationalImpact > 0)
@@ -4392,34 +4396,35 @@ export default function Home() {
   const hearingTypes = useMemo(
     () => [
       "Все типы МО",
-      ...Array.from(new Set(hearingRows.map((row) => row.type))).sort((a, b) =>
+      ...Array.from(new Set(hearingProfiles.map((row) => row.type))).sort((a, b) =>
         a.localeCompare(b, "ru"),
       ),
     ],
-    [hearingRows],
+    [hearingProfiles],
   );
   const visibleHearingRows = useMemo(
     () => {
-      const rows = hearingRows.filter((row) => {
+      const rows = (hearingQueue === "all" ? hearingProfiles : hearingRows).filter((row) => {
         const matchesQueue =
-          hearingQueue === "heard"
+          hearingQueue === "all" || (hearingQueue === "heard"
             ? row.heard
             : hearingQueue === "monthly"
               ? !row.heard && row.monthlyFailedCount > 0
-              : !row.heard && row.failedCount > 0;
+              : !row.heard && row.failedCount > 0);
         const matchesLevel =
-          hearingQueue === "heard" ||
+          hearingQueue === "all" || hearingQueue === "heard" ||
           hearingLevel === "all" ||
           row.level === hearingLevel;
         return (
           matchesQueue &&
           matchesLevel &&
           (hearingType === "Все типы МО" || row.type === hearingType) &&
-          cleanMoName(row.name)
-            .toLocaleLowerCase("ru")
-            .includes(hearingQuery.toLocaleLowerCase("ru"))
+          hearingQuery.toLocaleLowerCase("ru").split(/[\s.,№«»"\-]+/u).filter(Boolean).every((token) =>
+            `${row.name} ${cleanMoName(row.name)} ${displayMoName(row.name, row.key)} ${row.key}`.toLocaleLowerCase("ru").includes(token),
+          )
         );
       });
+      if (hearingQueue === "all") return rows.sort((a, b) => a.name.localeCompare(b.name, "ru"));
       if (hearingQueue === "monthly")
         return rows.sort(
           (a, b) =>
@@ -4429,7 +4434,7 @@ export default function Home() {
         );
       return rows;
     },
-    [hearingRows, hearingQueue, hearingLevel, hearingType, hearingQuery],
+    [hearingProfiles, hearingRows, hearingQueue, hearingLevel, hearingType, hearingQuery],
   );
   const unionRatingRows = useMemo(
     () => buildUnionRating(ratingRows),
@@ -7759,7 +7764,7 @@ export default function Home() {
                   <h1>МО для заслушивания</h1>
                   <p>
                     Три очереди: оперативные антилидеры, закрытый месячный
-                    контроль кадровых показателей и повторный контроль заслушанных МО.
+                    контроль кадровых показателей и повторный контроль заслушанных МО. Все действующие МО доступны в отдельном справочном списке.
                     Спасская ЦРБ учитывается как филиал РКБ без отдельной управленческой позиции.
                     <a href="/birt/reorganizations" style={{ marginLeft: 8 }}>Справочник подразделений</a>
                   </p>
@@ -7890,11 +7895,21 @@ export default function Home() {
                   Заслушаны — повторный контроль
                   <small>{hearingRows.filter((row) => row.heard).length} МО</small>
                 </button>
+                <button
+                  className={hearingQueue === "all" ? "active" : ""}
+                  onClick={() => { setHearingQueue("all"); setHearingLevel("all"); }}
+                >
+                  Все МО
+                  <small>{hearingProfiles.length} МО</small>
+                </button>
               </div>
               <div className="hearingToolbar">
                 <input
                   value={hearingQuery}
-                  onChange={(event) => setHearingQuery(event.target.value)}
+                  onChange={(event) => {
+                    setHearingQuery(event.target.value);
+                    if (event.target.value.trim()) { setHearingQueue("all"); setHearingLevel("all"); setHearingType("Все типы МО"); }
+                  }}
                   placeholder="Найти медицинскую организацию"
                 />
                 <select
@@ -7905,7 +7920,7 @@ export default function Home() {
                     <option key={type}>{type}</option>
                   ))}
                 </select>
-                <div role="group" aria-label="Уровень контроля">
+                {hearingQueue !== "all" && <div role="group" aria-label="Уровень контроля">
                   <button
                     className={hearingLevel === "all" ? "active" : ""}
                     onClick={() => setHearingLevel("all")}
@@ -7924,7 +7939,7 @@ export default function Home() {
                   >
                     Контроль
                   </button>
-                </div>
+                </div>}
                 <span>{visibleHearingRows.length} МО</span>
               </div>
               {hearingQueue === "heard" && <div className="hearingChangeToolbar">
@@ -7969,10 +7984,12 @@ export default function Home() {
               <div className="hearingList">
                 {visibleHearingRows.map((row, index) => {
                   const snapshotSummary = hearingSnapshotSummary(row);
+                  const directoryOnly = !row.heard && row.failedCount === 0 && row.monthlyFailedCount === 0;
+                  const directoryStatus = row.missingCount > 0 ? "Нет полных данных" : row.total === 0 && row.monthlyTotal === 0 ? "Нет оцениваемых показателей" : "Нет невыполненных показателей";
                   return (
                     <article
                       key={row.key}
-                      className={`${row.level}${row.heard ? " heard" : ""}`}
+                      className={`${directoryOnly ? "directoryOnly" : row.level}${row.heard ? " heard" : ""}`}
                     >
                       <div className="hearingRank">
                         <i>{index + 1}</i>
@@ -7987,7 +8004,7 @@ export default function Home() {
                           <small>{hearingQueue === "monthly" ? "месячных показателей ниже плана" : "приоритет из 100"}</small>
                         </strong>
                         <span>
-                          {row.heard
+                          {directoryOnly ? directoryStatus : row.heard
                             ? "Заслушана"
                             : row.level === "mandatory"
                               ? "Заслушать"
@@ -8055,12 +8072,12 @@ export default function Home() {
                       </div>
                       <div className="hearingReason">
                         <div>
-                          <small>Главная причина включения</small>
+                          <small>{directoryOnly ? "Статус контроля" : "Главная причина включения"}</small>
                           <b>
-                            {(hearingQueue === "monthly" ? row.monthlyMainProblem : row.mainProblem)?.name ??
+                            {directoryOnly ? directoryStatus : (hearingQueue === "monthly" ? row.monthlyMainProblem : row.mainProblem)?.name ??
                               "Обязательные данные не представлены"}
                           </b>
-                          {(hearingQueue === "monthly" ? row.monthlyMainProblem : row.mainProblem) && (() => {
+                          {!directoryOnly && (hearingQueue === "monthly" ? row.monthlyMainProblem : row.mainProblem) && (() => {
                             const problem = hearingQueue === "monthly" ? row.monthlyMainProblem : row.mainProblem;
                             return problem ? (
                             <span>
