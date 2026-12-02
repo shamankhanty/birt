@@ -1123,7 +1123,7 @@ const calculationRuntime = createIndicatorCalculationRuntime({
   reportingLabel: latestFullMonth.label,
   includeDatasetRow: (id: string, row: MoRow) =>
     !isTechnicalRow(row.name) &&
-    !isExcludedFromIndicators(row.name) &&
+    !isExcludedFromIndicators(row.name, id) &&
     (!indicatorRegistry.hasRowExclusion(id, "max_profile_inapplicable") ||
       !isMaxProfileInapplicable(row.name)),
 });
@@ -2861,8 +2861,10 @@ function isPrivateOrganization(name: string) {
   );
 }
 
-function isExcludedFromIndicators(name: string) {
+function isExcludedFromIndicators(name: string, metric?: string) {
   const normalized = name.replace(/[«»"']/g, " ").replace(/[–—-]/g, " ").replace(/\s+/g, " ").trim();
+  // RCOZ has verified ambulatory cases; keep other metric exclusions unchanged.
+  if (metric === "ambulatoryCase" && /(?:^|\s)РЦОЗ\s+и\s+МП(?:\s|$)/iu.test(normalized)) return false;
   // Medical academies and universities are standalone providers like KGMU/KFU.
   return /(?:^|\s)[АР]ЦОЗ\s+и\s+МП(?:\s|$)/iu.test(normalized);
 }
@@ -5109,7 +5111,7 @@ export default function Home() {
   ).filter(
     (o) =>
       !isTechnicalRow(o.name) &&
-      !isExcludedFromIndicators(o.name) &&
+      !isExcludedFromIndicators(o.name, matrixMetric) &&
       (!indicatorRegistry.hasRowExclusion(matrixMetric, "max_profile_inapplicable") ||
         !isMaxProfileInapplicable(o.name)),
   );
