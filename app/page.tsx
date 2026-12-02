@@ -3741,7 +3741,7 @@ export default function Home() {
   const skipUrlPush = useRef(true);
   const [tab, setTab] = useState<DashboardTab>(initialDeepLink.tab);
   const [frmrTargetOid, setFrmrTargetOid] = useState<string | null>(initialDeepLink.oid);
-  const [remdView, setRemdView] = useState<"semd" | "errors" | "time">(initialDeepLink.remdView);
+  const [remdView, setRemdView] = useState<"semd" | "errors" | "time">("errors");
   const [remdTimeQuery, setRemdTimeQuery] = useState("");
   const [remdTimeFilter, setRemdTimeFilter] = useState<"all" | "overDay" | "withinDay">("all");
   const [maxMonth, setMaxMonth] = useState<"2026-08" | "2026-09">("2026-09");
@@ -3819,6 +3819,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    setRemdView(initialDeepLink.remdView);
     const onPopState = () => {
       const link = readDashboardDeepLink(); skipUrlPush.current = true;
       setTab(link.tab); setMatrixMetric(link.metric && metricIds.includes(link.metric) ? link.metric : "egpu");
