@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readDeepLink, writeDeepLink, DEEP_LINK_TABS, FRMR_POSITION_CATEGORY } from "../lib/deep-links.js";
+const oid = "1.2.643.5.1.13.13.12.2.16.1094";
+const category = FRMR_POSITION_CATEGORY;
+const errorOrg = { key: "oid:"+oid, oid };
+const catalog = { metrics: ["egpu","semd228","federal:agreement:4"], hearingOids:[oid], isFrmrOid: x=>x===oid, errors:{
+ weekly:{items:[{name:category},{name:"Непредвиденная ошибка"}],organizations:[errorOrg,{key:"__unassigned__",oid:null}]},
+ cumulative:{items:[{name:category},{name:"Только накопительно"}],organizations:[errorOrg]}
+}};
+const read = s => readDeepLink(s,catalog);
+test("every supported section survives direct link",()=>{for(const tab of DEEP_LINK_TABS)assert.equal(read("?tab="+tab).tab,tab);});
+test("regional/federal metrics and month mode",()=>{for(const metric of catalog.metrics){const q=writeDeepLink({tab:"matrix",metric,mode:"month"});const s=read(q);assert.equal(s.metric,metric);assert.equal(s.mode,"month");}});
+test("invalid inputs safely fall back",()=>{assert.equal(read("?tab=bad&metric=semd228").tab,"unified");assert.equal(read("?tab=matrix&metric=__proto__").metric,"egpu");assert.equal(read("?tab=frmr&oid=unknown").frmrOid,null);assert.equal(read("?tab=hearings&oid=unknown").hearingOid,null);assert.equal(read("?tab=remdErrors&category=bad").category,null);});
+test("REMD priority category alias, exact Cyrillic names, and period boundaries",()=>{assert.equal(read("?tab=remdErrors&category=frmr-position").category,category);assert.equal(read(writeDeepLink({tab:"remdErrors",category,period:"cumulative"})).category,category);assert.equal(read(writeDeepLink({tab:"remdErrors",category:"Только накопительно",period:"weekly"})).category,null);assert.equal(read(writeDeepLink({tab:"remdErrors",category:"Только накопительно",period:"cumulative"})).category,"Только накопительно");});
+test("REMD views, OID and fallback organization key",()=>{assert.equal(read("?tab=remdErrors&view=time").view,"time");assert.equal(read("?tab=remdErrors&view=semd&category=frmr-position").category,null);const route=read(writeDeepLink({tab:"remdErrors",errorView:"organizations",category,errorOrg}));assert.equal(route.errorOrg,errorOrg.key);assert.equal(route.errorView,"organizations");assert.equal(read("?tab=remdErrors&org=__unassigned__").errorOrg,"__unassigned__");assert.equal(read("?tab=remdErrors&oid=unknown").errorOrg,null);});
+test("OID routes do not leak across tabs",()=>{assert.equal(read(writeDeepLink({tab:"hearings",hearingOid:oid})).hearingOid,oid);assert.equal(read(writeDeepLink({tab:"frmr",frmrOid:oid})).frmrOid,oid);assert.equal(read(writeDeepLink({tab:"vitrina",hearingOid:oid,frmrOid:oid,category})).hearingOid,null);});

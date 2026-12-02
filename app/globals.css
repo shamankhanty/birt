@@ -805,3 +805,6 @@ body{font-size:14px}
 .maxToneLegend span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:currentColor}
 
 .hearingList>article.directoryOnly{border-left-color:#a1ada9}.hearingList>article.directoryOnly .hearingRank>span{background:#edf3f1;color:#506a62}
+
+/* Shareable navigation; no change to dashboard layout/data. */
+.copyScreenLink{flex-shrink:0;border:1px solid #c9ded6;background:#fff;color:#155a45;border-radius:8px;padding:8px 11px;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap;margin-left:10px}.copyScreenLink:disabled{opacity:.5;cursor:default}.copyScreenLink:focus-visible{outline:2px solid #21856a;outline-offset:2px}.hearingList article[id],.errorGuide,.errorMoDetail{scroll-margin-top:85px}@media(max-width:480px){.copyScreenLink{font-size:10px;padding:7px 6px;margin-left:0}.topbar{gap:7px;padding:0 10px}.brand strong{font-size:11px}.brandMark{width:30px;height:30px;flex-shrink:0}}

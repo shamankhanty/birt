@@ -6,7 +6,8 @@ import FrlozTypesTable from "./frloz-types-table";
 import FrlloOctoberTable from "./frllo-october-table";
 import TestRemdSixTypesTable from "./test-remd-six-types-table";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { readDeepLink, writeDeepLink } from "../lib/deep-links.js";
 import PlanTransitionStat from "./plan-transition-stat";
 import octoberMonthlyRaw from "./monthly-2026-10.json";
 import octoberPreventiveClosed from "./rating/october-preventive-closed.json";
@@ -59,7 +60,7 @@ import oncologyCouncilCurrent from "./oncology-council-current.json";
 import gisOmsOrganizationsRaw from "./gis-oms-organizations.json";
 import hearingSnapshotsRaw from "./hearing-snapshots.json";
 import hearingPriorityPolicyRaw from "./hearing-priority-policy.json";
-import FrmrReconciliation from "./frmr-reconciliation";
+import FrmrReconciliation, { isFrmrDeepLinkOid } from "./frmr-reconciliation";
 import preventiveSemdAuditRaw from "./preventive-semd-audit.json";
 import physicianMetricsRaw from "./physician-metrics.json";
 import doctorsAllCumulativeRaw from "./physician-doctors-all-cumulative-2026-10.json";
@@ -3719,6 +3720,12 @@ export default function Home() {
     | "gisOms"
   >("unified");
   const [frmrTargetOid, setFrmrTargetOid] = useState<string | null>(null);
+  const [frmrLinkOid, setFrmrLinkOid] = useState<string | null>(null);
+  const [hearingLinkOid, setHearingLinkOid] = useState<string | null>(null);
+  const [linkReady, setLinkReady] = useState(false);
+  const [linkEpoch, setLinkEpoch] = useState(0);
+  const replaceLink = useRef(true);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [remdView, setRemdView] = useState<"semd" | "errors" | "time">("errors");
   const [remdTimeQuery, setRemdTimeQuery] = useState("");
   const [remdTimeFilter, setRemdTimeFilter] = useState<"all" | "overDay" | "withinDay">("all");
@@ -6140,6 +6147,117 @@ export default function Home() {
         .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "ru"))
     : [];
 
+  // Hydrate only in the browser: the same component is used for SSR and Pages' static HTML.
+  // An inbound URL is restored as one transaction, without pushing a second history entry.
+  useEffect(() => {
+    const organizations = (data: typeof errorCategories) => {
+      const breakdown = data.organizationBreakdown;
+      return [...(breakdown?.organizations ?? []), ...(breakdown && breakdown.unassignedErrors > 0 ? [{ key: "__unassigned__", oid: null }] : [])];
+    };
+    const catalog = {
+      metrics: [...metricIds, ...federalDetailCatalog.map(item => item.key)],
+      hearingOids: hearingProfiles.map(row => row.key),
+      isFrmrOid: isFrmrDeepLinkOid,
+      errors: {
+        weekly: { items: errorCategories.items, organizations: organizations(errorCategories) },
+        cumulative: { items: (errorCumulativeRaw as typeof errorCategories).items, organizations: organizations(errorCumulativeRaw as typeof errorCategories) },
+      },
+    };
+    const restore = () => {
+      const route = readDeepLink(window.location.search, catalog);
+      replaceLink.current = true;
+      setTab(route.tab as typeof tab);
+      setShowMatrixSections(false);
+      setMobileMenuOpen(false);
+      setExtendedReturn(null);
+      if (route.tab === "matrix") {
+        setFederalDetailKey(route.metric.startsWith("federal:") ? route.metric : null);
+        setMatrixMetric(route.metric.startsWith("federal:") ? "egpu" : route.metric);
+        setDynamicsMode(route.mode as typeof dynamicsMode);
+        setMetricQuery("");
+      }
+      if (route.tab === "remdErrors") {
+        setRemdView(route.view as typeof remdView);
+        setErrorPeriod(route.period as typeof errorPeriod);
+        setErrorView(route.errorView as typeof errorView);
+        setSelectedErrorCategory(route.category);
+        setSelectedErrorOrganization(route.errorOrg);
+        setErrorOrganizationQuery("");
+      }
+      if (route.tab === "hearings") {
+        setHearingLinkOid(route.hearingOid);
+        setHearingQuery(route.hearingOid ?? "");
+        setHearingQueue(route.hearingOid ? "all" : "operational");
+        setHearingLevel("all");
+        setHearingType("Все типы МО");
+      }
+      if (route.tab === "frmr") {
+        setFrmrTargetOid(route.frmrOid);
+        setFrmrLinkOid(route.frmrOid);
+      }
+      setLinkEpoch(n => n + 1);
+      setLinkReady(true);
+    };
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+
+  const linkQuery = writeDeepLink({
+    tab, metric: selectedFederalDetail?.key ?? matrixMetric, mode: dynamicsMode,
+    view: remdView, period: errorPeriod, category: selectedErrorCategory,
+    errorView, errorOrg: activeErrorOrganization,
+    hearingOid: visibleHearingRows.some(row => row.key === hearingLinkOid) ? hearingLinkOid : null,
+    frmrOid: frmrLinkOid,
+  });
+  useEffect(() => {
+    if (!linkReady) return;
+    const url = new URL(window.location.href);
+    url.search = linkQuery;
+    const replace = replaceLink.current;
+    replaceLink.current = false;
+    if (url.href !== window.location.href) {
+      try {
+        if (replace) window.history.replaceState(window.history.state, "", url.href);
+        else window.history.pushState(window.history.state, "", url.href);
+      } catch {
+        // Some browsers restrict History API for local file:// copies; the UI still works.
+      }
+    }
+    setLinkCopied(false);
+  }, [linkReady, linkQuery, linkEpoch]);
+
+  // Native details remain independently expandable. On direct navigation open the requested card.
+  useEffect(() => {
+    if (!linkReady) return;
+    if (tab === "hearings") {
+      document.querySelectorAll<HTMLDetailsElement>(".hearingDetails[open]").forEach(el => { el.open = false; });
+      if (hearingLinkOid) {
+        const card = document.getElementById("hearing-card-" + hearingLinkOid);
+        if (card) {
+          (card.querySelector("details.hearingDetails") as HTMLDetailsElement | null)?.setAttribute("open", "");
+          card.scrollIntoView({ block: "start" });
+        }
+      }
+    } else if (tab === "remdErrors" && remdView === "errors") {
+      const target = errorView === "organizations" && selectedErrorOrganization
+        ? document.querySelector(".errorMoDetail")
+        : selectedErrorCategory ? document.getElementById("remd-error-guide") : null;
+      target?.scrollIntoView({ block: "start" });
+    }
+  }, [linkReady, linkEpoch]);
+
+  const copyScreenLink = async () => {
+    const url = new URL("https://shamankhanty.github.io/birt/");
+    url.search = linkQuery;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setLinkCopied(true);
+    } catch {
+      window.prompt("Скопируйте ссылку на экран BI", url.href);
+    }
+  };
+
   const setMoSort = (key: MoSortKey) => {
     if (moSortKey === key)
       setMoSortDirection((d) => (d === "asc" ? "desc" : "asc"));
@@ -6210,6 +6328,7 @@ export default function Home() {
         <div className="asof">
           <span className="pulse" /> Версия {releaseRuntime.version} · оперативные данные {releaseRuntime.operationalCut.period} · рейтинг: {releaseRuntime.ratingPeriod}
         </div>
+        <button type="button" className="copyScreenLink" onClick={copyScreenLink} aria-live="polite" disabled={!linkReady}>{linkCopied ? "Ссылка скопирована" : "Скопировать ссылку"}</button>
       </header>
 
       {mobileMenuOpen && (
@@ -6253,7 +6372,7 @@ export default function Home() {
                   key={id}
                   className={tab === id ? "active" : ""}
                   onClick={() => {
-                    if (id === "frmr") setFrmrTargetOid(null);
+                    if (id === "frmr") { setFrmrTargetOid(null); setFrmrLinkOid(null); }
                     setTab(id as typeof tab);
                     setShowMatrixSections(false);
                     setMobileMenuOpen(false);
@@ -6354,7 +6473,7 @@ export default function Home() {
               </button>
               <button
                 className={tab === "frmr" ? "active" : ""}
-                onClick={() => { setFrmrTargetOid(null); setTab("frmr"); setShowMatrixSections(false); }}
+                onClick={() => { setFrmrTargetOid(null); setFrmrLinkOid(null); setTab("frmr"); setShowMatrixSections(false); }}
               >
                 <span>06</span> ФРМР ↔ ГИС
               </button>
@@ -6424,7 +6543,7 @@ export default function Home() {
               />
             </section>
           )}
-          {tab === "frmr" && <FrmrReconciliation key={frmrTargetOid ?? "overview"} targetOid={frmrTargetOid} />}
+          {tab === "frmr" && <FrmrReconciliation key={`${frmrTargetOid ?? "overview"}:${linkEpoch}`} targetOid={frmrTargetOid} onLinkOidChange={setFrmrLinkOid} />}
           {tab === "summary" && (
             <>
               <div className="pageHead">
@@ -7989,6 +8108,7 @@ export default function Home() {
                   return (
                     <article
                       key={row.key}
+                      id={"hearing-card-" + row.key}
                       className={`${directoryOnly ? "directoryOnly" : row.level}${row.heard ? " heard" : ""}`}
                     >
                       <div className="hearingRank">
@@ -8098,7 +8218,10 @@ export default function Home() {
                         </p>
                       </div>
                       <details className="hearingDetails">
-                        <summary>
+                        <summary onClick={(event) => {
+                          const details = event.currentTarget.closest("details");
+                          setHearingLinkOid(current => details?.open ? (current === row.key ? null : current) : row.key);
+                        }}>
                           Показатели по медицинской организации (
                           {
                             hearingMetricsForDisplay(row, hearingChangeFilter)
@@ -8197,7 +8320,7 @@ export default function Home() {
             </>
           )}
 
-          {tab === "incident38" && <Incident38Dashboard onOpenFrmrMo={(oid) => { setFrmrTargetOid(oid); setShowMatrixSections(false); setMobileMenuOpen(false); setTab("frmr"); }} />}
+          {tab === "incident38" && <Incident38Dashboard onOpenFrmrMo={(oid) => { setFrmrTargetOid(oid); setFrmrLinkOid(isFrmrDeepLinkOid(oid) ? oid : null); setShowMatrixSections(false); setMobileMenuOpen(false); setTab("frmr"); }} />}
           {tab === "vitrina" && <VitrinaDashboard />}
 
           {tab === "waybill" && (
