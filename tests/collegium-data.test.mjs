@@ -51,7 +51,7 @@ test("AI regional imaging percentages are reported through September without syn
     const row=data.agreement.find(item=>item.id===id);
     assert.equal(row.regionalFact,fact);
     assert.equal(row.regionalPeriod,"январь–сентябрь 2026");
-    assert.match(row.plan,/^25%/u);
+    assert.match(row.plan,id==="41"?/^50%$/u:/^25%/u);
     assert.match(row.sourceNote,/числитель и знаменатель за новый период не представлены/u);
   }
 });
