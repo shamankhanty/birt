@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import allRaw from "./frmr-all-specialties.json";
 import moRegistry from "./mo-registry.json";
 import spTypes from "./frmr-sp-types.json";
@@ -50,7 +50,11 @@ const signed = (n: number | null) =>
 const change = (row: Org) =>
   row.previous === null ? null : row.current - row.previous;
 
-export default function FrmrReconciliation({ targetOid = null }: { targetOid?: string | null }) {
+export function isFrmrDeepLinkOid(oid: string) {
+  return oid.startsWith(officialPrefix) && scopedAll.summary.rows.some(row => row[0] === oid.slice(officialPrefix.length));
+}
+
+export default function FrmrReconciliation({ targetOid = null, onLinkOidChange }: { targetOid?: string | null; onLinkOidChange?: (oid: string | null) => void }) {
   const initialMoId = targetOid?.startsWith(officialPrefix) ? targetOid.slice(officialPrefix.length) : null;
   const matchedInitialMoId = initialMoId && scopedAll.summary.rows.some(row => row[0] === initialMoId) ? initialMoId : null;
   const excludedInitialMo = initialMoId ? allRaw.metadata.uncontrolledOrganizations?.find(row => row.id === initialMoId) : null;
@@ -110,6 +114,7 @@ export default function FrmrReconciliation({ targetOid = null }: { targetOid?: s
   const [sort, setSort] = useState<"count" | "worsening" | "improving" | "name">("count");
   const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(matchedInitialMoId);
+  useEffect(() => { onLinkOidChange?.(view === "organization" && selectedId ? officialPrefix + selectedId : null); }, [view, selectedId, onLinkOidChange]);
   const [moQuery, setMoQuery] = useState(() => matchedInitialMoId ? (scopedAll.summary.rows.find(row => row[0] === matchedInitialMoId)?.[1] ?? "") : "");
   const [moSearchOpen, setMoSearchOpen] = useState(false);
   const [moHighlight, setMoHighlight] = useState(0);

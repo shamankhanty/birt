@@ -6,7 +6,8 @@ import FrlozTypesTable from "./frloz-types-table";
 import FrlloOctoberTable from "./frllo-october-table";
 import TestRemdSixTypesTable from "./test-remd-six-types-table";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { readDeepLink, writeDeepLink } from "../lib/deep-links.js";
 import PlanTransitionStat from "./plan-transition-stat";
 import octoberMonthlyRaw from "./monthly-2026-10.json";
 import octoberPreventiveClosed from "./rating/october-preventive-closed.json";
@@ -59,7 +60,7 @@ import oncologyCouncilCurrent from "./oncology-council-current.json";
 import gisOmsOrganizationsRaw from "./gis-oms-organizations.json";
 import hearingSnapshotsRaw from "./hearing-snapshots.json";
 import hearingPriorityPolicyRaw from "./hearing-priority-policy.json";
-import FrmrReconciliation from "./frmr-reconciliation";
+import FrmrReconciliation, { isFrmrDeepLinkOid } from "./frmr-reconciliation";
 import preventiveSemdAuditRaw from "./preventive-semd-audit.json";
 import physicianMetricsRaw from "./physician-metrics.json";
 import doctorsAllCumulativeRaw from "./physician-doctors-all-cumulative-2026-10.json";
@@ -1770,43 +1771,6 @@ const metricIds = [
     (id) => !presentationMetricOrder.includes(id),
   ),
 ];
-
-type DashboardTab =
-  | "summary" | "unified" | "federal" | "matrix" | "ranking" | "hearings"
-  | "incident38" | "frmr" | "waybill" | "vitrina" | "semd" | "remdErrors"
-  | "errors" | "methods" | "history" | "gisOms";
-
-const deepLinkTabs = new Set<DashboardTab>([
-  "summary", "unified", "federal", "matrix", "ranking", "hearings", "incident38",
-  "frmr", "waybill", "vitrina", "semd", "remdErrors", "errors", "methods", "history", "gisOms",
-]);
-
-function readDashboardDeepLink(): {
-  tab: DashboardTab;
-  metric: string | null;
-  remdView: "semd" | "errors" | "time";
-  errorCategory: string | null;
-  errorOrganization: string | null;
-  oid: string | null;
-} {
-  if (typeof window === "undefined") {
-    return { tab: "unified", metric: null, remdView: "errors", errorCategory: null, errorOrganization: null, oid: null };
-  }
-  const params = new URLSearchParams(window.location.search);
-  const requestedTab = params.get("tab") as DashboardTab | null;
-  const tab = requestedTab && deepLinkTabs.has(requestedTab) ? requestedTab : "unified";
-  const remdView = ["semd", "errors", "time"].includes(params.get("remdView") ?? "")
-    ? params.get("remdView") as "semd" | "errors" | "time"
-    : "errors";
-  return {
-    tab,
-    metric: params.get("metric"),
-    remdView,
-    errorCategory: params.get("errorCategory"),
-    errorOrganization: params.get("errorOrganization") ?? params.get("errorMo"),
-    oid: params.get("oid"),
-  };
-}
 const historicalCalcErrors = [
   {
     severity: "critical",
@@ -3737,10 +3701,31 @@ function buildOrganizationRating(): RankRow[] {
 }
 
 export default function Home() {
-  const initialDeepLink = useMemo(() => readDashboardDeepLink(), []);
-  const skipUrlPush = useRef(true);
-  const [tab, setTab] = useState<DashboardTab>(initialDeepLink.tab);
-  const [frmrTargetOid, setFrmrTargetOid] = useState<string | null>(initialDeepLink.oid);
+  const [tab, setTab] = useState<
+    | "summary"
+    | "unified"
+    | "federal"
+    | "matrix"
+    | "ranking"
+    | "hearings"
+    | "incident38"
+    | "frmr"
+    | "waybill"
+    | "vitrina"
+    | "semd"
+    | "remdErrors"
+    | "errors"
+    | "methods"
+    | "history"
+    | "gisOms"
+  >("unified");
+  const [frmrTargetOid, setFrmrTargetOid] = useState<string | null>(null);
+  const [frmrLinkOid, setFrmrLinkOid] = useState<string | null>(null);
+  const [hearingLinkOid, setHearingLinkOid] = useState<string | null>(null);
+  const [linkReady, setLinkReady] = useState(false);
+  const [linkEpoch, setLinkEpoch] = useState(0);
+  const replaceLink = useRef(true);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [remdView, setRemdView] = useState<"semd" | "errors" | "time">("errors");
   const [remdTimeQuery, setRemdTimeQuery] = useState("");
   const [remdTimeFilter, setRemdTimeFilter] = useState<"all" | "overDay" | "withinDay">("all");
@@ -3754,7 +3739,7 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [group, setGroup] = useState("Все направления");
   const [query, setQuery] = useState("");
-  const [matrixMetric, setMatrixMetric] = useState(initialDeepLink.metric && metricIds.includes(initialDeepLink.metric) ? initialDeepLink.metric : "egpu");
+  const [matrixMetric, setMatrixMetric] = useState("egpu");
   const maxNewMethod = !maxArchive && matrixMetric !== "visitMax";
   const maxPeriodView = maxNewMethod ? "operational" : maxPeriodViewChoice;
   const maxControlMonth = maxNewMethod ? "2026-11" : maxControlMonthChoice;
@@ -3773,8 +3758,8 @@ export default function Home() {
   const [errorView, setErrorView] = useState<"categories" | "organizations">(
     "categories",
   );
-  const [selectedErrorCategory, setSelectedErrorCategory] = useState<string | null>(initialDeepLink.errorCategory);
-  const [selectedErrorOrganization, setSelectedErrorOrganization] = useState<string | null>(initialDeepLink.errorOrganization);
+  const [selectedErrorCategory, setSelectedErrorCategory] = useState<string | null>(null);
+  const [selectedErrorOrganization, setSelectedErrorOrganization] = useState<string | null>(null);
   const [errorOrganizationQuery, setErrorOrganizationQuery] = useState("");
   const [semdSortKey, setSemdSortKey] = useState<
     "name" | "format" | "count" | "share"
@@ -3809,40 +3794,6 @@ export default function Home() {
     scrollY: number;
   } | null>(null);
   const [showMatrixSections, setShowMatrixSections] = useState(false);
-
-  const copyDeepLink = useCallback(async () => {
-    const url = window.location.href;
-    try { await navigator.clipboard.writeText(url); } catch {
-      const input = document.createElement("textarea"); input.value = url; input.style.position = "fixed"; input.style.opacity = "0";
-      document.body.appendChild(input); input.select(); document.execCommand("copy"); input.remove();
-    }
-  }, []);
-
-  useEffect(() => {
-    setRemdView(initialDeepLink.remdView);
-    const onPopState = () => {
-      const link = readDashboardDeepLink(); skipUrlPush.current = true;
-      setTab(link.tab); setMatrixMetric(link.metric && metricIds.includes(link.metric) ? link.metric : "egpu");
-      setFrmrTargetOid(link.oid); setRemdView(link.remdView); setSelectedErrorCategory(link.errorCategory); setSelectedErrorOrganization(link.errorOrganization);
-    };
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  }, []);
-
-  useEffect(() => {
-    const params = new URLSearchParams();
-    if (tab !== "unified") params.set("tab", tab);
-    if (tab === "matrix" && metricIds.includes(matrixMetric)) params.set("metric", matrixMetric);
-    if (tab === "remdErrors") {
-      if (remdView !== "errors") params.set("remdView", remdView);
-      if (selectedErrorCategory) params.set("errorCategory", selectedErrorCategory);
-      if (selectedErrorOrganization) params.set("errorOrganization", selectedErrorOrganization);
-    }
-    if (tab === "frmr" && frmrTargetOid) params.set("oid", frmrTargetOid);
-    const next = `${window.location.pathname}${params.toString() ? `?${params}` : ""}${window.location.hash}`;
-    if (skipUrlPush.current) skipUrlPush.current = false;
-    else if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.pushState({}, "", next);
-  }, [tab, matrixMetric, remdView, selectedErrorCategory, selectedErrorOrganization, frmrTargetOid]);
   const [unitQuery, setUnitQuery] = useState("");
   const [unitStatus, setUnitStatus] = useState("all");
   const [unitSortKey, setUnitSortKey] = useState<
@@ -6196,6 +6147,124 @@ export default function Home() {
         .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "ru"))
     : [];
 
+  // Hydrate only in the browser: the same component is used for SSR and Pages' static HTML.
+  // An inbound URL is restored as one transaction, without pushing a second history entry.
+  useEffect(() => {
+    const organizations = (data: typeof errorCategories) => {
+      const breakdown = data.organizationBreakdown;
+      return [...(breakdown?.organizations ?? []), ...(breakdown && breakdown.unassignedErrors > 0 ? [{ key: "__unassigned__", oid: null }] : [])];
+    };
+    const catalog = {
+      metrics: [...metricIds, ...federalDetailCatalog.map(item => item.key)],
+      hearingOids: hearingProfiles.map(row => row.key),
+      isFrmrOid: isFrmrDeepLinkOid,
+      errors: {
+        weekly: { items: errorCategories.items, organizations: organizations(errorCategories) },
+        cumulative: { items: (errorCumulativeRaw as typeof errorCategories).items, organizations: organizations(errorCumulativeRaw as typeof errorCategories) },
+      },
+    };
+    const restore = () => {
+      const route = readDeepLink(window.location.search, catalog);
+      replaceLink.current = true;
+      setTab(route.tab as typeof tab);
+      setShowMatrixSections(false);
+      setMobileMenuOpen(false);
+      setExtendedReturn(null);
+      if (route.tab === "matrix") {
+        setFederalDetailKey(route.metric.startsWith("federal:") ? route.metric : null);
+        setMatrixMetric(route.metric.startsWith("federal:") ? "egpu" : route.metric);
+        setDynamicsMode(route.mode as typeof dynamicsMode);
+        setMetricQuery("");
+      }
+      if (route.tab === "remdErrors") {
+        setRemdView(route.view as typeof remdView);
+        setErrorPeriod(route.period as typeof errorPeriod);
+        setErrorView(route.errorView as typeof errorView);
+        setSelectedErrorCategory(route.category);
+        setSelectedErrorOrganization(route.errorOrg);
+        setErrorOrganizationQuery("");
+      }
+      if (route.tab === "hearings") {
+        setHearingLinkOid(route.hearingOid);
+        setHearingQuery(route.hearingOid ?? "");
+        setHearingQueue(route.hearingOid ? "all" : "operational");
+        setHearingLevel("all");
+        setHearingType("Все типы МО");
+      }
+      if (route.tab === "frmr") {
+        setFrmrTargetOid(route.frmrOid);
+        setFrmrLinkOid(route.frmrOid);
+      }
+      setLinkEpoch(n => n + 1);
+      setLinkReady(true);
+    };
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+
+  const linkQuery = writeDeepLink({
+    tab, metric: selectedFederalDetail?.key ?? matrixMetric, mode: dynamicsMode,
+    view: remdView, period: errorPeriod, category: selectedErrorCategory,
+    errorView, errorOrg: activeErrorOrganization,
+    hearingOid: visibleHearingRows.some(row => row.key === hearingLinkOid) ? hearingLinkOid : null,
+    frmrOid: frmrLinkOid,
+  });
+  useEffect(() => {
+    if (!linkReady) return;
+    const url = new URL(window.location.href);
+    url.search = linkQuery;
+    const replace = replaceLink.current;
+    replaceLink.current = false;
+    if (url.href !== window.location.href) {
+      try {
+        if (replace) window.history.replaceState(window.history.state, "", url.href);
+        else window.history.pushState(window.history.state, "", url.href);
+      } catch {
+        // Some browsers restrict History API for local file:// copies; the UI still works.
+      }
+    }
+    setLinkCopied(false);
+  }, [linkReady, linkQuery, linkEpoch]);
+
+  // Native details remain independently expandable. On direct navigation open the requested card.
+  useEffect(() => {
+    if (!linkReady) return;
+    if (tab === "hearings") {
+      document.querySelectorAll<HTMLDetailsElement>(".hearingDetails[open]").forEach(el => { el.open = false; });
+      if (hearingLinkOid) {
+        const card = document.getElementById("hearing-card-" + hearingLinkOid);
+        if (card) {
+          (card.querySelector("details.hearingDetails") as HTMLDetailsElement | null)?.setAttribute("open", "");
+          card.scrollIntoView({ block: "start" });
+        }
+      }
+    } else if (tab === "remdErrors" && remdView === "errors") {
+      const target = errorView === "organizations" && selectedErrorOrganization
+        ? document.querySelector(".errorMoDetail")
+        : selectedErrorCategory ? document.getElementById("remd-error-guide") : null;
+      target?.scrollIntoView({ block: "start" });
+    }
+  }, [linkReady, linkEpoch]);
+
+  // A selected hearing card may be remounted when switching sections or filters.
+  const visibleHearingLinkOid = visibleHearingRows.some(row => row.key === hearingLinkOid) ? hearingLinkOid : null;
+  useEffect(() => {
+    if (tab !== "hearings" || !visibleHearingLinkOid) return;
+    document.getElementById("hearing-card-" + visibleHearingLinkOid)?.querySelector("details.hearingDetails")?.setAttribute("open", "");
+  }, [tab, visibleHearingLinkOid]);
+
+  const copyScreenLink = async () => {
+    const url = new URL("https://shamankhanty.github.io/birt/");
+    url.search = linkQuery;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setLinkCopied(true);
+    } catch {
+      window.prompt("Скопируйте ссылку на экран BI", url.href);
+    }
+  };
+
   const setMoSort = (key: MoSortKey) => {
     if (moSortKey === key)
       setMoSortDirection((d) => (d === "asc" ? "desc" : "asc"));
@@ -6265,8 +6334,8 @@ export default function Home() {
         </div>
         <div className="asof">
           <span className="pulse" /> Версия {releaseRuntime.version} · оперативные данные {releaseRuntime.operationalCut.period} · рейтинг: {releaseRuntime.ratingPeriod}
-          <button type="button" className="copyLinkButton" onClick={copyDeepLink} title="Скопировать ссылку на текущий экран">Скопировать ссылку</button>
         </div>
+        <button type="button" className="copyScreenLink" onClick={copyScreenLink} aria-live="polite" disabled={!linkReady}>{linkCopied ? "Ссылка скопирована" : "Скопировать ссылку"}</button>
       </header>
 
       {mobileMenuOpen && (
@@ -6310,7 +6379,7 @@ export default function Home() {
                   key={id}
                   className={tab === id ? "active" : ""}
                   onClick={() => {
-                    if (id === "frmr") setFrmrTargetOid(null);
+                    if (id === "frmr" && (tab !== "frmr" || frmrTargetOid)) { setFrmrTargetOid(null); setFrmrLinkOid(null); }
                     setTab(id as typeof tab);
                     setShowMatrixSections(false);
                     setMobileMenuOpen(false);
@@ -6411,7 +6480,7 @@ export default function Home() {
               </button>
               <button
                 className={tab === "frmr" ? "active" : ""}
-                onClick={() => { setFrmrTargetOid(null); setTab("frmr"); setShowMatrixSections(false); }}
+                onClick={() => { if (tab !== "frmr" || frmrTargetOid) { setFrmrTargetOid(null); setFrmrLinkOid(null); } setTab("frmr"); setShowMatrixSections(false); }}
               >
                 <span>06</span> ФРМР ↔ ГИС
               </button>
@@ -6481,7 +6550,7 @@ export default function Home() {
               />
             </section>
           )}
-          {tab === "frmr" && <FrmrReconciliation key={frmrTargetOid ?? "overview"} targetOid={frmrTargetOid} />}
+          {tab === "frmr" && <FrmrReconciliation key={`${frmrTargetOid ?? "overview"}:${linkEpoch}`} targetOid={frmrTargetOid} onLinkOidChange={setFrmrLinkOid} />}
           {tab === "summary" && (
             <>
               <div className="pageHead">
@@ -8046,6 +8115,7 @@ export default function Home() {
                   return (
                     <article
                       key={row.key}
+                      id={"hearing-card-" + row.key}
                       className={`${directoryOnly ? "directoryOnly" : row.level}${row.heard ? " heard" : ""}`}
                     >
                       <div className="hearingRank">
@@ -8155,7 +8225,13 @@ export default function Home() {
                         </p>
                       </div>
                       <details className="hearingDetails">
-                        <summary>
+                        <summary onClick={(event) => {
+                          const details = event.currentTarget.closest("details");
+                          if (!details) return;
+                          event.preventDefault();
+                          details.open = !details.open;
+                          setHearingLinkOid(current => details.open ? row.key : (current === row.key ? null : current));
+                        }}>
                           Показатели по медицинской организации (
                           {
                             hearingMetricsForDisplay(row, hearingChangeFilter)
@@ -8254,7 +8330,7 @@ export default function Home() {
             </>
           )}
 
-          {tab === "incident38" && <Incident38Dashboard onOpenFrmrMo={(oid) => { setFrmrTargetOid(oid); setShowMatrixSections(false); setMobileMenuOpen(false); setTab("frmr"); }} />}
+          {tab === "incident38" && <Incident38Dashboard onOpenFrmrMo={(oid) => { setFrmrTargetOid(oid); setFrmrLinkOid(isFrmrDeepLinkOid(oid) ? oid : null); setShowMatrixSections(false); setMobileMenuOpen(false); setTab("frmr"); }} />}
           {tab === "vitrina" && <VitrinaDashboard />}
 
           {tab === "waybill" && (

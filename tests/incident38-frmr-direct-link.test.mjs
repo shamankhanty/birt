@@ -39,14 +39,14 @@ test("И38 MO button opens the same MO directly, without redirecting via names",
   assert.match(incident, /onOpenFrmrMo\(selectedOrg\.oid\)/);
   assert.match(page, /setFrmrTargetOid\(oid\)/);
   assert.match(page, /setTab\("frmr"\)/);
-  assert.match(page, /<FrmrReconciliation key=\{frmrTargetOid \?\? "overview"\} targetOid=\{frmrTargetOid\}/);
+  assert.match(page, /<FrmrReconciliation key=\{[^\n]+?\} targetOid=\{frmrTargetOid\} onLinkOidChange=\{setFrmrLinkOid\}/);
   assert.match(frmrUi, /targetOid\?\.startsWith\(officialPrefix\)/);
   assert.match(frmrUi, /scopedAll\.summary\.rows\.some\(row => row\[0\] === initialMoId\)/);
   assert.match(frmrUi, /matchedInitialMoId \? "organization" : "minister"/);
   assert.match(frmrUi, /useState<string \| null>\(matchedInitialMoId\)/);
   // Manual navigation to 06 continues to begin at the republican overview.
-  assert.match(page, /setFrmrTargetOid\(null\); setTab\("frmr"\)/);
-  assert.match(page, /if \(id === "frmr"\) setFrmrTargetOid\(null\)/);
+  assert.match(page, /setFrmrTargetOid\(null\); setFrmrLinkOid\(null\); \} setTab\("frmr"\)/);
+  assert.match(page, /if \(id === "frmr" && \(tab !== "frmr" \|\| frmrTargetOid\)\) \{ setFrmrTargetOid\(null\); setFrmrLinkOid\(null\); \}/);
 });
 
 test("I38 fact formula, 60% plan, 70% goal, and FRMR source remain consistent", () => {
