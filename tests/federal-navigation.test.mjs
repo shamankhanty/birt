@@ -1,7 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildFederalDetailCatalog, federalMetricTarget } from '../lib/federal-navigation.js';
+import {
+  buildFederalDetailCatalog,
+  federalDetailKeyFromUrl,
+  federalDetailUrlValue,
+  federalMetricTarget,
+} from '../lib/federal-navigation.js';
 const read = name => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const control = read('app/federal-control.json');
 const ids = Object.keys({ ...read('app/mo-data.json'), ...read('app/operational-mo.json'),
@@ -36,4 +41,16 @@ test('detail catalog preserves reported facts without creating organization rows
   assert.equal(detail.row.regionalPeriod, 'январь–октябрь 2026');
   assert.equal('rows' in detail, false);
   assert.equal('rows' in detail.row, false);
+});
+
+test('short federal URL values resolve only to existing detail cards and round-trip', () => {
+  const catalog = buildFederalDetailCatalog(control, ids, { includeRegional: true });
+  assert.equal(federalDetailKeyFromUrl('agreement:24', catalog), 'federal:agreement:24');
+  assert.equal(federalDetailKeyFromUrl('agreement:37', catalog), 'federal:agreement:37');
+  assert.equal(federalDetailKeyFromUrl('collegium:24', catalog), 'federal:collegium:1.24');
+  assert.equal(federalDetailKeyFromUrl('agreement:not-a-card', catalog), null);
+  assert.equal(federalDetailKeyFromUrl('federal:agreement:24', catalog), null);
+  assert.equal(federalDetailUrlValue('federal:agreement:24'), 'agreement:24');
+  assert.equal(federalDetailUrlValue('federal:collegium:1.24'), 'collegium:24');
+  assert.equal(federalDetailUrlValue('not-a-federal-card'), null);
 });
