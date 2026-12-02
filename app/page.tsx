@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 160387)
-Total output lines: 12498
-
 "use client";
 
 import Incident38Dashboard from "./incident38-dashboard";
@@ -3815,30 +3812,17 @@ export default function Home() {
 
   const copyDeepLink = useCallback(async () => {
     const url = window.location.href;
-    try {
-      await navigator.clipboard.writeText(url);
-    } catch {
-      const input = document.createElement("textarea");
-      input.value = url;
-      input.style.position = "fixed";
-      input.style.opacity = "0";
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand("copy");
-      input.remove();
+    try { await navigator.clipboard.writeText(url); } catch {
+      const input = document.createElement("textarea"); input.value = url; input.style.position = "fixed"; input.style.opacity = "0";
+      document.body.appendChild(input); input.select(); document.execCommand("copy"); input.remove();
     }
   }, []);
 
   useEffect(() => {
     const onPopState = () => {
-      const link = readDashboardDeepLink();
-      skipUrlPush.current = true;
-      setTab(link.tab);
-      setMatrixMetric(link.metric && metricIds.includes(link.metric) ? link.metric : "egpu");
-      setFrmrTargetOid(link.oid);
-      setRemdView(link.remdView);
-      setSelectedErrorCategory(link.errorCategory);
-      setSelectedErrorOrganization(link.errorOrganization);
+      const link = readDashboardDeepLink(); skipUrlPush.current = true;
+      setTab(link.tab); setMatrixMetric(link.metric && metricIds.includes(link.metric) ? link.metric : "egpu");
+      setFrmrTargetOid(link.oid); setRemdView(link.remdView); setSelectedErrorCategory(link.errorCategory); setSelectedErrorOrganization(link.errorOrganization);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -3855,11 +3839,8 @@ export default function Home() {
     }
     if (tab === "frmr" && frmrTargetOid) params.set("oid", frmrTargetOid);
     const next = `${window.location.pathname}${params.toString() ? `?${params}` : ""}${window.location.hash}`;
-    if (skipUrlPush.current) {
-      skipUrlPush.current = false;
-    } else if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
-      window.history.pushState({}, "", next);
-    }
+    if (skipUrlPush.current) skipUrlPush.current = false;
+    else if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.pushState({}, "", next);
   }, [tab, matrixMetric, remdView, selectedErrorCategory, selectedErrorOrganization, frmrTargetOid]);
   const [unitQuery, setUnitQuery] = useState("");
   const [unitStatus, setUnitStatus] = useState("all");
@@ -4829,7 +4810,3260 @@ export default function Home() {
         ),
     [ratingRows, ratingType],
   );
-  const ran…40387 tokens truncated…       ? "Заслушать"
+  const rankedCurrent = useMemo(
+    () => currentRating.filter((r) => r.score !== null),
+    [currentRating],
+  );
+  const visibleRating = useMemo(() => {
+    const place = new Map(
+      rankedCurrent.map((row, index) => [row.key, index + 1]),
+    );
+    const value = (row: RankRow) => {
+      if (ratingSortKey === "place") return place.get(row.key) ?? Infinity;
+      if (ratingSortKey === "name")
+        return cleanMoName(row.name).toLocaleLowerCase("ru");
+      if (ratingSortKey === "score") return row.score ?? -Infinity;
+      if (
+        ratingSortKey === "care" ||
+        ratingSortKey === "services" ||
+        ratingSortKey === "readiness"
+      )
+        return row.blocks[ratingSortKey] ?? -Infinity;
+      if (ratingSortKey === "passed")
+        return row.passed / Math.max(1, row.total);
+      if (ratingSortKey === "change") return row.change ?? -Infinity;
+      if (ratingSortKey === "coverage") return row.coverage;
+      return row.score === null
+        ? -1
+        : row.score >= 95
+          ? 2
+          : row.score >= 80
+            ? 1
+            : 0;
+    };
+    return currentRating
+      .filter((r) => r.name.toLowerCase().includes(ratingQuery.toLowerCase()))
+      .sort((a, b) => {
+        const av = value(a),
+          bv = value(b);
+        const compared =
+          typeof av === "string" && typeof bv === "string"
+            ? av.localeCompare(bv, "ru")
+            : Number(av) - Number(bv);
+        return (
+          (ratingSortDirection === "asc" ? compared : -compared) ||
+          a.name.localeCompare(b.name, "ru")
+        );
+      });
+  }, [
+    currentRating,
+    rankedCurrent,
+    ratingQuery,
+    ratingSortKey,
+    ratingSortDirection,
+  ]);
+  const setRatingSort = (key: RatingSortKey) => {
+    if (ratingSortKey === key)
+      setRatingSortDirection((d) => (d === "asc" ? "desc" : "asc"));
+    else {
+      setRatingSortKey(key);
+      setRatingSortDirection(
+        key === "place" || key === "name" ? "asc" : "desc",
+      );
+    }
+  };
+  const waybillRows = useMemo(
+    () => excludeWaybillGroupsWithoutTransport(
+      waybillMode === "week"
+        ? electronicWaybillWeekly.current.rows
+        : electronicWaybill.rows,
+    ),
+    [waybillMode],
+  );
+  const waybillMovementDelta =
+    (electronicWaybillWeekly.current.systemSummary.vehiclesWithMovement /
+      Math.max(1, electronicWaybillWeekly.current.systemSummary.vehicles)) * 100 -
+    (electronicWaybillWeekly.previous.systemSummary.vehiclesWithMovement /
+      Math.max(1, electronicWaybillWeekly.previous.systemSummary.vehicles)) * 100;
+  const waybillCoverageDelta =
+    (electronicWaybillWeekly.current.systemSummary.vehiclesWithWaybills /
+      Math.max(1, electronicWaybillWeekly.current.systemSummary.vehicles)) * 100 -
+    (electronicWaybillWeekly.previous.systemSummary.vehiclesWithWaybills /
+      Math.max(1, electronicWaybillWeekly.previous.systemSummary.vehicles)) * 100;
+  const previousWaybillByNumber = useMemo(
+    () =>
+      new Map(
+        electronicWaybillWeekly.previous.rows.map((row) => [
+          row.sourceNumber,
+          row,
+        ]),
+      ),
+    [],
+  );
+  const waybillZone = (row: WaybillRow) =>
+    row.vehicles === 0
+      ? "noFleet"
+      : row.moved === 0
+        ? "noMovement"
+        : (row.movementShare ?? 0) >= 80
+          ? "stable"
+          : (row.movementShare ?? 0) >= 30
+            ? "partial"
+            : "low";
+  const waybillComparable = useMemo(
+    () => waybillRows.filter((row) => row.vehicles > 0),
+    [waybillRows],
+  );
+  const waybillLeaders = useMemo(
+    () =>
+      [...waybillComparable]
+        .sort(
+          (a, b) =>
+            b.moved - a.moved ||
+            (b.movementShare ?? -1) - (a.movementShare ?? -1) ||
+            b.vehicles - a.vehicles ||
+            cleanMoName(a.name).localeCompare(cleanMoName(b.name), "ru"),
+        )
+        .slice(0, 10),
+    [waybillComparable],
+  );
+  // Regional impact is measured by share of ALL regional vehicles without
+  // recorded movement; a persistent zero is supplementary information only.
+  const waybillRegionalVehicles = waybillMode === "week"
+    ? electronicWaybillWeekly.current.systemSummary.vehicles
+    : electronicWaybill.summary.vehicles;
+  const waybillAttention = useMemo(
+    () => rankWaybillByRegionalImpact(waybillComparable, waybillRegionalVehicles),
+    [waybillComparable, waybillRegionalVehicles],
+  );
+  const waybillZones = useMemo(
+    () => ({
+      stable: waybillRows.filter((r) => waybillZone(r) === "stable").length,
+      partial: waybillRows.filter((r) => waybillZone(r) === "partial").length,
+      low: waybillRows.filter((r) => waybillZone(r) === "low").length,
+      noMovement: waybillRows.filter((r) => waybillZone(r) === "noMovement")
+        .length,
+    }),
+    [waybillRows],
+  );
+  const waybillSignals = useMemo(
+    () => [
+      {
+        label: "Путевые листы есть, движения нет",
+        rows: waybillRows.filter((r) => r.waybills > 0 && r.moved === 0),
+      },
+      {
+        label: "Автопарк есть, активных водителей нет",
+        rows: waybillRows.filter(
+          (r) => r.vehicles > 0 && r.driversWithWaybills === 0,
+        ),
+      },
+      {
+        label: "Активных водителей больше зарегистрированных",
+        rows: waybillRows.filter((r) => r.driversWithWaybills > r.drivers),
+      },
+      {
+        label: "Движение прекратилось за неделю",
+        rows:
+          waybillMode === "week"
+            ? waybillRows.filter(
+                (r) =>
+                  r.vehicles > 0 &&
+                  r.moved === 0 &&
+                  (previousWaybillByNumber.get(r.sourceNumber)?.moved ?? 0) > 0,
+              )
+            : [],
+      },
+    ],
+    [waybillRows, waybillMode, previousWaybillByNumber],
+  );
+  const visibleWaybillRows = useMemo(() => {
+    const value = (row: WaybillRow) => {
+      if (waybillSortKey === "name")
+        return cleanMoName(row.name).toLocaleLowerCase("ru");
+      if (waybillSortKey === "status")
+        return (
+          { stable: 4, partial: 3, low: 2, noMovement: 1, noFleet: 0 }[
+            waybillZone(row)
+          ] ?? 0
+        );
+      if (waybillSortKey === "weekDelta") {
+        const previous = previousWaybillByNumber.get(row.sourceNumber);
+        return previous &&
+          previous.movementShare !== null &&
+          row.movementShare !== null
+          ? row.movementShare - previous.movementShare
+          : -Infinity;
+      }
+      return row[waybillSortKey] ?? -Infinity;
+    };
+    return waybillRows
+      .filter(
+        (row) =>
+          cleanMoName(row.name)
+            .toLocaleLowerCase("ru")
+            .includes(waybillQuery.toLocaleLowerCase("ru")) &&
+          (waybillStatus === "all" || waybillZone(row) === waybillStatus),
+      )
+      .sort((a, b) => {
+        const av = value(a),
+          bv = value(b);
+        const compared =
+          typeof av === "string" && typeof bv === "string"
+            ? av.localeCompare(bv, "ru")
+            : Number(av) - Number(bv);
+        return (
+          (waybillSortDirection === "asc" ? compared : -compared) ||
+          cleanMoName(a.name).localeCompare(cleanMoName(b.name), "ru")
+        );
+      });
+  }, [
+    waybillRows,
+    waybillQuery,
+    waybillStatus,
+    waybillSortKey,
+    waybillSortDirection,
+    previousWaybillByNumber,
+  ]);
+  const setWaybillSort = (key: WaybillSortKey) => {
+    if (waybillSortKey === key)
+      setWaybillSortDirection((d) => (d === "asc" ? "desc" : "asc"));
+    else {
+      setWaybillSortKey(key);
+      setWaybillSortDirection(key === "name" ? "asc" : "desc");
+    }
+  };
+  const groups = [
+    "Все направления",
+    ...Array.from(new Set(liveIndicators.map((i) => i.group))),
+  ];
+  // Annual MAX facts have not been recalculated using SEMD40. Keep the approved plans, not an incomparable fact.
+  const summaryIndicators = liveIndicators.map((i) => ["tmkMax", "elnMax", "tmkMaxCount", "elnMaxCount"].includes(i.id) ? { ...i, fact: null, quantity: undefined, quantityLabel: undefined, trend: null, lag: null, date: "ожидается пересчёт по СЭМД 40" } : i);
+  const filtered = summaryIndicators.filter(
+    (i) => group === "Все направления" || i.group === group,
+  );
+  const planned = summaryIndicators.filter((i) => i.plan !== null && i.fact !== null);
+  const achieved = planned.filter(
+    (i) => statusFor(i.fact, i.plan, Boolean(i.reverse)) === "good",
+  ).length;
+  const selectedDataset = dynamicsMode === "operational" && !isPhysicianMetric(matrixMetric)
+    ? selectOperationalComparison(
+        moData[matrixMetric],
+        activeOperationalHistory[matrixMetric] ?? [],
+      ) as MoDataset
+    : moData[matrixMetric];
+  // Two attachment indicators share the same pool of incoming EPGU applications.
+  // This is only the increment in submitted cumulative requests, never a sum
+  // of the two indicator numerators.
+  // Incoming applications compare the latest accepted raw source cuts, even
+  // when the general operational trend requires at least five days.
+  const isAttachmentMetric = matrixMetric === "egpu" || matrixMetric === "egpu2days";
+  const attachmentSourceDataset = activeMoDataRaw[matrixMetric];
+  const attachmentInflow = isAttachmentMetric
+    ? estimateAttachmentInflow(attachmentSourceDataset)
+    : null;
+  const attachmentMoInflow = isAttachmentMetric
+    ? buildAttachmentMoInflow(attachmentSourceDataset, attachmentVolumeSnapshotsRaw)
+    : null;
+  const preventiveTransition = matrixMetric === "semd228";
+  const selectedGuidance = guidance[matrixMetric];
+  const selectedMethodology = methodologies.find(
+    (methodology) => methodology.id === matrixMetric,
+  );
+  const isCountMetric = selectedDataset.mode === "count";
+  const isPresenceMetric = selectedDataset.mode === "presence";
+  const isMaxMetric =
+    matrixMetric === "visitMax" || matrixMetric === "tmkMaxCount" || matrixMetric === "elnMaxCount";
+  const isOperationalPhysician500 =
+    dynamicsMode === "operational" &&
+    matrixMetric.startsWith("doctor500_") &&
+    Boolean(physicianWeeklySnapshot.summary[matrixMetric]);
+  // The closed monthly physician data are unchanged. Operational mode uses
+  // the individual October snapshot for doctorsAll, doctorsLevel3 and 500+.
+  const isOperationalPhysicianSnapshot =
+    dynamicsMode === "operational" &&
+    isPhysicianMetric(matrixMetric) &&
+    matrixMetric !== "doctorsAll" &&
+    Boolean(physicianWeeklySnapshot.summary[matrixMetric]);
+  const physicianPeriod = physicianWeeklySnapshot.periods?.[matrixMetric];
+  const physicianPreviousPeriod = physicianWeeklySnapshot.previousPeriods?.[matrixMetric];
+  const physicianCurrentSummary = physicianWeeklySnapshot.summary[matrixMetric];
+  const physicianPreviousSummary = physicianWeeklySnapshot.previousSummary?.[matrixMetric];
+  const physicianComparison = isOperationalPhysicianSnapshot
+    ? selectOperationalComparison({
+        date: physicianPeriod?.date ?? physicianWeeklySnapshot.date,
+        period: physicianPeriod?.period ?? physicianWeeklySnapshot.period,
+        previousDate: physicianPreviousPeriod?.date ?? physicianWeeklySnapshot.previousDate,
+        previousPeriod: physicianPreviousPeriod?.period ?? physicianWeeklySnapshot.previousPeriod,
+        previousNumerator: physicianPreviousSummary?.numerator,
+        previousDenominator: physicianPreviousSummary?.denominator,
+        rows: (physicianWeeklySnapshot.datasets[matrixMetric] ?? []).map((row) => ({
+          ...row,
+          previous: physicianWeeklySnapshot.previousDatasets?.[matrixMetric]?.find((old) => old.oid === row.oid)?.fact ?? null,
+        })),
+      }, activeOperationalHistory[matrixMetric] ?? [])
+    : null;
+  const physicianOperationalSummary = isOperationalPhysicianSnapshot
+    ? physicianCurrentSummary
+    : null;
+  const physicianOperationalPreviousSummary = isOperationalPhysicianSnapshot
+    ? physicianComparison?.previousDenominator && physicianComparison.previousNumerator != null
+      ? { numerator: physicianComparison.previousNumerator,
+          denominator: physicianComparison.previousDenominator,
+          fact: physicianComparison.previousNumerator / physicianComparison.previousDenominator * 100 }
+      : null
+    : null;
+  const previousPhysicianOperationalRows = isOperationalPhysicianSnapshot
+    ? (physicianComparison?.rows ?? []).filter((row) => row.previous != null)
+        .map((row) => ({ ...row, fact: row.previous as number }))
+    : [];
+  const previousPhysicianOperationalByOid = new Map(
+    previousPhysicianOperationalRows.map((row) => [row.oid, row]),
+  );
+  const physicianOperationalRows: MoRow[] = isOperationalPhysicianSnapshot
+    ? (physicianWeeklySnapshot.datasets[matrixMetric] ?? []).map((row) => {
+        const previous = previousPhysicianOperationalByOid.get(row.oid);
+        return {
+          ...row,
+          previous: previous?.fact ?? null,
+          trend: previous ? row.fact - previous.fact : null,
+        };
+      })
+    : [];
+  const displayDatasetDate = isOperationalPhysicianSnapshot
+    ? (physicianWeeklySnapshot.periods?.[matrixMetric]?.date ?? physicianWeeklySnapshot.date)
+    : selectedDataset.date;
+  const selectedUnitDataset = unitData[matrixMetric];
+  const lowerIsBetter =
+    matrixMetric === "shortInput" || selectedDataset.direction === "lower";
+  const datasetOperationalPeriods =
+    isOperationalPhysicianSnapshot
+      ? {
+          previous: physicianComparison?.previousDate
+            ? `на ${physicianComparison.previousDate}`
+            : "предыдущая выгрузка",
+          current: `на ${physicianWeeklySnapshot.periods?.[matrixMetric]?.date ?? physicianWeeklySnapshot.date}`,
+        }
+      : selectedDataset.previousPeriod && selectedDataset.period
+        ? {
+            previous: selectedDataset.previousPeriod,
+            current: selectedDataset.period,
+          }
+        : selectedDataset.previousDate
+          ? {
+              previous: `на ${selectedDataset.previousDate}`,
+              current: `на ${selectedDataset.date}`,
+            }
+          : null;
+  const periods =
+    (!isOperationalPhysicianSnapshot && dynamicsMode === "operational" && !selectedDataset.previousDate
+      ? { previous: "нет сопоставимого среза", current: `на ${selectedDataset.date}` }
+      : datasetOperationalPeriods) ??
+    comparisonPeriods[matrixMetric] ?? {
+      previous: "предыдущая выгрузка",
+      current: `на ${selectedDataset.date}`,
+    };
+  const previousSnapshot = snapshotDate(periods.previous);
+  const currentSnapshot = snapshotDate(periods.current);
+  const indicatorRows = (isOperationalPhysicianSnapshot
+    ? physicianOperationalRows
+    : selectedDataset.rows
+  ).filter(
+    (o) =>
+      !isTechnicalRow(o.name) &&
+      !isExcludedFromIndicators(o.name, matrixMetric) &&
+      (!indicatorRegistry.hasRowExclusion(matrixMetric, "max_profile_inapplicable") ||
+        !isMaxProfileInapplicable(o.name)),
+  );
+  const visibleOrgs = useMemo(() => {
+    const rows = indicatorRows
+      .filter((o) => moOwnership === "all" || !isPrivateOrganization(o.name))
+      .filter((o) =>
+        moSearchText(matrixMetric, o).includes(query.toLocaleLowerCase("ru")),
+      )
+      .filter(
+        (o) =>
+          isCountMetric ||
+          moStatus === "all" ||
+          (!isUnavailableSourceRow(o) &&
+            (isPresenceMetric
+              ? moStatus === "achieved"
+                ? o.fact > 0
+                : o.fact === 0
+              : moStatus === "achieved"
+                ? o.fact >= (selectedDataset.plan ?? 0)
+                : o.fact < (selectedDataset.plan ?? 0))),
+      );
+    const value = (row: MoRow) => {
+      const detail = getMoDetail(matrixMetric, row);
+      if (moSortKey === "name")
+        return displayReportMoName(matrixMetric, row).toLocaleLowerCase("ru");
+      if (moSortKey === "quantity")
+        return row.count ?? detail?.registered ?? -1;
+      if (moSortKey === "inflow")
+        return isAttachmentMetric && row.oid
+          ? attachmentMoInflow?.byOid[row.oid]?.delta ?? -Infinity
+          : row.fact;
+      if (moSortKey === "previous") return row.previous ?? -Infinity;
+      if (moSortKey === "trend") return row.trend ?? -Infinity;
+      if (moSortKey === "status")
+        return isCountMetric || isPresenceMetric
+          ? Number(row.fact > 0)
+          : row.fact >= (selectedDataset.plan ?? 0)
+            ? 2
+            : row.fact >= (selectedDataset.plan ?? 0) * 0.9
+              ? 1
+              : 0;
+      if (moSortKey === "deviation")
+        return row.fact - (selectedDataset.plan ?? 0);
+      return row.fact;
+    };
+    return [...rows].sort((a, b) => {
+      const av = value(a),
+        bv = value(b);
+      const compared =
+        typeof av === "string" && typeof bv === "string"
+          ? av.localeCompare(bv, "ru")
+          : Number(av) - Number(bv);
+      return (
+        (moSortDirection === "asc" ? compared : -compared) ||
+        displayReportMoName(matrixMetric, a).localeCompare(displayReportMoName(matrixMetric, b), "ru")
+      );
+    });
+  }, [
+    query,
+    indicatorRows,
+    selectedDataset.plan,
+    moOwnership,
+    moStatus,
+    moSortKey,
+    moSortDirection,
+    attachmentMoInflow,
+    isAttachmentMetric,
+    isCountMetric,
+    isPresenceMetric,
+    matrixMetric,
+  ]);
+  const visibleUnits = useMemo(() => {
+    if (!selectedUnitDataset) return [];
+    const rows = selectedUnitDataset.rows
+      .filter((row) => !isExcludedFromIndicators(row.mo))
+      .filter((row) =>
+        (row.mo + " " + row.unit + " " + row.unitOid)
+          .toLowerCase()
+          .includes(unitQuery.toLowerCase()),
+      )
+      .filter(
+        (row) =>
+          unitStatus === "all" ||
+          (unitStatus === "yes" ? row.registered : !row.registered),
+      );
+    const value = (row: UnitRow) =>
+      unitSortKey === "mo"
+        ? cleanMoName(row.mo).toLowerCase()
+        : unitSortKey === "unit"
+          ? row.unit.toLowerCase()
+          : unitSortKey === "count"
+            ? row.count
+            : Number(row.registered);
+    return [...rows].sort((a, b) => {
+      const av = value(a),
+        bv = value(b);
+      const c =
+        typeof av === "string" && typeof bv === "string"
+          ? av.localeCompare(bv, "ru")
+          : Number(av) - Number(bv);
+      return (
+        (unitSortDirection === "asc" ? c : -c) ||
+        cleanMoName(a.mo).localeCompare(cleanMoName(b.mo), "ru")
+      );
+    });
+  }, [
+    selectedUnitDataset,
+    unitQuery,
+    unitStatus,
+    unitSortKey,
+    unitSortDirection,
+  ]);
+  const evaluableIndicatorRows = indicatorRows.filter(
+    (row) => !isUnavailableSourceRow(row),
+  );
+  const achievedMos = isPresenceMetric
+    ? evaluableIndicatorRows.filter((r) => r.fact > 0).length
+    : selectedDataset.plan === null
+      ? 0
+      : evaluableIndicatorRows.filter((r) => lowerIsBetter ? r.fact <= selectedDataset.plan! : r.fact >= selectedDataset.plan!)
+          .length;
+  const comparablePlanStatusRows = evaluableIndicatorRows.filter(
+    (row) => row.previous !== null && row.previous !== undefined,
+  );
+  const hasPlanStatusComparison =
+    comparablePlanStatusRows.length > 0 &&
+    (isPresenceMetric || selectedDataset.plan !== null);
+  const currentAchievedComparable = hasPlanStatusComparison
+    ? comparablePlanStatusRows.filter((row) =>
+        isPresenceMetric
+          ? row.fact > 0
+          : lowerIsBetter ? row.fact <= selectedDataset.plan! : row.fact >= selectedDataset.plan!,
+      ).length
+    : 0;
+  const previousAchievedComparable = hasPlanStatusComparison
+    ? comparablePlanStatusRows.filter((row) =>
+        isPresenceMetric
+          ? Number(row.previous) > 0
+          : lowerIsBetter ? Number(row.previous) <= selectedDataset.plan! : Number(row.previous) >= selectedDataset.plan!,
+      ).length
+    : 0;
+  const achievedMosChange = hasPlanStatusComparison
+    ? currentAchievedComparable - previousAchievedComparable
+    : null;
+  const notAchievedMosChange = hasPlanStatusComparison
+    ? (comparablePlanStatusRows.length - currentAchievedComparable) -
+      (comparablePlanStatusRows.length - previousAchievedComparable)
+    : null;
+  const transitionFor = (row: MoRow) => planTransition(row, selectedDataset.plan, {
+    lowerIsBetter,
+    disabled: isCountMetric || isPresenceMetric || !!selectedDataset.comparisonReset || isUnavailableSourceRow(row),
+  });
+  const transitionRows = (kind: "reached" | "lost") => evaluableIndicatorRows
+    .filter(row => transitionFor(row) === kind)
+    .map(row => ({ key: row.oid ?? row.name, name: displayReportMoName(matrixMetric, row),
+      previous: `${format(Number(row.previous), 2)}%`, current: `${format(row.fact, 2)}%` }))
+    .sort((a, b) => a.name.localeCompare(b.name, "ru"));
+  const reachedPlanRows = transitionRows("reached");
+  const lostPlanRows = transitionRows("lost");
+  const improvedMos = indicatorRows.filter(
+    (r) => r.trend !== null && (lowerIsBetter ? r.trend < 0 : r.trend > 0),
+  ).length;
+  const worsenedMos = indicatorRows.filter(
+    (r) => r.trend !== null && (lowerIsBetter ? r.trend > 0 : r.trend < 0),
+  ).length;
+  const rtIndicator = calculatedIndicatorById[matrixMetric];
+  const rawOidDetails = moDetailOids[matrixMetric];
+  const detailRows = Object.keys(rawOidDetails ?? {}).length
+    ? Object.values(filterActiveOidDetails(rawOidDetails, selectedDataset)) as MoDetail[]
+    : Object.values(moDetails[matrixMetric] ?? {});
+  const detailAggregate = aggregateComponents(detailRows);
+  const regionalFact = isCountMetric
+    ? (rtIndicator?.fact ?? aggregateCountRows(indicatorRows))
+    : (rtIndicator?.fact ?? (detailRows.length ? detailAggregate.fact : 0));
+  // Региональный факт предыдущей подтверждённой выгрузки.
+  // Значения зафиксированы из предыдущего утверждённого runtime до обновления 11.09.2026.
+  // Они нужны именно для региональных карточек: сумма row.previous может быть неполной,
+  // если в новой выгрузке изменился состав или наименование строк МО.
+  const operationalRegionalPreviousComponents: Record<
+    string,
+    { numerator: number; denominator: number; date: string; source: string }
+  > = {
+    // Точные компоненты предыдущего сопоставимого среза сохраняются только там,
+    // где они подтверждены источником/аудитом. Не восстанавливаем компоненты из одной доли.
+    semd228: {
+      numerator: 1557278,
+      denominator: 2036859,
+      date: "07.09.2026",
+      source: "аудит СЭМД 122/228 на 07.09.2026",
+    },
+    ambulatoryCase: {
+      numerator: 9549272,
+      denominator: 10948601,
+      date: "29.08.2026",
+      source: "утверждённый предыдущий runtime",
+    },
+    smp: {
+      numerator: 576237,
+      denominator: 624216,
+      date: "28.08.2026",
+      source: "утверждённый предыдущий runtime",
+    },
+  };
+  const operationalRegionalPrevious: Record<string, number> = {
+    egpu2days: 81.50854673698926,
+    birth: 99.41902687000727,
+    death: 98.63398669559959,
+    semd228: 76.45487488333754,
+    hospital: 83.94106729825947,
+    ambulatoryCase: 87.21910680643124,
+    tvspStationary: 98.91,
+    tvspAmbulatory: 100,
+    tvspLaboratory: 96.83,
+    tvspDiagnostic: 98.68,
+    smpFederal: 100,
+    smp: 92.313718328271,
+    shortInput: 692864,
+    shortInputAmb: 683370,
+    shortInputHosp: 9494,
+    fapSemdCount: 2868210,
+    elmk: 95.94594594594594,
+    tmkRemd: 97.5,
+    tmkMaxCount: 20942,
+    elnMaxCount: 35948,
+  };
+  const baselineIndicatorForMetric = indicators.find(
+    (indicator) => indicator.id === matrixMetric,
+  );
+  const comparableCountRows = isCountMetric
+    ? indicatorRows.filter((row) => row.previous !== null)
+    : [];
+  const countRowsWithoutPrevious = isCountMetric
+    ? indicatorRows.length - comparableCountRows.length
+    : 0;
+  const operationalRegionalCurrent = isOperationalPhysicianSnapshot
+    ? (physicianOperationalSummary?.fact ?? 0)
+    : isCountMetric
+      ? regionalFact
+      : selectedUnitDataset && selectedUnitDataset.plan > 0
+        ? (selectedUnitDataset.fact / selectedUnitDataset.plan) * 100
+        : detailRows.length
+          ? detailAggregate.fact
+          : regionalFact;
+  const staticPrevious =
+    baselineIndicatorForMetric?.date === previousSnapshot
+      ? baselineIndicatorForMetric.fact
+      : baselineIndicatorForMetric?.date === currentSnapshot &&
+          baselineIndicatorForMetric.trend !== null &&
+          baselineIndicatorForMetric.trend !== undefined
+        ? operationalRegionalCurrent - baselineIndicatorForMetric.trend
+        : null;
+  const regionalPrevious = isOperationalPhysicianSnapshot
+    ? (physicianOperationalPreviousSummary?.fact ?? null)
+    : selectedDataset.comparisonReset || (!isOperationalPhysicianSnapshot && !selectedDataset.previousDate)
+      ? null
+      : selectedDataset.comparisonFromHistory
+        ? selectedDataset.comparisonFact ?? null
+        : currentOperationalRuntime[matrixMetric]?.derivedFact ??
+        operationalRegionalPrevious[matrixMetric] ??
+        (isCountMetric
+          ? rtIndicator?.previous ?? null
+          : staticPrevious);
+  const isCumulativeShareMetric =
+    sourceBackedIndicatorIds.has(matrixMetric) &&
+    !isCountMetric &&
+    !isPresenceMetric &&
+    detailAggregate.denominator > 0 &&
+    Boolean(
+      selectedDataset.period?.startsWith("01.01") ||
+        selectedDataset.period?.toLocaleLowerCase("ru-RU").includes("январ"),
+    );
+  const currentRegionalComponents = isOperationalPhysicianSnapshot && physicianOperationalSummary
+    ? {
+        numerator: physicianOperationalSummary.numerator,
+        denominator: physicianOperationalSummary.denominator,
+      }
+    : isCumulativeShareMetric
+      ? {
+          numerator: selectedDataset.numerator ?? detailAggregate.numerator,
+          denominator: selectedDataset.denominator ?? detailAggregate.denominator,
+        }
+      : null;
+  const staticPreviousComponents = operationalRegionalPreviousComponents[matrixMetric];
+  const previousRegionalComponents =
+    isOperationalPhysicianSnapshot && physicianOperationalPreviousSummary
+      ? {
+          numerator: physicianOperationalPreviousSummary.numerator,
+          denominator: physicianOperationalPreviousSummary.denominator,
+          date: physicianComparison?.previousDate ?? previousSnapshot,
+          source: physicianWeeklySnapshot.previousPeriods?.[matrixMetric]?.source ?? physicianWeeklySnapshot.previousSource ?? "предыдущий оперативный срез 500+",
+        }
+      : isCumulativeShareMetric && !selectedDataset.comparisonReset
+        ? selectedDataset.previousNumerator !== undefined &&
+          selectedDataset.previousNumerator !== null &&
+          selectedDataset.previousDenominator !== undefined &&
+          selectedDataset.previousDenominator !== null
+          ? {
+              numerator: selectedDataset.previousNumerator,
+              denominator: selectedDataset.previousDenominator,
+              date: previousSnapshot,
+              source: "метаданные предыдущей выгрузки",
+            }
+          : staticPreviousComponents && staticPreviousComponents.date === previousSnapshot
+            ? staticPreviousComponents
+            : null
+        : null;
+  const numeratorChange =
+    currentRegionalComponents && previousRegionalComponents
+      ? currentRegionalComponents.numerator - previousRegionalComponents.numerator
+      : null;
+  const denominatorChange =
+    currentRegionalComponents && previousRegionalComponents
+      ? currentRegionalComponents.denominator - previousRegionalComponents.denominator
+      : null;
+  const cumulativeComponentAnomaly =
+    isCumulativeShareMetric &&
+    ((numeratorChange !== null && numeratorChange < 0) ||
+      (denominatorChange !== null && denominatorChange < 0));
+  // For cumulative source-backed shares, the previous regional percentage
+  // must come from the preserved previous numerator/denominator pair. Using the
+  // current runtime fact here can silently turn real dynamics into 0 p.p.
+  const componentPreviousFact =
+    previousRegionalComponents && previousRegionalComponents.denominator > 0
+      ? (previousRegionalComponents.numerator / previousRegionalComponents.denominator) * 100
+      : null;
+  const effectiveRegionalPrevious =
+    isCumulativeShareMetric && componentPreviousFact !== null
+      ? componentPreviousFact
+      : regionalPrevious;
+  const regionalChange =
+    effectiveRegionalPrevious === null
+      ? null
+      : operationalRegionalCurrent - effectiveRegionalPrevious;
+  const regionalRelativeChange =
+    effectiveRegionalPrevious === null || effectiveRegionalPrevious === 0 || regionalChange === null
+      ? null
+      : (regionalChange / effectiveRegionalPrevious) * 100;
+  const operationalIntervalDays = snapshotDistanceDays(
+    snapshotDate(periods.previous),
+    snapshotDate(periods.current),
+  );
+  const maxServiceKey = matrixMetric === "visitMax" ? "visit" : matrixMetric === "tmkMaxCount" ? "tmk" : "eln";
+  const maxCurrentMonthKey = isMaxMetric
+    ? monthKeyFromRussianDate(selectedDataset.date)
+    : null;
+  const maxNextControlMonthKey = maxCurrentMonthKey
+    ? nextMonthKey(maxCurrentMonthKey)
+    : null;
+  const maxCurrentMonthPlan =
+    maxCurrentMonthKey && maxTargets.republic[maxServiceKey]?.[maxCurrentMonthKey]
+      ? maxTargets.republic[maxServiceKey][maxCurrentMonthKey]
+      : null;
+  const maxNextControlPlan =
+    maxNextControlMonthKey && maxTargets.republic[maxServiceKey]?.[maxNextControlMonthKey]
+      ? maxTargets.republic[maxServiceKey][maxNextControlMonthKey]
+      : null;
+  const maxPlanAchievement =
+    maxCurrentMonthPlan && isMaxMetric
+      ? (operationalRegionalCurrent / maxCurrentMonthPlan) * 100
+      : null;
+  const maxPlanRemaining =
+    maxCurrentMonthPlan && isMaxMetric
+      ? Math.max(maxCurrentMonthPlan - operationalRegionalCurrent, 0)
+      : null;
+  const maxDaysRemaining = isMaxMetric
+    ? daysRemainingInCutMonth(selectedDataset.date)
+    : null;
+  const maxRequiredDailyPace =
+    maxPlanRemaining !== null && maxDaysRemaining && maxDaysRemaining > 0
+      ? maxPlanRemaining / maxDaysRemaining
+      : null;
+  const maxRecentDailyPace =
+    isMaxMetric && regionalChange !== null && operationalIntervalDays && operationalIntervalDays > 0
+      ? regionalChange / operationalIntervalDays
+      : null;
+  const maxForecastDays =
+    maxPlanRemaining === 0
+      ? 0
+      : maxPlanRemaining !== null && maxRecentDailyPace !== null && maxRecentDailyPace > 0
+        ? Math.ceil(maxPlanRemaining / maxRecentDailyPace)
+        : null;
+  const maxForecastDate =
+    maxForecastDays === null ? null : addDaysToRussianDate(selectedDataset.date, maxForecastDays);
+  const maxPlanRows = isMaxMetric
+    ? Object.values(maxTargets.organizationPlans)
+        .map((target) => {
+          const current = selectedDataset.rows.find(
+            (row) => row.oid === target.oid || moKey(row.name) === moKey(target.name),
+          );
+          const plan = maxCurrentMonthKey
+            ? target[maxServiceKey]?.[maxCurrentMonthKey] ?? null
+            : null;
+          const nextPlan = maxNextControlMonthKey
+            ? target[maxServiceKey]?.[maxNextControlMonthKey] ?? null
+            : null;
+          const fact = current?.fact ?? null;
+          const previous = current?.previous ?? null;
+          const growth = fact !== null && previous !== null ? fact - previous : null;
+          const achievement = plan && fact !== null ? (fact / plan) * 100 : null;
+          const remaining = plan !== null && fact !== null ? Math.max(plan - fact, 0) : null;
+          const requiredDaily =
+            remaining !== null && maxDaysRemaining && maxDaysRemaining > 0
+              ? remaining / maxDaysRemaining
+              : null;
+          const recentDaily =
+            growth !== null && operationalIntervalDays && operationalIntervalDays > 0
+              ? growth / operationalIntervalDays
+              : null;
+          const forecastDays =
+            remaining === 0
+              ? 0
+              : remaining !== null && recentDaily !== null && recentDaily > 0
+                ? Math.ceil(remaining / recentDaily)
+                : null;
+          const forecastDate =
+            forecastDays === null ? null : addDaysToRussianDate(selectedDataset.date, forecastDays);
+          const status =
+            achievement === null
+              ? "Нет данных"
+              : achievement >= 100
+                ? "План достигнут ✓"
+                : recentDaily !== null && requiredDaily !== null && recentDaily >= requiredDaily
+                  ? "Темп достаточен"
+                  : achievement >= 90
+                    ? "Риск"
+                    : "Отставание";
+          return { target, current, plan, nextPlan, fact, previous, growth, achievement, remaining, requiredDaily, recentDaily, forecastDays, forecastDate, status };
+        })
+        .filter(({ target }) => moOwnership === "all" || !isPrivateOrganization(target.name))
+        .filter(({ target }) =>
+          `${target.name} ${target.oid}`.toLocaleLowerCase("ru").includes(query.toLocaleLowerCase("ru")),
+        )
+        .sort((a, b) => {
+          const statusRank = (value: string) => ({ "Отставание": 0, "Риск": 1, "Темп достаточен": 2, "План достигнут ✓": 3, "Нет данных": 4 })[value] ?? 5;
+          const values = (row: typeof a) => ({
+            name: row.target.name,
+            plan: row.plan,
+            fact: row.fact,
+            achievement: row.achievement,
+            remaining: row.remaining,
+            growth: row.growth,
+            forecastDays: row.forecastDays,
+            status: statusRank(row.status),
+          });
+          const left = values(a)[maxPlanSortKey];
+          const right = values(b)[maxPlanSortKey];
+          let comparison = 0;
+          if (typeof left === "string" && typeof right === "string") comparison = left.localeCompare(right, "ru");
+          else if (left === null) comparison = 1;
+          else if (right === null) comparison = -1;
+          else comparison = Number(left) - Number(right);
+          return (maxPlanSortDirection === "asc" ? comparison : -comparison) || a.target.name.localeCompare(b.target.name, "ru");
+        })
+    : [];
+  const maxPlanLeaders = [...maxPlanRows]
+    .filter((row) => row.achievement !== null)
+    .sort((a, b) => (b.achievement ?? 0) - (a.achievement ?? 0))
+    .slice(0, 5);
+  const maxPlanGrowthLeaders = [...maxPlanRows]
+    .filter((row) => row.growth !== null)
+    .sort((a, b) => (b.growth ?? 0) - (a.growth ?? 0))
+    .slice(0, 5);
+  const maxPlanAttention = [...maxPlanRows]
+    .filter((row) => row.achievement === null || row.achievement < 100)
+    .sort((a, b) => (a.achievement ?? -1) - (b.achievement ?? -1))
+    .slice(0, 5);
+  const changeMaxPlanSort = (key: MaxPlanSortKey) => {
+    if (maxPlanSortKey === key) setMaxPlanSortDirection((direction) => direction === "asc" ? "desc" : "asc");
+    else {
+      setMaxPlanSortKey(key);
+      setMaxPlanSortDirection(key === "name" || key === "achievement" || key === "status" ? "asc" : "desc");
+    }
+  };
+  // MAX has two independent source-backed views: cumulative control points and
+  // the current calendar month. Missing source rows remain missing.
+  const maxDashboardServiceKey = maxService === "tmk" ? "tmk" : "eln";
+  const maxDashboardMetric = maxService === "tmk" ? "tmkMaxCount" : "elnMaxCount";
+  const maxPeriodViews = (maxArchive ? maxPeriodViewsRaw : { ...maxPeriodViewsRaw, operational: maxSemd40Raw.operational }) as any;
+  // October is frozen. November reads its own direct month report, while
+  // cumulative control uses a separate year-to-date source; forecast needs two month cuts.
+  const maxOperationalSlice = maxControlMonth === "2026-10"
+    ? maxPeriodViews.closedMonths["2026-10"].operational
+    : maxPeriodViews.operational;
+  const maxDisplayedMonthLabel = maxPeriodView === "cumulative"
+    ? `Ноябрь 2026 · накопительно на ${maxPeriodViews.cumulative.date}`
+    : maxControlMonth === "2026-10" ? "Октябрь 2026 · закрыт" : "Ноябрь 2026 · открыт";
+  const maxIndicatorServiceKey = matrixMetric === "visitMax" ? "visit" : matrixMetric === "tmkMaxCount" ? "tmk" : "eln";
+  const maxIndicatorSlice = maxPeriodView === "operational" ? maxOperationalSlice : maxPeriodViews.cumulative;
+  const maxIndicatorDate = matrixMetric === "visitMax" ? null : maxIndicatorSlice.date;
+  const maxIndicatorMetricSource = maxIndicatorServiceKey === "visit"
+    ? (maxPeriodView === "cumulative" ? maxAppointmentPlanRaw.cumulative : maxControlMonth === "2026-10" ? maxAppointmentPlanRaw.october : maxAppointmentPlanRaw.november)
+    : maxIndicatorSlice.metrics[maxIndicatorServiceKey];
+  const maxIndicatorMetricData = activeMaxPlanMetric(maxIndicatorMetricSource, maxIndicatorSlice.date ?? (maxControlMonth === "2026-10" ? "31.10.2026" : "30.11.2026"), maxArchive && maxIndicatorServiceKey !== "visit");
+  const maxIndicatorPlan = maxIndicatorMetricData.republicPlan as number;
+  const maxIndicatorFact = maxIndicatorMetricData.plannedMoFact as number | null;
+  const maxIndicatorPreviousFact = maxIndicatorMetricData.previousPlannedMoFact ?? null;
+  const maxIndicatorAchievement = maxIndicatorPlan && maxIndicatorFact !== null
+    ? (maxIndicatorFact / maxIndicatorPlan) * 100
+    : null;
+  const maxIndicatorRemaining = maxIndicatorPlan === null || maxIndicatorFact === null
+    ? null
+    : Math.max(maxIndicatorPlan - maxIndicatorFact, 0);
+  const maxIndicatorDaysRemaining = maxPeriodView === "operational" && maxIndicatorDate
+    ? daysRemainingInCutMonth(maxIndicatorDate)
+    : null;
+  const maxIndicatorIntervalDays = maxIndicatorSlice.previousDate && maxIndicatorDate
+    ? snapshotDistanceDays(maxIndicatorSlice.previousDate, maxIndicatorDate)
+    : null;
+  const maxIndicatorGrowth = maxIndicatorPreviousFact === null || maxIndicatorFact === null
+    ? null
+    : maxIndicatorFact - maxIndicatorPreviousFact;
+  const maxIndicatorRecentPace = maxIndicatorGrowth !== null && maxIndicatorIntervalDays
+    ? maxIndicatorGrowth / maxIndicatorIntervalDays
+    : null;
+  const maxIndicatorRequiredPace = maxIndicatorRemaining !== null && maxIndicatorDaysRemaining && maxIndicatorDaysRemaining > 0
+    ? maxIndicatorRemaining / maxIndicatorDaysRemaining
+    : null;
+  const maxIndicatorForecast = maxPeriodView === "operational" && maxIndicatorFact !== null && maxIndicatorRecentPace !== null && maxIndicatorDaysRemaining !== null
+    ? maxIndicatorFact + Math.max(0, maxIndicatorRecentPace) * maxIndicatorDaysRemaining
+    : null;
+  const maxIndicatorForecastPercent = maxIndicatorForecast === null || !maxIndicatorPlan ? null : maxIndicatorForecast / maxIndicatorPlan * 100;
+  const maxIndicatorCompletionTone = maxPlanTone(maxIndicatorAchievement);
+  const maxIndicatorForecastTone = maxPlanTone(maxIndicatorForecastPercent);
+  const maxIndicatorTempoTone = maxPlanTone(maxIndicatorRemaining === 0 ? 100 : maxIndicatorRecentPace === null || !maxIndicatorRequiredPace ? null : maxIndicatorRecentPace / maxIndicatorRequiredPace * 100);
+  const maxIndicatorRows = (maxIndicatorMetricData.rows as Array<any>)
+    .map((sourceRow) => {
+      const plan = sourceRow.plan as number | null;
+      const fact = sourceRow.fact as number | null;
+      const previous = sourceRow.previous ?? null;
+      const growth = fact !== null && previous !== null ? fact - previous : null;
+      const achievement = plan !== null && fact !== null ? (fact / plan) * 100 : null;
+      const remaining = plan !== null && fact !== null ? Math.max(plan - fact, 0) : null;
+      const requiredPace = remaining !== null && maxIndicatorDaysRemaining && maxIndicatorDaysRemaining > 0
+        ? remaining / maxIndicatorDaysRemaining
+        : null;
+      const recentPace = growth !== null && maxIndicatorIntervalDays
+        ? growth / maxIndicatorIntervalDays
+        : null;
+      const forecast = maxPeriodView === "operational" && fact !== null && maxIndicatorDaysRemaining !== null && recentPace !== null
+        ? fact + Math.max(0, recentPace) * maxIndicatorDaysRemaining
+        : null;
+      const forecastAchievement = plan && forecast !== null ? (forecast / plan) * 100 : null;
+      const status = achievement === null
+        ? "Нет данных"
+        : achievement >= 100
+          ? "План достигнут ✓"
+          : maxPeriodView === "operational" && forecastAchievement !== null && forecastAchievement >= 100
+            ? "Темп достаточен"
+            : maxPeriodView === "operational"
+              ? "Отставание"
+              : "План не достигнут";
+      return {
+        row: sourceRow,
+        plan,
+        fact,
+        growth,
+        achievement,
+        remaining,
+        requiredPace,
+        forecast,
+        forecastAchievement,
+        forecastDays: forecast,
+        status,
+      };
+    })
+    .filter(({ row }) => moOwnership === "all" || !isPrivateOrganization(row.name))
+    .filter(({ row }) => `${row.name} ${row.oid ?? ""}`.toLocaleLowerCase("ru").includes(query.toLocaleLowerCase("ru")))
+    .sort((a, b) => {
+      const statusRank = (value: string) => ({ "Отставание": 0, "План не достигнут": 0, "Темп достаточен": 1, "План достигнут ✓": 2, "Нет данных": 3 })[value] ?? 4;
+      const values = (item: typeof a) => ({
+        name: item.row.name as string,
+        plan: item.plan,
+        fact: item.fact,
+        achievement: item.achievement,
+        remaining: item.remaining,
+        growth: item.growth,
+        forecastDays: item.forecast,
+        status: statusRank(item.status),
+      });
+      const left = values(a)[maxPlanSortKey];
+      const right = values(b)[maxPlanSortKey];
+      let comparison = 0;
+      if (typeof left === "string" && typeof right === "string") comparison = left.localeCompare(right, "ru");
+      else if (left === null) comparison = 1;
+      else if (right === null) comparison = -1;
+      else comparison = Number(left) - Number(right);
+      return (maxPlanSortDirection === "asc" ? comparison : -comparison) || a.row.name.localeCompare(b.row.name, "ru");
+    });
+  const maxIndicatorLeaders = [...maxIndicatorRows]
+    .filter((item) => item.achievement !== null)
+    .sort((a, b) => (b.achievement ?? 0) - (a.achievement ?? 0))
+    .slice(0, 5);
+  const maxIndicatorGrowthLeaders = [...maxIndicatorRows]
+    .filter((item) => item.growth !== null)
+    .sort((a, b) => (b.growth ?? 0) - (a.growth ?? 0))
+    .slice(0, 5);
+  const maxIndicatorAttention = [...maxIndicatorRows]
+    .filter((item) => item.achievement !== null && item.achievement < 100)
+    .sort((a, b) => {
+      const left = maxPeriodView === "operational" ? a.forecastAchievement : a.achievement;
+      const right = maxPeriodView === "operational" ? b.forecastAchievement : b.achievement;
+      if (left === null) return -1;
+      if (right === null) return 1;
+      return left - right || (b.remaining ?? 0) - (a.remaining ?? 0);
+    })
+    .slice(0, 5);
+  const maxDashboardSlice = maxPeriodView === "operational" ? maxOperationalSlice : maxPeriodViews.cumulative;
+  const maxDashboardMetricData = activeMaxPlanMetric(maxDashboardSlice.metrics[maxDashboardServiceKey], maxDashboardSlice.date, maxArchive);
+  const maxDashboardMonthKey = maxPeriodViews.month as string;
+  const maxDashboardPlan = maxDashboardMetricData.republicPlan as number;
+  const maxDashboardFact = maxDashboardMetricData.plannedMoFact as number | null;
+  const maxDashboardPreviousFact = maxDashboardMetricData.previousPlannedMoFact ?? null;
+  const maxDashboardAchievement = maxDashboardPlan && maxDashboardFact !== null
+    ? (maxDashboardFact / maxDashboardPlan) * 100
+    : null;
+  const maxDashboardRemaining = maxDashboardPlan === null || maxDashboardFact === null
+    ? null
+    : Math.max(maxDashboardPlan - maxDashboardFact, 0);
+  const maxDashboardDaysRemaining = maxPeriodView === "operational" && maxDashboardSlice.date ? daysRemainingInCutMonth(maxDashboardSlice.date) : null;
+  const maxDashboardIntervalDays = maxDashboardSlice.previousDate && maxDashboardSlice.date ? snapshotDistanceDays(maxDashboardSlice.previousDate, maxDashboardSlice.date) : null;
+  const maxDashboardGrowth = maxDashboardPreviousFact === null || maxDashboardFact === null ? null : maxDashboardFact - maxDashboardPreviousFact;
+  const maxDashboardRecentPace = maxDashboardGrowth !== null && maxDashboardIntervalDays ? maxDashboardGrowth / maxDashboardIntervalDays : null;
+  const maxDashboardRequiredPace = maxDashboardRemaining !== null && maxDashboardDaysRemaining && maxDashboardDaysRemaining > 0
+    ? maxDashboardRemaining / maxDashboardDaysRemaining
+    : null;
+  const maxDashboardForecast = maxPeriodView === "operational" && maxDashboardFact !== null && maxDashboardRecentPace !== null && maxDashboardDaysRemaining !== null ? maxDashboardFact + Math.max(0,maxDashboardRecentPace)*maxDashboardDaysRemaining : null;
+  const maxDashboardRows = (maxDashboardMetricData.rows as Array<any>)
+    .map((sourceRow) => {
+      const plan = sourceRow.plan as number | null;
+      const fact = sourceRow.fact as number | null;
+      const previous = sourceRow.previous ?? null;
+      const growth = fact !== null && previous !== null ? fact - previous : null;
+      const achievement = plan !== null && fact !== null ? (fact / plan) * 100 : null;
+      const remaining = plan !== null && fact !== null ? Math.max(plan - fact, 0) : null;
+      const requiredPace = remaining !== null && maxDashboardDaysRemaining && maxDashboardDaysRemaining > 0
+        ? remaining / maxDashboardDaysRemaining
+        : null;
+      const recentPace = growth !== null && maxDashboardIntervalDays ? growth/maxDashboardIntervalDays : null;
+      const forecast = maxPeriodView === "operational" && fact !== null && maxDashboardDaysRemaining !== null && recentPace !== null ? fact+Math.max(0,recentPace)*maxDashboardDaysRemaining : null;
+      const forecastAchievement = plan && forecast !== null ? forecast/plan*100 : null;
+      const status = achievement === null
+        ? "Нет данных"
+        : achievement >= 100
+          ? "План достигнут ✓"
+          : maxPeriodView === "operational" && forecastAchievement !== null && forecastAchievement >= 100
+            ? "Темп достаточен"
+            : maxPeriodView === "operational" ? "Отставание" : "План не достигнут";
+      return { row: sourceRow, plan, fact, growth, achievement, remaining, requiredPace, forecast, forecastAchievement, status };
+    })
+    .sort((a, b) =>
+      ((a.forecastAchievement ?? a.achievement) ?? Number.POSITIVE_INFINITY) - ((b.forecastAchievement ?? b.achievement) ?? Number.POSITIVE_INFINITY) ||
+      a.row.name.localeCompare(b.row.name, "ru"),
+    );
+  const octoberMonthly = filterActiveMonthlyDatasetMap(octoberMonthlyRaw, 2026) as Record<string, MonthlyMoDataset>;
+  const originalMonthly = monthlyMoData[matrixMetric];
+  const monthlyDataset = octoberMonthly[matrixMetric] ??
+    (["Октябрь 2026", "На 31.10"].includes(originalMonthly?.currentLabel ?? "") ? originalMonthly : null);
+  const monthComponents = (field: "juneQuantity" | "julyQuantity") => {
+    if (!monthlyDataset) return null;
+    if (monthlyDataset.unit === "count") {
+      const values = monthlyDataset.rows.map(row => field === "juneQuantity" ? row.june : row.july)
+        .filter((value): value is number => value !== null);
+      return values.length ? { fact: values.reduce((sum, value) => sum + value, 0), numerator: 0, denominator: 0 } : null;
+    }
+    const source = monthlyDataset.regional?.[field === "juneQuantity" ? "previous" : "current"];
+    if (source) return { ...source, fact: source.numerator / source.denominator * 100 };
+    const totals = aggregateQuantityPairs(monthlyDataset.rows, field);
+    return totals.denominator > 0 ? totals : null;
+  };
+  const previousMonthComponents = monthComponents("juneQuantity");
+  const currentMonthComponents = monthComponents("julyQuantity");
+  const currentMonthFact = currentMonthComponents?.fact ?? null;
+  const matchedMonths = monthlyDataset?.rows.filter(row => row.june !== null && row.july !== null) ?? [];
+  const monthPreviousMatched = aggregateQuantityPairs(matchedMonths, "juneQuantity");
+  const monthCurrentMatched = aggregateQuantityPairs(matchedMonths, "julyQuantity");
+  const monthlyChange = monthlyDataset?.unit === "count"
+    ? matchedMonths.length ? matchedMonths.reduce((sum, row) => sum + (row.july! - row.june!), 0) : null
+    : monthPreviousMatched.fact === null || monthCurrentMatched.fact === null
+      ? null : monthCurrentMatched.fact - monthPreviousMatched.fact;
+  const isMonthlyCount = monthlyDataset?.unit === "count";
+  const preventiveMonthMode = preventiveTransition && dynamicsMode === "month";
+  const preventiveSummary = preventiveMonthMode ? {
+    organizations: octoberPreventiveClosed.rows.length,
+    numerator: currentMonthComponents?.numerator,
+    denominator: currentMonthComponents?.denominator,
+    selected122: octoberPreventiveClosed.rows.filter(row => row.semd122 >= row.semd228).length,
+    selected228: octoberPreventiveClosed.rows.filter(row => row.semd228 > row.semd122).length,
+  } : preventiveSemdAudit.summary;
+  const metricDisplayName = (id: string) =>
+    id === "visitMax" ? "Запись на приём к врачу через МАХ" : id === "tmkMaxCount"
+      ? "ТМК посредством МАХ"
+      : id === "elnMaxCount"
+        ? "ЛВН после ТМК посредством МАХ"
+        : moData[id].name;
+  const filteredMetricIds = metricIds.filter((id) =>
+    metricDisplayName(id)
+      .toLowerCase()
+      .includes(metricQuery.trim().toLowerCase()),
+  );
+  const maxSidebarSnapshot = (id: string) => {
+    const service = id === "visitMax" ? "visit" : id === "tmkMaxCount" ? "tmk" : "eln";
+    const slice = service !== "visit" && !maxArchive ? maxPeriodViews.operational : maxPeriodView === "operational" ? maxOperationalSlice : maxPeriodViews.cumulative;
+    const metricSource = service === "visit" ? (maxPeriodView === "cumulative" ? maxAppointmentPlanRaw.cumulative : maxControlMonth === "2026-10" ? maxAppointmentPlanRaw.october : maxAppointmentPlanRaw.november) : slice.metrics[service];
+    const metric = activeMaxPlanMetric(metricSource, slice.date ?? (maxControlMonth === "2026-10" ? "31.10.2026" : "30.11.2026"), maxArchive && service !== "visit");
+    const fact = metric.plannedMoFact as number | null;
+    const plan = metric.republicPlan as number;
+    const achievement = plan > 0 && fact !== null ? (fact / plan) * 100 : null;
+    const sidebarOperational = (service !== "visit" && !maxArchive) || maxPeriodView === "operational";
+    const intervalDays = sidebarOperational && slice.previousDate && slice.date ? snapshotDistanceDays(slice.previousDate, slice.date) : null;
+    const daysRemaining = sidebarOperational && slice.date ? daysRemainingInCutMonth(slice.date) : null;
+    const recentPace = fact !== null && metric.previousPlannedMoFact !== null && intervalDays && intervalDays > 0 ? (fact - metric.previousPlannedMoFact) / intervalDays : null;
+    const forecast = fact !== null && recentPace !== null && daysRemaining !== null ? fact + Math.max(0, recentPace) * daysRemaining : null;
+    return { achievement, fact, forecast, label: service === "visit" ? "Факт ожидается" : sidebarOperational ? (slice.date ? `Оперативно ${slice.date.slice(0, 5)}` : "Ноябрь · нет данных") : `Накопительно ${slice.date.slice(0, 5)}`, plan };
+  };
+  const sidebarMetricValue = (id: string) => {
+    const dataset = moData[id];
+    if (id === "visitMax" || id === "tmkMaxCount" || id === "elnMaxCount") {
+      const { achievement, fact, label, plan } = maxSidebarSnapshot(id);
+      return (
+        <>
+          <em>{achievement === null ? "—" : `${format(achievement, 1)}%`}</em>
+          <small>{fact === null ? "Нет данных" : format(fact, 0)} / {format(plan, 0)} · {label}</small>
+        </>
+      );
+    }
+    if (isPhysicianMetric(id) && physicianMetrics.datasets[id]) {
+      const monthly = physicianMetrics.datasets[id].summary;
+      const operational = physicianWeeklySnapshot.summary[id];
+      const operationalFact = operational?.denominator
+        ? (operational.numerator / operational.denominator) * 100
+        : null;
+      const operationalDate = physicianWeeklySnapshot.periods?.[id]?.date ?? physicianWeeklySnapshot.date;
+      return (
+        <>
+          <em>{format(monthly.fact, 2)}%</em>
+          <small>{latestMonthName} · Оперативно {operationalDate.slice(0, 5)} — {operationalFact === null ? "—" : `${format(operationalFact, 2)}%`}</small>
+        </>
+      );
+    }
+    if (dataset.mode === "count")
+      return `${format(calculatedIndicatorById[id]?.fact ?? 0, 0)}`;
+    const indicator = calculatedIndicatorById[id];
+    if (indicator?.calculation?.method === "unit_objects") return `${format(indicator.fact, 2)}${indicator.fact === null ? "" : "%"}`;
+    const details = Object.values(moDetails[id] ?? {});
+    const fact = indicator?.fact ?? (details.length ? aggregateComponents(details).fact : 0);
+    return `${format(fact, 2)}%`;
+  };
+  const sidebarMetricTone = (id: string) => {
+    if (id === "visitMax" || id === "tmkMaxCount" || id === "elnMaxCount") {
+      const { achievement, forecast, plan } = maxSidebarSnapshot(id);
+      if (achievement === null) return "neutral";
+      if (achievement >= 100) return "good";
+      if (maxPeriodView === "operational" && forecast !== null && forecast >= plan) return "warn";
+      return "bad";
+    }
+    const dataset = moData[id];
+    if (dataset.mode === "count" || dataset.plan === null) return "neutral";
+    const indicator = calculatedIndicatorById[id];
+    const details = Object.values(moDetails[id] ?? {});
+    const currentPhysicianFact = dynamicsMode === "operational" && isPhysicianMetric(id)
+      ? physicianWeeklySnapshot.summary[id]?.fact
+      : null;
+    const fact = typeof currentPhysicianFact === "number"
+      ? currentPhysicianFact
+      : indicator?.fact ?? (details.length ? aggregateComponents(details).fact : 0);
+    const ok =
+      dataset.direction === "lower"
+        ? fact <= dataset.plan
+        : fact >= dataset.plan;
+    if (ok) return "good";
+    const near =
+      dataset.direction === "lower"
+        ? fact <= dataset.plan * 1.1
+        : fact >= dataset.plan * 0.9;
+    return near ? "warn" : "bad";
+  };
+  const quantityFor = (row: MoRow) =>
+    row.count ?? getMoDetail(matrixMetric, row)?.registered ?? 0;
+  const managementRows = indicatorRows.filter(
+    (r) => !isPrivateOrganization(r.name),
+  );
+  const evaluableManagementRows = managementRows.filter(
+    (row) => !isUnavailableSourceRow(row),
+  );
+  const managementRowsWithComponents = managementRows.map((row) => {
+    const detail = getMoDetail(matrixMetric, row);
+    return {
+      ...row,
+      count: detail?.registered ?? row.count ?? null,
+      volume: detail?.volume ?? null,
+    };
+  });
+  const componentRanking =
+    !isCountMetric &&
+    !isPresenceMetric &&
+    selectedDataset.plan !== null &&
+    managementRowsWithComponents.some(
+      (row) => row.count !== null && row.volume !== null,
+    );
+  const leaders = [
+    ...(componentRanking
+      ? managementRowsWithComponents.filter(
+          (row) => !isUnavailableSourceRow(row),
+        )
+      : evaluableManagementRows),
+  ]
+    .sort((a, b) => {
+      if (componentRanking) {
+        const plan = selectedDataset.plan ?? 0;
+        const aMet = a.fact >= plan;
+        const bMet = b.fact >= plan;
+        if (aMet !== bMet) return aMet ? -1 : 1;
+        if (aMet && bMet)
+          return (
+            quantityFor(b) - quantityFor(a) ||
+            b.fact - a.fact ||
+            a.name.localeCompare(b.name, "ru")
+          );
+        return (
+          b.fact - a.fact ||
+          quantityFor(b) - quantityFor(a) ||
+          a.name.localeCompare(b.name, "ru")
+        );
+      }
+      const byFact = lowerIsBetter ? a.fact - b.fact : b.fact - a.fact;
+      return (
+        byFact ||
+        quantityFor(b) - quantityFor(a) ||
+        a.name.localeCompare(b.name, "ru")
+      );
+    })
+    .slice(0, 10);
+  const attentionRows = evaluableManagementRows
+    .filter((r) => !excludedFromAttention(r.name))
+    .map((row) =>
+      (matrixMetric === "birth" || matrixMetric === "death") &&
+      row.attentionFact !== undefined
+        ? {
+            ...row,
+            fact: row.attentionFact,
+            count: row.overdueRegistered ?? row.count,
+            volume: row.overdueVolume ?? row.volume,
+          }
+        : row,
+    );
+  const quantitativeAttention = componentRanking
+    ? attentionRows
+        .map((row) => {
+          const detail = getMoDetail(matrixMetric, row);
+          return {
+            ...row,
+            count: detail?.registered ?? row.count ?? null,
+            volume: detail?.volume ?? null,
+          };
+        })
+        .filter((row) => row.fact < (selectedDataset.plan ?? 0))
+        .sort((a, b) => {
+          const gap = (row: MoRow) =>
+            row.volume === null || row.volume === undefined
+              ? 0
+              : Math.max(
+                  0,
+                  Math.ceil(((selectedDataset.plan ?? 0) / 100) * row.volume) -
+                    Number(row.count ?? 0),
+                );
+          return (
+            gap(b) - gap(a) ||
+            a.fact - b.fact ||
+            cleanMoName(a.name).localeCompare(cleanMoName(b.name), "ru")
+          );
+        })
+        .slice(0, 10)
+    : null;
+  const laggards =
+    quantitativeAttention ??
+    (isCountMetric
+      ? [...attentionRows]
+          .sort((a, b) => (lowerIsBetter ? b.fact - a.fact : a.fact - b.fact))
+          .slice(0, 10)
+      : isPresenceMetric
+        ? [...attentionRows]
+            .filter((r) => r.fact === 0)
+            .sort((a, b) =>
+              cleanMoName(a.name).localeCompare(cleanMoName(b.name), "ru"),
+            )
+            .slice(0, 10)
+        : [...attentionRows]
+            .filter((r) => r.fact < (selectedDataset.plan ?? 0))
+            .sort((a, b) => a.fact - b.fact)
+            .slice(0, 10));
+  // Место сравниваем только между МО, у которых есть оба сопоставимых среза.
+  // Так новая строка, реорганизация или отсутствие выгрузки не создают фиктивного
+  // «роста» либо «падения» в списке лучших и требующих внимания.
+  const comparableRankRows = evaluableManagementRows.filter(
+    (row) => row.previous !== null && row.trend !== null,
+  );
+  const sortForRank = (left: MoRow, right: MoRow, field: "fact" | "previous") => {
+    const leftValue = left[field] ?? 0;
+    const rightValue = right[field] ?? 0;
+    const primary = lowerIsBetter
+      ? leftValue - rightValue
+      : rightValue - leftValue;
+    return primary || cleanMoName(left.name).localeCompare(cleanMoName(right.name), "ru");
+  };
+  const currentRankByMo = new Map(
+    [...comparableRankRows]
+      .sort((left, right) => sortForRank(left, right, "fact"))
+      .map((row, index) => [moKey(row.name), index + 1]),
+  );
+  const previousRankByMo = new Map(
+    [...comparableRankRows]
+      .sort((left, right) => sortForRank(left, right, "previous"))
+      .map((row, index) => [moKey(row.name), index + 1]),
+  );
+  const withRankChange = (row: MoRow): MoRow => {
+    const key = moKey(row.name);
+    const currentRank = currentRankByMo.get(key) ?? null;
+    const previousRank = previousRankByMo.get(key) ?? null;
+    return {
+      ...row,
+      currentRank,
+      previousRank,
+      rankChange:
+        currentRank === null || previousRank === null
+          ? null
+          : previousRank - currentRank,
+    };
+  };
+  const comparableLeaders = leaders.map(withRankChange);
+  const comparableLaggards = laggards.map(withRankChange);
+  const rankImproved = comparableRankRows
+    .map(withRankChange)
+    .filter((row) => (row.rankChange ?? 0) > 0)
+    .sort((left, right) => (right.rankChange ?? 0) - (left.rankChange ?? 0))
+    .slice(0, 5);
+  const rankWorsened = comparableRankRows
+    .map(withRankChange)
+    .filter((row) => (row.rankChange ?? 0) < 0)
+    .sort((left, right) => (left.rankChange ?? 0) - (right.rankChange ?? 0))
+    .slice(0, 5);
+  const visibleSemd = semdSummary.items
+    .filter((i) => !semdOnlyRegistered || i.count > 0)
+    .filter((i) => i.name.toLowerCase().includes(semdQuery.toLowerCase()))
+    .sort((a, b) => {
+      const av =
+        semdSortKey === "name"
+          ? a.name
+          : semdSortKey === "format"
+            ? a.format
+            : semdSortKey === "share"
+              ? a.count / semdSummary.total
+              : a.count;
+      const bv =
+        semdSortKey === "name"
+          ? b.name
+          : semdSortKey === "format"
+            ? b.format
+            : semdSortKey === "share"
+              ? b.count / semdSummary.total
+              : b.count;
+      const compared =
+        typeof av === "string" && typeof bv === "string"
+          ? av.localeCompare(bv, "ru")
+          : Number(av) - Number(bv);
+      return semdSortDirection === "asc" ? compared : -compared;
+    });
+
+  const selectedErrorData = errorPeriod === "cumulative"
+    ? errorCumulativeRaw as typeof errorCategories
+    : errorCategories;
+  const changeErrorPeriod = (period: "cumulative" | "weekly") => {
+    setErrorPeriod(period);
+    setSelectedErrorCategory(null);
+    setSelectedErrorOrganization(null);
+    setErrorOrganizationQuery("");
+  };
+  const activeErrorGuide = errorGuidanceRaw.items.find(
+    (item) => item.names.includes(selectedErrorCategory ?? ""),
+  );
+  const showErrorGuide = (name: string) => {
+    setSelectedErrorCategory(name);
+    requestAnimationFrame(() => document.getElementById("remd-error-guide")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+  const errorBreakdown = selectedErrorData.organizationBreakdown;
+  const unassignedErrorOrganization: ErrorOrganization | null =
+    errorBreakdown && errorBreakdown.unassignedErrors > 0
+      ? {
+          key: "__unassigned__",
+          oid: null,
+          name: "Медицинская организация не определена",
+          count: errorBreakdown.unassignedErrors,
+          topCategories: errorBreakdown.unassignedCategories.slice(0, 3),
+          categories: errorBreakdown.unassignedCategories,
+        }
+      : null;
+  const allErrorOrganizations = errorBreakdown
+    ? [
+        ...errorBreakdown.organizations,
+        ...(unassignedErrorOrganization ? [unassignedErrorOrganization] : []),
+      ]
+    : [];
+  const filteredErrorOrganizations = allErrorOrganizations.filter((item) =>
+    `${item.name} ${item.oid ?? ""}`
+      .toLowerCase()
+      .includes(errorOrganizationQuery.trim().toLowerCase()),
+  );
+  const activeErrorOrganization =
+    allErrorOrganizations.find((item) => item.key === selectedErrorOrganization) ?? null;
+  const selectedCategoryOrganizations = selectedErrorCategory
+    ? allErrorOrganizations
+        .map((item) => ({
+          key: item.key,
+          oid: item.oid,
+          name: item.name,
+          count:
+            item.categories.find((category) => category.name === selectedErrorCategory)
+              ?.count ?? 0,
+        }))
+        .filter((item) => item.count > 0)
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "ru"))
+    : [];
+
+  const setMoSort = (key: MoSortKey) => {
+    if (moSortKey === key)
+      setMoSortDirection((d) => (d === "asc" ? "desc" : "asc"));
+    else {
+      setMoSortKey(key);
+      setMoSortDirection(key === "name" ? "asc" : "desc");
+    }
+  };
+  const setSemdSort = (key: "name" | "format" | "count" | "share") => {
+    if (semdSortKey === key)
+      setSemdSortDirection((d) => (d === "asc" ? "desc" : "asc"));
+    else {
+      setSemdSortKey(key);
+      setSemdSortDirection(key === "name" || key === "format" ? "asc" : "desc");
+    }
+  };
+  const setUnitSort = (key: "mo" | "unit" | "count" | "status") => {
+    if (unitSortKey === key)
+      setUnitSortDirection((d) => (d === "asc" ? "desc" : "asc"));
+    else {
+      setUnitSortKey(key);
+      setUnitSortDirection(
+        key === "mo" || key === "unit" || key === "status" ? "asc" : "desc",
+      );
+    }
+  };
+  const sortMark = (active: boolean, direction: SortDirection) =>
+    active ? (direction === "asc" ? "↑" : "↓") : "↕";
+  const renderMaxValue = (item: MaxServiceValue) => {
+    if (item.status === "missing") return <span className="maxMissing">Нет строки в выгрузке</span>;
+    if (item.status === "unavailable") return <span className="maxUnavailable">Нет сопоставимого полного месяца</span>;
+    return (
+      <span className="maxValue">
+        <b>{format(item.value ?? 0, 0)}</b>
+        {item.share != null && <small>{format(item.share, 2)}% объёма РТ</small>}
+      </span>
+    );
+  };
+
+  const remdTimeRows = remdRegistrationTime.rows.filter((row) => {
+    const minutes = row.hours * 60 + row.minutes;
+    if (remdTimeFilter === "overDay" && minutes <= 1440) return false;
+    if (remdTimeFilter === "withinDay" && minutes > 1440) return false;
+    return row.name.toLocaleLowerCase("ru").includes(remdTimeQuery.trim().toLocaleLowerCase("ru"));
+  });
+  const displayRemdTime = (hours: number, minutes: number) =>
+    hours >= 24
+      ? `${Math.floor(hours / 24)} д ${hours % 24} ч ${minutes} мин`
+      : `${hours} ч ${minutes} мин`;
+
+  return (
+    <main>
+      <header className="topbar">
+        <button
+          className="mobileMenuButton"
+          onClick={() => setMobileMenuOpen(true)}
+          aria-label="Открыть разделы"
+        >
+          ☰
+        </button>
+        <div className="brand">
+          <span className="brandMark">РТ</span>
+          <div>
+            <strong>Цифровое здравоохранение</strong>
+            <small>Республика Татарстан</small>
+          </div>
+        </div>
+        <div className="asof">
+          <span className="pulse" /> Версия {releaseRuntime.version} · оперативные данные {releaseRuntime.operationalCut.period} · рейтинг: {releaseRuntime.ratingPeriod}
+          <button type="button" className="copyLinkButton" onClick={copyDeepLink} title="Скопировать ссылку на текущий экран">Скопировать ссылку</button>
+        </div>
+      </header>
+
+      {mobileMenuOpen && (
+        <div
+          className="mobileMenuBackdrop"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <nav className="mobileSections" onClick={(e) => e.stopPropagation()}>
+            <header>
+              <strong>Разделы</strong>
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Закрыть"
+              >
+                ×
+              </button>
+            </header>
+            {[
+              ["unified", "Расширенная сводка", "01"],
+              ["matrix", "Показатели", "02"],
+              ["hearings", "МО для заслушивания", "03"],
+              ["ranking", "Месячный рейтинг МО", "04"],
+              ["methods", "Методика расчёта", "05"],
+              ["frmr", "ФРМР ↔ ГИС", "06"],
+              ["remdErrors", "РЭМД", "07"],
+              ["incident38", "И38 — запись к врачу", "08"],
+              ["extraDivider", "Другие разделы", ""],
+              ["waybill", "Электронный путевой лист", "09"],
+              ["vitrina", "Витрина", "14"],
+              ["devDivider", "В разработке", ""],
+              ["history", "История обновлений", "10"],
+              ["errors", "Ошибки методик", "12"],
+              ["gisOms", "ГИС ОМС", "13"],
+            ].map(([id, label, number]) =>
+              id === "extraDivider" || id === "devDivider" ? (
+                <div className="mobileSectionDivider" key={id}>
+                  {label}
+                </div>
+              ) : (
+                <button
+                  key={id}
+                  className={tab === id ? "active" : ""}
+                  onClick={() => {
+                    if (id === "frmr") setFrmrTargetOid(null);
+                    setTab(id as typeof tab);
+                    setShowMatrixSections(false);
+                    setMobileMenuOpen(false);
+                  }}
+                >
+                  <span>{number}</span>
+                  {label}
+                </button>
+              ),
+            )}
+          </nav>
+        </div>
+      )}
+
+      <div className="shell">
+        <aside
+          className={`sidebar ${tab === "matrix" && !showMatrixSections ? "matrixWorkspace" : ""}`}
+        >
+          {tab === "matrix" && !showMatrixSections ? (
+            <>
+              <button
+                className="backSections"
+                onClick={() => setShowMatrixSections(true)}
+              >
+                ← Все разделы
+              </button>
+              <div className="sideMetrics">
+                <div className="sideMetricsHead">
+                  <span>ПОКАЗАТЕЛИ</span>
+                  <b>{metricIds.length + federalDetailCatalog.length}</b>
+                </div>
+                <input
+                  className="sideMetricSearch"
+                  value={metricQuery}
+                  onChange={(e) => setMetricQuery(e.target.value)}
+                  placeholder="Найти показатель"
+                  aria-label="Найти показатель"
+                />
+                <div className="sideMetricList">
+                  {filteredMetricIds.map((id) => (
+                    <button
+                      key={id}
+                      className={`sideMetricButton ${sidebarMetricTone(id)} ${!selectedFederalDetail && matrixMetric === id ? "active" : ""}`}
+                      onClick={() => chooseDetailMetric(id)}
+                      title={metricDisplayName(id)}
+                    >
+                      <span>{metricDisplayName(id)}</span>
+                      <b className={isPhysicianMetric(id) || id === "visitMax" || id === "tmkMaxCount" || id === "elnMaxCount" ? "periodValue" : ""}>{sidebarMetricValue(id)}</b>
+                    </button>
+                  ))}
+                  {federalDetailCatalog.filter(({ row }) => row.name.toLowerCase().includes(metricQuery.trim().toLowerCase())).map((item) => (
+                    <button
+                      key={item.key}
+                      className={`sideMetricButton ${federalDetailKey === item.key ? "active" : ""}`}
+                      onClick={() => chooseDetailMetric(item.key)}
+                      title={item.row.name}
+                    >
+                      <span>{item.row.name}</span>
+                      <b>{item.row.regionalFact ?? "Нет данных"}</b>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="sideLabel">РАЗДЕЛЫ</p>
+              <button
+                className={tab === "unified" ? "active" : ""}
+                onClick={() => { setTab("unified"); setShowMatrixSections(false); }}
+              >
+                <span>01</span> Расширенная сводка
+              </button>
+              <button
+                className={tab === "matrix" ? "active" : ""}
+                onClick={() => { setTab("matrix"); setShowMatrixSections(false); }}
+              >
+                <span>02</span> Показатели
+              </button>
+              <button
+                className={tab === "hearings" ? "active" : ""}
+                onClick={() => { setTab("hearings"); setShowMatrixSections(false); }}
+              >
+                <span>03</span> МО для заслушивания{" "}
+                <b>{hearingRows.filter((row) => row.level === "mandatory").length}</b>
+              </button>
+              <button
+                className={tab === "ranking" ? "active" : ""}
+                onClick={() => { setTab("ranking"); setShowMatrixSections(false); }}
+              >
+                <span>04</span> Месячный рейтинг МО
+              </button>
+              <button
+                className={tab === "methods" ? "active" : ""}
+                onClick={() => { setTab("methods"); setShowMatrixSections(false); }}
+              >
+                <span>05</span> Методика расчёта
+              </button>
+              <button
+                className={tab === "frmr" ? "active" : ""}
+                onClick={() => { setFrmrTargetOid(null); setTab("frmr"); setShowMatrixSections(false); }}
+              >
+                <span>06</span> ФРМР ↔ ГИС
+              </button>
+              <button
+                className={tab === "remdErrors" ? "active" : ""}
+                onClick={() => { setTab("remdErrors"); setShowMatrixSections(false); }}
+              >
+                <span>07</span> РЭМД
+              </button>
+              <button
+                className={tab === "incident38" ? "active" : ""}
+                onClick={() => { setTab("incident38"); setShowMatrixSections(false); }}
+              >
+                <span>08</span> И38 — запись к врачу
+              </button>
+              <div className="sideDevelopment">
+                <span>Другие разделы</span>
+              </div>
+              <button
+                className={tab === "waybill" ? "active" : ""}
+                onClick={() => { setTab("waybill"); setShowMatrixSections(false); }}
+              >
+                <span>09</span> Электронный путевой лист
+              </button>
+              <button className={tab === "vitrina" ? "active" : ""} onClick={() => { setTab("vitrina"); setShowMatrixSections(false); }}>
+                <span>14</span> Витрина
+              </button>
+              <div className="sideDevelopment">
+                <span>В разработке</span>
+              </div>
+              <button
+                className={tab === "history" ? "developmentSection active" : "developmentSection"}
+                onClick={() => { setTab("history"); setShowMatrixSections(false); }}
+              >
+                <span>10</span> История обновлений
+              </button>
+              <button
+                className={tab === "errors" ? "developmentSection active" : "developmentSection"}
+                onClick={() => { setTab("errors"); setShowMatrixSections(false); }}
+              >
+                <span>12</span> Ошибки методик <b>{calcErrors.length}</b>
+              </button>
+              <button
+                className={tab === "gisOms" ? "developmentSection active" : "developmentSection"}
+                onClick={() => { setTab("gisOms"); setShowMatrixSections(false); }}
+              >
+                <span>13</span> ГИС ОМС
+              </button>
+              <div className="sideFoot">
+                <p>Версия {DASHBOARD_VERSION}</p>
+                <small>
+                  Показатели рассчитаны по представленным файлам.
+                  Неподтверждённые планы отмечены серым.
+                </small>
+              </div>
+            </>
+          )}
+        </aside>
+
+        <section className="content">
+          {tab === "gisOms" && (
+            <section aria-label="ГИС ОМС — федеральный мониторинг">
+              <iframe
+                title="ГИС ОМС — федеральный мониторинг за III квартал 2026"
+                src="./gis-oms-2026-q3.html"
+                style={{ display: "block", width: "100%", height: "min(1200px, 85vh)", minHeight: 720, border: 0, borderRadius: 12, background: "#f5f7fa" }}
+              />
+            </section>
+          )}
+          {tab === "frmr" && <FrmrReconciliation key={frmrTargetOid ?? "overview"} targetOid={frmrTargetOid} />}
+          {tab === "summary" && (
+            <>
+              <div className="pageHead">
+                <div>
+                  <p className="eyebrow">РУКОВОДИТЕЛЬСКИЙ ОБЗОР</p>
+                  <h1>Достижение планов по цифровизации</h1>
+                  <p>
+                    Последний доступный срез · плановый период указан в каждой
+                    карточке
+                  </p>
+                </div>
+                <select
+                  value={group}
+                  onChange={(e) => setGroup(e.target.value)}
+                >
+                  {groups.map((g) => (
+                    <option key={g}>{g}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="heroStats">
+                <article>
+                  <small>Всего СЭМД зарегистрировано</small>
+                  <strong>{format(currentSemdTotal.value, 0)}</strong>
+                  <span>
+                    {currentSemdTotal.types} видов · на {currentSemdTotal.date}
+                  </span>
+                </article>
+                <article>
+                  <small>Показателей с установленным планом</small>
+                  <strong>{planned.length}</strong>
+                  <span>годовые и месячные планы</span>
+                </article>
+                <article>
+                  <small>План достигнут</small>
+                  <strong className="green">{achieved}</strong>
+                  <span>
+                    {Math.round((achieved / planned.length) * 100)}% плановых
+                    показателей
+                  </span>
+                </article>
+                <article>
+                  <small>Требуют внимания</small>
+                  <strong className="red">{planned.length - achieved}</strong>
+                  <span>отклонение от утверждённого плана</span>
+                </article>
+                <article>
+                  <small>Качество расчётов</small>
+                  <strong className="amber">{calcErrors.length}</strong>
+                  <span>выявленных методических ошибок</span>
+                </article>
+              </div>
+              <div className="sectionTitle operationalTitle">
+                <div>
+                  <p className="eyebrow">ОПЕРАТИВНЫЙ КОНТРОЛЬ</p>
+                  <h2>Дополнительные объёмы и события</h2>
+                </div>
+                <span>не входят в итог достижения плана</span>
+              </div>
+              <div className="operationalGrid">
+                {operational.map((o) => (
+                  <article
+                    key={o.title}
+                    className={`operationalCard ${o.accent}`}
+                  >
+                    <div>
+                      <h3>{o.title}</h3>
+                      <span>{o.period}</span>
+                    </div>
+                    <strong>{format(o.value, 0)}</strong>
+                    <p>{o.note}</p>
+                  </article>
+                ))}
+              </div>
+              <div className="sectionTitle">
+                <h2>Показатели</h2>
+                <span>{filtered.length} · нарастающим итогом</span>
+              </div>
+              <p className="sourceDataNote">МАХ: накопительный факт ТМК и ЛВН по СЭМД 40 ожидается; прежние значения доступны в разделе 02 → «Архив». </p>
+              <div className="kpiGrid">
+                {filtered.map((i) => {
+                  const s = statusFor(i.fact, i.plan, Boolean(i.reverse));
+                  const attainment =
+                    i.plan === null || i.fact === null
+                      ? null
+                      : (i.reverse ? i.plan / i.fact : i.fact / i.plan) * 100;
+                  return (
+                    <article className={`kpi ${s}`} key={i.id}>
+                      <div className="kpiTop">
+                        <span>{i.group}</span>
+                        <i>
+                          {s === "good"
+                            ? "План"
+                            : s === "warn"
+                              ? "Риск"
+                              : s === "bad"
+                                ? "Отклонение"
+                                : i.fact === null ? "Нет данных" : "План не задан"}
+                        </i>
+                      </div>
+                      <h3>{i.name}</h3>
+                      <div className="kpiValue">
+                        <strong>
+                          {i.quantity !== undefined
+                            ? format(i.quantity, 0)
+                            : i.fact === null ? "Нет данных" : `${format(i.fact)}${i.unit}`}
+                        </strong>
+                        <small>{i.quantityLabel ?? ""}</small>
+                      </div>
+                      <div className="shareLine">
+                        <span>
+                          {i.quantity !== undefined
+                            ? `доля ${format(i.fact)}${i.unit}`
+                            : ""}
+                        </span>
+                        {i.plan !== null && (
+                          <span>
+                            план {i.reverse ? "≤" : "≥"} {format(i.plan)}
+                            {i.unit}
+                            {i.planPeriod ? ` ${i.planPeriod}` : ""}
+                          </span>
+                        )}
+                      </div>
+                      <div className="bar">
+                        <span
+                          style={{
+                            width: `${Math.min(attainment ?? 0, 100)}%`,
+                          }}
+                        />
+                      </div>
+                      <div className="kpiFoot">
+                        <span>
+                          {i.trend === null
+                            ? "динамика —"
+                            : `${i.trend > 0 ? "↑" : i.trend < 0 ? "↓" : "→"} ${format(Math.abs(i.trend))} п.п. к ${i.compareTo ?? "предыдущему периоду"}`}
+                        </span>
+                        <span>
+                          {i.lag === null
+                            ? "по РТ"
+                            : `${i.lag} МО/подр. в зоне внимания`}
+                        </span>
+                      </div>
+                      <div className="date">
+                        актуальность: {i.date}
+                        {i.provisional ? " · предварительно" : ""}
+                      </div>
+                      {guidance[i.id] && (
+                        <details className="kpiGuide">
+                          <summary>Что сделать МО</summary>
+                          <p>{guidance[i.id].goal}</p>
+                          <ul>
+                            {guidance[i.id].actions
+                              .slice(0, 2)
+                              .map((action) => (
+                                <li key={action}>{action}</li>
+                              ))}
+                          </ul>
+                        </details>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            </>
+          )}
+
+          {tab === "unified" && (
+            <>
+              <div className="operationalGrid extendedOperationalGrid unifiedFederalTop" aria-label="Оперативные показатели Республики Татарстан">
+                {extendedOperational.map((o) => (
+                  <article
+                    key={o.title}
+                    className={`operationalCard ${o.accent}`}
+                  >
+                    <div>
+                      <h3>{o.title}</h3>
+                      <span>{o.period}</span>
+                    </div>
+                    <strong>{format(o.value, 0)}</strong>
+                  </article>
+                ))}
+              </div>
+              <div className="pageHead federalHead">
+                <div>
+                  <p className="eyebrow">01 · ОПЕРАТИВНАЯ СВОДКА И ФЕДЕРАЛЬНЫЙ КОНТРОЛЬ</p>
+                  <h1>Расширенная сводка</h1>
+                  <p>
+                    Оперативные показатели РТ · исполнение соглашения МБТ и
+                    показателей коллегии по актуальным сопоставимым срезам
+                  </p>
+                </div>
+                <div className="federalSource">
+                  <small>Основание</small>
+                  <strong>21.08.2026 № 32031</strong>
+                  <span>показатели МАХ исключены</span>
+                </div>
+              </div>
+
+              <section className="mvdAgreementPanel" aria-labelledby="mvd-agreement-title">
+                <div className="mvdAgreementHead">
+                  <div>
+                    <p className="eyebrow">СОГЛАШЕНИЕ МБТ · МЕЖВЕДОМСТВЕННЫЕ СВЕДЕНИЯ</p>
+                    <h2 id="mvd-agreement-title">МВД: медицинские заключения и сообщения об аннулировании</h2>
+                  </div>
+                  <p>Регистрация СЭМД подтверждает формирование документа в ЕГИСЗ. Получение сведений МВД требует отдельного подтверждения интеграции.</p>
+                </div>
+                <div className="mvdAgreementGrid">
+                  {mvdAgreementMetrics.map(({ row, evidence }) => (
+                    <button type="button" key={row.id} className="mvdAgreementCard" onClick={() => openExtendedMetric(row, "agreement")}>
+                      <span>С № {row.id}</span>
+                      <strong>{evidence ? format(evidence.current, 0) : "Нет данных"}</strong>
+                      <small>{evidence ? "зарегистрировано СЭМД" : "регистрации не выявлены"}</small>
+                      <b>{row.id === "15" ? "Водители" : row.id === "11" || row.id === "14" ? "Частные охранники" : "Частные детективы"}</b>
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              <div className="federalPlanSummary" aria-label="Исполнение плана по группам">
+                {([
+                  ["critical", "Критическое", "Менее 80% плана"],
+                  ["lag", "Отставание", "80–94,9% плана"],
+                  ["near", "Близко к плану", "95–99,9% плана"],
+                  ["achieved", "План достигнут", "100% и более"],
+                  ["other", "В контракте", "Нет сопоставимого факта"],
+                  ["reference", "Справочно", "Нет сопоставимого планового значения"],
+                ] as const).map(([zone, label, description]) => (
+                  <button
+                    type="button"
+                    key={zone}
+                    className={"federalPlanTile " + zone + (federalPlanBand === zone ? " active" : "")}
+                    onClick={() => setFederalPlanBand(federalPlanBand === zone ? "all" : zone)}
+                    aria-pressed={federalPlanBand === zone}
+                  >
+                    <span>{label}</span>
+                    <strong>{federalPlanCounts[zone]}</strong>
+                    <small>{description}</small>
+                  </button>
+                ))}
+              </div>
+              <div
+                className="federalSwitch"
+                role="group"
+                aria-label="Контур федерального контроля"
+              >
+                <button
+                  className={federalSet === "agreement" ? "active" : ""}
+                  onClick={() => setFederalSet("agreement")}
+                >
+                  <b>Соглашение</b>
+                  <small>показатели субсидии и цифровизации</small>
+                </button>
+                <button
+                  className={federalSet === "collegium" ? "active" : ""}
+                  onClick={() => setFederalSet("collegium")}
+                >
+                  <b>Коллегия Минздрава России</b>
+                  <small>показатели протокола от 17.04.2026</small>
+                </button>
+              </div>
+              <div className="federalToolbar">
+                <input
+                  value={federalQuery}
+                  onChange={(event) => setFederalQuery(event.target.value)}
+                  placeholder="Найти показатель или номер"
+                />
+                <div className="federalStatusButtons" role="group" aria-label="Статус показателя">
+                  {([
+                    ["all", "Все статусы"],
+                    ["except-contract", "Все, кроме «В контракте»"],
+                    ["Достигнут", "Достигнут"],
+                    ["Отклонение", "Отклонение"],
+                    ["В контракте", "В контракте"],
+                    ["Справочно", "Справочно"],
+                  ] as const).map(([key, label]) => (
+                    <button key={key} type="button" aria-pressed={federalStatus === key}
+                      className={federalStatus === key ? "active" : ""}
+                      onClick={() => setFederalStatus(key)}>{label}</button>
+                  ))}
+                </div>
+                <span>{federalPlanVisible.length} из {federalPlanAll.length} самостоятельных показателей</span>
+              </div>
+              <div className="federalNote">
+                <b>Правило сопоставления:</b> разница с федеральным уровнем не
+                является динамикой. Улучшение и ухудшение рассчитываются только
+                к предыдущему срезу РТ. Для долей обязательно показываются
+                числитель, знаменатель и количество, необходимое для достижения
+                плана.
+              </div>
+
+              <div className="federalPlanCardsIntro">
+                <div>
+                  <h2>{federalPlanBand === "all" ? "Все показатели: от худших к выполненным" : (
+                    { critical: "Критическое отставание", lag: "Есть отставание", near: "Близко к плану", achieved: "План достигнут", other: "В контракте", reference: "Справочно" }[federalPlanBand]
+                  )}</h2>
+                  <p>
+                    Показано {federalPlanVisible.length} из {federalPlanAll.length} самостоятельных показателей.
+                    Цвет отражает исполнение индивидуального плана, а не абсолютный процент факта.
+                  </p>
+                </div>
+                {federalPlanBand !== "all" && (
+                  <button type="button" onClick={() => setFederalPlanBand("all")}>Показать все</button>
+                )}
+              </div>
+              <div className="federalPlanCardGrid">
+                {federalPlanVisible.map(({ row, assessment }) => (
+                  <article className={"federalPlanCard " + assessment.zone} key={federalSet + "-" + row.id}>
+                    <div className="federalPlanCardTop">
+                      <span>{federalSet === "agreement" ? "С" : "К"} № {row.id} · {federalSet === "agreement" ? "Соглашение" : "Коллегия"}</span>
+                      <b>{({
+                        critical: "Критическое отставание",
+                        lag: "Есть отставание",
+                        near: "Близко к плану",
+                        achieved: "План достигнут",
+                        other: "В контракте", reference: "Справочно",
+                      } as const)[assessment.zone]}</b>
+                    </div>
+                    <h3>
+                      <button
+                        type="button"
+                        className="federalPlanCardLink"
+                        onClick={() => openExtendedMetric(row)}
+                        aria-label={`Открыть показатель: ${row.name}`}
+                      >
+                        {row.name}
+                      </button>
+                    </h3>
+                    <div className="federalPlanFacts">
+                      <div>
+                        <small>Факт РТ · {assessment.period}</small>
+                        <strong>{assessment.fact}</strong>
+                      </div>
+                      <div>
+                        <small>План</small>
+                        <strong>{assessment.plan}</strong>
+                      </div>
+                    </div>
+                    {assessment.plan === "Да" ? (
+                      <div className="federalPlanQualitative" aria-label="Качественный критерий">
+                        {assessment.fact === "Да" ? "✓ Условие выполнено" :
+                          assessment.fact === "Нет" ? "✕ Условие не выполнено" :
+                          "Нет подтверждённого значения"}
+                      </div>
+                    ) : (
+                      <div
+                        className="federalPlanTrack"
+                        role="progressbar"
+                        aria-label="Выполнение плана"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={assessment.score === null ? undefined : Math.min(100, Math.max(0, assessment.score))}
+                      >
+                        <span style={{ width: (assessment.score === null ? 0 : Math.min(100, Math.max(0, assessment.score))) + "%" }} />
+                      </div>
+                    )}
+                    <div className="federalPlanProgress">
+                      <span>{row.semdEvidence ? `Подтверждено регистрациями: ${format(row.semdEvidence.current, 0)} СЭМД` : assessment.plan === "Да" ? "Качественный критерий" : assessment.score === null ? "В контракте · расчёт не представлен" : "Исполнение плана: " + format(assessment.score, 2) + "%"}</span>
+                      <b>{assessment.deviation}</b>
+                    </div>
+                    {(assessment.volume || assessment.shortage !== null) && (
+                      <p className="federalPlanCount">
+                        {assessment.volume ?? ""}
+                        {assessment.shortage !== null && assessment.shortage > 0
+                          ? " · До плана ещё " + format(assessment.shortage, 0) + (/(?:врач|врачей|хирург|стоматолог|педиатр|терапевт|кардиолог|онколог|офтальмолог|гинеколог)/iu.test(row.name) ? (assessment.shortage % 10 === 1 && assessment.shortage % 100 !== 11 ? " врач" : [2, 3, 4].includes(assessment.shortage % 10) && ![12, 13, 14].includes(assessment.shortage % 100) ? " врача" : " врачей") : " ед.")
+                          : ""}
+                      </p>
+                    )}
+                    <details className="federalPlanCardAudit">
+                      <summary>Источник и федеральный срез</summary>
+                      <div>
+                        <p><strong>План:</strong> {row.plan}</p>
+                        <p><strong>Федеральная оценка · {row.federalPeriod ?? federalControl.federalPeriod}:</strong> {row.federal}</p>
+                        {row.federalSource && <p>{row.federalSource}</p>}
+                        <p><strong>Период РТ:</strong> {assessment.period}</p>
+                        {assessment.warning && <p className="federalPlanWarning">{assessment.warning}</p>}
+                      </div>
+                    </details>
+                  </article>
+                ))}
+              </div>
+              {federalPlanVisible.length === 0 && (
+                <p className="federalPlanEmpty">Нет показателей для выбранной комбинации фильтров. Измените диапазон, статус или поиск.</p>
+              )}
+              <details className="federalPlanOriginal">
+                <summary>Исходная таблица и сравнение с федеральной оценкой</summary>
+              <div className="tableWrap federalTableWrap">
+                <table className="matrix federalTable">
+                  <thead>
+                    <tr>
+                      <th>№</th>
+                      <th>Показатель</th>
+                      <th>
+                        План<small>2026 год</small>
+                      </th>
+                      <th>
+                        Федеральная оценка<small>Период указан в строке</small>
+                      </th>
+                      <th>
+                        Факт РТ
+                        <small>
+                          {federalSet === "collegium"
+                            ? "период указан в строке"
+                            : "актуальный срез"}
+                        </small>
+                      </th>
+                      <th>
+                        К федеральной оценке<small>сравнение долей</small>
+                      </th>
+                      <th>Статус РТ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {federalRows.map((row) => {
+                      const planMetric = federalMetric(row.plan);
+                      const federal = federalMetric(row.federal);
+                      const regional = row.regionalId
+                        ? calculatedIndicatorById[row.regionalId]
+                        : undefined;
+                      const fileRegional =
+                        !regional && row.regionalFact
+                          ? federalMetric(row.regionalFact)
+                          : null;
+                      const regionalIsPercent =
+                        fileRegional?.unit === "%" || regional?.unit === "%";
+                      const regionalValue =
+                        fileRegional?.value ??
+                        (regional
+                          ? regionalIsPercent
+                            ? regional.fact
+                            : (regional.quantity ?? regional.fact)
+                          : null);
+                      const regionalComparableToPlan =
+                        regionalValue !== null &&
+                        planMetric.value !== null &&
+                        ((regionalIsPercent && planMetric.unit === "%") ||
+                          (!regionalIsPercent && planMetric.unit === "count"));
+                      const regionalStatus = row.regionalManualStatus === "achieved"
+                        ? "good"
+                        : row.regionalManualStatus === "notAchieved"
+                          ? "bad"
+                          : regionalComparableToPlan
+                        ? statusFor(
+                            regionalValue,
+                            planMetric.value,
+                            federalLowerIsBetter(row),
+                          )
+                        : "na";
+                      const comparable =
+                        regionalValue !== null &&
+                        federal.value !== null &&
+                        ((regionalIsPercent && federal.unit === "%") ||
+                          (!regionalIsPercent && federal.unit === "count"));
+                      const delta = comparable
+                        ? regionalValue - federal.value
+                        : null;
+                      const achieved = regionalStatus === "good";
+                      const federalAchieved =
+                        federal.value !== null &&
+                        planMetric.value !== null &&
+                        federal.unit === planMetric.unit
+                          ? federalLowerIsBetter(row)
+                            ? federal.value < planMetric.value
+                            : federal.value >= planMetric.value
+                          : row.status === "Достигнут" && !row.semdEvidence;
+                      const deltaTone =
+                        delta === null
+                          ? "na"
+                          : achieved
+                            ? "good"
+                            : delta < 0
+                              ? "bad"
+                              : "warn";
+                      const fallbackStatus =
+                        row.status === "Нет расчёта"
+                          ? "В контракте"
+                          : row.status;
+                      const fallbackTone =
+                        row.status === "Достигнут"
+                          ? "good"
+                          : row.status === "Отклонение"
+                            ? "bad"
+                            : row.status === "Нет расчёта" ||
+                                row.status === "В контракте"
+                              ? "contract"
+                              : "na";
+                      const denominator =
+                        regionalIsPercent && !fileRegional
+                          ? quantityDenominator(regional?.quantityLabel)
+                          : null;
+                      const target =
+                        regional &&
+                        regional.plan !== null &&
+                        denominator !== null
+                          ? Math.ceil((denominator * regional.plan) / 100)
+                          : null;
+                      const shortage =
+                        target !== null && regional?.quantity !== undefined
+                          ? Math.max(0, target - regional.quantity)
+                          : null;
+                      const gisOmsIndicator =
+                        federalSet === "agreement"
+                          ? gisOmsOrganizations.indicators[row.id]
+                          : undefined;
+                      return (
+                        <tr key={`${federalSet}-${row.id}`}>
+                          <td>
+                            <b className="federalNumber">{row.id}</b>
+                            <small>{row.type}</small>
+                          </td>
+                          <td>
+                            <strong>{row.name}</strong>
+                            <span className="periodTypeChip">
+                              {federalPeriodType(row)}
+                            </span>
+                            {row.sourceNote && (
+                              <small className="sourceWarning">
+                                {row.sourceNote}
+                              </small>
+                            )}
+                            {row.regionalId && (
+                              <small className="matchedSource">
+                                Сопоставлена методика; периоды и объёмы указаны
+                                отдельно
+                              </small>
+                            )}
+                            {gisOmsIndicator && (
+                              <details className="gisOmsDetails">
+                                <summary>
+                                  <span>
+                                    Список МО: {gisOmsIndicator.denominator}
+                                  </span>
+                                  <small>
+                                    Не исполнено: {gisOmsIndicator.denominator - gisOmsIndicator.numerator}
+                                    {gisOmsIndicator.numerator > 0
+                                      ? ` · исполнено: ${gisOmsIndicator.numerator}`
+                                      : ""}
+                                  </small>
+                                </summary>
+                                <div className="gisOmsListWrap">
+                                  <table className="gisOmsList">
+                                    <thead>
+                                      <tr>
+                                        <th>Медицинская организация</th>
+                                        <th>OID</th>
+                                        <th>Фактический объём</th>
+                                        <th>Статус</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      {gisOmsIndicator.rows.map((organization) => (
+                                        <tr key={`${row.id}-${organization.oid}`}>
+                                          <td title={organization.fullName}>
+                                            {organization.name}
+                                          </td>
+                                          <td>
+                                            <code>{organization.oid}</code>
+                                          </td>
+                                          <td>
+                                            {organization.volume === null
+                                              ? "—"
+                                              : format(organization.volume, 0)}
+                                          </td>
+                                          <td>
+                                            <span
+                                              className={`gisOmsStatus ${organization.achieved ? "good" : "bad"}`}
+                                            >
+                                              {organization.achieved
+                                                ? "Исполнено"
+                                                : "Не исполнено"}
+                                            </span>
+                                          </td>
+                                        </tr>
+                                      ))}
+                                    </tbody>
+                                  </table>
+                                </div>
+                                <small className="gisOmsSource">
+                                  {gisOmsOrganizations.period} · федеральная
+                                  детализация по МО
+                                </small>
+                              </details>
+                            )}
+                          </td>
+                          <td>
+                            <b className="federalMetric">
+                              {planMetric.display}
+                            </b>
+                            {planMetric.detail && (
+                              <small>База расчёта: {planMetric.detail}</small>
+                            )}
+                          </td>
+                          <td>
+                            <b
+                              className={`federalMetric ${federalAchieved ? "good" : "bad"}`}
+                            >
+                              {federal.display}
+                            </b>
+                            {federal.detail && federal.unit !== "text" && (
+                              <small>Федеральный объём: {federal.detail}</small>
+                            )}
+                            <small>{row.federalPeriod ?? federalControl.federalPeriod}</small>
+                          </td>
+                          <td>
+                            {regionalValue !== null ? (
+                              <>
+                                <b
+                                  className={`federalMetric ${regionalStatus === "good" ? "good" : regionalStatus === "bad" ? "bad" : "warn"}`}
+                                >
+                                  {fileRegional?.display ??
+                                    (regionalIsPercent
+                                      ? `${format(regionalValue, 2)}%`
+                                      : format(regionalValue, 0))}
+                                </b>
+                                {regional?.quantity !== undefined &&
+                                  regional.quantityLabel && (
+                                    <small>
+                                      {format(regional.quantity, 0)}{" "}
+                                      {regional.quantityLabel}
+                                    </small>
+                                  )}
+                                {target !== null && (
+                                  <small>
+                                    План при текущем объёме: {format(target, 0)}
+                                    {shortage !== null && shortage > 0
+                                      ? ` · не хватает ${format(shortage, 0)}`
+                                      : ""}
+                                  </small>
+                                )}
+                                <small>
+                                  {fileRegional
+                                    ? row.regionalPeriod
+                                    : `на ${regional?.date}`}
+                                </small>
+                              </>
+                            ) : (
+                              <span className="noComparable">
+                                Нет сопоставимых данных
+                              </span>
+                            )}
+                          </td>
+                          <td>
+                            {delta !== null ? (
+                              <>
+                                <b
+                                  className={`federalMetric federalDelta ${deltaTone}`}
+                                >
+                                  {delta > 0
+                                    ? "Выше"
+                                    : delta < 0
+                                      ? "Ниже"
+                                      : "На уровне"}{" "}
+                                  {delta !== 0
+                                    ? `${format(Math.abs(delta), regionalIsPercent ? 2 : 0)}${regionalIsPercent ? " п.п." : ""}`
+                                    : ""}
+                                </b>
+                                <small>
+                                  это сравнение уровней, не динамика
+                                </small>
+                              </>
+                            ) : (
+                              <span className="noComparable">
+                                Нет сопоставимого значения
+                              </span>
+                            )}
+                          </td>
+                          <td>
+                            {regionalValue !== null ? (
+                              <span
+                                className={`federalStatus ${regionalStatus}`}
+                              >
+                                {regionalStatus === "good"
+                                  ? "Достигнут"
+                                  : regionalStatus === "na"
+                                    ? "Нет сопоставимого плана"
+                                    : "Отклонение"}
+                              </span>
+                            ) : (
+                              <span className={`federalStatus ${fallbackTone}`}>
+                                {fallbackStatus}
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              </details>
+              <p className="prototypeNote">
+                Федеральная оценка: {federalControl.source}.
+                {federalSet === "collegium" && (
+                  <>
+                    {" "}
+                    Региональный факт:{" "}
+                    {federalControl.collegiumRegionalSource ??
+                      "Показатели по коллегии.xlsx"}
+                    .
+                  </>
+                )}{" "}
+                Показатели МАХ в этот раздел не включены. Их оперативный
+                контроль остаётся в соответствующих региональных разделах
+                дашборда.
+              </p>
+            </>
+          )}
+
+          {tab === "ranking" && (
+            <>
+              <div className="septEdition" role="group" aria-label="Период рейтинга">
+                <button className={ratingEdition === "october" ? "active" : ""} onClick={() => setRatingEdition("october")}>Октябрь 2026</button>
+                <button className={ratingEdition === "v2" ? "active" : ""} onClick={() => setRatingEdition("v2")}>Сентябрь · новая методика</button>
+                <button className={ratingEdition === "v1" ? "active" : ""} onClick={() => setRatingEdition("v1")}>Сентябрь · прежняя версия</button>
+              </div>
+              <p className="sourceDataNote">ТМК и ЛВН МАХ в закрытых рейтингах сентября и октября — архив прежней методики. Новые ноябрьские срезы по СЭМД 40 доступны в разделе 02 и не изменяют места закрытых месяцев.</p>
+              {ratingEdition === "october" ? <SeptemberRating october /> : ratingEdition === "v2" ? <SeptemberRating /> : <>
+              <p className="prototypeNote">Архив версии 1 за сентябрь. Содержит прежние правила, включая оперативный 500+ стоматологов. Для пересчёта используйте новую методику.</p>
+              <div className="pageHead ratingHead">
+                <div>
+                  <p className="eyebrow">ПОСЛЕДНИЙ ПОЛНЫЙ МЕСЯЦ</p>
+                  <h1>Месячный рейтинг МО — {ratingMonth.label}</h1>
+                  {/* Baseline v4.6.0: Рейтинг медицинских организаций — август 2026 */}
+                  <p>
+                    МО сравниваются только внутри своего типа · филиалы не представлены отдельными МО · {reportingPeriods.hasPartialNewerMonth
+                      ? `${reportingPeriods.latestObservedMonth.adjective} оперативные срезы на места не влияют`
+                      : "оперативные срезы после закрытого месяца отсутствуют"}
+                    {/* Baseline v4.6.0: сентябрьские оперативные срезы на места не влияют */}
+                  </p>
+                </div>
+                <div className="ratingFormula">
+                  <small>Период рейтинга</small>
+                  <strong>{`${ratingMonth.startDate.slice(0, 5)}–${ratingMonth.endDate.slice(0, 5)}`}</strong>
+                  <span>динамика: {"сентябрь"} к {"августу"} {ratingPreviousMonth.year}</span>
+                </div>
+              </div>
+              <div
+                className="ratingViewSwitch"
+                role="group"
+                aria-label="Разрез рейтинга"
+              >
+                <button
+                  className={ratingView === "types" ? "active" : ""}
+                  onClick={() => setRatingView("types")}
+                >
+                  <b>По типам МО</b>
+                  <small>сопоставимые организации</small>
+                </button>
+                <button
+                  className={ratingView === "unions" ? "active" : ""}
+                  onClick={() => setRatingView("unions")}
+                >
+                  <b>По объединениям</b>
+                  <small>результат курируемых территорий</small>
+                </button>
+              </div>
+              {ratingView === "unions" ? (
+                <>
+                  <details className="ratingMethod unionMethod" open>
+                    <summary>
+                      <span>
+                        <b>Методика рейтинга объединений</b>
+                        <small>кураторы в расчёте не участвуют</small>
+                      </span>
+                      <i>⌄</i>
+                    </summary>
+                    <div>
+                      <article>
+                        <strong>равный вес</strong>
+                        <b>Каждая курируемая МО</b>
+                        <p>
+                          Сначала рассчитывается итоговый балл каждой
+                          государственной МО. Размер и объём организации на вес
+                          не влияют.
+                        </p>
+                      </article>
+                      <article>
+                        <strong>средний балл</strong>
+                        <b>Место объединения</b>
+                        <p>
+                          Среднее итоговых баллов всех курируемых МО. При
+                          равенстве учитываются доля лидеров, число отстающих и
+                          полнота.
+                        </p>
+                      </article>
+                      <article>
+                        <strong>80%</strong>
+                        <b>Контроль полноты</b>
+                        <p>
+                          При полноте ниже порога рейтинг помечается как
+                          предварительный и не трактуется как подтверждённое
+                          лидерство.
+                        </p>
+                      </article>
+                      <p>
+                        <b>Состав:</b> только государственные МО закреплённых
+                        районов и городов. Частные МО, ФАП и отдельные
+                        подразделения не учитываются. БСМП, АММБ, РКБ, ГКБ №7,
+                        МКДЦ и НЦРМБ показаны как кураторы и исключены из балла
+                        своих объединений.
+                      </p>
+                    </div>
+                  </details>
+                  <div className="unionCards">
+                    {unionRatingRows.map((union, index) => (
+                      <article
+                        key={union.name}
+                        className={union.provisional ? "provisional" : ""}
+                      >
+                        <div className="unionPlace">
+                          <span>{index + 1}</span>
+                          <div>
+                            <small>Куратор</small>
+                            <h2>{union.name}</h2>
+                          </div>
+                          <b>
+                            {union.score === null
+                              ? "—"
+                              : format(union.score, 1)}
+                          </b>
+                        </div>
+                        <div className="unionMetrics">
+                          <p>
+                            <small>Курируемых МО</small>
+                            <strong>{union.members.length}</strong>
+                          </p>
+                          <p>
+                            <small>Медиана</small>
+                            <strong>
+                              {union.median === null
+                                ? "—"
+                                : format(union.median, 1)}
+                            </strong>
+                          </p>
+                          <p>
+                            <small>МО ≥95 баллов</small>
+                            <strong>
+                              {union.leaders} из {union.rated}
+                            </strong>
+                          </p>
+                          <p>
+                            <small>МО ниже 80</small>
+                            <strong className={union.attention ? "red" : ""}>
+                              {union.attention}
+                            </strong>
+                          </p>
+                          <p>
+                            <small>Полнота данных</small>
+                            <strong>{format(union.coverage, 0)}%</strong>
+                          </p>
+                          <p>
+                            <small>К июню</small>
+                            <strong>
+                              {union.change === null
+                                ? "—"
+                                : `${union.change > 0 ? "↑" : union.change < 0 ? "↓" : "→"} ${format(Math.abs(union.change), 1)}`}
+                            </strong>
+                          </p>
+                        </div>
+                        {union.provisional && (
+                          <div className="unionWarning">
+                            Предварительный результат: полнота данных ниже 80%
+                          </div>
+                        )}
+                        <details className="unionMembers">
+                          <summary>
+                            Показать рейтинг {union.members.length} курируемых
+                            МО
+                          </summary>
+                          <div>
+                            {union.members.map((row, memberIndex) => (
+                              <p key={row.key}>
+                                <i>{memberIndex + 1}</i>
+                                <span>{displayMoName(row.name, row.key)}</span>
+                                <b>
+                                  {row.score === null
+                                    ? "Нет данных"
+                                    : format(row.score, 1)}
+                                </b>
+                                <em>{format(row.coverage, 0)}% данных</em>
+                              </p>
+                            ))}
+                          </div>
+                        </details>
+                      </article>
+                    ))}
+                  </div>
+                  <p className="prototypeNote">
+                    Рейтинг объединений построен по результатам последнего
+                    полного месяца. Куратор отвечает за результат закреплённых
+                    государственных МО, но его собственный балл в результат
+                    объединения не включён.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div className="ratingTypeTabs">
+                    {ratingTypes.map((type) => (
+                      <button
+                        key={type}
+                        className={ratingType === type ? "active" : ""}
+                        onClick={() => setRatingType(type)}
+                      >
+                        <span>{type}</span>
+                        <b>
+                          {ratingRows.filter((r) => r.type === type).length}
+                        </b>
+                      </button>
+                    ))}
+                  </div>
+                  <details className="ratingMethod" open>
+                    <summary>
+                      <span>
+                        <b>Методика расчёта рейтинга</b>
+                        <small>
+                          {ratingMonth.label} · последний полный месяц
+                        </small>
+                      </span>
+                      <i>⌄</i>
+                    </summary>
+                    <div>
+                      <article>
+                        <strong>70%</strong>
+                        <b>Сопровождение случаев</b>
+                        <p>
+                          СЭМД №228, амбулаторные и выписные эпикризы —
+                          результат МО за {"сентябрь"} либо накопительный срез на {ratingMonth.endDate.slice(0, 5)} — согласно периодичности показателя.
+                        </p>
+                      </article>
+                      <article>
+                        <strong>20%</strong>
+                        <b>Цифровые услуги</b>
+                        <p>
+                          В рейтинг включена доля медицинских свидетельств о
+                          смерти за {"сентябрь"}. Показатели ЕПГУ и свидетельств о
+                          рождении остаются в мониторинге, но из рейтинга
+                          исключены.
+                        </p>
+                      </article>
+                      <article>
+                        <strong>10%</strong>
+                        <b>Блок ТВСП</b>
+                        <p>
+                          ТВСП учитываются накопительным итогом на {ratingMonth.endDate.slice(0, 5)}. Динамика
+                          показывается только при наличии сопоставимого среза на {ratingPreviousMonth.endDate.slice(0, 5)}.
+                        </p>
+                      </article>
+                      <p>
+                        <b>Дополнительно исключено:</b> рассмотрение заявлений
+                        за 2 рабочих дня — показатель признан некорректным для
+                        рейтинга. <b>Баллы:</b> результат {"сентября"} ÷ план × 100,
+                        максимум — 100. Неприменимый показатель исключается;
+                        обязательный показатель без строки помечается «Нет данных»
+                        и не получает фиктивного нулевого результата.
+                      </p>
+                    </div>
+                  </details>
+                  <div className="ratingSummary">
+                    <article>
+                      <small>МО в группе</small>
+                      <strong>{currentRating.length}</strong>
+                    </article>
+                    <article>
+                      <small>Средний балл</small>
+                      <strong>
+                        {format(
+                          rankedCurrent.reduce(
+                            (s, r) => s + (r.score ?? 0),
+                            0,
+                          ) / Math.max(1, rankedCurrent.length),
+                          1,
+                        )}
+                      </strong>
+                    </article>
+                    <article>
+                      <small>Среднее выполнение</small>
+                      <strong>
+                        {format(
+                          currentRating.reduce(
+                            (s, r) =>
+                              s + (r.passed / Math.max(1, r.total)) * 100,
+                            0,
+                          ) / Math.max(1, currentRating.length),
+                          0,
+                        )}
+                        %
+                      </strong>
+                    </article>
+                    <article>
+                      <small>Нет данных для балла</small>
+                      <strong className="red">
+                        {currentRating.filter((r) => r.score === null).length}
+                      </strong>
+                    </article>
+                  </div>
+                  <div className="ratingPanels">
+                    <RatingPanel
+                      title="Топ-5 группы"
+                      subtitle="пять максимальных интегральных баллов"
+                      rows={rankedCurrent.slice(0, 5)}
+                      tone="good"
+                    />
+                    <RatingPanel
+                      title="Требуют внимания"
+                      subtitle="минимальный интегральный балл"
+                      rows={[...rankedCurrent]
+                        .sort(
+                          (a, b) =>
+                            (a.score ?? Infinity) - (b.score ?? Infinity) ||
+                            a.name.localeCompare(b.name, "ru"),
+                        )
+                        .slice(0, 5)}
+                      tone="bad"
+                    />
+                    <RatingPanel
+                      title="Наибольший рост"
+                      subtitle={`${"сентябрь"} по сравнению с ${"августом"}`}
+                      rows={[...currentRating]
+                        .filter((r) => r.change !== null)
+                        .sort((a, b) => (b.change ?? 0) - (a.change ?? 0))
+                        .slice(0, 5)}
+                      tone="warn"
+                      showChange
+                    />
+                  </div>
+                  <div className="allMosHead ratingAllHead">
+                    <div>
+                      <p className="eyebrow">ПОЛНАЯ РАСШИФРОВКА</p>
+                      <h2>{ratingType}</h2>
+                      <p>
+                        Место определяется баллом; при равенстве — полнотой
+                        данных и названием МО
+                      </p>
+                    </div>
+                    <span>{currentRating.length} МО</span>
+                  </div>
+                  <div className="toolbar">
+                    <input
+                      value={ratingQuery}
+                      onChange={(e) => setRatingQuery(e.target.value)}
+                      placeholder="Найти медицинскую организацию"
+                    />
+                    <span className="sortHint">
+                      Нажмите «Расшифровка», чтобы увидеть вклад каждого
+                      показателя
+                    </span>
+                  </div>
+                  <div className="tableWrap">
+                    <table className="matrix ratingTable">
+                      <thead>
+                        <tr>
+                          <th>
+                            <button
+                              className={
+                                ratingSortKey === "place" ? "sorted" : ""
+                              }
+                              onClick={() => setRatingSort("place")}
+                            >
+                              Место{" "}
+                              <i>
+                                {sortMark(
+                                  ratingSortKey === "place",
+                                  ratingSortDirection,
+                                )}
+                              </i>
+                            </button>
+                          </th>
+                          <th>
+                            <button
+                              className={
+                                ratingSortKey === "name" ? "sorted" : ""
+                              }
+                              onClick={() => setRatingSort("name")}
+                            >
+                              Медицинская организация{" "}
+                              <i>
+                                {sortMark(
+                                  ratingSortKey === "name",
+                                  ratingSortDirection,
+                                )}
+                              </i>
+                            </button>
+                          </th>
+                          <th>
+                            <button
+                              className={
+                                ratingSortKey === "score" ? "sorted" : ""
+                              }
+                              onClick={() => setRatingSort("score")}
+                            >
+                              Итоговый балл{" "}
+                              <i>
+                                {sortMark(
+                                  ratingSortKey === "score",
+                                  ratingSortDirection,
+                                )}
+                              </i>
+                            </button>
+                          </th>
+                          <th>
+                            <button
+                              className={
+                                ratingSortKey === "care" ? "sorted" : ""
+                              }
+                              onClick={() => setRatingSort("care")}
+                            >
+                              По случаям · 70%{" "}
+                              <i>
+                                {sortMark(
+                                  ratingSortKey === "care",
+                                  ratingSortDirection,
+                                )}
+                              </i>
+                            </button>
+                          </th>
+                          <th>
+                            <button
+                              className={
+                                ratingSortKey === "services" ? "sorted" : ""
+                              }
+                              onClick={() => setRatingSort("services")}
+                            >
+                              Услуги · 20%{" "}
+                              <i>
+                                {sortMark(
+                                  ratingSortKey === "services",
+                                  ratingSortDirection,
+                                )}
+                              </i>
+                            </button>
+                          </th>
+                          <th>
+                            ТВСП<small>накопительно на {ratingMonth.endDate.slice(0, 5)}</small>
+                          </th>
+                          <th>
+                            <button
+                              className={
+                                ratingSortKey === "passed" ? "sorted" : ""
+                              }
+                              onClick={() => setRatingSort("passed")}
+                            >
+                              Выполнено{" "}
+                              <i>
+                                {sortMark(
+                                  ratingSortKey === "passed",
+                                  ratingSortDirection,
+                                )}
+                              </i>
+                            </button>
+                          </th>
+                          <th>
+                            <button
+                              className={
+                                ratingSortKey === "change" ? "sorted" : ""
+                              }
+                              onClick={() => setRatingSort("change")}
+                            >
+                              Динамика балла{" "}
+                              <i>
+                                {sortMark(
+                                  ratingSortKey === "change",
+                                  ratingSortDirection,
+                                )}
+                              </i>
+                            </button>
+                          </th>
+                          <th>
+                            <button
+                              className={
+                                ratingSortKey === "coverage" ? "sorted" : ""
+                              }
+                              onClick={() => setRatingSort("coverage")}
+                            >
+                              Полнота обязательных данных{" "}
+                              <i>
+                                {sortMark(
+                                  ratingSortKey === "coverage",
+                                  ratingSortDirection,
+                                )}
+                              </i>
+                            </button>
+                          </th>
+                          <th>
+                            <button
+                              className={
+                                ratingSortKey === "status" ? "sorted" : ""
+                              }
+                              onClick={() => setRatingSort("status")}
+                            >
+                              Статус{" "}
+                              <i>
+                                {sortMark(
+                                  ratingSortKey === "status",
+                                  ratingSortDirection,
+                                )}
+                              </i>
+                            </button>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {visibleRating.map((r) => {
+                          const rankedIndex = rankedCurrent.findIndex(
+                            (x) => x.key === r.key,
+                          );
+                          const place =
+                            rankedIndex < 0 ? null : rankedIndex + 1;
+                          return (
+                            <tr key={r.key}>
+                              <td>
+                                <b className="rank">{place ?? "—"}</b>
+                              </td>
+                              <td>
+                                <strong>{displayMoName(r.name, r.key)}</strong>
+                                <details className="ratingBreakdown">
+                                  <summary>
+                                    Расшифровка: {r.dataCount} из {r.total}{" "}
+                                    обязательных показателей с данными
+                                  </summary>
+                                  <div>
+                                    {r.details.map((d) => (
+                                      <p key={d.id}>
+                                        <span>{d.name}</span>
+                                        <b>
+                                          {d.numerator !== null &&
+                                          d.denominator !== null
+                                            ? `${format(d.numerator, 0)} из ${format(d.denominator, 0)} · `
+                                            : ""}
+                                          {format(d.fact, 2)}%
+                                          <small>
+                                            план {format(d.plan, 2)}%
+                                          </small>
+                                        </b>
+                                        <em>{format(d.score, 1)} балла</em>
+                                      </p>
+                                    ))}
+                                    {r.missing.map((name) => (
+                                      <p
+                                        className="missingRating"
+                                        key={`missing-${name}`}
+                                      >
+                                        <span>{name}</span>
+                                        <b>Нет данных за {"сентябрь"}</b>
+                                        <em>без оценки</em>
+                                      </p>
+                                    ))}
+                                  </div>
+                                </details>
+                              </td>
+                              <td>
+                                <b className="ratingScore">
+                                  {r.score === null ? "—" : format(r.score, 1)}
+                                </b>
+                                <small>
+                                  {r.score === null ? "нет данных" : "из 100"}
+                                </small>
+                              </td>
+                              <td>
+                                <b>{format(r.blocks.care, 1)}</b>
+                                <small>вес 70%</small>
+                              </td>
+                              <td>
+                                <b>{format(r.blocks.services, 1)}</b>
+                                <small>вес 20%</small>
+                              </td>
+                              <td>
+                                <b>{format(r.blocks.readiness, 1)}</b>
+                                <small>вес 10%</small>
+                              </td>
+                              <td>
+                                <b>
+                                  {r.passed} из {r.total}
+                                </b>
+                                <small>
+                                  {format(
+                                    (r.passed / Math.max(1, r.total)) * 100,
+                                    0,
+                                  )}
+                                  %
+                                </small>
+                              </td>
+                              <td>
+                                <span
+                                  className={`trendPill ${(r.change ?? 0) > 0 ? "up" : (r.change ?? 0) < 0 ? "down" : ""}`}
+                                >
+                                  {r.change === null
+                                    ? "нет сопоставимого набора"
+                                    : `${r.change > 0 ? "↑" : r.change < 0 ? "↓" : "→"} ${format(Math.abs(r.change), 1)} балла`}
+                                </span>
+                              </td>
+                              <td>
+                                <b>{format(r.coverage, 0)}%</b>
+                                <small>
+                                  {r.dataCount} из {r.total}
+                                </small>
+                              </td>
+                              <td>
+                                <span
+                                  className={`statusChip ${r.score === null ? "na" : r.score >= 95 ? "good" : r.score >= 80 ? "warn" : r.score >= 50 ? "bad" : "critical"}`}
+                                >
+                                  {r.score === null
+                                    ? "Нет данных"
+                                    : r.score >= 95
+                                      ? "Лидер"
+                                      : r.score >= 80
+                                        ? "Близко к выполнению"
+                                        : r.score >= 50
+                                          ? "Требует внимания"
+                                          : "Критическое отставание"}
+                                </span>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="prototypeNote">
+                    Тип МО и перечень применимых показателей взяты из
+                    справочника «МО по показателям». ДРКБ и РКБ занимают по
+                    одному месту. ДЦ МЗ РТ и самостоятельные ССМП в сводном
+                    рейтинге не участвуют.
+                    Спасская ЦРБ — филиал РКБ, отдельное место ей не присваивается;
+                    показатели филиала не суммируются по одному лишь OID РКБ.
+                    <a href="/birt/reorganizations" style={{ marginLeft: 8 }}>Сверка филиала и OID СП</a>.
+                  </p>
+                </>
+              )}
+              </>}
+            </>
+          )}
+
+          {tab === "hearings" && (
+            <>
+              <div className="pageHead hearingHead">
+                <div>
+                  <p className="eyebrow">ОПЕРАТИВНЫЙ УПРАВЛЕНЧЕСКИЙ КОНТРОЛЬ</p>
+                  <h1>МО для заслушивания</h1>
+                  <p>
+                    Три очереди: оперативные антилидеры, закрытый месячный
+                    контроль кадровых показателей и повторный контроль заслушанных МО. Все действующие МО доступны в отдельном справочном списке.
+                    Спасская ЦРБ учитывается как филиал РКБ без отдельной управленческой позиции.
+                    <a href="/birt/reorganizations" style={{ marginLeft: 8 }}>Справочник подразделений</a>
+                  </p>
+                </div>
+                <div className="hearingPeriod">
+                  <small>Последние срезы</small>
+                  <strong>срезы по {releaseRuntime.operationalCut.period}</strong>
+                  <span>период каждого показателя указан в расшифровке</span>
+                </div>
+              </div>
+              <div className="hearingStats">
+                <article>
+                  <small>ТОП-10 формируют</small>
+                  <strong className="red">
+                    {format(hearingImpactSummary.topTenShare, 1)}%
+                  </strong>
+                  <span>взвешенного оперативного недостижения</span>
+                </article>
+                <article className="heard">
+                  <small>Заслушаны</small>
+                  <strong>
+                    {hearingRows.filter((row) => row.heard).length}
+                  </strong>
+                  <span>статус и контрольная точка зафиксированы</span>
+                </article>
+                <article>
+                  <small>Заслушать обязательно</small>
+                  <strong className="red">
+                    {
+                      hearingRows.filter(
+                        (row) => row.failedCount > 0 && row.level === "mandatory" && !row.heard,
+                      ).length
+                    }
+                  </strong>
+                  <span>ещё не заслушаны</span>
+                </article>
+                <article>
+                  <small>Усиленный контроль</small>
+                  <strong className="amber">
+                    {
+                      hearingRows.filter(
+                        (row) => row.failedCount > 0 && row.level === "control" && !row.heard,
+                      ).length
+                    }
+                  </strong>
+                  <span>предупредить и проверить</span>
+                </article>
+                <article>
+                  <small>Месячный контроль 500+</small>
+                  <strong>{hearingRows.filter((row) => row.monthlyFailedCount > 0 && !row.heard).length}</strong>
+                  <span>МО ниже плана закрытого месяца</span>
+                </article>
+                <article>
+                  <small>Нет полных данных</small>
+                  <strong>
+                    {hearingRows.filter((row) => row.coverage < 100).length}
+                  </strong>
+                  <span>обязательный показатель отсутствует</span>
+                </article>
+              </div>
+              <details className="hearingMethod">
+                <summary>Как рассчитывается приоритет заслушивания</summary>
+                <div>
+                  <p>
+                    <b>1</b>
+                    <span>целевое количество для долей = план / 100 × знаменатель МО; для МАХ — персональный накопительный план МО</span>
+                  </p>
+                  <p>
+                    <b>2</b>
+                    <span>дефицит = MAX(0; цель − фактический числитель)</span>
+                  </p>
+                  <p>
+                    <b>3</b>
+                    <span>доля дефицита МО = дефицит МО ÷ дефицит РТ</span>
+                  </p>
+                  <p>
+                    <b>4</b>
+                    <span>оперативный вес блоков: помощь 70%, сервисы 20% (ЕПГУ, свидетельства, ТМК и ЛВН МАХ), готовность 10%</span>
+                  </p>
+                  <p>
+                    <b>5</b>
+                    <span>приоритет: влияние 60%, устойчивость 20%, ухудшение 10%, широта 10%</span>
+                  </p>
+                </div>
+                <em>
+                  500+ не входит в оперативный приоритет: закрытый месяц показан
+                  отдельной очередью, неполный текущий месяц — только как траектория.
+                  Отсутствие обязательных данных считается отдельным риском, а не нулём.
+                </em>
+              </details>
+              <details className="hearingMethod hearingTopTen" open>
+                <summary>
+                  ТОП-10 МО по влиянию на результат Республики Татарстан
+                </summary>
+                <div>
+                  {hearingImpactSummary.topTen.map((row, index) => (
+                    <p key={row.key}>
+                      <b>{index + 1}</b>
+                      <span>
+                        {displayMoName(row.name, row.key)} — влияние {format(row.operationalImpact, 2)} из 100
+                      </span>
+                    </p>
+                  ))}
+                </div>
+                <em>
+                  ТОП-10: {format(hearingImpactSummary.topTenContribution, 2)} из 100, или {format(hearingImpactSummary.topTenShare, 1)}% взвешенного оперативного недостижения.
+                </em>
+              </details>
+              <div className="hearingQueue" role="group" aria-label="Очередь заслушивания">
+                <button
+                  className={hearingQueue === "operational" ? "active" : ""}
+                  onClick={() => { setHearingQueue("operational"); setHearingLevel("all"); }}
+                >
+                  Оперативные антилидеры
+                  <small>{hearingRows.filter((row) => row.failedCount > 0 && !row.heard).length} МО</small>
+                </button>
+                <button
+                  className={hearingQueue === "monthly" ? "active" : ""}
+                  onClick={() => { setHearingQueue("monthly"); setHearingLevel("all"); }}
+                >
+                  Месячный контроль 500+
+                  <small>{hearingRows.filter((row) => row.monthlyFailedCount > 0 && !row.heard).length} МО</small>
+                </button>
+                <button
+                  className={hearingQueue === "heard" ? "active" : ""}
+                  onClick={() => { setHearingQueue("heard"); setHearingLevel("all"); }}
+                >
+                  Заслушаны — повторный контроль
+                  <small>{hearingRows.filter((row) => row.heard).length} МО</small>
+                </button>
+                <button
+                  className={hearingQueue === "all" ? "active" : ""}
+                  onClick={() => { setHearingQueue("all"); setHearingLevel("all"); }}
+                >
+                  Все МО
+                  <small>{hearingProfiles.length} МО</small>
+                </button>
+              </div>
+              <div className="hearingToolbar">
+                <input
+                  value={hearingQuery}
+                  onChange={(event) => {
+                    setHearingQuery(event.target.value);
+                    if (event.target.value.trim()) { setHearingQueue("all"); setHearingLevel("all"); setHearingType("Все типы МО"); }
+                  }}
+                  placeholder="Найти медицинскую организацию"
+                />
+                <select
+                  value={hearingType}
+                  onChange={(event) => setHearingType(event.target.value)}
+                >
+                  {hearingTypes.map((type) => (
+                    <option key={type}>{type}</option>
+                  ))}
+                </select>
+                {hearingQueue !== "all" && <div role="group" aria-label="Уровень контроля">
+                  <button
+                    className={hearingLevel === "all" ? "active" : ""}
+                    onClick={() => setHearingLevel("all")}
+                  >
+                    Все
+                  </button>
+                  <button
+                    className={hearingLevel === "mandatory" ? "active" : ""}
+                    onClick={() => setHearingLevel("mandatory")}
+                  >
+                    Заслушать
+                  </button>
+                  <button
+                    className={hearingLevel === "control" ? "active" : ""}
+                    onClick={() => setHearingLevel("control")}
+                  >
+                    Контроль
+                  </button>
+                </div>}
+                <span>{visibleHearingRows.length} МО</span>
+              </div>
+              {hearingQueue === "heard" && <div className="hearingChangeToolbar">
+                <b>Динамика показателей заслушанных МО</b>
+                <div role="group" aria-label="Динамика показателей">
+                  <button
+                    className={hearingChangeFilter === "all" ? "active" : ""}
+                    onClick={() => setHearingChangeFilter("all")}
+                  >
+                    Все
+                  </button>
+                  <button
+                    className={
+                      hearingChangeFilter === "worsened"
+                        ? "active worsened"
+                        : "worsened"
+                    }
+                    onClick={() => setHearingChangeFilter("worsened")}
+                  >
+                    ↓ Ухудшились
+                  </button>
+                  <button
+                    className={
+                      hearingChangeFilter === "improved"
+                        ? "active improved"
+                        : "improved"
+                    }
+                    onClick={() => setHearingChangeFilter("improved")}
+                  >
+                    ↑ Улучшились
+                  </button>
+                  <button
+                    className={
+                      hearingChangeFilter === "same" ? "active same" : "same"
+                    }
+                    onClick={() => setHearingChangeFilter("same")}
+                  >
+                    → Без изменений
+                  </button>
+                </div>
+              </div>}
+              <div className="hearingList">
+                {visibleHearingRows.map((row, index) => {
+                  const snapshotSummary = hearingSnapshotSummary(row);
+                  const directoryOnly = !row.heard && row.failedCount === 0 && row.monthlyFailedCount === 0;
+                  const directoryStatus = row.missingCount > 0 ? "Нет полных данных" : row.total === 0 && row.monthlyTotal === 0 ? "Нет оцениваемых показателей" : "Нет невыполненных показателей";
+                  return (
+                    <article
+                      key={row.key}
+                      className={`${directoryOnly ? "directoryOnly" : row.level}${row.heard ? " heard" : ""}`}
+                    >
+                      <div className="hearingRank">
+                        <i>{index + 1}</i>
+                        <div>
+                          <h2>{displayMoName(row.name, row.key)}</h2>
+                          <p>{row.type}</p>
+                        </div>
+                        <strong>
+                          {hearingQueue === "monthly"
+                            ? `${row.monthlyFailedCount} из ${row.monthlyTotal}`
+                            : format(row.priority, 1)}
+                          <small>{hearingQueue === "monthly" ? "месячных показателей ниже плана" : "приоритет из 100"}</small>
+                        </strong>
+                        <span>
+                          {directoryOnly ? directoryStatus : row.heard
+                            ? "Заслушана"
+                            : row.level === "mandatory"
+                              ? "Заслушать"
                               : "Контроль"}
                         </span>
                       </div>
