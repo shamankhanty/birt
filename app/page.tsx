@@ -6247,6 +6247,13 @@ export default function Home() {
     }
   }, [linkReady, linkEpoch]);
 
+  // A selected hearing card may be remounted when switching sections or filters.
+  const visibleHearingLinkOid = visibleHearingRows.some(row => row.key === hearingLinkOid) ? hearingLinkOid : null;
+  useEffect(() => {
+    if (tab !== "hearings" || !visibleHearingLinkOid) return;
+    document.getElementById("hearing-card-" + visibleHearingLinkOid)?.querySelector("details.hearingDetails")?.setAttribute("open", "");
+  }, [tab, visibleHearingLinkOid === null]);
+
   const copyScreenLink = async () => {
     const url = new URL("https://shamankhanty.github.io/birt/");
     url.search = linkQuery;
@@ -6372,7 +6379,7 @@ export default function Home() {
                   key={id}
                   className={tab === id ? "active" : ""}
                   onClick={() => {
-                    if (id === "frmr") { setFrmrTargetOid(null); setFrmrLinkOid(null); }
+                    if (id === "frmr" && (tab !== "frmr" || frmrTargetOid)) { setFrmrTargetOid(null); setFrmrLinkOid(null); }
                     setTab(id as typeof tab);
                     setShowMatrixSections(false);
                     setMobileMenuOpen(false);
@@ -6473,7 +6480,7 @@ export default function Home() {
               </button>
               <button
                 className={tab === "frmr" ? "active" : ""}
-                onClick={() => { setFrmrTargetOid(null); setFrmrLinkOid(null); setTab("frmr"); setShowMatrixSections(false); }}
+                onClick={() => { if (tab !== "frmr" || frmrTargetOid) { setFrmrTargetOid(null); setFrmrLinkOid(null); } setTab("frmr"); setShowMatrixSections(false); }}
               >
                 <span>06</span> ФРМР ↔ ГИС
               </button>

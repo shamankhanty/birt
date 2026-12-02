@@ -15,3 +15,23 @@ test("invalid inputs safely fall back",()=>{assert.equal(read("?tab=bad&metric=s
 test("REMD priority category alias, exact Cyrillic names, and period boundaries",()=>{assert.equal(read("?tab=remdErrors&category=frmr-position").category,category);assert.equal(read(writeDeepLink({tab:"remdErrors",category,period:"cumulative"})).category,category);assert.equal(read(writeDeepLink({tab:"remdErrors",category:"Только накопительно",period:"weekly"})).category,null);assert.equal(read(writeDeepLink({tab:"remdErrors",category:"Только накопительно",period:"cumulative"})).category,"Только накопительно");});
 test("REMD views, OID and fallback organization key",()=>{assert.equal(read("?tab=remdErrors&view=time").view,"time");assert.equal(read("?tab=remdErrors&view=semd&category=frmr-position").category,null);const route=read(writeDeepLink({tab:"remdErrors",errorView:"organizations",category,errorOrg}));assert.equal(route.errorOrg,errorOrg.key);assert.equal(route.errorView,"organizations");assert.equal(read("?tab=remdErrors&org=__unassigned__").errorOrg,"__unassigned__");assert.equal(read("?tab=remdErrors&oid=unknown").errorOrg,null);});
 test("OID routes do not leak across tabs",()=>{assert.equal(read(writeDeepLink({tab:"hearings",hearingOid:oid})).hearingOid,oid);assert.equal(read(writeDeepLink({tab:"frmr",frmrOid:oid})).frmrOid,oid);assert.equal(read(writeDeepLink({tab:"vitrina",hearingOid:oid,frmrOid:oid,category})).hearingOid,null);});
+
+import { readFileSync } from "node:fs";
+test("registry URLs match published source catalogs and round-trip all REMD categories and organization keys",()=>{
+ const registry=JSON.parse(readFileSync(new URL("../docs/deep-links.json",import.meta.url),"utf8"));
+ const source=file=>JSON.parse(readFileSync(new URL("../app/"+file,import.meta.url),"utf8"));
+ const weekly=source("error-categories.json"), cumulative=source("error-cumulative.json");
+ const toOrgs=b=>[...b.organizations,...(b.unassignedErrors>0?[{key:"__unassigned__",oid:null}]:[])];
+ const real={...catalog,metrics:registry.metrics.map(x=>x.id),errors:{
+ weekly:{items:weekly.items,organizations:toOrgs(source("error-organizations.json"))},
+ cumulative:{items:cumulative.items,organizations:toOrgs(cumulative.organizationBreakdown)}
+ }};
+ for(const x of registry.sections)assert.equal(readDeepLink(new URL(x.url).search,real).tab,x.id);
+ for(const x of registry.metrics)assert.equal(readDeepLink(new URL(x.url).search,real).metric,x.id);
+ for(const group of registry.remd){
+   assert.equal(group.categories.length,real.errors[group.period].items.length);
+   assert.equal(group.organizations.length,real.errors[group.period].organizations.length);
+   for(const x of group.categories){const s=readDeepLink(new URL(x.url).search,real);assert.equal(s.category,x.name);assert.equal(s.period,group.period);}
+   for(const x of group.organizations){const s=readDeepLink(new URL(x.url).search,real);assert.equal(s.errorOrg,x.key);assert.equal(s.errorView,"organizations");}
+ }
+});

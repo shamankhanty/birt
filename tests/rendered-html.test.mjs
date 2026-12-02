@@ -37,3 +37,6 @@ test("renders development preview metadata", async () => {
   assert.match(html, /<\/html>/i);
   assert.ok(html.length > 100, "rendered HTML must not be an empty response");
 });
+
+import { testDeepLinksInBrowser } from "./deep-links-browser.mjs";
+test("static dashboard direct URLs, browser history and local HTML links", { timeout: 240000 }, testDeepLinksInBrowser);

@@ -42,7 +42,7 @@ test("public manager and MO dashboards do not carry per-person identifiers", () 
   assert.doesNotMatch(component,/Скопировать поручение для МО/u);
 });
 test("FRMR/GIS is promoted to primary desktop and mobile navigation without changing rating calculations", () => {
-  assert.match(page,/import FrmrReconciliation from "\.\/frmr-reconciliation"/u);
+  assert.match(page,/import FrmrReconciliation(?:,\s*\{[^}]+\})? from "\.\/frmr-reconciliation"/u);
   assert.match(page,/\| "frmr"/u);
   assert.match(page,/\["frmr", "ФРМР ↔ ГИС/u);
   assert.match(page,/tab === "frmr" && <FrmrReconciliation/u);
