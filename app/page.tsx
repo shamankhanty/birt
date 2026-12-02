@@ -6,7 +6,7 @@ import FrlozTypesTable from "./frloz-types-table";
 import FrlloOctoberTable from "./frllo-october-table";
 import TestRemdSixTypesTable from "./test-remd-six-types-table";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import PlanTransitionStat from "./plan-transition-stat";
 import octoberMonthlyRaw from "./monthly-2026-10.json";
 import octoberPreventiveClosed from "./rating/october-preventive-closed.json";
@@ -1770,6 +1770,43 @@ const metricIds = [
     (id) => !presentationMetricOrder.includes(id),
   ),
 ];
+
+type DashboardTab =
+  | "summary" | "unified" | "federal" | "matrix" | "ranking" | "hearings"
+  | "incident38" | "frmr" | "waybill" | "vitrina" | "semd" | "remdErrors"
+  | "errors" | "methods" | "history" | "gisOms";
+
+const deepLinkTabs = new Set<DashboardTab>([
+  "summary", "unified", "federal", "matrix", "ranking", "hearings", "incident38",
+  "frmr", "waybill", "vitrina", "semd", "remdErrors", "errors", "methods", "history", "gisOms",
+]);
+
+function readDashboardDeepLink(): {
+  tab: DashboardTab;
+  metric: string | null;
+  remdView: "semd" | "errors" | "time";
+  errorCategory: string | null;
+  errorOrganization: string | null;
+  oid: string | null;
+} {
+  if (typeof window === "undefined") {
+    return { tab: "unified", metric: null, remdView: "errors", errorCategory: null, errorOrganization: null, oid: null };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const requestedTab = params.get("tab") as DashboardTab | null;
+  const tab = requestedTab && deepLinkTabs.has(requestedTab) ? requestedTab : "unified";
+  const remdView = ["semd", "errors", "time"].includes(params.get("remdView") ?? "")
+    ? params.get("remdView") as "semd" | "errors" | "time"
+    : "errors";
+  return {
+    tab,
+    metric: params.get("metric"),
+    remdView,
+    errorCategory: params.get("errorCategory"),
+    errorOrganization: params.get("errorOrganization") ?? params.get("errorMo"),
+    oid: params.get("oid"),
+  };
+}
 const historicalCalcErrors = [
   {
     severity: "critical",
@@ -3700,25 +3737,10 @@ function buildOrganizationRating(): RankRow[] {
 }
 
 export default function Home() {
-  const [tab, setTab] = useState<
-    | "summary"
-    | "unified"
-    | "federal"
-    | "matrix"
-    | "ranking"
-    | "hearings"
-    | "incident38"
-    | "frmr"
-    | "waybill"
-    | "vitrina"
-    | "semd"
-    | "remdErrors"
-    | "errors"
-    | "methods"
-    | "history"
-    | "gisOms"
-  >("unified");
-  const [frmrTargetOid, setFrmrTargetOid] = useState<string | null>(null);
+  const initialDeepLink = useMemo(() => readDashboardDeepLink(), []);
+  const skipUrlPush = useRef(true);
+  const [tab, setTab] = useState<DashboardTab>(initialDeepLink.tab);
+  const [frmrTargetOid, setFrmrTargetOid] = useState<string | null>(initialDeepLink.oid);
   const [remdView, setRemdView] = useState<"semd" | "errors" | "time">("errors");
   const [remdTimeQuery, setRemdTimeQuery] = useState("");
   const [remdTimeFilter, setRemdTimeFilter] = useState<"all" | "overDay" | "withinDay">("all");
@@ -3732,7 +3754,7 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [group, setGroup] = useState("Все направления");
   const [query, setQuery] = useState("");
-  const [matrixMetric, setMatrixMetric] = useState("egpu");
+  const [matrixMetric, setMatrixMetric] = useState(initialDeepLink.metric && metricIds.includes(initialDeepLink.metric) ? initialDeepLink.metric : "egpu");
   const maxNewMethod = !maxArchive && matrixMetric !== "visitMax";
   const maxPeriodView = maxNewMethod ? "operational" : maxPeriodViewChoice;
   const maxControlMonth = maxNewMethod ? "2026-11" : maxControlMonthChoice;
@@ -3751,8 +3773,8 @@ export default function Home() {
   const [errorView, setErrorView] = useState<"categories" | "organizations">(
     "categories",
   );
-  const [selectedErrorCategory, setSelectedErrorCategory] = useState<string | null>(null);
-  const [selectedErrorOrganization, setSelectedErrorOrganization] = useState<string | null>(null);
+  const [selectedErrorCategory, setSelectedErrorCategory] = useState<string | null>(initialDeepLink.errorCategory);
+  const [selectedErrorOrganization, setSelectedErrorOrganization] = useState<string | null>(initialDeepLink.errorOrganization);
   const [errorOrganizationQuery, setErrorOrganizationQuery] = useState("");
   const [semdSortKey, setSemdSortKey] = useState<
     "name" | "format" | "count" | "share"
@@ -3787,6 +3809,40 @@ export default function Home() {
     scrollY: number;
   } | null>(null);
   const [showMatrixSections, setShowMatrixSections] = useState(false);
+
+  const copyDeepLink = useCallback(async () => {
+    const url = window.location.href;
+    try { await navigator.clipboard.writeText(url); } catch {
+      const input = document.createElement("textarea"); input.value = url; input.style.position = "fixed"; input.style.opacity = "0";
+      document.body.appendChild(input); input.select(); document.execCommand("copy"); input.remove();
+    }
+  }, []);
+
+  useEffect(() => {
+    setRemdView(initialDeepLink.remdView);
+    const onPopState = () => {
+      const link = readDashboardDeepLink(); skipUrlPush.current = true;
+      setTab(link.tab); setMatrixMetric(link.metric && metricIds.includes(link.metric) ? link.metric : "egpu");
+      setFrmrTargetOid(link.oid); setRemdView(link.remdView); setSelectedErrorCategory(link.errorCategory); setSelectedErrorOrganization(link.errorOrganization);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (tab !== "unified") params.set("tab", tab);
+    if (tab === "matrix" && metricIds.includes(matrixMetric)) params.set("metric", matrixMetric);
+    if (tab === "remdErrors") {
+      if (remdView !== "errors") params.set("remdView", remdView);
+      if (selectedErrorCategory) params.set("errorCategory", selectedErrorCategory);
+      if (selectedErrorOrganization) params.set("errorOrganization", selectedErrorOrganization);
+    }
+    if (tab === "frmr" && frmrTargetOid) params.set("oid", frmrTargetOid);
+    const next = `${window.location.pathname}${params.toString() ? `?${params}` : ""}${window.location.hash}`;
+    if (skipUrlPush.current) skipUrlPush.current = false;
+    else if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.pushState({}, "", next);
+  }, [tab, matrixMetric, remdView, selectedErrorCategory, selectedErrorOrganization, frmrTargetOid]);
   const [unitQuery, setUnitQuery] = useState("");
   const [unitStatus, setUnitStatus] = useState("all");
   const [unitSortKey, setUnitSortKey] = useState<
@@ -6209,6 +6265,7 @@ export default function Home() {
         </div>
         <div className="asof">
           <span className="pulse" /> Версия {releaseRuntime.version} · оперативные данные {releaseRuntime.operationalCut.period} · рейтинг: {releaseRuntime.ratingPeriod}
+          <button type="button" className="copyLinkButton" onClick={copyDeepLink} title="Скопировать ссылку на текущий экран">Скопировать ссылку</button>
         </div>
       </header>
 
