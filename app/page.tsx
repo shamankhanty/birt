@@ -23,7 +23,12 @@ import {
 } from "../lib/electronic-waybill-scope.js";
 import { maxHearingPlan, maxHearingDeficit } from "../lib/max-hearing-plan.js";
 import { planTransition } from "../lib/plan-transitions.js";
-import { buildFederalDetailCatalog, federalMetricTarget } from "../lib/federal-navigation.js";
+import {
+  buildFederalDetailCatalog,
+  federalDetailKeyFromUrl,
+  federalDetailUrlValue,
+  federalMetricTarget,
+} from "../lib/federal-navigation.js";
 import moDataRaw from "./mo-data.json";
 import moDetailsRaw from "./mo-details.json";
 import moDetailOidsRaw from "./mo-detail-oids.json";
@@ -1770,6 +1775,10 @@ const metricIds = [
     (id) => !presentationMetricOrder.includes(id),
   ),
 ];
+// Deep links may open every federal row, including rows that also have a
+// regional indicator. The sidebar keeps those duplicates hidden.
+const federalDetailCatalog = buildFederalDetailCatalog(federalControl, metricIds, { includeRegional: true });
+const federalSidebarCatalog = buildFederalDetailCatalog(federalControl, metricIds);
 
 type DashboardTab =
   | "summary" | "unified" | "federal" | "matrix" | "ranking" | "hearings"
@@ -1788,9 +1797,10 @@ function readDashboardDeepLink(): {
   errorCategory: string | null;
   errorOrganization: string | null;
   oid: string | null;
+  federal: string | null;
 } {
   if (typeof window === "undefined") {
-    return { tab: "unified", metric: null, remdView: "errors", errorCategory: null, errorOrganization: null, oid: null };
+    return { tab: "unified", metric: null, remdView: "errors", errorCategory: null, errorOrganization: null, oid: null, federal: null };
   }
   const params = new URLSearchParams(window.location.search);
   const requestedTab = params.get("tab") as DashboardTab | null;
@@ -1805,6 +1815,7 @@ function readDashboardDeepLink(): {
     errorCategory: params.get("errorCategory"),
     errorOrganization: params.get("errorOrganization") ?? params.get("errorMo"),
     oid: params.get("oid"),
+    federal: params.get("federal"),
   };
 }
 const historicalCalcErrors = [
@@ -3803,7 +3814,9 @@ export default function Home() {
     useState<ExtendedStatus>("all");
   const [extendedFactRange, setExtendedFactRange] =
     useState<ExtendedFactRange>("all");
-  const [federalDetailKey, setFederalDetailKey] = useState<string | null>(null);
+  const [federalDetailKey, setFederalDetailKey] = useState<string | null>(
+    () => federalDetailKeyFromUrl(initialDeepLink.federal, federalDetailCatalog),
+  );
   const [extendedReturn, setExtendedReturn] = useState<{
     point: string;
     scrollY: number;
@@ -3823,6 +3836,7 @@ export default function Home() {
     const onPopState = () => {
       const link = readDashboardDeepLink(); skipUrlPush.current = true;
       setTab(link.tab); setMatrixMetric(link.metric && metricIds.includes(link.metric) ? link.metric : "egpu");
+      setFederalDetailKey(federalDetailKeyFromUrl(link.federal, federalDetailCatalog));
       setFrmrTargetOid(link.oid); setRemdView(link.remdView); setSelectedErrorCategory(link.errorCategory); setSelectedErrorOrganization(link.errorOrganization);
     };
     window.addEventListener("popstate", onPopState);
@@ -3832,7 +3846,11 @@ export default function Home() {
   useEffect(() => {
     const params = new URLSearchParams();
     if (tab !== "unified") params.set("tab", tab);
-    if (tab === "matrix" && metricIds.includes(matrixMetric)) params.set("metric", matrixMetric);
+    if (tab === "matrix") {
+      const federal = federalDetailUrlValue(federalDetailKey);
+      if (federal) params.set("federal", federal);
+      else if (metricIds.includes(matrixMetric)) params.set("metric", matrixMetric);
+    }
     if (tab === "remdErrors") {
       if (remdView !== "errors") params.set("remdView", remdView);
       if (selectedErrorCategory) params.set("errorCategory", selectedErrorCategory);
@@ -3842,7 +3860,7 @@ export default function Home() {
     const next = `${window.location.pathname}${params.toString() ? `?${params}` : ""}${window.location.hash}`;
     if (skipUrlPush.current) skipUrlPush.current = false;
     else if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.pushState({}, "", next);
-  }, [tab, matrixMetric, remdView, selectedErrorCategory, selectedErrorOrganization, frmrTargetOid]);
+  }, [tab, matrixMetric, federalDetailKey, remdView, selectedErrorCategory, selectedErrorOrganization, frmrTargetOid]);
   const [unitQuery, setUnitQuery] = useState("");
   const [unitStatus, setUnitStatus] = useState("all");
   const [unitSortKey, setUnitSortKey] = useState<
@@ -4730,7 +4748,6 @@ export default function Home() {
       (row) => row.status === "Достигнут" && !row.semdEvidence,
     ).length,
   };
-  const federalDetailCatalog = buildFederalDetailCatalog(federalControl, metricIds);
   const selectedFederalDetail = federalDetailCatalog.find((item) => item.key === federalDetailKey);
   const selectedFederalAssessment = selectedFederalDetail ? assessFederalPlan(selectedFederalDetail.row) : null;
   const chooseDetailMetric = (key: string) => {
@@ -6340,7 +6357,7 @@ export default function Home() {
               <div className="sideMetrics">
                 <div className="sideMetricsHead">
                   <span>ПОКАЗАТЕЛИ</span>
-                  <b>{metricIds.length + federalDetailCatalog.length}</b>
+                  <b>{metricIds.length + federalSidebarCatalog.length}</b>
                 </div>
                 <input
                   className="sideMetricSearch"
@@ -6361,7 +6378,7 @@ export default function Home() {
                       <b className={isPhysicianMetric(id) || id === "visitMax" || id === "tmkMaxCount" || id === "elnMaxCount" ? "periodValue" : ""}>{sidebarMetricValue(id)}</b>
                     </button>
                   ))}
-                  {federalDetailCatalog.filter(({ row }) => row.name.toLowerCase().includes(metricQuery.trim().toLowerCase())).map((item) => (
+                  {federalSidebarCatalog.filter(({ row }) => row.name.toLowerCase().includes(metricQuery.trim().toLowerCase())).map((item) => (
                     <button
                       key={item.key}
                       className={`sideMetricButton ${federalDetailKey === item.key ? "active" : ""}`}
@@ -9325,7 +9342,7 @@ export default function Home() {
                 <select id="mobile-metric" value={selectedFederalDetail?.key ?? matrixMetric}
                   onChange={(e) => chooseDetailMetric(e.target.value)}>
                   {metricIds.map((id) => <option key={id} value={id}>{metricDisplayName(id)}</option>)}
-                  {federalDetailCatalog.map((item) => <option key={item.key} value={item.key}>{item.row.name}</option>)}
+                  {federalSidebarCatalog.map((item) => <option key={item.key} value={item.key}>{item.row.name}</option>)}
                 </select>
               </div>
               {selectedFederalDetail && selectedFederalAssessment ? (
