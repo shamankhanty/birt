@@ -1,0 +1,36 @@
+{
+  "baseUrl": "https://shamankhanty.github.io/birt/",
+  "sections": {
+    "unified": "Расширенная сводка",
+    "matrix": "Показатели",
+    "hearings": "МО для заслушивания",
+    "ranking": "Месячный рейтинг",
+    "methods": "Методика расчёта",
+    "frmr": "ФРМР ↔ ГИС",
+    "remdErrors": "РЭМД",
+    "incident38": "И38",
+    "waybill": "Электронный путевой лист",
+    "vitrina": "Витрина 2.0",
+    "gisOms": "ГИС ОМС"
+  },
+  "examples": {
+    "vitrina": "?tab=vitrina",
+    "remdErrors": "?tab=remdErrors&remdView=errors&errorCategory={category}",
+    "remdOrganization": "?tab=remdErrors&remdView=errors&errorOrganization={organizationKey}",
+    "frmrOrganization": "?tab=frmr&oid={oid}",
+    "egpu": "?tab=matrix&metric=egpu",
+    "egpu2days": "?tab=matrix&metric=egpu2days",
+    "ambulatoryCase": "?tab=matrix&metric=ambulatoryCase",
+    "hospital": "?tab=matrix&metric=hospital",
+    "semd228": "?tab=matrix&metric=semd228",
+    "smp": "?tab=matrix&metric=smp"
+  },
+  "parameters": {
+    "tab": "Supported section identifier",
+    "metric": "Existing indicator id from the dashboard registry",
+    "remdView": ["errors", "time", "semd"],
+    "errorCategory": "Exact category name from the selected РЭМД dataset",
+    "errorOrganization": "Organization key from the selected РЭМД breakdown; errorMo is accepted as an alias",
+    "oid": "Medical organization OID for ФРМР drill-down"
+  }
+}
