@@ -35,3 +35,23 @@ test("registry URLs match published source catalogs and round-trip all REMD cate
    for(const x of group.organizations){const s=readDeepLink(new URL(x.url).search,real);assert.equal(s.errorOrg,x.key);assert.equal(s.errorView,"organizations");}
  }
 });
+
+test("legacy REMD parameter names are accepted and canonicalized",()=>{
+ assert.equal(read("?tab=remdErrors&remdView=time").view,"time");
+ assert.equal(read("?tab=remdErrors&errorCategory=frmr-position").category,category);
+ assert.equal(read("?tab=remdErrors&errorOrganization="+encodeURIComponent(errorOrg.key)).errorOrg,errorOrg.key);
+});
+test("registry has exact section 03 and 06 OIDs from the existing scope",()=>{
+ const registry=JSON.parse(readFileSync(new URL("../docs/deep-links.json",import.meta.url),"utf8"));
+ const mo=JSON.parse(readFileSync(new URL("../app/mo-registry.json",import.meta.url),"utf8"));
+ const fr=JSON.parse(readFileSync(new URL("../app/frmr-all-specialties.json",import.meta.url),"utf8"));
+ const re=JSON.parse(readFileSync(new URL("../config/mo-reorganizations.json",import.meta.url),"utf8"));
+ const archived=new Set(re.groups.filter(g=>g.effectiveDate<="2026-10-31").flatMap(g=>g.predecessors.map(o=>o.oldOid)));
+ const hearingOids=mo.organizations.filter(o=>o.type!=="Вне рейтинга"&&!archived.has(o.oid)).map(o=>o.oid);
+ const frmrOids=fr.summary.rows.map(r=>"1.2.643.5.1.13.13.12.2.16."+r[0]);
+ assert.deepEqual(registry.details.hearingCard.organizations.map(o=>o.oid),hearingOids);
+ assert.deepEqual(registry.details.frmrCard.organizations.map(o=>o.oid),frmrOids);
+ const actual={...catalog,hearingOids,isFrmrOid:oid=>frmrOids.includes(oid)};
+ for(const o of registry.details.hearingCard.organizations)assert.equal(readDeepLink(new URL(o.url).search,actual).hearingOid,o.oid);
+ for(const o of registry.details.frmrCard.organizations)assert.equal(readDeepLink(new URL(o.url).search,actual).frmrOid,o.oid);
+});

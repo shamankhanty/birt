@@ -4341,19 +4341,1300 @@
     ],
     "hearingCard": {
       "template": "https://shamankhanty.github.io/birt/?tab=hearings&oid={OID}",
-      "example": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1094"
+      "example": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1094",
+      "organizations": [
+        {
+          "name": "АЗНАКАЕВСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1084",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1084"
+        },
+        {
+          "name": "ВЕРХНЕУСЛОНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1052",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1052"
+        },
+        {
+          "name": "АГРЫЗСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1088",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1088"
+        },
+        {
+          "name": "АКСУБАЕВСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1156",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1156"
+        },
+        {
+          "name": "АКТАНЫШСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1092",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1092"
+        },
+        {
+          "name": "АЛЕКСЕЕВСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1087",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1087"
+        },
+        {
+          "name": "АЛЬМЕТЬЕВСКАЯ РМБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.44921",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.44921"
+        },
+        {
+          "name": "АЛЬМЕТЬЕВСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1108",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1108"
+        },
+        {
+          "name": "АПАСТОВСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1152",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1152"
+        },
+        {
+          "name": "АРСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1164",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1164"
+        },
+        {
+          "name": "АТНИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1078",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1078"
+        },
+        {
+          "name": "БАВЛИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1129",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1129"
+        },
+        {
+          "name": "БАЗАРНО-МАТАКСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1161",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1161"
+        },
+        {
+          "name": "БАЛТАСИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1081",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1081"
+        },
+        {
+          "name": "БУГУЛЬМИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1042",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1042"
+        },
+        {
+          "name": "БУИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1120",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1120"
+        },
+        {
+          "name": "ВЫСОКОГОРСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1050",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1050"
+        },
+        {
+          "name": "ДГБ № 1 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1148",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1148"
+        },
+        {
+          "name": "ДГП №7 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1113",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1113"
+        },
+        {
+          "name": "ГКБ № 12 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.28030",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.28030"
+        },
+        {
+          "name": "ГКБ №16 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1136",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1136"
+        },
+        {
+          "name": "ГКБ№7 ИМ. М.Н.САДЫКОВА г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1163",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1163"
+        },
+        {
+          "name": "ГБ № 11 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1070",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1070"
+        },
+        {
+          "name": "ГБ №2 г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1116",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1116"
+        },
+        {
+          "name": "ГБ №5 г.Наб. Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1112",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1112"
+        },
+        {
+          "name": "ДГП № 6 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1090",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1090"
+        },
+        {
+          "name": "ГП № 10 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1074",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1074"
+        },
+        {
+          "name": "ГП № 20 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1178",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1178"
+        },
+        {
+          "name": "ГП № 21 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1179",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1179"
+        },
+        {
+          "name": "ГП № 7 г. Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1153",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1153"
+        },
+        {
+          "name": "ГП № 8 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1082",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1082"
+        },
+        {
+          "name": "ГП №18 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1080",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1080"
+        },
+        {
+          "name": "ГП №3 г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1208",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1208"
+        },
+        {
+          "name": "ГП №4 ИМ.Л.Н.ГАНИЕВОЙ г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1147",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1147"
+        },
+        {
+          "name": "ГП №6 г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1051",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1051"
+        },
+        {
+          "name": "ГП №7 г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1115",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1115"
+        },
+        {
+          "name": "ГВВ г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1135",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1135"
+        },
+        {
+          "name": "ГВВ г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1085",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1085"
+        },
+        {
+          "name": "ДГКБ № 7 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1123",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1123"
+        },
+        {
+          "name": "ДГП № 2 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1182",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1182"
+        },
+        {
+          "name": "ДГП № 9 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1193",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1193"
+        },
+        {
+          "name": "ДГБ № 8 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1202",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1202"
+        },
+        {
+          "name": "ДГП № 10 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1199",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1199"
+        },
+        {
+          "name": "ДГП № 11 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1200",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1200"
+        },
+        {
+          "name": "ДГП № 4 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1122",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1122"
+        },
+        {
+          "name": "ДГП №2 г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1045",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1045"
+        },
+        {
+          "name": "ДГП №3 г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1067",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1067"
+        },
+        {
+          "name": "ДГП №4 ИМ. Ф.Г. АХМЕРОВОЙ г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1127",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1127"
+        },
+        {
+          "name": "ДГП №5 г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1089",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1089"
+        },
+        {
+          "name": "ДГП №6 г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1066",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1066"
+        },
+        {
+          "name": "ДСП № 1 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1060",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1060"
+        },
+        {
+          "name": "ДСП № 6 .Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1150",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1150"
+        },
+        {
+          "name": "ДСП №1 г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1167",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1167"
+        },
+        {
+          "name": "ДРКБ МЗ РТ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1155",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1155"
+        },
+        {
+          "name": "ДРОЖЖАНОВСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1105",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1105"
+        },
+        {
+          "name": "ДЦМР г.Нижнекамск",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1099",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1099"
+        },
+        {
+          "name": "ЕЛАБУЖСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1093",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1093"
+        },
+        {
+          "name": "ЗАИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1072",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1072"
+        },
+        {
+          "name": "ЗЕЛЕНОДОЛЬСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1139",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1139"
+        },
+        {
+          "name": "КАЙБИЦКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1131",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1131"
+        },
+        {
+          "name": "КАМСКО-УСТЬИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1044",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1044"
+        },
+        {
+          "name": "КДМЦ г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1065",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1065"
+        },
+        {
+          "name": "КМУ г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1125",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1125"
+        },
+        {
+          "name": "КБ №2 г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1185",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1185"
+        },
+        {
+          "name": "КАМСКО-ПОЛЯНСКАЯ РБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1165",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1165"
+        },
+        {
+          "name": "КУКМОРСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1144",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1144"
+        },
+        {
+          "name": "КЭД г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1154",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1154"
+        },
+        {
+          "name": "ЛЕНИНОГОРСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1073",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1073"
+        },
+        {
+          "name": "МАМАДЫШСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1104",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1104"
+        },
+        {
+          "name": "МЕНДЕЛЕЕВСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1058",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1058"
+        },
+        {
+          "name": "МЕНЗЕЛИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1101",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1101"
+        },
+        {
+          "name": "МКДЦ г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1079",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1079"
+        },
+        {
+          "name": "НАБЕРЕЖНО-ЧЕЛНИНСКАЯ ИБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1064",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1064"
+        },
+        {
+          "name": "НОВОШЕШМИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1059",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1059"
+        },
+        {
+          "name": "НУРЛАТСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1138",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1138"
+        },
+        {
+          "name": "НЦРМБ г.Нижнекамск",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1192",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1192"
+        },
+        {
+          "name": "ПЕСТРЕЧИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1109",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1109"
+        },
+        {
+          "name": "РКБ МЗ РТ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1094",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1094"
+        },
+        {
+          "name": "РКИБ г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1041",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1041"
+        },
+        {
+          "name": "РККВД г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1086",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1086"
+        },
+        {
+          "name": "РКОБ МЗ РТ ИМ. ПРОФ. Е.В.АДАМЮКА г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1046",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1046"
+        },
+        {
+          "name": "РКОД МЗ РТ ИМ. ПРОФ. М.З.СИГАЛА г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1063",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1063"
+        },
+        {
+          "name": "РКПБ ИМ. АКАД. В.М. БЕХТЕРЕВА г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1056",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1056"
+        },
+        {
+          "name": "РКПД г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1049",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1049"
+        },
+        {
+          "name": "РСП МЗ РТ г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1121",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1121"
+        },
+        {
+          "name": "РЦОЗ И МП г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1096",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1096"
+        },
+        {
+          "name": "РЦПБ СПИД И ИЗ г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1119",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1119"
+        },
+        {
+          "name": "РЫБНО-СЛОБОДСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1133",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1133"
+        },
+        {
+          "name": "САБИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1126",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1126"
+        },
+        {
+          "name": "САРМАНОВСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1169",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1169"
+        },
+        {
+          "name": "СП № 3 г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1062",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1062"
+        },
+        {
+          "name": "СП №1 г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1110",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1110"
+        },
+        {
+          "name": "СП №2 г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1048",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1048"
+        },
+        {
+          "name": "ТЕТЮШСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1130",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1130"
+        },
+        {
+          "name": "ТУКАЕВСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1140",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1140"
+        },
+        {
+          "name": "ТЮЛЯЧИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1039",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1039"
+        },
+        {
+          "name": "УРУССИНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1097",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1097"
+        },
+        {
+          "name": "ЦГКБ № 18 ИМ. ПРОФ. К.Ш. ЗЫЯТДИНОВА г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1151",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1151"
+        },
+        {
+          "name": "ЧЕРЕМШАНСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1162",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1162"
+        },
+        {
+          "name": "ЧИСТОПОЛЬСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1038",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1038"
+        },
+        {
+          "name": "РКНД МЗ РТ г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1168",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1168"
+        },
+        {
+          "name": "НДРБ С ПЦ г.Нижнекамск",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1171",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1171"
+        },
+        {
+          "name": "РТ БСМП ИМ.Р.С.АКЧУРИНА г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1040",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1040"
+        },
+        {
+          "name": "ЦЕНТР РЕАБИЛИТАЦИИ СЛУХА г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1061",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1061"
+        },
+        {
+          "name": "ЛАИШЕВСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1149",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1149"
+        },
+        {
+          "name": "МУСЛЮМОВСКАЯ ЦРБ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1055",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1055"
+        },
+        {
+          "name": "Филиал  РКНД МЗ РТ г.Альметьевск",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9665",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.9665"
+        },
+        {
+          "name": "Филиал  РКНД МЗ РТ г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9641",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.9641"
+        },
+        {
+          "name": "Филиал  РКНД МЗ РТ г.Нижнекамск",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9622",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.9622"
+        },
+        {
+          "name": "Филиал  РКПД г.Бугульма",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9256",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.9256"
+        },
+        {
+          "name": "Филиал  РКПД г.Зеленодольск",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9258",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.9258"
+        },
+        {
+          "name": "Филиал  РКПД г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9667",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.9667"
+        },
+        {
+          "name": "ФИЛИАЛ  РКПД г.Нижнекамск",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9257",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.9257"
+        },
+        {
+          "name": "Филиал  РКПД г.Альметьевск",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9255",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.9255"
+        },
+        {
+          "name": "Филиал  РКПД г.Лениногорск",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9259",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.9259"
+        },
+        {
+          "name": "Филиал  РЦПБ СПИД И ИЗ г.Альметьевск",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9252",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.9252"
+        },
+        {
+          "name": "Филиал  РЦПБ СПИД И ИЗ г.Наб. Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9253",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.9253"
+        },
+        {
+          "name": "Филиал  РКПД Детский туберкулезный санаторий",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9261",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.9261"
+        },
+        {
+          "name": "ФГАОУВО КФУ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1231",
+          "url": "https://shamankhanty.github.io/birt/?tab=hearings&oid=1.2.643.5.1.13.13.12.2.16.1231"
+        }
+      ]
     },
     "frmrCard": {
       "template": "https://shamankhanty.github.io/birt/?tab=frmr&oid={OID}",
-      "example": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1094"
+      "example": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1094",
+      "organizations": [
+        {
+          "name": "ООО \"КДЦ Аракчино\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.10323",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.10323"
+        },
+        {
+          "name": "ГАУЗ \"Чистопольская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1038",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1038"
+        },
+        {
+          "name": "ГАУЗ \"Тюлячинская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1039",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1039"
+        },
+        {
+          "name": "ГАУЗ \"Бугульминская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1042",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1042"
+        },
+        {
+          "name": "ГАУЗ \"Камско-Устьинская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1044",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1044"
+        },
+        {
+          "name": "ГАУЗ \"Детская городская поликлиника №2\" г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1045",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1045"
+        },
+        {
+          "name": "ГАУЗ \"РКОБ МЗ РТ им. проф. Е.В. Адамюка\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1046",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1046"
+        },
+        {
+          "name": "ГАУЗ \"Стоматологическая поликлиника №2\" г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1048",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1048"
+        },
+        {
+          "name": "ГАУЗ \"РКПД\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1049",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1049"
+        },
+        {
+          "name": "ГАУЗ \"Высокогорская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1050",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1050"
+        },
+        {
+          "name": "ГАУЗ \"Городская поликлиника №6\" г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1051",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1051"
+        },
+        {
+          "name": "ГАУЗ \"Верхнеуслонская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1052",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1052"
+        },
+        {
+          "name": "ГАУЗ \"Муслюмовская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1055",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1055"
+        },
+        {
+          "name": "РКПБ им. акад. В.М. Бехтерева МЗ РТ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1056",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1056"
+        },
+        {
+          "name": "ГАУЗ \"Менделеевская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1058",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1058"
+        },
+        {
+          "name": "ГАУЗ \"Новошешминская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1059",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1059"
+        },
+        {
+          "name": "ГАУЗ \"Детская стоматологическая поликлиника №1\" г. Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1060",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1060"
+        },
+        {
+          "name": "ГБУЗ «Центр Реабилитации Слуха»",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1061",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1061"
+        },
+        {
+          "name": "ГАУЗ \"Стоматологическая поликлиника №3\" г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1062",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1062"
+        },
+        {
+          "name": "ГАУЗ \"РКОД МЗ РТ им. проф. М.З. Сигала\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1063",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1063"
+        },
+        {
+          "name": "АО \"АВА-КАЗАНЬ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.10633",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.10633"
+        },
+        {
+          "name": "ГАУЗ \"НАБЕРЕЖНО-ЧЕЛНИНСКАЯ ИБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1064",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1064"
+        },
+        {
+          "name": "ГАУЗ \"КДМЦ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1065",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1065"
+        },
+        {
+          "name": "ГАУЗ \"Детская городская поликлиника №6\" г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1066",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1066"
+        },
+        {
+          "name": "ГАУЗ \"Детская городская поликлиника №3\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1067",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1067"
+        },
+        {
+          "name": "ГАУЗ \"Городская больница №11\" г.Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1070",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1070"
+        },
+        {
+          "name": "ГАУЗ \"Заинская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1072",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1072"
+        },
+        {
+          "name": "ГАУЗ \"Лениногорская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1073",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1073"
+        },
+        {
+          "name": "ГАУЗ \"Городская поликлиника №10\" г. Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1074",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1074"
+        },
+        {
+          "name": "ГАУЗ \"Атнинская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1078",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1078"
+        },
+        {
+          "name": "ГАУЗ \"Межрегиональный клинико-диагностический центр\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1079",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1079"
+        },
+        {
+          "name": "ГАУЗ \"Городская поликлиника №18\" г. Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1080",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1080"
+        },
+        {
+          "name": "ГАУЗ \"Балтасинская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1081",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1081"
+        },
+        {
+          "name": "ГАУЗ \"Городская поликлиника №8\" г.Казань",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1082",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1082"
+        },
+        {
+          "name": "ООО «Красноключинский центр семейной медицины»",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1083",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1083"
+        },
+        {
+          "name": "ГАУЗ \"Азнакаевская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1084",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1084"
+        },
+        {
+          "name": "ГАУЗ \"Госпиталь для Ветеранов Войн\" г. Н. Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1085",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1085"
+        },
+        {
+          "name": "ГАУЗ \"РККВД\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1086",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1086"
+        },
+        {
+          "name": "ГАУЗ \"Алексеевская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1087",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1087"
+        },
+        {
+          "name": "ГАУЗ \"Агрызская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1088",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1088"
+        },
+        {
+          "name": "ГАУЗ \"Детская городская поликлиника №5\" г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1089",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1089"
+        },
+        {
+          "name": "ГАУЗ \"Городская детская поликлиника №6\" г.Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1090",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1090"
+        },
+        {
+          "name": "ГАУЗ \"Актанышская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1092",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1092"
+        },
+        {
+          "name": "ГАУЗ \"Елабужская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1093",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1093"
+        },
+        {
+          "name": "ГАУЗ \"РКБ МЗ РТ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1094",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1094"
+        },
+        {
+          "name": "ГАУЗ \"РЦОЗ и МП\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1096",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1096"
+        },
+        {
+          "name": "ГАУЗ \"Уруссинская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1097",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1097"
+        },
+        {
+          "name": "ГАУЗ \"Мензелинская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1101",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1101"
+        },
+        {
+          "name": "ГАУЗ \"Мамадышская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1104",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1104"
+        },
+        {
+          "name": "ГАУЗ \"Дрожжановская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1105",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1105"
+        },
+        {
+          "name": "ГАУЗ \"Альметьевская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1108",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1108"
+        },
+        {
+          "name": "ГАУЗ \"Пестречинская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1109",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1109"
+        },
+        {
+          "name": "ГАУЗ \"Стоматологическая поликлиника №1\" г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1110",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1110"
+        },
+        {
+          "name": "ГАУЗ \"Городская больница №5\" г.Набережные Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1112",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1112"
+        },
+        {
+          "name": "ГАУЗ \"ГДП №7\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1113",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1113"
+        },
+        {
+          "name": "ГАУЗ \"Городская поликлиника №7\" г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1115",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1115"
+        },
+        {
+          "name": "ГАУЗ \"Городская больница №2\" г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1116",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1116"
+        },
+        {
+          "name": "ГАУЗ \"РЦПБ СПИД и ИЗ МЗ РТ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1119",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1119"
+        },
+        {
+          "name": "ГАУЗ \"Буинская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1120",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1120"
+        },
+        {
+          "name": "ГАУЗ \"РСП МЗ РТ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1121",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1121"
+        },
+        {
+          "name": "ГАУЗ \"Детская городская поликлиника №4\" г. Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1122",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1122"
+        },
+        {
+          "name": "ООО НПО «ОМС»",
+          "oid": "1.2.643.5.1.13.13.12.2.16.112297",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.112297"
+        },
+        {
+          "name": "ГАУЗ \"Детская городская клиническая больница №7\" г.Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1123",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1123"
+        },
+        {
+          "name": "ГАУЗ \"Клиника медицинского университета\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1125",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1125"
+        },
+        {
+          "name": "ГАУЗ \"САБИНСКАЯ ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1126",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1126"
+        },
+        {
+          "name": "ГАУЗ \"Детская городская поликлиника №4 им. Ф.Г. Ахмеровой\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1127",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1127"
+        },
+        {
+          "name": "ГАУЗ \"Бавлинская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1129",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1129"
+        },
+        {
+          "name": "ГАУЗ \"Тетюшская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1130",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1130"
+        },
+        {
+          "name": "ГАУЗ \"Кайбицкая ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1131",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1131"
+        },
+        {
+          "name": "ГАУЗ \"Рыбно-Слободская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1133",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1133"
+        },
+        {
+          "name": "ГАУЗ \"Госпиталь для ветеранов войн\" г.Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1135",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1135"
+        },
+        {
+          "name": "ГАУЗ \"ГКБ №16\" г. Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1136",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1136"
+        },
+        {
+          "name": "ГАУЗ \"Нурлатская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1138",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1138"
+        },
+        {
+          "name": "ГАУЗ \"Зеленодольская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1139",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1139"
+        },
+        {
+          "name": "ГАУЗ \"Тукаевская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1140",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1140"
+        },
+        {
+          "name": "ГАУЗ \"Кукморская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1144",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1144"
+        },
+        {
+          "name": "ГАУЗ \"Городская поликлиника №4 им. Л.Н. Ганиевой\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1147",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1147"
+        },
+        {
+          "name": "ГАУЗ \"Городская детская больница №1\" г.Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1148",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1148"
+        },
+        {
+          "name": "ГАУЗ \"Лаишевская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1149",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1149"
+        },
+        {
+          "name": "ГАУЗ \"Детская стоматологическая поликлиника №6\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1150",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1150"
+        },
+        {
+          "name": "ГАУЗ \"ЦГКБ №18 им. проф. К.Ш.Зыятдинова\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1151",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1151"
+        },
+        {
+          "name": "ГАУЗ \"Апастовская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1152",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1152"
+        },
+        {
+          "name": "ГАУЗ \"Городская поликлиника №7\" г.Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1153",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1153"
+        },
+        {
+          "name": "ГАУЗ \"ДРКБ МЗ РТ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1155",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1155"
+        },
+        {
+          "name": "ГАУЗ \"Аксубаевская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1156",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1156"
+        },
+        {
+          "name": "ГАУЗ \"Базарно-Матакская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1161",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1161"
+        },
+        {
+          "name": "ГАУЗ \"Черемшанская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1162",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1162"
+        },
+        {
+          "name": "ГАУЗ \"ГКБ №7 им. М.Н.Садыкова\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1163",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1163"
+        },
+        {
+          "name": "ГАУЗ \"Арская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1164",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1164"
+        },
+        {
+          "name": "ГАУЗ \"Камско-Полянская РБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1165",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1165"
+        },
+        {
+          "name": "ГАУЗ \"Детская стоматологическая поликлиника №1\" г.Наб. Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1167",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1167"
+        },
+        {
+          "name": "ГАУЗ \"Республиканский клинический наркологический диспансер МЗ РТ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1168",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1168"
+        },
+        {
+          "name": "ГАУЗ \"Сармановская ЦРБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1169",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1169"
+        },
+        {
+          "name": "ГАУЗ \"НДРБ с ПЦ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1171",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1171"
+        },
+        {
+          "name": "ГАУЗ \"Городская поликлиника №20\" г.Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1178",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1178"
+        },
+        {
+          "name": "ГАУЗ \"Городская поликлиника №21\" г. Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1179",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1179"
+        },
+        {
+          "name": "ГАУЗ \"Детская городская поликлиника №2\" г. Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1182",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1182"
+        },
+        {
+          "name": "ГАУЗ \"Клиническая больница №2\" г.Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1185",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1185"
+        },
+        {
+          "name": "ООО \"КДЦ Авиастроительного района\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1188",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1188"
+        },
+        {
+          "name": "ООО МО СПАСЕНИЕ",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1190",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1190"
+        },
+        {
+          "name": "АО \"ГОРОДСКАЯ СТОМАТОЛОГИЯ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1191",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1191"
+        },
+        {
+          "name": "ГАУЗ \"НЦРМБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1192",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1192"
+        },
+        {
+          "name": "ГАУЗ \"Детская городская поликлиника №9\" г.Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1193",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1193"
+        },
+        {
+          "name": "ЧУЗ «КБ «РЖД – Медицина» г. Казань»",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1197",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1197"
+        },
+        {
+          "name": "ГАУЗ \"Детская городская поликлиника №10\" г.Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1199",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1199"
+        },
+        {
+          "name": "ГАУЗ \"Детская городская поликлиника №11\" г.Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1200",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1200"
+        },
+        {
+          "name": "ГАУЗ \"Детская городская больница №8\" г.Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1202",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1202"
+        },
+        {
+          "name": "ГАУЗ \"Городская поликлиника №3\" г.Наб.Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1208",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1208"
+        },
+        {
+          "name": "ООО \"Медгард-Набережные Челны\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.12257",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.12257"
+        },
+        {
+          "name": "ООО МЦ \"КЛИНИКА МЕД 16\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.12280",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.12280"
+        },
+        {
+          "name": "ООО Ассоциация Клиник \"Медицина будущего\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1229",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1229"
+        },
+        {
+          "name": "ФГАОУВО Казанский (Приволжский) федеральный университет",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1231",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.1231"
+        },
+        {
+          "name": "ООО \"Ситидок-Эксперт Казань\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.12459",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.12459"
+        },
+        {
+          "name": "АО «Детская стоматологическая поликлиника №9» Казань, Ямашева, 52",
+          "oid": "1.2.643.5.1.13.13.12.2.16.14163",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.14163"
+        },
+        {
+          "name": "ООО \"ИЛЬМАН\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.21108",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.21108"
+        },
+        {
+          "name": "ООО «ЛАЙФ КЛИНИК»",
+          "oid": "1.2.643.5.1.13.13.12.2.16.21345",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.21345"
+        },
+        {
+          "name": "ООО \"КЛИНИКА ВОССТАНОВИТЕЛЬНОЙ МЕДИЦИНЫ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.21634",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.21634"
+        },
+        {
+          "name": "ООО \"Центр репродуктивной медицины \"Аист\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.21823",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.21823"
+        },
+        {
+          "name": "ООО \"СИТИКОМ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.21874",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.21874"
+        },
+        {
+          "name": "ООО «ЮНИМЕД»",
+          "oid": "1.2.643.5.1.13.13.12.2.16.21977",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.21977"
+        },
+        {
+          "name": "ООО «Отель-Клиника»",
+          "oid": "1.2.643.5.1.13.13.12.2.16.22116",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.22116"
+        },
+        {
+          "name": "ООО \"МЕДЕЛ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.22878",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.22878"
+        },
+        {
+          "name": "ООО \"НИЖНЕКАМСКАЯ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.23256",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.23256"
+        },
+        {
+          "name": "ГАУЗ \"ГКБ № 12\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.28030",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.28030"
+        },
+        {
+          "name": "ГАУЗ \"Альметьевская РМБ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.44921",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.44921"
+        },
+        {
+          "name": "ООО \"ДИОН МЕДИКАЛ ГРУПП МЦ \"Millenium Clinic\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.62692",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.62692"
+        },
+        {
+          "name": "АО \"Детская стоматологическая поликлиника №9 на Сабане\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.63362",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.63362"
+        },
+        {
+          "name": "ООО «ГАРПИЯ»",
+          "oid": "1.2.643.5.1.13.13.12.2.16.69797",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.69797"
+        },
+        {
+          "name": "ФГАУЗ «РЦПБ СПИД и ИЗ МЗ РТ» в г. Альметьевск",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9252",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.9252"
+        },
+        {
+          "name": "ФГАУЗ \"РЦПБ СПИД и ИЗ МЗ РТ\" в г. Набережные Челны",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9253",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.9253"
+        },
+        {
+          "name": "Филиал ГАУЗ \"РКПД\" - \"Бугульминский ПТД\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9256",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.9256"
+        },
+        {
+          "name": "Филиал ГАУЗ \"РКПД\" - \"Зеленодольский ПТД\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9258",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.9258"
+        },
+        {
+          "name": "Филиал ГАУЗ \"РКНД МЗ РТ\" - АНД",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9665",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.9665"
+        },
+        {
+          "name": "ООО \"Стоматологическая поликлиника № 9 \"ДЕРБЫШКИ\"",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9674",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.9674"
+        },
+        {
+          "name": "ООО \"Стоматологическая поликлиника №9 Азино\" г. Казани",
+          "oid": "1.2.643.5.1.13.13.12.2.16.9675",
+          "url": "https://shamankhanty.github.io/birt/?tab=frmr&oid=1.2.643.5.1.13.13.12.2.16.9675"
+        }
+      ]
     },
     "remdOrganization": {
       "template": "https://shamankhanty.github.io/birt/?tab=remdErrors&view=errors&period={weekly|cumulative}&errorView=organizations&oid={OID}",
       "fallback": "org=<existing organization key>"
+    },
+    "compatibilityAliases": {
+      "remdView": "view",
+      "errorCategory": "category",
+      "errorOrganization": "org",
+      "errorMo": "org"
     }
   },
   "notes": [
     "OID must exist in the target section; invalid parameters fall back to a safe screen.",
-    "Registry is based on source catalogs; candidate URLs are not yet production-verified."
+    "Registry is based on source catalogs; candidate URLs are not yet production-verified.",
+    "Sections 03/06 lists reflect their actual source scope at the base revision. Browser smoke tests cover representative routes; not every OID is individually tested in Chrome."
   ]
 }

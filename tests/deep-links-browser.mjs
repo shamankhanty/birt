@@ -79,6 +79,10 @@ export async function testDeepLinksInBrowser(t) {
     await screen("?tab=remdErrors&view=time",tab("remdErrors")+" && !!document.querySelector('.remdTimeSection')","REMD time");
     await screen("?tab=remdErrors&view=errors&errorView=organizations&oid="+oid,"document.querySelector('.errorMoDetail')?.textContent.includes("+JSON.stringify(oid)+")","REMD MO");
     await screen("?tab=hearings&oid="+oid,"!!document.getElementById("+JSON.stringify("hearing-card-"+oid)+")?.querySelector('details[open]')","hearing MO");
+    await run("document.getElementById("+JSON.stringify("hearing-card-"+oid)+").querySelector('summary').click()");
+    await until(()=>run("!document.getElementById("+JSON.stringify("hearing-card-"+oid)+").querySelector('details').open && !new URLSearchParams(location.search).has('oid')"),"close hearing card and update URL");
+    await run("document.getElementById("+JSON.stringify("hearing-card-"+oid)+").querySelector('summary').click()");
+    await until(()=>run("document.getElementById("+JSON.stringify("hearing-card-"+oid)+").querySelector('details').open && new URLSearchParams(location.search).get('oid')==="+JSON.stringify(oid)),"open hearing card and update URL");
     await screen("?tab=frmr&oid="+oid,tab("frmr")+" && document.body.innerText.includes("+JSON.stringify("OID: "+oid)+")","FRMR MO");
     for(const id of ["egpu","egpu2days","ambulatoryCase","hospital","semd228","smp","federal:agreement:4"])
       await screen("?tab=matrix&metric="+encodeURIComponent(id),tab("matrix")+" && "+metric(id),"matrix "+id);

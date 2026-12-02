@@ -6252,7 +6252,7 @@ export default function Home() {
   useEffect(() => {
     if (tab !== "hearings" || !visibleHearingLinkOid) return;
     document.getElementById("hearing-card-" + visibleHearingLinkOid)?.querySelector("details.hearingDetails")?.setAttribute("open", "");
-  }, [tab, visibleHearingLinkOid === null]);
+  }, [tab, visibleHearingLinkOid]);
 
   const copyScreenLink = async () => {
     const url = new URL("https://shamankhanty.github.io/birt/");
@@ -8227,7 +8227,10 @@ export default function Home() {
                       <details className="hearingDetails">
                         <summary onClick={(event) => {
                           const details = event.currentTarget.closest("details");
-                          setHearingLinkOid(current => details?.open ? (current === row.key ? null : current) : row.key);
+                          if (!details) return;
+                          event.preventDefault();
+                          details.open = !details.open;
+                          setHearingLinkOid(current => details.open ? row.key : (current === row.key ? null : current));
                         }}>
                           Показатели по медицинской организации (
                           {
