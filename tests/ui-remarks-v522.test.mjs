@@ -54,3 +54,13 @@ test("hearing card uses the fixed management grouping", () => {
   assert.match(page, /metric\.regionalContribution/u);
   assert.match(page, /<section className="hearingMetricGroup"/u);
 });
+
+test("reference tile and filter are shown only when the selected scope contains reference indicators", () => {
+  assert.match(page, /const showFederalReference = federalPlanCounts\.reference > 0/u);
+  assert.match(page, /\.filter\(\(\[zone\]\) => zone !== "reference" \|\| showFederalReference\)/u);
+  assert.match(page, /\.filter\(\(\[key\]\) => key !== "Справочно" \|\| showFederalReference\)/u);
+  assert.match(page, /if \(federalStatus === "Справочно"\) setFederalStatus\("all"\)/u);
+  assert.match(page, /if \(federalPlanBand === "reference"\) setFederalPlanBand\("all"\)/u);
+  assert.match(css, /\.federalPlanSummary\.withoutReference\{grid-template-columns:repeat\(5,minmax\(0,1fr\)\)\}/u);
+  assert.match(css, /@media\(min-width:701px\)\{\.federalToolbar \.federalStatusButtons\{[^}]*flex-wrap:nowrap/u);
+});

@@ -4602,6 +4602,12 @@ export default function Home() {
     },
     { critical: 0, lag: 0, near: 0, achieved: 0, other: 0, reference: 0 },
   ), [federalPlanAll]);
+  const showFederalReference = federalPlanCounts.reference > 0;
+  const switchFederalSet = (next: typeof federalSet) => {
+    setFederalSet(next);
+    if (federalStatus === "Справочно") setFederalStatus("all");
+    if (federalPlanBand === "reference") setFederalPlanBand("all");
+  };
   const federalPlanVisible = useMemo(() => {
     const selectedIds = new Set(federalRows.map((row) => row.id));
     const rank: Record<FederalPlanZone, number> = {
@@ -6759,7 +6765,7 @@ export default function Home() {
                 </div>
               </section>
 
-              <div className="federalPlanSummary" aria-label="Исполнение плана по группам">
+              <div className={`federalPlanSummary${showFederalReference ? "" : " withoutReference"}`} aria-label="Исполнение плана по группам">
                 {([
                   ["critical", "Критическое", "Менее 80% плана"],
                   ["lag", "Отставание", "80–94,9% плана"],
@@ -6767,7 +6773,7 @@ export default function Home() {
                   ["achieved", "План достигнут", "100% и более"],
                   ["other", "Нет подтверждённых данных", "Нет сопоставимого факта"],
                   ["reference", "Справочно", "Справочные показатели источника"],
-                ] as const).map(([zone, label, description]) => (
+                ] as const).filter(([zone]) => zone !== "reference" || showFederalReference).map(([zone, label, description]) => (
                   <button
                     type="button"
                     key={zone}
@@ -6788,14 +6794,14 @@ export default function Home() {
               >
                 <button
                   className={federalSet === "agreement" ? "active" : ""}
-                  onClick={() => setFederalSet("agreement")}
+                  onClick={() => switchFederalSet("agreement")}
                 >
                   <b>Соглашение</b>
                   <small>показатели субсидии и цифровизации</small>
                 </button>
                 <button
                   className={federalSet === "collegium" ? "active" : ""}
-                  onClick={() => setFederalSet("collegium")}
+                  onClick={() => switchFederalSet("collegium")}
                 >
                   <b>Коллегия Минздрава России</b>
                   <small>показатели протокола от 17.04.2026</small>
@@ -6816,7 +6822,7 @@ export default function Home() {
                     ["В контракте", "В контракте"],
                     ["Нет подтверждённых данных", "Нет подтверждённых данных"],
                     ["Справочно", "Справочно"],
-                  ] as const).map(([key, label]) => (
+                  ] as const).filter(([key]) => key !== "Справочно" || showFederalReference).map(([key, label]) => (
                     <button key={key} type="button" aria-pressed={federalStatus === key}
                       className={federalStatus === key ? "active" : ""}
                       onClick={() => setFederalStatus(key)}>{label}</button>
