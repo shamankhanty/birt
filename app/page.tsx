@@ -9,7 +9,7 @@ import Incident38Dashboard from "./incident38-dashboard";
 import VitrinaDashboard from "./vitrina-dashboard";
 import FrlozTypesTable from "./frloz-types-table";
 import FrlloOctoberTable from "./frllo-october-table";
-import TestRemdSixTypesTable from "./test-remd-six-types-table";
+import SixSemdTypesTable from "./test-remd-six-types-table";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import PlanTransitionStat from "./plan-transition-stat";
@@ -267,7 +267,7 @@ const semdOperationalLinkedFacts = createSemdLinkedFacts(semdSummaryRaw, frlozCa
 const federalControl = {
   ...federalControlRaw,
   agreement: federalControlRaw.agreement.map((row) => ({
-    ...row, ...semdLinkedFacts.patches[row.id],
+    ...row, ...(row.id === "7" ? semdOperationalLinkedFacts.patches[row.id] : semdLinkedFacts.patches[row.id]),
     // The historical federal assessment is never overwritten by the regional snapshot.
     status: ["37", "38", "39"].includes(row.id) && /Нет\s*$/u.test(row.federal) ? "В контракте" : row.status,
   })),
@@ -9378,7 +9378,7 @@ export default function Home() {
                     <div>
                       <p className="eyebrow">02 · ПОКАЗАТЕЛИ · {selectedFederalDetail.source === "agreement" ? "СОГЛАШЕНИЕ" : "КОЛЛЕГИЯ"} · № {selectedFederalDetail.row.id}</p>
                       <h1>{selectedFederalDetail.row.name}</h1>
-                      <SemdVisibleFacts metric={selectedFederalDetail.key} regionalId={selectedFederalDetail.row.regionalId} />
+                      {selectedFederalDetail.key !== "federal:agreement:7" && <SemdVisibleFacts metric={selectedFederalDetail.key} regionalId={selectedFederalDetail.row.regionalId} />}
                     </div>
                   </div>
                   <IndicatorHelp key={selectedFederalDetail.key} metric={selectedFederalDetail.key} name={selectedFederalDetail.row.name} />
@@ -9390,7 +9390,6 @@ export default function Home() {
                   <p className="sourceDataNote"><b>Источник регионального факта:</b> {selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? moData[selectedFederalDetail.row.regionalId]?.note : selectedFederalDetail.row.sourceNote ?? "Региональный факт сохранён в перечне федерального контроля. Отдельная первичная выгрузка для этого показателя не подключена."}</p>
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "6" && <FrlozTypesTable />}
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "8" && <FrlloOctoberTable />}
-                  {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "7" && <TestRemdSixTypesTable />}
                   <SemdLinkedReference metric={selectedFederalDetail.key} />
                   <SourcePeriodAuditNotice metric={selectedFederalDetail.row.regionalId ?? selectedFederalDetail.key} />
                   {selectedFederalDetail.row.semdEvidence && (
@@ -9405,14 +9404,14 @@ export default function Home() {
                       <p><b>Вывод:</b> Регистрации по МО приведены за указанный исторический период. Не подтверждают соблюдение всех обязательных условий федеральной методики.</p>
                     </div>
                   )}
-                  <div className="federalDetailAvailability">
+                  {selectedFederalDetail.key !== "federal:agreement:7" && <div className="federalDetailAvailability">
                     <h2>{selectedFederalDetail.row.semdEvidence ? "Статус качественного критерия" : selectedFederalDetail.row.regionalFact ? "Региональный итог без детализации по МО" : "Региональные данные не представлены"}</h2>
                     <p>{selectedFederalDetail.row.semdEvidence ? "Имеется историческая детализация по МО. Актуальный объём регистраций приведён отдельно; статус исполнения определяется только по подтверждённым критериям. Федеральная оценка сохранена." : selectedFederalDetail.row.regionalFact
                       ? "Показано имеющееся значение по Республике Татарстан. Исходные строки медицинских организаций и подразделений к этому показателю не подключены."
                       : "В перечне есть плановый показатель, но подтверждённый факт РТ и строки медицинских организаций отсутствуют. Отсутствие данных не означает нулевое выполнение."}</p>
                     <p><b>Динамика:</b> {selectedFederalDetail.row.semdEvidence ? "прирост регистраций показан по двум накопительным срезам выше; дата каждого документа неизвестна." : "сопоставимый предыдущий срез не представлен."}</p>
                     <p><b>Рейтинг МО и приоритет заслушивания:</b> по этому региональному итогу не рассчитываются.</p>
-                  </div>
+                  </div>}
                   <details className="federalDetailSource">
                     <summary>Основание и федеральная оценка</summary>
                     <p>{selectedFederalDetail.row.federalSource ?? federalControl.source}</p>
@@ -12274,17 +12273,18 @@ function SourcePeriodAuditNotice({metric}: {metric: string}) {
 }
 
 type VisibleSemdRow = { name: string; label: string; november: number | null; operational: number | null; test: number | null };
-type VisibleSemdFacts = { kind: string; rows: VisibleSemdRow[]; novemberPeriod: string; operationalPeriod: string; november?: number | null; operational?: number | null; total?: number; testPeriod?: string | null };
+type VisibleSemdFacts = { kind: string; rows: VisibleSemdRow[]; novemberPeriod: string; operationalPeriod: string; november?: number | null; operational?: number | null; total?: number; testPeriod?: string | null; novemberMissing?: number; operationalMissing?: number };
 function SemdVisibleFacts({metric, regionalId, compact = false}: {metric: string; regionalId?: string; compact?: boolean}) {
   const facts = getVisibleSemdFacts(semdLinkedFacts, semdOperationalLinkedFacts, metric, regionalId) as VisibleSemdFacts | null;
   if (!facts) return null;
   const count = (n: number | null | undefined) => n == null ? "Нет данных" : format(n, 0);
   const endDate = (period: string) => period.match(/(\d{2}\.\d{2})\.\d{4}$/u)?.[1] ?? period;
   const dates = compact ? [endDate(facts.novemberPeriod), endDate(facts.operationalPeriod)] : [facts.novemberPeriod, facts.operationalPeriod];
-  return <div className={"semdVisibleFacts" + (compact ? " semdVisibleCompact" : "")} data-testid="semd-visible-facts" title={"Справочные регистрации РЭМД. Ноябрьский срез: " + facts.novemberPeriod + "; оперативный: " + facts.operationalPeriod + ". Не заменяет расчёт показателя."}>
-    {facts.kind === "test" ? <>
-      <div className="semdVisibleLabel">Тест РЭМД · виды ≥100</div>
-      <div className="semdVisibleSingle">{facts.november == null ? "Нет данных теста" : count(facts.november) + " из " + facts.total}{facts.testPeriod ? " · " + facts.testPeriod : ""}</div>
+  return <div className={"semdVisibleFacts" + (compact ? " semdVisibleCompact" : "")} data-testid="semd-visible-facts" title={(facts.kind === "sixTypes" ? "Рабочий расчёт BIRT. " : "Справочные регистрации РЭМД. ") + "Ноябрьский срез: " + facts.novemberPeriod + "; оперативный: " + facts.operationalPeriod}>
+    {facts.kind === "sixTypes" ? <>
+      <div className="semdVisibleLabel">РЭМД · виды ≥100</div>
+      <div className="semdVisibleLine semdVisibleDates"><span>Видов</span><span>{dates[0]}</span><span>{dates[1]}</span></div>
+      <div className="semdVisibleLine"><span>Выполнено</span><span>{count(facts.november)}/{facts.total}{facts.novemberMissing ? " · н/д: " + facts.novemberMissing : ""}</span><span>{count(facts.operational)}/{facts.total}{facts.operationalMissing ? " · н/д: " + facts.operationalMissing : ""}</span></div>
     </> : <>
       <div className="semdVisibleLabel">{facts.kind === "types" ? "Виды с регистрацией · справочно" : "Регистрации РЭМД · справочно"}</div>
       <div className="semdVisibleLine semdVisibleDates"><span>Вид</span><span>{dates[0]}</span><span>{dates[1]}</span></div>
@@ -12298,18 +12298,19 @@ function SemdLinkedReference({metric}: {metric: string}) {
   const rows = semdLinkedFacts.references[metric];
   if (!rows?.length) return null;
   const operationalRows = semdOperationalLinkedFacts.references[metric] ?? [];
-  const isTest = metric === "federal:agreement:7";
+  if (metric === "federal:agreement:7") return <SixSemdTypesTable november={rows} operational={operationalRows} novemberPeriod={semdLinkedFacts.period} operationalPeriod={semdOperationalLinkedFacts.period} novemberFormed={semdLinkedFacts.formed} operationalFormed={semdOperationalLinkedFacts.formed} />;
   return <details className="federalDetailAvailability" data-testid="semd-linked-reference">
     <summary><b>Регистрации СЭМД в РЭМД · ноябрьский и оперативный срезы</b></summary>
     <p>Накопительный ноябрьский срез: {semdLinkedFacts.period}, сформирован {semdLinkedFacts.formed}; не является итогом полного календарного месяца. Оперативный срез: {semdOperationalLinkedFacts.period}, сформирован {semdOperationalLinkedFacts.formed}. Промышленная сводка, сопоставление по названию без OID и детализации по МО. Не заменяет федеральный числитель.</p>
-    <div className="tableWrap"><table className="matrix"><thead><tr><th>Вид СЭМД</th><th>Прод · на 30.11</th><th>Прод · оперативно</th>{isTest && <th>Регистрации в тесте</th>}</tr></thead><tbody>
-      {rows.map((entry,i) => <tr key={entry.name + i}><td>{entry.name}{entry.oid && <small>Требуемый OID: {entry.oid}</small>}</td><td>{entry.count === null ? "Нет данных" : format(entry.count,0)}</td><td>{operationalRows[i]?.count == null ? "Нет данных" : format(operationalRows[i].count,0)}</td>{isTest && <td>{entry.testCount == null ? "Нет данных" : format(entry.testCount,0)}</td>}</tr>)}
+    <div className="tableWrap"><table className="matrix"><thead><tr><th>Вид СЭМД</th><th>Прод · на 30.11</th><th>Прод · оперативно</th></tr></thead><tbody>
+      {rows.map((entry,i) => <tr key={entry.name + i}><td>{entry.name}{entry.oid && <small>Требуемый OID: {entry.oid}</small>}</td><td>{entry.count === null ? "Нет данных" : format(entry.count,0)}</td><td>{operationalRows[i]?.count == null ? "Нет данных" : format(operationalRows[i].count,0)}</td></tr>)}
     </tbody></table></div>
     <small>Источники: {semdLinkedFacts.source}; {semdOperationalLinkedFacts.source}.</small>
   </details>;
 }
 
 function IndicatorExecutionRequirements({ metric, methodology }: { metric: string; methodology?: Methodology }) {
+  if (metric === "federal:agreement:7") return <div data-testid="indicator-execution-requirements"><h3>Рабочий расчёт BIRT</h3><p>План: не менее 100 успешных регистраций в промышленном РЭМД по каждому из шести видов СЭМД. Выполнение: количество видов с фактом не менее 100 / 6 × 100%. Избыток документов одного вида не компенсирует недостаток другого.</p><p>Источник: BI ЕГИСЗ, накопительные сводки РЭМД. Сопоставление по точному названию, поскольку OID в сводке отсутствует. Отсутствие строки — нет данных, а не ноль. Срез на 30.11 сформирован утром и не является итогом полного месяца.</p><p>Это рабочий региональный расчёт BIRT; историческая федеральная оценка приведена отдельно.</p></div>;
   const pageNumber = executionCriteria.pageMap[metric];
   const official = pageNumber ? executionCriteria.pages[String(pageNumber)] : undefined;
   const regional = executionCriteria.regionalOnly[metric];
@@ -12332,7 +12333,6 @@ function IndicatorExecutionRequirements({ metric, methodology }: { metric: strin
     semd228: "В рабочем расчёте BIRT используется MAX(122; 228) по каждой МО; отдельный компонент репродуктивного здоровья требует подключения исходника. Федеральный итог — за II полугодие.",
     ambulatoryCase: "Рабочий знаменатель BIRT — случаи, поданные на оплату. Для федеральной оценки необходимы предусмотренные методикой категории ФОМС за сопоставимый период.",
     smp: "Рабочий расчёт BIRT использует АСУ СМП; федеральный знаменатель — ФОМС. Сопоставимость требует проверки.",
-    "federal:agreement:7": "Наличие документов в промышленном РЭМД не подтверждает тестовые регистрации. При отсутствии тестовой выгрузки факт не установлен.",
     "federal:agreement:15": "Промышленная регистрация заключений водителей не доказывает выполнение федерального критерия.",
     "federal:agreement:38": "Общий объём выписок ВК не подтверждает требуемую цель. Необходимо проверить содержимое документа и отчёт о внедрении.",
     "federal:agreement:39": "Оба вида рецептов обязательны; количество одного вида не компенсирует отсутствие другого.",
