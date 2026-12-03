@@ -18,7 +18,7 @@ test('latest SEMD snapshot: exact counts and separate status',()=>{
  assert.equal(a.patches['8'].regionalPeriod,'январь–октябрь 2026');
  for(const [id,n] of [['11',4652],['12',6],['13',0],['14',1],['15',3829],['37',2660],['38',17619],['39.1',1519623],['39.2',29185]]) {
    assert.equal(a.references['federal:agreement:'+id][0].count,n,id);
-   assert.notEqual(a.patches[id].regionalManualStatus,'achieved',id);
+   assert.equal(a.patches[id].regionalManualStatus,['11','12','14','37'].includes(id)?'achieved':id==='13'?'notAchieved':'reference',id);
  }
  assert.equal(a.patches['13'].regionalManualStatus,'notAchieved');
  assert.equal(a.references['federal:agreement:39'].length,2);
@@ -65,4 +65,23 @@ test('November archive and December operational report are distinct snapshots',(
  assert.equal(a.references['federal:agreement:39.1'][0].count,1513796);
  assert.equal(a.references['federal:agreement:39.2'][0].count,29026);
  assert.notEqual(a.period,b.period);
+});
+
+test('operational registration criterion preserves federal and period limitations',()=>{
+ const a=build();
+ for(const id of ['11','12','14','37','39']){
+   assert.equal(a.patches[id].regionalManualStatus,'achieved',id);
+   assert.equal(a.patches[id].regionalRegistrationOperational,true,id);
+   assert.match(a.patches[id].sourceNote,/не федеральный зачёт/);
+ }
+ for(const id of ['15','38','39.1','39.2']) assert.equal(a.patches[id].regionalManualStatus,'reference',id);
+ const r=structuredClone(report);
+ const prescription=a.references['federal:agreement:39'][1].name;
+ r.items.find(x=>x.name===prescription).count=0;
+ assert.equal(build(r).patches['39'].regionalManualStatus,'notAchieved');
+ r.items=r.items.filter(x=>x.name!==prescription);
+ assert.equal(build(r).patches['39'].regionalManualStatus,'reference');
+ const zero=structuredClone(report), name=contract.items.find(x=>x.agreementId==='14').semdName;
+ zero.items.find(x=>x.name===name).count=0;
+ assert.equal(build(zero).patches['14'].regionalManualStatus,'notAchieved');
 });
