@@ -1,3 +1,10 @@
 export type FederalSource = 'agreement' | 'collegium';
 export function buildFederalDetailCatalog<T extends { id: string; type: string; regionalId?: string }>(control: Record<FederalSource, T[]>, metricIds: string[]): Array<{ key: string; source: FederalSource; row: T }>;
 export function federalMetricTarget(row: { id: string; regionalId?: string }, source: FederalSource, metricIds: string[]): string;
+export function federalDetailKeyFromUrl(value: string | null, catalog: Array<{ key: string }>): string | null;
+export function federalDetailUrlValue(key: string | null): string | null;
+export type IndicatorMenuGroupId = 'agreement-regular' | 'agreement-periodic' | 'contract' | 'max' | 'collegium-regular' | 'collegium-periodic' | 'reference';
+export type IndicatorMenuItem<T = any> = { key: string; sourceKey: string; target: string; shortName: string; source: FederalSource | 'regional'; row: T | null };
+export type IndicatorMenuGroup<T = any> = { id: IndicatorMenuGroupId; label: string; items: IndicatorMenuItem<T>[] };
+export const indicatorMenuGroupDefinitions: Array<{ id: IndicatorMenuGroupId; label: string }>;
+export function buildIndicatorMenuGroups<T extends { id: string; type: string; name: string; regionalId?: string }>(control: Record<FederalSource, T[]>, metricIds: string[]): IndicatorMenuGroup<T>[];
