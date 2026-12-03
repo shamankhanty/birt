@@ -9427,7 +9427,8 @@ export default function Home() {
                   </span>
                 </div>
               </div>
-              {matrixMetric === "egpu" && <EgpuFinalStatusHelp guidance={selectedGuidance} methodology={selectedMethodology} />}\n              {matrixMetric === "doctor500_dentist" && <KnowledgeInline metric="doctor500_dentist" />}
+              {matrixMetric === "egpu" && <EgpuFinalStatusHelp guidance={selectedGuidance} methodology={selectedMethodology} />}
+              {matrixMetric === "doctor500_dentist" && <KnowledgeInline metric="doctor500_dentist" />}
               {(matrixMetric === "egpu" || matrixMetric === "egpu2days") && (
                 <section className="attachmentInflowStrip" data-testid="attachment-inflow" aria-label="Ориентир новых заявлений на прикрепление">
                   <div className="attachmentInflowValue">
