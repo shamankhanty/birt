@@ -5957,37 +5957,18 @@ export default function Home() {
     return { achievement, fact, forecast, label: service === "visit" ? "Факт ожидается" : sidebarOperational ? (slice.date ? `Оперативно ${slice.date.slice(0, 5)}` : "Ноябрь · нет данных") : `Накопительно ${slice.date.slice(0, 5)}`, plan };
   };
   const sidebarMetricValue = (id: string) => {
-    const dataset = moData[id];
-    if (id === "visitMax" || id === "tmkMaxCount" || id === "elnMaxCount") {
-      const { achievement, fact, label, plan } = maxSidebarSnapshot(id);
-      return (
-        <>
-          <em>{achievement === null ? "—" : `${format(achievement, 1)}%`}</em>
-          <small>{fact === null ? "Нет данных" : format(fact, 0)} / {format(plan, 0)} · {label}</small>
-        </>
-      );
+    if (["visitMax", "tmkMaxCount", "elnMaxCount"].includes(id)) {
+      const { achievement, fact } = maxSidebarSnapshot(id);
+      if (achievement !== null) return `${format(achievement, 1)}%`;
+      return fact === null ? "Нет данных" : format(fact, 0);
     }
-    if (isPhysicianMetric(id) && physicianMetrics.datasets[id]) {
-      const monthly = physicianMetrics.datasets[id].summary;
-      const operational = physicianWeeklySnapshot.summary[id];
-      const operationalFact = operational?.denominator
-        ? (operational.numerator / operational.denominator) * 100
-        : null;
-      const operationalDate = physicianWeeklySnapshot.periods?.[id]?.date ?? physicianWeeklySnapshot.date;
-      return (
-        <>
-          <em>{format(monthly.fact, 2)}%</em>
-          <small>{latestMonthName} · Оперативно {operationalDate.slice(0, 5)} — {operationalFact === null ? "—" : `${format(operationalFact, 2)}%`}</small>
-        </>
-      );
-    }
-    if (dataset.mode === "count")
-      return `${format(calculatedIndicatorById[id]?.fact ?? 0, 0)}`;
     const indicator = calculatedIndicatorById[id];
-    if (indicator?.calculation?.method === "unit_objects") return `${format(indicator.fact, 2)}${indicator.fact === null ? "" : "%"}`;
-    const details = Object.values(moDetails[id] ?? {});
-    const fact = indicator?.fact ?? (details.length ? aggregateComponents(details).fact : 0);
-    return `${format(fact, 2)}%`;
+    const dataset = moData[id];
+    const fact = indicator?.fact;
+    if (fact === null || fact === undefined || !Number.isFinite(fact)) return "Нет данных";
+    return dataset?.mode === "count" || indicator?.unit !== "%"
+      ? format(fact, 0)
+      : `${format(fact, 2)}%`;
   };
   const sidebarMetricTone = (id: string) => {
     if (id === "visitMax" || id === "tmkMaxCount" || id === "elnMaxCount") {
@@ -6027,7 +6008,7 @@ export default function Home() {
       if (zone === "other") return "noData";
       return "neutral";
     }
-    if (item.target === "errors") return "neutral";
+    if (item.target === "errors") return calculatedIndicatorById.errors?.fact == null ? "noData" : "neutral";
     if (["visitMax", "tmkMaxCount", "elnMaxCount"].includes(item.target)) {
       return maxSidebarSnapshot(item.target).fact === null ? "noData" : sidebarMetricTone(item.target);
     }
@@ -6453,7 +6434,6 @@ export default function Home() {
               <div className="sideMetrics">
                 <div className="sideMetricsHead">
                   <span>ПОКАЗАТЕЛИ</span>
-                  <b>{indicatorMenuGroups.reduce((sum, group) => sum + group.items.length, 0)}</b>
                 </div>
                 <input
                   className="sideMetricSearch"
@@ -6472,12 +6452,11 @@ export default function Home() {
                         aria-expanded={expanded}
                         onClick={() => toggleMetricGroup(group.id)}
                       >
-                        <span>{group.label}</span><b>{group.items.length}</b><i aria-hidden="true">{expanded ? "−" : "+"}</i>
+                        <span>{group.label}</span><i aria-hidden="true" />
                       </button>
                       {expanded && <div className="sideMetricGroupItems">
                         {group.items.map(({ item, tone }) => {
                           const id = item.target;
-                          const periodValue = isPhysicianMetric(id) || ["visitMax", "tmkMaxCount", "elnMaxCount"].includes(id);
                           return <button
                             key={item.sourceKey}
                             className={`sideMetricButton ${tone} ${id.startsWith("federal:") ? federalDetailKey === id ? "active" : "" : !selectedFederalDetail ? matrixMetric === id ? "active" : "" : ""}`}
@@ -6485,10 +6464,7 @@ export default function Home() {
                             title={item.row?.name ?? item.shortName}
                           >
                             <span>{item.shortName}</span>
-                            <b className={periodValue ? "periodValue" : ""}>{indicatorMenuValue(item)}</b>
-                            {id !== "errors" && (item.source === "regional"
-                              ? <SemdVisibleFacts metric={id} compact />
-                              : <SemdVisibleFacts metric={item.key} regionalId={item.row?.regionalId} compact />)}
+                            <b>{indicatorMenuValue(item)}</b>
                           </button>;
                         })}
                       </div>}
