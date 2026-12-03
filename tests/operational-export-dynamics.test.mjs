@@ -87,10 +87,11 @@ test("doctorsLevel3 operational snapshot retains both comparable October cuts", 
   assert.ok(physicianWeekly.previousDatasets.doctorsLevel3.length > 0);
 });
 
-test("physician sidebar distinguishes closed month from operational source cut", () => {
-  assert.match(page, /if \(isPhysicianMetric\(id\) && physicianMetrics.datasets\[id\]\)/u);
+test("physician detail distinguishes closed month from operational source cut; sidebar is compact", () => {
+  assert.match(page, /data-testid="physician-monthly-operational-summary"/u);
+  assert.match(page, /physicianMetrics\.datasets\[matrixMetric\]\.summary\.fact/u);
+  assert.match(page, /physicianWeeklySnapshot\.periods\?\.\[matrixMetric\]\?\.date/u);
   assert.match(page, /Месяцы/u);
-  assert.match(page, /Оперативно \{operationalDate.slice\(0, 5\)\}/u);
   assert.match(page, /currentPhysicianFact/u);
   assert.match(page, /statusFor\(isOperationalPhysicianSnapshot \? operationalRegionalCurrent : regionalFact/u);
 });
