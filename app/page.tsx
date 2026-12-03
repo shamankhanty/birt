@@ -9423,7 +9423,7 @@ export default function Home() {
                   </span>
                 </div>
               </div>
-              {matrixMetric === "egpu" && <EgpuFinalStatusHelp />}
+              {matrixMetric === "egpu" && <EgpuFinalStatusHelp guidance={selectedGuidance} methodology={selectedMethodology} />}
               {(matrixMetric === "egpu" || matrixMetric === "egpu2days") && (
                 <section className="attachmentInflowStrip" data-testid="attachment-inflow" aria-label="Ориентир новых заявлений на прикрепление">
                   <div className="attachmentInflowValue">
@@ -9836,10 +9836,10 @@ export default function Home() {
                           ))}
                         </details>
                       )}
-                      {selectedGuidance && (
+                      {matrixMetric !== "egpu" && selectedGuidance && (
                         <ActionGuide guidance={selectedGuidance} />
                       )}
-                      {selectedMethodology && (
+                      {matrixMetric !== "egpu" && selectedMethodology && (
                         <MethodologyGuide methodology={selectedMethodology} />
                       )}
                       <UnitDetail
@@ -10052,10 +10052,10 @@ export default function Home() {
                           comparableCount={comparableRankRows.length}
                         />
                       </div>
-                      {selectedGuidance && (
+                      {matrixMetric !== "egpu" && selectedGuidance && (
                         <ActionGuide guidance={selectedGuidance} />
                       )}
-                      {selectedMethodology && (
+                      {matrixMetric !== "egpu" && selectedMethodology && (
                         <MethodologyGuide methodology={selectedMethodology} />
                       )}
                       <div className="allMosHead">
@@ -12226,8 +12226,8 @@ function RatingPanel({
   );
 }
 
-function EgpuFinalStatusHelp() {
-  const [panel, setPanel] = useState<"purpose" | "faq" | null>(null);
+function EgpuFinalStatusHelp({ guidance, methodology }: { guidance?: Guidance; methodology?: Methodology }) {
+  const [panel, setPanel] = useState<"purpose" | "method" | "actions" | "faq" | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const close = useCallback(() => {
@@ -12243,22 +12243,30 @@ function EgpuFinalStatusHelp() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [panel, close]);
-  const controlStyle = { padding: "7px 12px", border: "1px solid #94a3b8", borderRadius: 8, background: "transparent", color: "inherit", font: "inherit", cursor: "pointer" };
+  const controlStyle = { padding: "5px 10px", border: "1px solid #d5dfe9", borderRadius: 6, background: "transparent", color: "inherit", font: "inherit", fontSize: 13, cursor: "pointer" };
+  const controls = [ { key: "purpose" as const, label: "Зачем нужен показатель" }, ...(methodology ? [{ key: "method" as const, label: "Методика расчёта" }] : []), ...(guidance ? [{ key: "actions" as const, label: "Что делать МО" }] : []), { key: "faq" as const, label: "Вопросы и ответы (2)" } ];
   return (
     <section data-testid="egpu-final-status-help" aria-label="Справка о показателе" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "8px 0 12px" }}>
-      <button type="button" style={controlStyle} aria-expanded={panel === "purpose"} aria-controls="egpu-final-status-help-panel" onClick={(event) => { triggerRef.current = event.currentTarget; if (panel === "purpose") close(); else setPanel("purpose"); }}>Для чего нужен показатель</button>
-      <button type="button" style={controlStyle} aria-expanded={panel === "faq"} aria-controls="egpu-final-status-help-panel" onClick={(event) => { triggerRef.current = event.currentTarget; if (panel === "faq") close(); else setPanel("faq"); }}>Вопросы и ответы (2)</button>
+      {controls.map(({ key, label }) => (
+        <button key={key} type="button" style={{ ...controlStyle, background: panel === key ? "#e8f0f8" : "transparent", fontWeight: panel === key ? 600 : 400 }} aria-expanded={panel === key} aria-controls="egpu-final-status-help-panel" onClick={(event) => { triggerRef.current = event.currentTarget; if (panel === key) close(); else setPanel(key); }}>
+          <span aria-hidden="true" style={{ marginRight: 6 }}>{key === "purpose" ? "ⓘ" : key === "method" ? "≡" : key === "actions" ? "✓" : "?"}</span>{label}
+        </button>
+      ))}
       {panel && (
         <aside id="egpu-final-status-help-panel" aria-labelledby="egpu-final-status-help-heading" style={{ position: "fixed", zIndex: 1000, top: 0, right: 0, bottom: 0, width: "min(620px, 100vw)", boxSizing: "border-box", padding: "24px", overflowY: "auto", background: "#ffffff", color: "#172b45", borderLeft: "1px solid #cbd5e1", boxShadow: "-8px 0 30px rgba(15,23,42,0.15)", lineHeight: 1.6, overscrollBehavior: "contain" }}>
           <div style={{ display: "flex", alignItems: "start", justifyContent: "space-between", gap: 12 }}>
             <div>
               <small>ЕПГУ · Прикрепление · Финальный статус</small>
-              <h2 id="egpu-final-status-help-heading" style={{ margin: "4px 0 14px", fontSize: 20 }}>{panel === "purpose" ? "Для чего нужен показатель" : "Вопросы и ответы"}</h2>
+              <h2 id="egpu-final-status-help-heading" style={{ margin: "4px 0 14px", fontSize: 20 }}>{controls.find((control) => control.key === panel)?.label}</h2>
             </div>
             <button ref={closeRef} type="button" style={controlStyle} onClick={close} aria-label="Закрыть справочную панель">Закрыть ×</button>
           </div>
           {panel === "purpose" ? (
             <p>Показатель позволяет контролировать, чтобы каждое поступившее через ЕПГУ заявление о прикреплении было обработано, а гражданин получил окончательный результат услуги: успешное прикрепление либо мотивированный отказ. Он помогает выявлять незавершённые заявления и не измеряет долю исключительно успешных прикреплений.</p>
+          ) : panel === "method" && methodology ? (
+            <MethodologyGuide methodology={methodology} />
+          ) : panel === "actions" && guidance ? (
+            <ActionGuide guidance={guidance} expanded />
           ) : (
             <>
               <p style={{ fontSize: 13, color: "#475569" }}>Справочные вопросы на основе действующей методики BIRT. В представленном перечне обращений МО прямых вопросов по этому показателю нет.</p>
@@ -12278,9 +12286,9 @@ function EgpuFinalStatusHelp() {
   );
 }
 
-function ActionGuide({ guidance }: { guidance: Guidance }) {
-  return (
-    <details className="actionGuide">
+function ActionGuide({ guidance, expanded = false }: { guidance: Guidance; expanded?: boolean }) {
+  const content = (
+    <>
       <summary>
         <span>
           <b>Что сделать медицинской организации</b>
@@ -12306,8 +12314,9 @@ function ActionGuide({ guidance }: { guidance: Guidance }) {
           {guidance.caution && <p>{guidance.caution}</p>}
         </div>
       </div>
-    </details>
+    </>
   );
+  return expanded ? <details className="actionGuide" open={true}>{content}</details> : <details className="actionGuide">{content}</details>;
 }
 
 function MethodologyGuide({ methodology }: { methodology: Methodology }) {
