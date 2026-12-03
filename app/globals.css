@@ -866,3 +866,10 @@ body{font-size:14px}
   .sidebar:not(.matrixWorkspace)>.sideDevelopment{margin-block:3px 1px}
   .sidebar:not(.matrixWorkspace)>.sideFoot{padding-block:5px 0}
 }
+
+
+/* Empty reference category: distribute the five remaining summary tiles evenly. */
+@media(min-width:1101px){.federalPlanSummary.withoutReference{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* Keep the status filters on one line on desktop; narrower screens scroll the filter group. */
+@media(min-width:701px){.federalToolbar .federalStatusButtons{flex:1 1 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 1px 5px}.federalStatusButtons button{flex:0 0 auto}.federalToolbar>input{flex:0 1 190px;min-width:140px}.federalToolbar>span{flex:0 0 auto}}
+@media(min-width:701px) and (max-width:900px){.federalToolbar .federalStatusButtons{order:3;flex:1 1 100%;width:100%}.federalToolbar>span{margin-left:auto}}
