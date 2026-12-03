@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
 import { applySourcePeriodAudit, hasAuditedCertificateSnapshot, novemberPeriodAudit, stationaryPeriodAudit } from '../lib/source-period-audit.js';
 
-const current=JSON.parse(readFileSync(new URL('../app/mo-data.json',import.meta.url),'utf8'));
+const current={
+ birth:{date:'30.11.2026',period:'01.01–30.11.2026',numerator:29355,denominator:29397,rows:[{name:'МО 1',count:10}]},
+ death:{date:'30.11.2026',period:'01.01–30.11.2026',numerator:37778,denominator:38085,rows:[{name:'МО 2',count:15}]},
+ tvspStationary:{date:'02.12.2026',period:'январь–декабрь 2026',numerator:698,denominator:770,rows:[]},
+};
 test('contaminated November-labelled records keep their components but receive the actual operational period',()=>{
  const original=structuredClone(current);
  const updated=applySourcePeriodAudit(current);
