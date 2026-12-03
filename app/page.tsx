@@ -1,6 +1,6 @@
 "use client";
 
-import FaqDashboard, { KnowledgeInline } from "./faq-dashboard";
+import FaqDashboard, { knowledgeItems } from "./faq-dashboard";
 import Incident38Dashboard from "./incident38-dashboard";
 import VitrinaDashboard from "./vitrina-dashboard";
 import FrlozTypesTable from "./frloz-types-table";
@@ -9427,8 +9427,7 @@ export default function Home() {
                   </span>
                 </div>
               </div>
-              {matrixMetric === "egpu" && <EgpuFinalStatusHelp guidance={selectedGuidance} methodology={selectedMethodology} />}
-              {matrixMetric === "doctor500_dentist" && <KnowledgeInline metric="doctor500_dentist" />}
+              <IndicatorHelp key={matrixMetric} metric={matrixMetric} name={selectedDataset.name} guidance={selectedGuidance} methodology={selectedMethodology} />
               {(matrixMetric === "egpu" || matrixMetric === "egpu2days") && (
                 <section className="attachmentInflowStrip" data-testid="attachment-inflow" aria-label="Ориентир новых заявлений на прикрепление">
                   <div className="attachmentInflowValue">
@@ -9841,12 +9840,6 @@ export default function Home() {
                           ))}
                         </details>
                       )}
-                      {matrixMetric !== "egpu" && selectedGuidance && (
-                        <ActionGuide guidance={selectedGuidance} />
-                      )}
-                      {matrixMetric !== "egpu" && selectedMethodology && (
-                        <MethodologyGuide methodology={selectedMethodology} />
-                      )}
                       <UnitDetail
                         dataset={selectedUnitDataset}
                         rows={visibleUnits}
@@ -10057,12 +10050,6 @@ export default function Home() {
                           comparableCount={comparableRankRows.length}
                         />
                       </div>
-                      {matrixMetric !== "egpu" && selectedGuidance && (
-                        <ActionGuide guidance={selectedGuidance} />
-                      )}
-                      {matrixMetric !== "egpu" && selectedMethodology && (
-                        <MethodologyGuide methodology={selectedMethodology} />
-                      )}
                       <div className="allMosHead">
                         <div>
                           <p className="eyebrow">ДЕТАЛИЗАЦИЯ ПО ОРГАНИЗАЦИЯМ</p>
@@ -11990,10 +11977,6 @@ function MonthlyMoView({
           lowerIsBetter={lowerIsBetter}
         />
       </div>
-      {selectedGuidance && <ActionGuide guidance={selectedGuidance} />}
-      {selectedMethodology && (
-        <MethodologyGuide methodology={selectedMethodology} />
-      )}
       <div className="allMosHead">
         <div>
           <p className="eyebrow">ПОМЕСЯЧНАЯ ДЕТАЛИЗАЦИЯ ПО ОРГАНИЗАЦИЯМ</p>
@@ -12231,8 +12214,10 @@ function RatingPanel({
   );
 }
 
-function EgpuFinalStatusHelp({ guidance, methodology }: { guidance?: Guidance; methodology?: Methodology }) {
-  const [panel, setPanel] = useState<"purpose" | "method" | "actions" | null>(null);
+function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string; name: string; guidance?: Guidance; methodology?: Methodology }) {
+  const [panel, setPanel] = useState<"purpose" | "method" | "actions" | "faq" | null>(null);
+  const questions = knowledgeItems.filter((item) => item.metrics.includes(metric));
+  const purpose = metric === "egpu" ? "Показатель позволяет контролировать, чтобы каждое поступившее через ЕПГУ заявление о прикреплении было обработано, а гражданин получил окончательный результат услуги: успешное прикрепление либо мотивированный отказ. Он помогает выявлять незавершённые заявления и не измеряет долю исключительно успешных прикреплений." : null;
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const close = useCallback(() => {
@@ -12249,25 +12234,26 @@ function EgpuFinalStatusHelp({ guidance, methodology }: { guidance?: Guidance; m
     return () => window.removeEventListener("keydown", onKey);
   }, [panel, close]);
   const controlStyle = { padding: "5px 10px", border: "1px solid #d5dfe9", borderRadius: 6, background: "transparent", color: "inherit", font: "inherit", fontSize: 13, cursor: "pointer" };
-  const controls = [ { key: "purpose" as const, label: "Зачем нужен показатель" }, ...(methodology ? [{ key: "method" as const, label: "Методика расчёта" }] : []), ...(guidance ? [{ key: "actions" as const, label: "Что делать МО" }] : []) ];
+  const controls = [ ...(purpose ? [{ key: "purpose" as const, label: "Зачем нужен показатель" }] : []), ...(methodology ? [{ key: "method" as const, label: "Методика расчёта" }] : []), ...(guidance ? [{ key: "actions" as const, label: "Что делать МО" }] : []), ...(questions.length ? [{ key: "faq" as const, label: `Вопросы и ответы (${questions.length})` }] : []) ];
+  if (!controls.length) return null;
   return (
-    <section data-testid="egpu-final-status-help" aria-label="Справка о показателе" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "8px 0 12px" }}>
+    <section data-testid="indicator-help" aria-label="Справка о показателе" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "8px 0 12px" }}>
       {controls.map(({ key, label }) => (
-        <button key={key} type="button" style={{ ...controlStyle, background: panel === key ? "#e8f0f8" : "transparent", fontWeight: panel === key ? 600 : 400 }} aria-expanded={panel === key} aria-controls="egpu-final-status-help-panel" onClick={(event) => { triggerRef.current = event.currentTarget; if (panel === key) close(); else setPanel(key); }}>
+        <button key={key} type="button" style={{ ...controlStyle, background: panel === key ? "#e8f0f8" : "transparent", fontWeight: panel === key ? 600 : 400 }} aria-expanded={panel === key} aria-controls="indicator-help-panel" onClick={(event) => { triggerRef.current = event.currentTarget; if (panel === key) close(); else setPanel(key); }}>
           <span aria-hidden="true" style={{ marginRight: 6 }}>{key === "purpose" ? "ⓘ" : key === "method" ? "≡" : key === "actions" ? "✓" : "?"}</span>{label}
         </button>
       ))}
       {panel && (
-        <aside id="egpu-final-status-help-panel" aria-labelledby="egpu-final-status-help-heading" style={{ position: "fixed", zIndex: 1000, top: 0, right: 0, bottom: 0, width: "min(620px, 100vw)", boxSizing: "border-box", padding: "24px", overflowY: "auto", background: "#ffffff", color: "#172b45", borderLeft: "1px solid #cbd5e1", boxShadow: "-8px 0 30px rgba(15,23,42,0.15)", fontSize: 16, lineHeight: 1.65, overflowWrap: "anywhere", overscrollBehavior: "contain" }}>
+        <aside id="indicator-help-panel" aria-labelledby="indicator-help-heading" style={{ position: "fixed", zIndex: 1000, top: 0, right: 0, bottom: 0, width: "min(620px, 100vw)", boxSizing: "border-box", padding: "24px", overflowY: "auto", background: "#ffffff", color: "#172b45", borderLeft: "1px solid #cbd5e1", boxShadow: "-8px 0 30px rgba(15,23,42,0.15)", fontSize: 16, lineHeight: 1.65, overflowWrap: "anywhere", overscrollBehavior: "contain" }}>
           <div style={{ display: "flex", alignItems: "start", justifyContent: "space-between", gap: 12, marginBottom: 12 }}>
             <div style={{ minWidth: 0 }}>
-              <small>ЕПГУ · Прикрепление · Финальный статус</small>
-              <h2 id="egpu-final-status-help-heading" style={{ margin: "4px 0 14px", fontSize: 20 }}>{controls.find((control) => control.key === panel)?.label}</h2>
+              <small>{name}</small>
+              <h2 id="indicator-help-heading" style={{ margin: "4px 0 14px", fontSize: 20 }}>{controls.find((control) => control.key === panel)?.label}</h2>
             </div>
             <button ref={closeRef} type="button" style={{ ...controlStyle, flexShrink: 0 }} onClick={close} aria-label="Закрыть справочную панель">Закрыть ×</button>
           </div>
-          {panel === "purpose" ? (
-            <p>Показатель позволяет контролировать, чтобы каждое поступившее через ЕПГУ заявление о прикреплении было обработано, а гражданин получил окончательный результат услуги: успешное прикрепление либо мотивированный отказ. Он помогает выявлять незавершённые заявления и не измеряет долю исключительно успешных прикреплений.</p>
+          {panel === "purpose" && purpose ? (
+            <p>{purpose}</p>
           ) : panel === "method" && methodology ? (
             <div data-testid="egpu-panel-method" style={{ display: "grid", gap: 16, minWidth: 0 }}>
               <div style={{ padding: 16, borderRadius: 10, background: "#eef5f4", overflowWrap: "anywhere" }}>
@@ -12304,7 +12290,20 @@ function EgpuFinalStatusHelp({ guidance, methodology }: { guidance?: Guidance; m
                 {guidance.caution && <p style={{ margin: 0, overflowWrap: "anywhere" }}>{guidance.caution}</p>}
               </div>
             </div>
-          ) : null}\n        </aside>
+          ) : panel === "faq" ? (
+            <div style={{ display: "grid", gap: 12 }}>
+              {questions.map((item) => (
+                <details key={item.id} style={{ border: "1px solid #d5dfe9", borderRadius: 8, padding: 12 }}>
+                  <summary style={{ cursor: "pointer", fontWeight: 600, overflowWrap: "anywhere" }}>№ {item.sourceNumber}. {item.question}</summary>
+                  <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", marginTop: 12 }}>{item.answer || "Ответ в проработке"}</div>
+                  {item.source && <small style={{ display: "block", marginTop: 12 }}>Источник: {item.source}</small>}
+                  {item.updatedAt && <small style={{ display: "block" }}>Актуализация: {item.updatedAt}</small>}
+                  <a href={`?tab=faq&faq=question-${item.id}`} style={{ display: "inline-block", marginTop: 8 }}>Ссылка на вопрос</a>
+                </details>
+              ))}
+            </div>
+          ) : null}
+        </aside>
       )}
     </section>
   );
