@@ -174,6 +174,7 @@ type FederalControlRow = {
   regionalPeriod?: string;
   sourceNote?: string;
   regionalManualStatus?: "achieved" | "notAchieved" | "reference";
+  regionalRegistrationOperational?: boolean;
   semdEvidence?: ContractSemdItem;
 };
 
@@ -2799,7 +2800,7 @@ function assessFederalPlan(row: FederalControlRow): FederalPlanAssessment {
       zone: booleanFact ? "achieved" : "critical",
       score: null, fact: booleanFact ? "Да" : "Нет",
       plan: "Да", period,
-      deviation: booleanFact ? "Условие выполнено" : "Условие не выполнено",
+      deviation: booleanFact ? (row.regionalRegistrationOperational ? "Оперативно выполнен критерий регистрации; период и отчёт о внедрении требуют отдельной проверки" : "Условие выполнено") : "Условие не выполнено",
       volume: null, shortage: null, warning,
     };
   }
@@ -9362,7 +9363,7 @@ export default function Home() {
                   <div className="federalDetailFacts">
                     <article><small>{selectedFederalDetail.row.regionalManualStatus === "reference" && !federalPreliminaryFrloz(selectedFederalDetail.row) ? "Справочный факт регистрации" : "Факт РТ"}</small><strong>{selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? selectedFederalAssessment.fact : selectedFederalDetail.row.regionalFact ?? "Нет данных"}</strong><span>{selectedFederalAssessment.period}</span></article>
                     <article><small>План</small><strong>{selectedFederalAssessment.plan}</strong><span>{selectedFederalAssessment.deviation}</span></article>
-                    <article><small>Статус исполнения</small><strong>{federalDisplayStatus(selectedFederalAssessment.zone) + (federalPreliminaryFrloz(selectedFederalDetail.row) ? " · предварительно" : "")}</strong><span>{selectedFederalAssessment.volume ?? selectedFederalAssessment.deviation}</span>{federalInContract(selectedFederalDetail.row) && <small>В контракте · отдельный признак</small>}</article>
+                    <article><small>Статус исполнения</small><strong>{federalDisplayStatus(selectedFederalAssessment.zone) + (selectedFederalDetail.row.regionalRegistrationOperational ? " · оперативно" : federalPreliminaryFrloz(selectedFederalDetail.row) ? " · предварительно" : "")}</strong><span>{selectedFederalAssessment.volume ?? selectedFederalAssessment.deviation}</span>{federalInContract(selectedFederalDetail.row) && <small>В контракте · отдельный признак</small>}</article>
                   </div>
                   <p className="sourceDataNote"><b>Источник регионального факта:</b> {selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? moData[selectedFederalDetail.row.regionalId]?.note : selectedFederalDetail.row.sourceNote ?? "Региональный факт сохранён в перечне федерального контроля. Отдельная первичная выгрузка для этого показателя не подключена."}</p>
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "6" && <FrlozTypesTable />}
@@ -12278,7 +12279,7 @@ function SemdLinkedReference({metric}: {metric: string}) {
   if (metric === "federal:agreement:7") return <SixSemdTypesTable november={rows} operational={operationalRows} novemberPeriod={semdLinkedFacts.period} operationalPeriod={semdOperationalLinkedFacts.period} novemberFormed={semdLinkedFacts.formed} operationalFormed={semdOperationalLinkedFacts.formed} />;
   return <details className="federalDetailAvailability" data-testid="semd-linked-reference">
     <summary><b>Регистрации СЭМД в РЭМД · ноябрьский и оперативный срезы</b></summary>
-    <p>Накопительный ноябрьский срез: {semdLinkedFacts.period}, сформирован {semdLinkedFacts.formed}; не является итогом полного календарного месяца. Оперативный срез: {semdOperationalLinkedFacts.period}, сформирован {semdOperationalLinkedFacts.formed}. Промышленная сводка, сопоставление по названию без OID и детализации по МО. Не заменяет федеральный числитель.</p>
+    <p>Накопительный ноябрьский срез: {semdLinkedFacts.period}, сформирован {semdLinkedFacts.formed}; не является итогом полного календарного месяца. Оперативный срез: {semdOperationalLinkedFacts.period}, сформирован {semdOperationalLinkedFacts.formed}. Промышленная сводка, сопоставление по названию без OID и детализации по МО. Для отдельных бинарных показателей используется как оперативный критерий регистрации; не заменяет федеральный числитель.</p>
     <div className="tableWrap"><table className="matrix"><thead><tr><th>Вид СЭМД</th><th>Прод · на 30.11</th><th>Прод · оперативно</th></tr></thead><tbody>
       {rows.map((entry,i) => <tr key={entry.name + i}><td>{entry.name}{entry.oid && <small>Требуемый OID: {entry.oid}</small>}</td><td>{entry.count === null ? "Нет данных" : format(entry.count,0)}</td><td>{operationalRows[i]?.count == null ? "Нет данных" : format(operationalRows[i].count,0)}</td></tr>)}
     </tbody></table></div>
