@@ -1,6 +1,6 @@
 "use client";
 
-import FaqDashboard from "./faq-dashboard";
+import FaqDashboard, { KnowledgeInline } from "./faq-dashboard";
 import Incident38Dashboard from "./incident38-dashboard";
 import VitrinaDashboard from "./vitrina-dashboard";
 import FrlozTypesTable from "./frloz-types-table";
@@ -9427,7 +9427,7 @@ export default function Home() {
                   </span>
                 </div>
               </div>
-              {matrixMetric === "egpu" && <EgpuFinalStatusHelp guidance={selectedGuidance} methodology={selectedMethodology} />}
+              {matrixMetric === "egpu" && <EgpuFinalStatusHelp guidance={selectedGuidance} methodology={selectedMethodology} />}\n              {matrixMetric === "doctor500_dentist" && <KnowledgeInline metric="doctor500_dentist" />}
               {(matrixMetric === "egpu" || matrixMetric === "egpu2days") && (
                 <section className="attachmentInflowStrip" data-testid="attachment-inflow" aria-label="Ориентир новых заявлений на прикрепление">
                   <div className="attachmentInflowValue">
@@ -12231,7 +12231,7 @@ function RatingPanel({
 }
 
 function EgpuFinalStatusHelp({ guidance, methodology }: { guidance?: Guidance; methodology?: Methodology }) {
-  const [panel, setPanel] = useState<"purpose" | "method" | "actions" | "faq" | null>(null);
+  const [panel, setPanel] = useState<"purpose" | "method" | "actions" | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const close = useCallback(() => {
@@ -12248,7 +12248,7 @@ function EgpuFinalStatusHelp({ guidance, methodology }: { guidance?: Guidance; m
     return () => window.removeEventListener("keydown", onKey);
   }, [panel, close]);
   const controlStyle = { padding: "5px 10px", border: "1px solid #d5dfe9", borderRadius: 6, background: "transparent", color: "inherit", font: "inherit", fontSize: 13, cursor: "pointer" };
-  const controls = [ { key: "purpose" as const, label: "Зачем нужен показатель" }, ...(methodology ? [{ key: "method" as const, label: "Методика расчёта" }] : []), ...(guidance ? [{ key: "actions" as const, label: "Что делать МО" }] : []), { key: "faq" as const, label: "Вопросы и ответы (2)" } ];
+  const controls = [ { key: "purpose" as const, label: "Зачем нужен показатель" }, ...(methodology ? [{ key: "method" as const, label: "Методика расчёта" }] : []), ...(guidance ? [{ key: "actions" as const, label: "Что делать МО" }] : []) ];
   return (
     <section data-testid="egpu-final-status-help" aria-label="Справка о показателе" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "8px 0 12px" }}>
       {controls.map(({ key, label }) => (
@@ -12303,20 +12303,7 @@ function EgpuFinalStatusHelp({ guidance, methodology }: { guidance?: Guidance; m
                 {guidance.caution && <p style={{ margin: 0, overflowWrap: "anywhere" }}>{guidance.caution}</p>}
               </div>
             </div>
-          ) : (
-            <>
-              <p style={{ fontSize: 14, color: "#475569" }}>Справочные вопросы на основе действующей методики BIRT. В представленном перечне обращений МО прямых вопросов по этому показателю нет.</p>
-              <details open style={{ padding: "12px 0", borderTop: "1px solid #cbd5e1" }}>
-                <summary style={{ fontWeight: 600, cursor: "pointer" }}>Считается ли мотивированный отказ финальным статусом?</summary>
-                <p>Да. Согласно действующей методике BIRT, финальный статус включает успешное прикрепление и мотивированный отказ. Незавершённые заявления в числитель не включаются.</p>
-              </details>
-              <details style={{ padding: "12px 0", borderTop: "1px solid #cbd5e1" }}>
-                <summary style={{ fontWeight: 600, cursor: "pointer" }}>Чем этот показатель отличается от рассмотрения заявлений за два дня?</summary>
-                <p>Первый показывает долю заявлений с финальным статусом, второй — долю заявлений, рассмотренных в установленный срок. В действующей методике BIRT срок составляет два рабочих дня. Это два самостоятельных показателя.</p>
-              </details>
-            </>
-          )}
-        </aside>
+          ) : null}\n        </aside>
       )}
     </section>
   );
