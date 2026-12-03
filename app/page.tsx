@@ -9423,6 +9423,7 @@ export default function Home() {
                   </span>
                 </div>
               </div>
+              {matrixMetric === "egpu" && <EgpuFinalStatusHelp />}
               {(matrixMetric === "egpu" || matrixMetric === "egpu2days") && (
                 <section className="attachmentInflowStrip" data-testid="attachment-inflow" aria-label="Ориентир новых заявлений на прикрепление">
                   <div className="attachmentInflowValue">
@@ -12222,6 +12223,58 @@ function RatingPanel({
         ))}
       </ol>
     </article>
+  );
+}
+
+function EgpuFinalStatusHelp() {
+  const [panel, setPanel] = useState<"purpose" | "faq" | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const close = useCallback(() => {
+    setPanel(null);
+    triggerRef.current?.focus();
+  }, []);
+  useEffect(() => {
+    if (!panel) return;
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [panel, close]);
+  const controlStyle = { padding: "7px 12px", border: "1px solid #94a3b8", borderRadius: 8, background: "transparent", color: "inherit", font: "inherit", cursor: "pointer" };
+  return (
+    <section data-testid="egpu-final-status-help" aria-label="Справка о показателе" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "8px 0 12px" }}>
+      <button type="button" style={controlStyle} aria-expanded={panel === "purpose"} aria-controls="egpu-final-status-help-panel" onClick={(event) => { triggerRef.current = event.currentTarget; if (panel === "purpose") close(); else setPanel("purpose"); }}>Для чего нужен показатель</button>
+      <button type="button" style={controlStyle} aria-expanded={panel === "faq"} aria-controls="egpu-final-status-help-panel" onClick={(event) => { triggerRef.current = event.currentTarget; if (panel === "faq") close(); else setPanel("faq"); }}>Вопросы и ответы (2)</button>
+      {panel && (
+        <aside id="egpu-final-status-help-panel" aria-labelledby="egpu-final-status-help-heading" style={{ position: "fixed", zIndex: 1000, top: 0, right: 0, bottom: 0, width: "min(620px, 100vw)", boxSizing: "border-box", padding: "24px", overflowY: "auto", background: "#ffffff", color: "#172b45", borderLeft: "1px solid #cbd5e1", boxShadow: "-8px 0 30px rgba(15,23,42,0.15)", lineHeight: 1.6, overscrollBehavior: "contain" }}>
+          <div style={{ display: "flex", alignItems: "start", justifyContent: "space-between", gap: 12 }}>
+            <div>
+              <small>ЕПГУ · Прикрепление · Финальный статус</small>
+              <h2 id="egpu-final-status-help-heading" style={{ margin: "4px 0 14px", fontSize: 20 }}>{panel === "purpose" ? "Для чего нужен показатель" : "Вопросы и ответы"}</h2>
+            </div>
+            <button ref={closeRef} type="button" style={controlStyle} onClick={close} aria-label="Закрыть справочную панель">Закрыть ×</button>
+          </div>
+          {panel === "purpose" ? (
+            <p>Показатель позволяет контролировать, чтобы каждое поступившее через ЕПГУ заявление о прикреплении было обработано, а гражданин получил окончательный результат услуги: успешное прикрепление либо мотивированный отказ. Он помогает выявлять незавершённые заявления и не измеряет долю исключительно успешных прикреплений.</p>
+          ) : (
+            <>
+              <p style={{ fontSize: 13, color: "#475569" }}>Справочные вопросы на основе действующей методики BIRT. В представленном перечне обращений МО прямых вопросов по этому показателю нет.</p>
+              <details open style={{ padding: "12px 0", borderTop: "1px solid #cbd5e1" }}>
+                <summary style={{ fontWeight: 600, cursor: "pointer" }}>Считается ли мотивированный отказ финальным статусом?</summary>
+                <p>Да. Согласно действующей методике BIRT, финальный статус включает успешное прикрепление и мотивированный отказ. Незавершённые заявления в числитель не включаются.</p>
+              </details>
+              <details style={{ padding: "12px 0", borderTop: "1px solid #cbd5e1" }}>
+                <summary style={{ fontWeight: 600, cursor: "pointer" }}>Чем этот показатель отличается от рассмотрения заявлений за два дня?</summary>
+                <p>Первый показывает долю заявлений с финальным статусом, второй — долю заявлений, рассмотренных в установленный срок. В действующей методике BIRT срок составляет два рабочих дня. Это два самостоятельных показателя.</p>
+              </details>
+            </>
+          )}
+        </aside>
+      )}
+    </section>
   );
 }
 
