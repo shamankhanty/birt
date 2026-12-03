@@ -29,7 +29,10 @@ test('six production types count threshold, missing stays unknown',()=>{
  assert.equal(f.kind,'sixTypes');assert.equal(f.november,1);assert.equal(f.operational,2);
  assert.equal(f.novemberMissing,1);assert.equal(f.operationalMissing,0);
 });
-test('visible facts are wired in sidebar, indicator headers, and federal overview',()=>{
+test('visible facts are wired in indicator headers and federal overview, not duplicated in sidebar',()=>{
  const page=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
- for(const fragment of ['<SemdVisibleFacts metric={id} compact','<SemdVisibleFacts metric={item.key}', '<SemdVisibleFacts metric={selectedFederalDetail.key}', '<SemdVisibleFacts metric={matrixMetric}', '<SemdVisibleFacts metric={i.id}', '<SemdVisibleFacts metric={`federal:${federalSet}:${row.id}`}']) assert.ok(page.includes(fragment),fragment);
+ for(const fragment of ['<SemdVisibleFacts metric={selectedFederalDetail.key}', '<SemdVisibleFacts metric={matrixMetric}', '<SemdVisibleFacts metric={i.id}', '<SemdVisibleFacts metric={`federal:${federalSet}:${row.id}`}']) assert.ok(page.includes(fragment),fragment);
+ const sidebar=page.slice(page.indexOf('className="sideMetricList"'),page.indexOf('<p className="sideLabel">РАЗДЕЛЫ</p>'));
+ assert.ok(sidebar.length>0);
+ assert.doesNotMatch(sidebar, /<SemdVisibleFacts/u);
 });
