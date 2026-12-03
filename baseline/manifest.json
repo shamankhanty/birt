@@ -50,7 +50,7 @@
     "lib/mo-registry.js": "9fe16e52a33111d44fb143f8f3879f3d0960821ac176a149c02d0d0bb14d3cab",
     "lib/period-engine.js": "30cb85efde4c299ee5ca0314c84f7699c0a5170baa48cc6e7c3e9d75dbec22b6",
     "lib/validation-engine.js": "ec8c0bfdc6be305bf1f2d4629e9016de5bb5cc00ba24f92eec5ebfc87510246b",
-    "scripts/pipeline/adapters.py": "16b64c2f8d72ba3878af4a9bef5195a7df9551a5252b9ed0afcc431c5300061c",
+    "scripts/pipeline/adapters.py": "2ee95c4b6da997eb15654521f605d7d01cde89541ccc8e96a1cc5a00cb9bbe6b",
     "scripts/weekly_update_pipeline.py": "63604915c77920e7dbb2f913d09c917e95b506d3671917f4d5031bc6f1221903",
     "scripts/pipeline/source_catalog.py": "8bcc6be2a432a18562d17236882e01170a632a919292f00c3eca7003e344591c",
     "scripts/pipeline/staging_runner.py": "09d904a06acf11a8c3a685df64fd41d8af228d59c7621c3ebc600345e4f81dbd"

@@ -68,6 +68,8 @@ def norm(v) -> str:
     s = str(v or "").lower().replace("ё", "е")
     s = re.sub(r'["«»]', "", s)
     s = re.sub(r'^(?:гауз|гбуз|гбу|фгбу|фгауз|фгаоу\s*во|ао|ооо|чуз)(?:\s+рт)?\s+', '', s)
+    # Source exports use both "№7" and "№ 7" for the same organization.
+    s = re.sub(r'№\s*', '№', s)
     return re.sub(r'[^а-яa-z0-9№]+', ' ', s).strip()
 
 
@@ -113,7 +115,7 @@ def previous_resolved(base, metric):
 def is_external_source_name(name: str) -> bool:
     """Rows from providers outside the approved MO registry stay visible,
     but must not be interpreted as an unresolved state/municipal MO."""
-    return bool(re.match(r'\s*(?:ООО|ЧУЗ|ФГБОУ|КГМА|НМЧУ)\b', str(name or ''), re.I))
+    return bool(re.match(r'\s*(?:ООО|Общество\s+с\s+ограниченной\s+ответственностью|ЧУЗ|ФГБОУ|КГМА|НМЧУ)\b', str(name or ''), re.I))
 
 
 def loose_source_key(value: str) -> str:
@@ -526,12 +528,13 @@ def parse_ambulatory_cases(path: Path) -> list[dict]:
         if len(r) < 4 or not r[0] or not r[1] or is_total(r[0]):
             continue
         if r[2] is not None and r[3] is None:
-            missing.append((str(r[1]), n(r[2])))
+            missing.append((str(r[0]), str(r[1]), n(r[2])))
             continue
         denominator, numerator = n(r[2]), n(r[3])
         out.append({"name": str(r[0]), "oid": str(r[1]), "fact": numerator / denominator * 100 if denominator else 0, "count": numerator, "volume": denominator})
-    if missing:
-        raise ValueError(f"Амбулаторный эпикриз: пустой числитель у {len(missing)} строк при {sum(volume for _, volume in missing)} случаях знаменателя; нулём не заменяется. OID: {', '.join(oid for oid, _ in missing[:5])}")
+    blocking = [(name, oid, volume) for name, oid, volume in missing if not is_external_source_name(name)]
+    if blocking:
+        raise ValueError(f"Амбулаторный эпикриз: пустой числитель у {len(blocking)} строк при {sum(volume for _, _, volume in blocking)} случаях знаменателя; нулём не заменяется. OID: {', '.join(oid for _, oid, _ in blocking[:5])}")
     if not out:
         raise ValueError("Амбулаторный эпикриз: не найдено строк данных")
     return out
@@ -677,7 +680,19 @@ def parse_certificates(path: Path) -> list[dict]:
 
 
 def adapt_certificates(app: Path, source: Path, end: date, metric: str, family: str) -> AdapterResult:
-    mo,details,monthly=(load(app,x) for x in ["mo-data.json","mo-details.json","monthly-mo.json"]); cur=source_rows(parse_certificates(source),metric); prev=previous_resolved(mo.get(metric,{}),metric); rows=[]; dn={}
+    mo,details,monthly=(load(app,x) for x in ["mo-data.json","mo-details.json","monthly-mo.json"])
+    raw = parse_certificates(source)
+    if metric == "death":
+        # The source identifies the Kazan branch explicitly.  Do not let the
+        # similarly named Naberezhnye Chelny organization inherit its cases.
+        for item in raw:
+            if norm(item.get("name")) in {"городская поликлиника №7 г казани", "городская поликлиника №7 г казань"}:
+                item["name"] = 'ГАУЗ "Городская поликлиника №7" г.Казани'
+            elif norm(item.get("name")) == "городская поликлиника №7":
+                # The existing source-name convention assigns this unqualified
+                # legal name to Kazan; Chelny has a distinct OID and alias.
+                item["name"] = 'ГАУЗ "Городская поликлиника №7" г.Казани'
+    cur=source_rows(raw,metric); prev=previous_resolved(mo.get(metric,{}),metric); rows=[]; dn={}
     previous_date=mo.get(metric,{}).get('date')
     if not previous_date or end > parse_ru_date(previous_date):
         assert_cumulative_not_decreased(metric, list(prev.values()), cur)
@@ -693,9 +708,17 @@ def adapt_certificates(app: Path, source: Path, end: date, metric: str, family: 
         dn[norm(x["name"]) ]={"volume":x["volume"],"registered":x["count"]}
     base=mo.get(metric,{})
     total=sum(x["volume"] for x in cur); num=sum(x["count"] for x in cur)
+    final_rows=retain_no_source_rows(prev, rows)
+    if metric == "death":
+        chelny_oid="1.2.643.5.1.13.13.12.2.16.1115"
+        if not any(row.get("oid") == chelny_oid for row in final_rows):
+            final_rows.append({"name": "ГП №7 г.Наб.Челны", "oid": chelny_oid,
+                "fact": None, "count": None, "previous": None, "trend": None,
+                "sourceStatus": "no_source_row",
+                "sourceWarning": "Нет данных в актуальной выгрузке по ГП №7 Набережных Челнов; случаи не подтверждены, значение не заменено нулём."})
     mo[metric]={**base,"date":date_ru(end),"period":period_cumulative(end),
                 **previous_cut_metadata(base,end),**previous_summary_metadata(base,end),
-                "numerator":num,"denominator":total,"rows":retain_no_source_rows(prev, rows)}; details[metric]=dn
+                "numerator":num,"denominator":total,"rows":final_rows}; details[metric]=dn
     if is_full_month(end): monthly[metric]=monthly_payload(prev,cur,end)
     for name,data in [("mo-data.json",mo),("mo-details.json",details),("monthly-mo.json",monthly)]:save(app,name,data)
     return AdapterResult("core_monthly",[family],"PASS",["mo-data.json","mo-details.json","monthly-mo.json"],[source.name],{"rows":len(rows),"numerator":num,"denominator":total,"fact":num/total*100 if total else None},[],[])

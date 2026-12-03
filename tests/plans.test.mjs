@@ -39,7 +39,7 @@ test("ELMK planned organizations have unique OIDs", () => {
   assert.equal(status.elmk.comparisonReset, false);
   const gp18 = rows.find(row => row.name === "ГОРОДСКАЯ ПОЛИКЛИНИКА №18 г. Казань");
   assert.equal(gp18?.oid, "1.2.643.5.1.13.13.12.2.16.1080");
-  assert.equal(gp18?.count, 128);
+  assert.equal(gp18?.count, 148);
   assert.equal(gp18?.fact, 100);
 });
 

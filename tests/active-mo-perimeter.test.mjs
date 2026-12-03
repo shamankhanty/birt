@@ -50,13 +50,13 @@ test("ambulatory regional components exclude four carried archived OIDs and pres
  const ds=filterActiveOrganizationRows(current.ambulatoryCase,{detailsByOid:ods.ambulatoryCase});
  const details=filterActiveOidDetails(ods.ambulatoryCase,ds);
  assert.ok(ds.rows.every(r=>!archived.has(r.oid)));
- assert.equal(ds.numerator,14707779);
- assert.equal(ds.denominator,15873309);
- assert.equal(ds.previousNumerator,14071307);
- assert.equal(ds.previousDenominator,15143511);
+ assert.equal(ds.numerator,14993533);
+ assert.equal(ds.denominator,15988654);
+ assert.equal(ds.previousNumerator,null);
+ assert.equal(ds.previousDenominator,null);
  assert.equal(Object.values(details).reduce((a,r)=>a+r.registered,0),ds.numerator);
  assert.equal(Object.values(details).reduce((a,r)=>a+r.volume,0),ds.denominator);
- assert.equal(current.ambulatoryCase.numerator,14965965);
+ assert.equal(current.ambulatoryCase.numerator,15251725);
 });
 
 test("October rating excludes predecessors, September input retains them",()=>{

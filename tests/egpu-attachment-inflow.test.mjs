@@ -11,11 +11,11 @@ test("both EPGU attachment indicators use the same denominator growth, not the n
   assert.ok(first);
   assert.ok(timely);
   assert.deepEqual(first, timely);
-  assert.equal(first.count, 544);
-  assert.equal(first.currentTotal, 50838);
-  assert.equal(first.previousTotal, 50294);
-  assert.equal(first.previousDate, "27.11.2026");
-  assert.equal(first.currentDate, "29.11.2026");
+  assert.equal(first.count, 322);
+  assert.equal(first.currentTotal, 51160);
+  assert.equal(first.previousTotal, 50838);
+  assert.equal(first.previousDate, "29.11.2026");
+  assert.equal(first.currentDate, "30.11.2026");
   assert.notEqual(first.count, data.egpu.numerator - data.egpu.previousNumerator);
   assert.notEqual(first.count, data.egpu2days.numerator - data.egpu2days.previousNumerator);
 });

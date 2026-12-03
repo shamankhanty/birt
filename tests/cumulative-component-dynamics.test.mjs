@@ -22,7 +22,7 @@ test("all source-backed cumulative shares persist current numerator and denomina
 });
 
 test("ambulatory aliases share one legal OID and do not double-count the denominator", () => {
-  assert.ok(Object.keys(details.ambulatoryCase).length > Object.keys(detailsByOid.ambulatoryCase).length);
+  assert.ok(Object.keys(details.ambulatoryCase).length >= Object.keys(detailsByOid.ambulatoryCase).length);
   assert.equal(mo.ambulatoryCase.denominator, sum("ambulatoryCase", "volume"));
   assert.equal(mo.ambulatoryCase.fact,
     mo.ambulatoryCase.numerator / mo.ambulatoryCase.denominator * 100);

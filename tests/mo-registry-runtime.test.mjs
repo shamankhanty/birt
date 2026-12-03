@@ -102,7 +102,7 @@ test("explicit external entity may carry a valid OID outside the canonical regis
 test("unclassified non-canonical source row is not treated as an immutable mapping failure", () => {
   const row = moData.ambulatoryCase.rows.find((candidate) => candidate.oid === "1.2.643.5.1.13.13.12.2.16.12357");
   assert.ok(row);
-  assert.equal(row.sourceStatus, undefined);
+  assert.equal(row.sourceStatus, "no_source_row");
   assert.ok(!registry.organizations.some(({ oid }) => oid === row.oid));
   assert.ok(!row.oid.startsWith("context:"));
 });
