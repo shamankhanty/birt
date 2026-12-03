@@ -9376,11 +9376,11 @@ export default function Home() {
                   </div>
                   <IndicatorHelp key={selectedFederalDetail.key} metric={selectedFederalDetail.key} name={selectedFederalDetail.row.name} />
                   <div className="federalDetailFacts">
-                    <article><small>{selectedFederalDetail.row.regionalManualStatus === "reference" ? "Справочный факт регистрации" : "Факт РТ"}</small><strong>{selectedFederalDetail.row.regionalFact ?? "Нет данных"}</strong><span>{selectedFederalAssessment.period}</span></article>
+                    <article><small>{selectedFederalDetail.row.regionalManualStatus === "reference" ? "Справочный факт регистрации" : "Факт РТ"}</small><strong>{selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? selectedFederalAssessment.fact : selectedFederalDetail.row.regionalFact ?? "Нет данных"}</strong><span>{selectedFederalAssessment.period}</span></article>
                     <article><small>План</small><strong>{selectedFederalAssessment.plan}</strong><span>{selectedFederalAssessment.deviation}</span></article>
                     <article><small>Статус исполнения</small><strong>{selectedFederalAssessment.zone === "achieved" ? "Достигнут" : selectedFederalAssessment.zone === "reference" || selectedFederalAssessment.zone === "other" ? "Не подтверждён" : "Не достигнут"}</strong><span>{selectedFederalAssessment.volume ?? selectedFederalAssessment.deviation}</span></article>
                   </div>
-                  <p className="sourceDataNote"><b>Источник регионального факта:</b> {selectedFederalDetail.row.sourceNote ?? "Региональный факт сохранён в перечне федерального контроля. Отдельная первичная выгрузка для этого показателя не подключена."}</p>
+                  <p className="sourceDataNote"><b>Источник регионального факта:</b> {selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? moData[selectedFederalDetail.row.regionalId]?.note : selectedFederalDetail.row.sourceNote ?? "Региональный факт сохранён в перечне федерального контроля. Отдельная первичная выгрузка для этого показателя не подключена."}</p>
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "6" && <FrlozTypesTable />}
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "8" && <FrlloOctoberTable />}
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "7" && <TestRemdSixTypesTable />}
