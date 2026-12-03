@@ -1,6 +1,7 @@
 "use client";
 
 import Incident38Dashboard from "./incident38-dashboard";
+import PhysicianFaqPilot from "./physician-faq-pilot";
 import VitrinaDashboard from "./vitrina-dashboard";
 import FrlozTypesTable from "./frloz-types-table";
 import FrlloOctoberTable from "./frllo-october-table";
@@ -9423,6 +9424,7 @@ export default function Home() {
                   </span>
                 </div>
               </div>
+              {matrixMetric === "doctor500_therapist" && <PhysicianFaqPilot />}
               {(matrixMetric === "egpu" || matrixMetric === "egpu2days") && (
                 <section className="attachmentInflowStrip" data-testid="attachment-inflow" aria-label="Ориентир новых заявлений на прикрепление">
                   <div className="attachmentInflowValue">
