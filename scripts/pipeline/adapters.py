@@ -664,24 +664,78 @@ def adapt_ambulatory_cases(app: Path, source: Path, end: date) -> AdapterResult:
                                          "numerator": current_numerator, "denominator": current_denominator}, [], [])
 
 
-def parse_certificates(path: Path) -> list[dict]:
-    wb=open_workbook(path,read_only=True,data_only=True); ws=wb.active; g=defaultdict(lambda:[0,0]); seen=set()
-    for r in ws.iter_rows(values_only=True):
-        if len(r)<4: continue
-        name=str(r[0] or '').strip(); number=str(r[1] or '').strip(); state=str(r[3] or '').strip()
-        if not name or not number or is_total(name) or name.startswith(("Учреждение","Где в столбце")): continue
-        # Some cumulative files can repeat header-like rows; only actual certificate rows matter.
-        if number in seen: raise ValueError(f"Дубль свидетельства {number}")
-        seen.add(number); g[name][0]+=1; g[name][1]+=int(state.casefold()=="зарегистрирован")
-    out=[]
-    for name,(den,num) in g.items(): out.append({"name":name,"fact":num/den*100 if den else 0,"count":num,"volume":den})
-    if not out: raise ValueError("Свидетельства: не найдено строк данных")
+def parse_certificates(path: Path, end: date | None = None, metric: str | None = None) -> list[dict]:
+    """When a reporting cutoff is supplied, use an explicitly labelled event date.
+
+    Do not infer event dates from the file name, export date, issue date or
+    an unlabelled cell. Ambiguous/missing dates block this source, not a zero.
+    """
+    wb = open_workbook(path, read_only=True, data_only=True)
+    ws = wb.active
+    g = defaultdict(lambda: [0, 0])
+    seen = set()
+    event_col = None
+    event_prefixes = {
+        "birth": ("дата рождения", "дата события"),
+        "death": ("дата смерти", "дата события"),
+    }.get(metric, ("дата рождения", "дата смерти", "дата события"))
+    try:
+        for index, r in enumerate(ws.iter_rows(values_only=True), 1):
+            if len(r) < 4:
+                continue
+            headers = [i for i, v in enumerate(r) if isinstance(v, str)
+                       and any(norm(v) == p or norm(v).startswith(p + " ") for p in event_prefixes)]
+            if headers:
+                if len(headers) != 1 or (event_col is not None and event_col != headers[0]):
+                    raise ValueError("Свидетельства: неоднозначная колонка даты события")
+                event_col = headers[0]
+                continue
+            name = str(r[0] or "").strip()
+            number = str(r[1] or "").strip()
+            state = str(r[3] or "").strip()
+            if not name or not number or is_total(name) or name.startswith(("Учреждение", "Где в столбце")):
+                continue
+            if norm(number) in {"номер", "номер свидетельства", "серия и номер свидетельства"}:
+                continue
+            if end is not None:
+                if event_col is None:
+                    raise ValueError("Свидетельства: не подтверждена колонка даты события; требуется сверка заголовка исходного отчёта")
+                value = r[event_col] if event_col < len(r) else None
+                if isinstance(value, datetime):
+                    event = value.date()
+                elif isinstance(value, date):
+                    event = value
+                elif isinstance(value, str):
+                    event = None
+                    for pattern in ("%d.%m.%Y", "%d.%m.%Y %H:%M:%S", "%d.%m.%Y %H:%M", "%Y-%m-%d"):
+                        try:
+                            event = datetime.strptime(value.strip(), pattern).date()
+                            break
+                        except ValueError:
+                            pass
+                else:
+                    event = None
+                if event is None:
+                    raise ValueError(f"Свидетельства: дата события не определена в строке {index}")
+                if event < date(end.year, 1, 1) or event > end:
+                    continue
+            if number in seen:
+                raise ValueError("Дубль свидетельства в выбранном периоде")
+            seen.add(number)
+            g[name][0] += 1
+            g[name][1] += int(state.casefold() == "зарегистрирован")
+    finally:
+        wb.close()
+    out = [{"name": name, "fact": num / den * 100, "count": num, "volume": den}
+           for name, (den, num) in g.items()]
+    if not out:
+        raise ValueError("Свидетельства: не найдено строк данных в выбранном периоде")
     return out
 
 
 def adapt_certificates(app: Path, source: Path, end: date, metric: str, family: str) -> AdapterResult:
     mo,details,monthly=(load(app,x) for x in ["mo-data.json","mo-details.json","monthly-mo.json"])
-    raw = parse_certificates(source)
+    raw = parse_certificates(source, end, metric)
     if metric == "death":
         # The source identifies the Kazan branch explicitly.  Do not let the
         # similarly named Naberezhnye Chelny organization inherit its cases.
@@ -719,7 +773,15 @@ def adapt_certificates(app: Path, source: Path, end: date, metric: str, family: 
     mo[metric]={**base,"date":date_ru(end),"period":period_cumulative(end),
                 **previous_cut_metadata(base,end),**previous_summary_metadata(base,end),
                 "numerator":num,"denominator":total,"rows":final_rows}; details[metric]=dn
-    if is_full_month(end): monthly[metric]=monthly_payload(prev,cur,end)
+    # Only the previous calendar month-end is a valid comparator for the closed month.
+    if is_full_month(end):
+        previous_month_end = end.replace(day=1).toordinal() - 1
+        previous_month_date = date.fromordinal(previous_month_end)
+        history_path = app / "operational-history.json"
+        candidates = [base, *(load(app, "operational-history.json").get(metric, []) if history_path.exists() else [])]
+        comparator = next((cut for cut in candidates if cut.get("date") == date_ru(previous_month_date)), None)
+        monthly[metric] = monthly_payload(previous_resolved(comparator, metric) if comparator else {}, cur, end)
+    mo[metric]["note"] = "ГИС ЭЗ РТ; включены только записи по явно указанной дате события до конца отчётного периода включительно. Уникальные номера свидетельств, статус «Зарегистрирован». Дата формирования файла не заменяет период."
     for name,data in [("mo-data.json",mo),("mo-details.json",details),("monthly-mo.json",monthly)]:save(app,name,data)
     return AdapterResult("core_monthly",[family],"PASS",["mo-data.json","mo-details.json","monthly-mo.json"],[source.name],{"rows":len(rows),"numerator":num,"denominator":total,"fact":num/total*100 if total else None},[],[])
 
