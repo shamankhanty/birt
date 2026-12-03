@@ -63,3 +63,12 @@ test('sidebar has global search, collapsible groups, status sorting and untrunca
     assert.doesNotMatch(item.shortName, /…|\.\.\./u, item.sourceKey);
   }
 });
+
+test('compact menu contains only indicator names and single factual values, without duplicate group counts', () => {
+  const block = page.slice(page.indexOf('className="sideMetricList"'), page.indexOf('<p className="sideLabel">РАЗДЕЛЫ</p>'));
+  assert.doesNotMatch(block, /<b>\{group\.items\.length\}<\/b>/u);
+  assert.doesNotMatch(block, /<SemdVisibleFacts/u);
+  assert.match(block, /<span>\{item\.shortName\}<\/span>\s*<b>\{indicatorMenuValue\(item\)\}<\/b>/u);
+  assert.match(styles, /\.sidebar\.matrixWorkspace \.sideMetricGroupToggle\{/u);
+  assert.match(styles, /\.sidebar\.matrixWorkspace \.sideMetricGroup\{[^}]*flex:0 0 auto/u);
+});

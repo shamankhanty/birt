@@ -874,3 +874,20 @@ body{font-size:14px}
 /* Keep the status filters on one line on desktop; narrower screens scroll the filter group. */
 @media(min-width:701px){.federalToolbar .federalStatusButtons{flex:1 1 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 1px 5px}.federalStatusButtons button{flex:0 0 auto}.federalToolbar>input{flex:0 1 190px;min-width:140px}.federalToolbar>span{flex:0 0 auto}}
 @media(min-width:701px) and (max-width:900px){.federalToolbar .federalStatusButtons{order:3;flex:1 1 100%;width:100%}.federalToolbar>span{margin-left:auto}}
+
+/* Indicator navigation: compact group headers and one factual status per row. */
+.sidebar.matrixWorkspace .sideMetricList{justify-content:flex-start;align-items:stretch;gap:7px;padding-right:3px}
+.sidebar.matrixWorkspace .sideMetricGroup{display:flex;flex-direction:column;flex:0 0 auto;gap:4px;min-width:0;margin:0}
+.sidebar.matrixWorkspace .sideMetricGroup+.sideMetricGroup{margin:0}
+.sidebar.matrixWorkspace .sideMetricGroupToggle{display:grid;grid-template-columns:minmax(0,1fr) 12px;align-items:center;gap:10px;min-height:44px;width:100%;padding:10px 12px;border:1px solid #d5e3de;border-radius:9px;background:#fff;color:#254b40;text-align:left;box-shadow:none;transform:none;white-space:normal}
+.sidebar.matrixWorkspace .sideMetricGroupToggle:hover{border-color:#9fc6b7;background:#f8fbfa;color:#174e3c;transform:none}
+.sidebar.matrixWorkspace .sideMetricGroupToggle[aria-expanded="true"]{background:#e2f1eb;border-color:#a9d0c0;color:#145d46}
+.sidebar.matrixWorkspace .sideMetricGroupToggle>span{display:block;color:inherit;font-size:12px;font-weight:700;line-height:1.35;letter-spacing:0;overflow-wrap:normal}
+.sidebar.matrixWorkspace .sideMetricGroupToggle>i{display:block;justify-self:center;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s ease}
+.sidebar.matrixWorkspace .sideMetricGroupToggle[aria-expanded="true"]>i{transform:rotate(45deg)}
+.sidebar.matrixWorkspace .sideMetricGroupItems{display:flex;flex-direction:column;gap:3px;margin:0 0 2px 6px;padding:0 0 0 6px;border-left:1px solid #cdded7}
+.sidebar.matrixWorkspace .sideMetricGroupItems .sideMetricButton{grid-template-columns:minmax(0,1fr) minmax(52px,auto);gap:8px;min-height:43px;padding:7px 8px 7px 10px;border-radius:8px;box-shadow:none}
+.sidebar.matrixWorkspace .sideMetricGroupItems .sideMetricButton>span{color:inherit;font-size:12px;line-height:1.35;font-weight:600;overflow-wrap:normal;white-space:normal}
+.sidebar.matrixWorkspace .sideMetricGroupItems .sideMetricButton>b{width:auto;min-width:52px;max-width:96px;min-height:25px;padding:4px 6px;border-radius:5px;font-size:11px;font-weight:750;line-height:1.2;white-space:normal;text-align:center;overflow-wrap:anywhere}
+.sidebar.matrixWorkspace .sideMetricGroupItems .sideMetricButton.active{box-shadow:none}
+.sidebar.matrixWorkspace .sideMetricGroupToggle:focus-visible,.sidebar.matrixWorkspace .sideMetricGroupItems .sideMetricButton:focus-visible{outline:2px solid #168865;outline-offset:1px}

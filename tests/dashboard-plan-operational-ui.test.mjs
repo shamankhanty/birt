@@ -66,7 +66,7 @@ test("every 500+ category exposes the closed month beside numerator-derived oper
   assert.match(page, /Месячный результат/u);
   assert.match(page, /закрытый месячный результат/u);
   assert.match(page, /Оперативный контроль/u);
-  assert.match(page, /operational\.numerator \/ operational\.denominator/u);
+  assert.match(page, /physicianWeeklySnapshot\.summary\[matrixMetric\]\.numerator \/ physicianWeeklySnapshot\.summary\[matrixMetric\]\.denominator/u);
 
   for (const id of Object.keys(weekly.summary).filter((key) => key.startsWith("doctor500_"))) {
     assert.equal(physicians.datasets[id].periodType, "month", `${id}: closed month is retained`);
