@@ -9,7 +9,7 @@ from openpyxl import Workbook
 ROOT=Path(__file__).resolve().parents[2]
 import sys
 sys.path.insert(0,str(ROOT/'scripts/pipeline'))
-from adapters import (adapt_egpu,adapt_hospital,adapt_ambulatory_cases,adapt_certificates,adapt_max,adapt_errors,adapt_physicians,adapt_preventive,adapt_waybill,
+from adapters import (parse_certificates,adapt_egpu,adapt_hospital,adapt_ambulatory_cases,adapt_certificates,adapt_max,adapt_errors,adapt_physicians,adapt_preventive,adapt_waybill,
  adapt_tvsp_subunits,adapt_tvsp_buildings,adapt_presence,adapt_short_input,adapt_fap,adapt_asu_smp)
 from staging_runner import stage
 
@@ -38,7 +38,11 @@ def build_sources(d:Path):
  def amb(ws):ws.cell(5,1,name);ws.cell(5,2,oid);ws.cell(5,3,100);ws.cell(5,4,88)
  wb_save(a,[('1',amb)])
  b=d/f'Свидетельства_о_рождении_01.01-30.09.2026.xlsx'
- def cert(ws):ws.cell(3,1,name);ws.cell(3,2,'B1');ws.cell(3,4,'Зарегистрирован');ws.cell(4,1,name);ws.cell(4,2,'B2');ws.cell(4,4,'Создан')
+ def cert(ws):
+  ws.append(['Учреждение','Номер свидетельства','Дата события','Статус'])
+  ws.cell(3,1,name);ws.cell(3,2,'B1');ws.cell(3,3,date(2026,9,30));ws.cell(3,4,'Зарегистрирован')
+  ws.cell(4,1,name);ws.cell(4,2,'B2');ws.cell(4,3,'29.09.2026');ws.cell(4,4,'Создан')
+  ws.cell(5,1,name);ws.cell(5,2,'B3');ws.cell(5,3,date(2026,10,1));ws.cell(5,4,'Зарегистрирован')
  wb_save(b,[('Лист1',cert)])
  de=d/f'I_Свид-ва о смерти_01.01-30.09.2026.xlsx';wb_save(de,[('Лист1',cert)])
  mx=d/f'ТМК_МАХ_{end}.xlsx'
@@ -212,6 +216,26 @@ def main():
    assert 'отсутствует строка плановой МО' in str(error),str(error)
   else:
    raise AssertionError('Missing planned OID must fail')
+  # Certificate reports may contain records after the stated filename cutoff.
+  cert_cutoff=d/'certificate-period-test.xlsx'
+  def cert_dates(ws):
+   ws.append(['Учреждение','Номер свидетельства','Дата события','Статус'])
+   ws.append(['Тестовая МО','A1',date(2026,11,30),'Зарегистрирован'])
+   ws.append(['Тестовая МО','A2','30.11.2026','Создан'])
+   ws.append(['Тестовая МО','A3',date(2026,12,1),'Зарегистрирован'])
+   ws.append(['Тестовая МО','A4','02.12.2026','Создан'])
+  wb_save(cert_cutoff,[('Лист1',cert_dates)])
+  for metric in ('birth','death'):
+   filtered=parse_certificates(cert_cutoff,date(2026,11,30),metric)
+   assert filtered==[{'name':'Тестовая МО','fact':50.0,'count':1,'volume':2}],filtered
+  missing_event=d/'certificate-no-event-date.xlsx'
+  def missing_date(ws):
+   ws.append(['Учреждение','Номер свидетельства','Дата выдачи','Статус'])
+   ws.append(['Тестовая МО','A1',date(2026,11,30),'Зарегистрирован'])
+  wb_save(missing_event,[('Лист1',missing_date)])
+  try:parse_certificates(missing_event,date(2026,11,30),'death')
+  except ValueError as error:assert 'колонка даты события' in str(error),str(error)
+  else:raise AssertionError('An issue date cannot silently substitute for event date')
   # End-to-end staging can be formally PASS on a non-rating operational source.
   # When the current production already contains the fixture values, staging is
   # intentionally idempotent and therefore has no changed files.
