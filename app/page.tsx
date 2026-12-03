@@ -12375,8 +12375,8 @@ function VerifiedOidTable({ page }: { page: number | string }) {
 }
 
 function readableFederalExtract(extract: string, page: number | string) {
-  // The original, unchanged extraction is available separately. Remove only the visually
-  // verified OID-list regions from the readable duplicate; the source table is shown above.
+  // Remove only the visually verified OID-list regions from the readable text;
+  // the source table is shown above. The extract is the input, not a second UI block.
   const ranges: Record<number, [string, string | null]> = {
     39: ["\nВиды СЭМД, включенные в расчет показателя", null],
     40: ["\nВиды СЭМД, включенные в расчет показателя", "\nКритерии расчета показателя:"],
@@ -12400,7 +12400,7 @@ function FederalMethodologyText({ extract, page }: { extract: string; page: numb
     if (formula) {
       const first = value === formula.result + " =" ? 1 : value === formula.result && blocks[i + 1] === "=" ? 2 : 0;
       if (first && blocks[i + first] === formula.numerator && blocks[i + first + 1] === formula.denominator && /^×\s*100\s*%?$/u.test(blocks[i + first + 2] ?? "")) {
-        rendered.push(<FederalFraction key={i} formula={formula} />);
+        // The same equation is already rendered by FederalMethodologyFormula.
         i += first + 2;
         continue;
       }
@@ -12411,10 +12411,6 @@ function FederalMethodologyText({ extract, page }: { extract: string; page: numb
   }
   return <div style={{ display: "grid", gap: 8, marginTop: 12, fontSize: 14, color: "#172b45", overflowWrap: "anywhere" }}>
     {rendered}
-    <details style={{ borderTop: "1px solid #e2e8f0", paddingTop: 8 }}>
-      <summary style={{ cursor: "pointer", color: "#475569" }}>Исходная текстовая выгрузка (без изменений)</summary>
-      <div style={{ whiteSpace: "pre-wrap", marginTop: 8, fontSize: 13 }}>{extract}</div>
-    </details>
   </div>;
 }
 
@@ -12470,7 +12466,7 @@ function IndicatorExecutionRequirements({ metric, methodology }: { metric: strin
       {official && <div style={{ padding: "12px 0", borderTop: "1px solid #e2e8f0", color: "#172b45" }}>
         <strong style={{ display: "block" }}>Источник федеральной методики</strong>
         <p style={{ margin: "4px 0 8px" }}>{executionCriteria.source}, стр. {pageNumber}. {isRelated ? "Приведена связанная методика; не применять её автоматически к рабочему показателю." : "Для зачёта применяются все условия, перечисленные в источнике."}</p>
-        <details><summary style={{ cursor: "pointer", fontWeight: 600 }}>Все условия и полный текст страницы методики</summary><FederalMethodologyText extract={official.extract} page={pageNumber} /></details>
+        <details><summary style={{ cursor: "pointer", fontWeight: 600 }}>Подробные условия расчёта</summary><FederalMethodologyText extract={official.extract} page={pageNumber} /></details>
       </div>}
       {!official && (regional || matched.length > 0) && <p style={{ margin: 0, color: "#475569", fontSize: 14 }}>Источник: план и рабочая методика BIRT. Отдельная федеральная формула в проверенном документе не подтверждена; неизвестные условия не заменяются предположениями.</p>}
     </div>
