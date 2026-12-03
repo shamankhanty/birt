@@ -36,6 +36,11 @@ import moDataRaw from "./mo-data.json";
 import moDetailsRaw from "./mo-details.json";
 import moDetailOidsRaw from "./mo-detail-oids.json";
 import semdSummaryRaw from "./semd-summary.json";
+import semdNovemberRaw from "./semd-summary-2026-11.json";
+import frlozCatalogRaw from "./frloz-types.json";
+import testRemdRaw from "./test-remd-six-types.json";
+import frlloSnapshotRaw from "./frllo-october-2026.json";
+import { createSemdLinkedFacts } from "../lib/semd-linked-facts.js";
 import remdRegistrationTime from "./remd-registration-time.json";
 import contractSemdRaw from "./contract-semd-monitoring.json";
 import methodologyAudit from "./methodology-audit.json";
@@ -250,23 +255,26 @@ type ExtendedCardItem = {
   source: "agreement" | "collegium";
   collegium?: FederalControlRow;
 };
+type LinkedSemdReference = {name: string; oid: string | null; count: number | null; testCount?: number | null};
+const semdLinkedFacts = createSemdLinkedFacts(semdNovemberRaw, frlozCatalogRaw, testRemdRaw, frlloSnapshotRaw, contractSemdRaw, federalControlRaw) as {
+  references: Record<string, LinkedSemdReference[]>;
+  patches: Record<string, Partial<FederalControlRow>>;
+  period: string; formed: string; source: string;
+};
+const semdOperationalLinkedFacts = createSemdLinkedFacts(semdSummaryRaw, frlozCatalogRaw, testRemdRaw, frlloSnapshotRaw, contractSemdRaw, federalControlRaw) as typeof semdLinkedFacts;
 const federalControl = {
   ...federalControlRaw,
-  agreement: federalControlRaw.agreement.map((row) => {
-    const evidence = contractSemd.items.find((item) => item.agreementId === row.id && item.current > 0);
-    return evidence && (row.status === "В контракте" || row.id === "15")
-      ? { ...row, status: "Достигнут", regionalManualStatus: "achieved" as const,
-          regionalFact: "Да", regionalPeriod: contractSemd.currentPeriod.replace(/^.*?за период /u, "").replace(" - ", "–"),
-          sourceNote: `Статус «Достигнут» установлен при наличии ${evidence.current} зарегистрированных СЭМД этого вида. Отдельного подтверждения автоматизированного формирования в сводке РЭМД нет.`,
-          semdEvidence: evidence }
-      : row;
-  }),
+  agreement: federalControlRaw.agreement.map((row) => ({
+    ...row, ...semdLinkedFacts.patches[row.id],
+    // The historical federal assessment is never overwritten by the regional snapshot.
+    status: ["37", "38", "39"].includes(row.id) && /Нет\s*$/u.test(row.federal) ? "В контракте" : row.status,
+  })),
 } as FederalControlData;
 const mvdAgreementMetrics = federalControl.agreement
   .filter((row) => ["11", "12", "13", "14", "15"].includes(row.id))
   .map((row) => ({
     row,
-    evidence: contractSemd.items.find((item) => item.agreementId === row.id),
+    count: semdLinkedFacts.references["federal:agreement:" + row.id]?.[0]?.count ?? null,
   }));
 const gisOmsOrganizations = gisOmsOrganizationsRaw as GisOmsData;
 type PreventiveAuditRow = {
@@ -2758,7 +2766,7 @@ function assessFederalPlan(row: FederalControlRow): FederalPlanAssessment {
     volume: null, shortage: null, warning,
   });
   if (manual === "reference") {
-    return otherwise(file?.display ?? (row.regionalFact || "—"));
+    return otherwise(row.regionalFact || "—");
   }
   if (isBoolean) {
     if (booleanFact === null) return otherwise("—");
@@ -2778,7 +2786,7 @@ function assessFederalPlan(row: FederalControlRow): FederalPlanAssessment {
     : (value / plan.value) * 100;
   const score = Number.isFinite(rawScore) ? Math.max(0, rawScore) : null;
   if (score === null) return otherwise("—");
-  const zone: FederalPlanZone = score >= 100 ? "achieved"
+  const zone: FederalPlanZone = manual === "notAchieved" && score >= 100 ? "critical" : score >= 100 ? "achieved"
     : score >= 95 ? "near"
       : score >= 80 ? "lag" : "critical";
   const difference = lower ? plan.value - value : value - plan.value;
@@ -4680,6 +4688,7 @@ export default function Home() {
   }, []);
   const extendedRegionalFactPercent = (item: ExtendedCardItem) => {
     const { row } = item;
+    if (row.regionalManualStatus === "reference") return null;
     const regional = row.regionalId
       ? calculatedIndicatorById[row.regionalId]
       : undefined;
@@ -4745,10 +4754,10 @@ export default function Home() {
   );
   const extendedFederalAchieved = {
     agreement: federalControl.agreement.filter(
-      (row) => row.status === "Достигнут" && !row.semdEvidence,
+      (row) => row.status === "Достигнут",
     ).length,
     collegium: federalControl.collegium.filter(
-      (row) => row.status === "Достигнут" && !row.semdEvidence,
+      (row) => row.status === "Достигнут",
     ).length,
   };
   const selectedFederalDetail = federalDetailCatalog.find((item) => item.key === federalDetailKey);
@@ -4789,7 +4798,7 @@ export default function Home() {
       improved = 0,
       worsened = 0;
     federalControl[federalSet].forEach((row) => {
-      if (row.status === "Достигнут" && !row.semdEvidence) federalAchieved += 1;
+      if (row.status === "Достигнут") federalAchieved += 1;
       const regionalStatus = regionalControlStatus(row);
       if (regionalStatus === "achieved") regionalAchieved += 1;
       else if (regionalStatus === "notAchieved") regionalNotAchieved += 1;
@@ -6713,11 +6722,12 @@ export default function Home() {
                   <p>Регистрация СЭМД подтверждает формирование документа в ЕГИСЗ. Получение сведений МВД требует отдельного подтверждения интеграции.</p>
                 </div>
                 <div className="mvdAgreementGrid">
-                  {mvdAgreementMetrics.map(({ row, evidence }) => (
+                  {mvdAgreementMetrics.map(({ row, count }) => (
                     <button type="button" key={row.id} className="mvdAgreementCard" onClick={() => openExtendedMetric(row, "agreement")}>
                       <span>С № {row.id}</span>
-                      <strong>{evidence ? format(evidence.current, 0) : "Нет данных"}</strong>
-                      <small>{evidence ? "зарегистрировано СЭМД" : "регистрации не выявлены"}</small>
+                      <strong>{count === null ? "Нет данных" : format(count, 0)}</strong>
+                      <small>Регистрации в проде · {semdLinkedFacts.period} · справочно</small>
+                      <small>Оперативно {semdOperationalLinkedFacts.period}: {semdOperationalLinkedFacts.references["federal:agreement:" + row.id]?.[0]?.count == null ? "Нет данных" : format(semdOperationalLinkedFacts.references["federal:agreement:" + row.id][0].count, 0)}</small>
                       <b>{row.id === "15" ? "Водители" : row.id === "11" || row.id === "14" ? "Частные охранники" : "Частные детективы"}</b>
                     </button>
                   ))}
@@ -6862,7 +6872,7 @@ export default function Home() {
                       </div>
                     )}
                     <div className="federalPlanProgress">
-                      <span>{row.semdEvidence ? `Подтверждено регистрациями: ${format(row.semdEvidence.current, 0)} СЭМД` : assessment.plan === "Да" ? "Качественный критерий" : assessment.score === null ? "В контракте · расчёт не представлен" : "Исполнение плана: " + format(assessment.score, 2) + "%"}</span>
+                      <span>{row.semdEvidence ? "Регистрации по МО: отдельный исторический срез" : assessment.plan === "Да" ? "Качественный критерий" : assessment.score === null ? "В контракте · расчёт не представлен" : "Исполнение плана: " + format(assessment.score, 2) + "%"}</span>
                       <b>{assessment.deviation}</b>
                     </div>
                     {(assessment.volume || assessment.shortage !== null) && (
@@ -6938,7 +6948,7 @@ export default function Home() {
                             : (regional.quantity ?? regional.fact)
                           : null);
                       const regionalComparableToPlan =
-                        regionalValue !== null &&
+                        row.regionalManualStatus !== "reference" && regionalValue !== null &&
                         planMetric.value !== null &&
                         ((regionalIsPercent && planMetric.unit === "%") ||
                           (!regionalIsPercent && planMetric.unit === "count"));
@@ -6954,7 +6964,7 @@ export default function Home() {
                           )
                         : "na";
                       const comparable =
-                        regionalValue !== null &&
+                        row.regionalManualStatus !== "reference" && regionalValue !== null &&
                         federal.value !== null &&
                         ((regionalIsPercent && federal.unit === "%") ||
                           (!regionalIsPercent && federal.unit === "count"));
@@ -6969,7 +6979,7 @@ export default function Home() {
                           ? federalLowerIsBetter(row)
                             ? federal.value < planMetric.value
                             : federal.value >= planMetric.value
-                          : row.status === "Достигнут" && !row.semdEvidence;
+                          : row.status === "Достигнут";
                       const deltaTone =
                         delta === null
                           ? "na"
@@ -7114,7 +7124,7 @@ export default function Home() {
                                 <b
                                   className={`federalMetric ${regionalStatus === "good" ? "good" : regionalStatus === "bad" ? "bad" : "warn"}`}
                                 >
-                                  {fileRegional?.display ??
+                                  {row.regionalManualStatus === "reference" ? row.regionalFact : fileRegional?.display ??
                                     (regionalIsPercent
                                       ? `${format(regionalValue, 2)}%`
                                       : format(regionalValue, 0))}
@@ -7179,7 +7189,7 @@ export default function Home() {
                                 {regionalStatus === "good"
                                   ? "Достигнут"
                                   : regionalStatus === "na"
-                                    ? "Нет сопоставимого плана"
+                                    ? "Справочно / критерий не подтверждён"
                                     : "Отклонение"}
                               </span>
                             ) : (
@@ -9365,29 +9375,30 @@ export default function Home() {
                   </div>
                   <IndicatorHelp key={selectedFederalDetail.key} metric={selectedFederalDetail.key} name={selectedFederalDetail.row.name} />
                   <div className="federalDetailFacts">
-                    <article><small>Факт РТ</small><strong>{selectedFederalDetail.row.regionalFact ?? "Нет данных"}</strong><span>{selectedFederalAssessment.period}</span></article>
+                    <article><small>{selectedFederalDetail.row.regionalManualStatus === "reference" ? "Справочный факт регистрации" : "Факт РТ"}</small><strong>{selectedFederalDetail.row.regionalFact ?? "Нет данных"}</strong><span>{selectedFederalAssessment.period}</span></article>
                     <article><small>План</small><strong>{selectedFederalAssessment.plan}</strong><span>{selectedFederalAssessment.deviation}</span></article>
-                    <article><small>{selectedFederalDetail.row.semdEvidence ? "Регистрации СЭМД" : "Числитель и знаменатель"}</small><strong>{selectedFederalDetail.row.semdEvidence ? format(selectedFederalDetail.row.semdEvidence.current, 0) : selectedFederalAssessment.volume ?? "Не представлены"}</strong><span>{selectedFederalDetail.row.semdEvidence ? "Основание для статуса «Достигнут» · зарегистрированные СЭМД" : "Компоненты не восстанавливаются из процента"}</span></article>
+                    <article><small>Статус исполнения</small><strong>{selectedFederalAssessment.zone === "achieved" ? "Достигнут" : selectedFederalAssessment.zone === "reference" || selectedFederalAssessment.zone === "other" ? "Не подтверждён" : "Не достигнут"}</strong><span>{selectedFederalAssessment.volume ?? selectedFederalAssessment.deviation}</span></article>
                   </div>
                   <p className="sourceDataNote"><b>Источник регионального факта:</b> {selectedFederalDetail.row.sourceNote ?? "Региональный факт сохранён в перечне федерального контроля. Отдельная первичная выгрузка для этого показателя не подключена."}</p>
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "6" && <FrlozTypesTable />}
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "8" && <FrlloOctoberTable />}
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "7" && <TestRemdSixTypesTable />}
+                  <SemdLinkedReference metric={selectedFederalDetail.key} />
                   {selectedFederalDetail.row.semdEvidence && (
                     <div className="federalDetailAvailability">
-                      <h2>Регистрация СЭМД по медицинским организациям</h2>
+                      <h2>Исторический срез регистрации СЭМД по медицинским организациям</h2>
                       <p><b>Вид документа:</b> {selectedFederalDetail.row.semdEvidence.semdName}</p>
                       <p><b>На {contractSemd.previousPeriod.match(/\d{2}\.\d{2}\.\d{4}$/u)?.[0]}:</b> {format(selectedFederalDetail.row.semdEvidence.previous, 0)} · <b>на {contractSemd.currentPeriod.match(/\d{2}\.\d{2}\.\d{4}$/u)?.[0]}:</b> {format(selectedFederalDetail.row.semdEvidence.current, 0)} · <b>прирост между срезами:</b> {format(selectedFederalDetail.row.semdEvidence.current - selectedFederalDetail.row.semdEvidence.previous, 0)}</p>
                       <p>{contractSemd.source}. {contractSemd.datePrecision} Срезы сформированы {contractSemd.previousFormed.replace("Дата формирования: ", "")} и {contractSemd.currentFormed.replace("Дата формирования: ", "")}.</p>
                       <div className="tableWrap"><table className="matrix"><thead><tr><th>Медицинская организация</th><th>На {contractSemd.previousPeriod.match(/\d{2}\.\d{2}\.\d{4}$/u)?.[0]}</th><th>На {contractSemd.currentPeriod.match(/\d{2}\.\d{2}\.\d{4}$/u)?.[0]}</th><th>Прирост</th></tr></thead><tbody>
                         {selectedFederalDetail.row.semdEvidence.organizations.map((entry) => <tr key={entry.oid}><td>{entry.name}<small>{entry.oid}</small></td><td>{format(entry.previous, 0)}</td><td>{format(entry.current, 0)}</td><td>{entry.change > 0 ? "+" : ""}{format(entry.change, 0)}</td></tr>)}
                       </tbody></table></div>
-                      <p><b>Вывод:</b> статус «Достигнут» установлен по регистрациям этого вида СЭМД по решению МЗ РТ. Автоматизированное формирование отдельно не подтверждено сводкой РЭМД.</p>
+                      <p><b>Вывод:</b> Регистрации по МО приведены за указанный исторический период. Не подтверждают соблюдение всех обязательных условий федеральной методики.</p>
                     </div>
                   )}
                   <div className="federalDetailAvailability">
                     <h2>{selectedFederalDetail.row.semdEvidence ? "Статус качественного критерия" : selectedFederalDetail.row.regionalFact ? "Региональный итог без детализации по МО" : "Региональные данные не представлены"}</h2>
-                    <p>{selectedFederalDetail.row.semdEvidence ? "Достигнут по решению МЗ РТ на основании регистрации СЭМД; при следующих выгрузках количество и состав отправивших МО обновляются. Федеральная оценка за 6 месяцев сохраняется отдельно." : selectedFederalDetail.row.regionalFact
+                    <p>{selectedFederalDetail.row.semdEvidence ? "Имеется историческая детализация по МО. Актуальный объём регистраций приведён отдельно; статус исполнения определяется только по подтверждённым критериям. Федеральная оценка сохранена." : selectedFederalDetail.row.regionalFact
                       ? "Показано имеющееся значение по Республике Татарстан. Исходные строки медицинских организаций и подразделений к этому показателю не подключены."
                       : "В перечне есть плановый показатель, но подтверждённый факт РТ и строки медицинских организаций отсутствуют. Отсутствие данных не означает нулевое выполнение."}</p>
                     <p><b>Динамика:</b> {selectedFederalDetail.row.semdEvidence ? "прирост регистраций показан по двум накопительным срезам выше; дата каждого документа неизвестна." : "сопоставимый предыдущий срез не представлен."}</p>
@@ -9435,6 +9446,7 @@ export default function Home() {
                 </div>
               </div>
               <IndicatorHelp key={matrixMetric} metric={matrixMetric} name={selectedDataset.name} guidance={selectedGuidance} methodology={selectedMethodology} />
+              <SemdLinkedReference metric={matrixMetric} />
               {(matrixMetric === "egpu" || matrixMetric === "egpu2days") && (
                 <section className="attachmentInflowStrip" data-testid="attachment-inflow" aria-label="Ориентир новых заявлений на прикрепление">
                   <div className="attachmentInflowValue">
@@ -12229,6 +12241,21 @@ type ExecutionCriteria = {
   regionalOnly: Record<string, string>;
 };
 const executionCriteria = executionCriteriaRaw as ExecutionCriteria;
+
+function SemdLinkedReference({metric}: {metric: string}) {
+  const rows = semdLinkedFacts.references[metric];
+  if (!rows?.length) return null;
+  const operationalRows = semdOperationalLinkedFacts.references[metric] ?? [];
+  const isTest = metric === "federal:agreement:7";
+  return <details className="federalDetailAvailability" data-testid="semd-linked-reference">
+    <summary><b>Регистрации СЭМД в РЭМД · ноябрьский и оперативный срезы</b></summary>
+    <p>Накопительный ноябрьский срез: {semdLinkedFacts.period}, сформирован {semdLinkedFacts.formed}; не является итогом полного календарного месяца. Оперативный срез: {semdOperationalLinkedFacts.period}, сформирован {semdOperationalLinkedFacts.formed}. Промышленная сводка, сопоставление по названию без OID и детализации по МО. Не заменяет федеральный числитель.</p>
+    <div className="tableWrap"><table className="matrix"><thead><tr><th>Вид СЭМД</th><th>Прод · на 30.11</th><th>Прод · оперативно</th>{isTest && <th>Регистрации в тесте</th>}</tr></thead><tbody>
+      {rows.map((entry,i) => <tr key={entry.name + i}><td>{entry.name}{entry.oid && <small>Требуемый OID: {entry.oid}</small>}</td><td>{entry.count === null ? "Нет данных" : format(entry.count,0)}</td><td>{operationalRows[i]?.count == null ? "Нет данных" : format(operationalRows[i].count,0)}</td>{isTest && <td>{entry.testCount == null ? "Нет данных" : format(entry.testCount,0)}</td>}</tr>)}
+    </tbody></table></div>
+    <small>Источники: {semdLinkedFacts.source}; {semdOperationalLinkedFacts.source}.</small>
+  </details>;
+}
 
 function IndicatorExecutionRequirements({ metric, methodology }: { metric: string; methodology?: Methodology }) {
   const pageNumber = executionCriteria.pageMap[metric];
