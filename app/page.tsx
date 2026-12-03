@@ -2806,6 +2806,8 @@ function assessFederalPlan(row: FederalControlRow): FederalPlanAssessment {
     : (value / plan.value) * 100;
   const score = Number.isFinite(rawScore) ? Math.max(0, rawScore) : null;
   if (score === null) return otherwise("—");
+  // Registration of all 35 types alone cannot prove automated EMK formation.
+  if (preliminary && score >= 100) return otherwise(row.regionalFact || "—");
   const zone: FederalPlanZone = manual === "notAchieved" && score >= 100 ? "critical" : score >= 100 ? "achieved"
     : score >= 95 ? "near"
       : score >= 80 ? "lag" : "critical";
