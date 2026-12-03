@@ -3,6 +3,8 @@
 import FaqDashboard, { knowledgeItems } from "./faq-dashboard";
 import indicatorReferenceData from "./indicator-reference.json";
 import executionCriteriaRaw from "./indicator-execution-criteria.json";
+import { methodologyBlocks, simpleFederalFormula } from "../lib/methodology-format.js";
+import { verifiedFormula, verifiedPeriod, verifiedOidList, hideVerifiedFormula } from "../lib/methodology-verified.js";
 import { getVisibleSemdFacts } from "../lib/semd-visible-facts.js";
 import { applySourcePeriodAudit, hasAuditedCertificateSnapshot, novemberPeriodAudit, stationaryPeriodAudit } from "../lib/source-period-audit.js";
 import Incident38Dashboard from "./incident38-dashboard";
@@ -12308,12 +12310,116 @@ function SemdLinkedReference({metric}: {metric: string}) {
   </details>;
 }
 
+type FederalFormula = NonNullable<ReturnType<typeof simpleFederalFormula>>;
+function MethodologySymbol({ value }: { value: string }) {
+  return <span>{value.slice(0, 1)}<sub style={{ fontSize: "0.68em" }}>{value.slice(1)}</sub></span>;
+}
+
+function FederalFraction({ formula }: { formula: FederalFormula }) {
+  return <div role="math" aria-label={`${formula.result} = ${formula.numerator} / ${formula.denominator} × 100${formula.percent}`} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 9, padding: "14px 8px", background: "#f3f6f7", borderRadius: 8, fontSize: 20, fontWeight: 500, minWidth: 0 }}>
+    <MethodologySymbol value={formula.result} /><span>=</span>
+    <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "stretch", textAlign: "center", maxWidth: "100%" }}>
+      <span style={{ borderBottom: "1.5px solid currentColor", padding: "0 9px 3px", overflowWrap: "anywhere" }}><MethodologySymbol value={formula.numerator} /></span>
+      <span style={{ padding: "3px 9px 0", overflowWrap: "anywhere" }}><MethodologySymbol value={formula.denominator} /></span>
+    </span><span>× 100{formula.percent}</span>
+  </div>;
+}
+
+function MethodologyExpression({ value }: { value: string }) {
+  return <>{value.split(/([ДКФ][\p{L}\d_]+|x_i)/gu).map((token, i) => /^[ДКФ][\p{L}\d_]+$/u.test(token) ? <MethodologySymbol key={i} value={token} /> : token === "x_i" ? <span key={i}>x<sub>i</sub></span> : <span key={i}>{token}</span>)}</>;
+}
+
+function VerifiedFederalEquation({ formula }: { formula: NonNullable<ReturnType<typeof verifiedFormula>> }) {
+  const box = { display: "flex", flexWrap: "wrap" as const, alignItems: "center", justifyContent: "center", gap: 8, padding: "14px 8px", background: "#f3f6f7", borderRadius: 8, fontSize: 17, fontWeight: 500, minWidth: 0 };
+  return <div role="math" aria-label={formula.kind === "fraction" ? `${formula.result} = (${formula.numerator}) / (${formula.denominator}) × ${formula.factor}` : formula.result + ": " + formula.lines.join("; ")} style={box}>
+    <MethodologySymbol value={formula.result} /><span>=</span>
+    {formula.kind === "fraction" ? <><span style={{ display: "inline-flex", flexDirection: "column", alignItems: "stretch", textAlign: "center", maxWidth: "100%", overflowWrap: "anywhere" }}>
+      <span style={{ borderBottom: "1.5px solid currentColor", padding: "0 6px 3px" }}><MethodologyExpression value={formula.numerator} /></span>
+      <span style={{ padding: "3px 6px 0" }}><MethodologyExpression value={formula.denominator} /></span>
+    </span><span>× {formula.factor}</span></> : <span style={{ borderLeft: "2px solid currentColor", paddingLeft: 10, maxWidth: "100%" }}>{formula.lines.map((line, i) => <span key={i} style={{ display: "block" }}><MethodologyExpression value={line} /></span>)}</span>}
+  </div>;
+}
+
+function FederalMethodologyFormula({ extract, page, related }: { extract: string; page: number | string; related: boolean }) {
+  const verified = verifiedFormula(page);
+  const formula = simpleFederalFormula(extract);
+  if (!formula && !verified) return null;
+  return <section data-testid="federal-methodology-formula" style={{ display: "grid", gap: 10, minWidth: 0 }}>
+    <strong>{related ? "Связанная федеральная формула (справочно)" : "Федеральная формула расчёта"}</strong>
+    {verified ? <VerifiedFederalEquation formula={verified} /> : formula && <FederalFraction formula={formula} />}
+    {formula && [[ "Числитель", formula.numerator, formula.numeratorText ],[ "Знаменатель", formula.denominator, formula.denominatorText ]].map(([label, symbol, value]) => <div key={label} style={{ borderBottom: "1px solid #e2e8f0", paddingBottom: 9 }}>
+      <b>{label} · <MethodologySymbol value={symbol} /></b><p style={{ margin: "4px 0 0", fontSize: 15, lineHeight: 1.55 }}>{value}</p>
+    </div>)}
+    {Number(page) === 70 && <p style={{ margin: 0, fontSize: 14, color: "#475569" }}>Обозначения воспроизведены из федерального PDF: в формуле указан Ктехош, а в расшифровке — Ктех. Самостоятельная замена обозначений не выполнялась.</p>}
+  </section>;
+}
+
+function VerifiedOidTable({ page }: { page: number | string }) {
+  const rows = verifiedOidList(page);
+  if (!rows.length) return null;
+  return <section data-testid="federal-methodology-oid-list" style={{ display: "grid", gap: 8, minWidth: 0 }}>
+    <strong>Виды СЭМД и OID</strong>
+    <div style={{ border: "1px solid #e2e8f0", borderRadius: 8, overflow: "hidden" }}>{rows.map(([oid, name]) => <div key={oid} style={{ display: "grid", gridTemplateColumns: "minmax(65px, 85px) minmax(0, 1fr)", gap: 9, padding: "8px 10px", borderBottom: "1px solid #e2e8f0", fontSize: 14 }}>
+      <b>{oid}</b><span>{name}</span>
+    </div>)}</div>
+    {Number(page) === 45 && <small>В оригинале: OID 324, 330, 331 — публикация в тестовой среде в мае 2026 г., в продуктивной — в июле; OID 332, 333, 334 — в тестовой среде в июне, в продуктивной — в сентябре 2026 г.</small>}
+    <small>Соответствие OID и названий сверено с расположением строк в оригинале федеральной методики, стр. {page}.</small>
+    <a href="https://nsi.rosminzdrav.ru/dictionaries/1.2.643.5.1.13.13.11.1520" target="_blank" rel="noopener noreferrer" style={{ fontSize: 14 }}>Справочник «ЭМД»</a>
+  </section>;
+}
+
+function readableFederalExtract(extract: string, page: number | string) {
+  // The original, unchanged extraction is available separately. Remove only the visually
+  // verified OID-list regions from the readable duplicate; the source table is shown above.
+  const ranges: Record<number, [string, string | null]> = {
+    39: ["\nВиды СЭМД, включенные в расчет показателя", null],
+    40: ["\nВиды СЭМД, включенные в расчет показателя", "\nКритерии расчета показателя:"],
+    45: ["\nЭпикриз в стационаре выписной (онкологический);", null],
+    46: ["\nOID 58 Медицинское свидетельство о смерти", null],
+    63: ["\nВиды СЭМД, включенные в расчет показателя", "\nМетодические рекомендации"],
+  };
+  const range = ranges[Number(page)];
+  if (!range) return extract;
+  const from = extract.indexOf(range[0]);
+  const to = range[1] ? extract.indexOf(range[1], from + 1) : extract.length;
+  return from >= 0 && to > from ? extract.slice(0, from) + "\n" + extract.slice(to) : extract;
+}
+
+function FederalMethodologyText({ extract, page }: { extract: string; page: number | string }) {
+  const blocks = methodologyBlocks(hideVerifiedFormula(readableFederalExtract(extract, page), page), page);
+  const formula = simpleFederalFormula(extract);
+  const rendered = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const value = blocks[i];
+    if (formula) {
+      const first = value === formula.result + " =" ? 1 : value === formula.result && blocks[i + 1] === "=" ? 2 : 0;
+      if (first && blocks[i + first] === formula.numerator && blocks[i + first + 1] === formula.denominator && /^×\s*100\s*%?$/u.test(blocks[i + first + 2] ?? "")) {
+        rendered.push(<FederalFraction key={i} formula={formula} />);
+        i += first + 2;
+        continue;
+      }
+    }
+    const heading = /^(?:Источники информации:|Критерии расч[её]та показателя:|Периодичность расч[её]та показателя:|Виды СЭМД[^:]*:?)$/u.test(value);
+    const bullet = /^[•●▪]/u.test(value);
+    rendered.push(heading ? <h4 key={i} style={{ margin: "10px 0 0", fontSize: 15 }}>{value}</h4> : <p key={i} style={{ margin: 0, paddingLeft: bullet ? 12 : 0, lineHeight: 1.55 }}>{value}</p>);
+  }
+  return <div style={{ display: "grid", gap: 8, marginTop: 12, fontSize: 14, color: "#172b45", overflowWrap: "anywhere" }}>
+    {rendered}
+    <details style={{ borderTop: "1px solid #e2e8f0", paddingTop: 8 }}>
+      <summary style={{ cursor: "pointer", color: "#475569" }}>Исходная текстовая выгрузка (без изменений)</summary>
+      <div style={{ whiteSpace: "pre-wrap", marginTop: 8, fontSize: 13 }}>{extract}</div>
+    </details>
+  </div>;
+}
+
 function IndicatorExecutionRequirements({ metric, methodology }: { metric: string; methodology?: Methodology }) {
-  if (metric === "federal:agreement:7") return <div data-testid="indicator-execution-requirements"><h3>Рабочий расчёт BIRT</h3><p>План: не менее 100 успешных регистраций в промышленном РЭМД по каждому из шести видов СЭМД. Выполнение: количество видов с фактом не менее 100 / 6 × 100%. Избыток документов одного вида не компенсирует недостаток другого.</p><p>Источник: BI ЕГИСЗ, накопительные сводки РЭМД. Сопоставление по точному названию, поскольку OID в сводке отсутствует. Отсутствие строки — нет данных, а не ноль. Срез на 30.11 сформирован утром и не является итогом полного месяца.</p><p>Это рабочий региональный расчёт BIRT; историческая федеральная оценка приведена отдельно.</p></div>;
+  const specialSix = metric === "federal:agreement:7";
+  const specialSixContent = specialSix ? <section style={{ border: "1px solid #cbd5e1", borderRadius: 8, padding: 14 }}><h3 style={{ margin: "0 0 8px", fontSize: 17 }}>Рабочий расчёт BIRT (промышленный РЭМД)</h3><p>План: не менее 100 успешных регистраций в промышленном РЭМД по каждому из шести видов СЭМД. Выполнение: количество видов с фактом не менее 100 / 6 × 100%. Избыток документов одного вида не компенсирует недостаток другого.</p><p>Источник: BI ЕГИСЗ, накопительные сводки РЭМД. Сопоставление по точному названию, поскольку OID в сводке отсутствует. Отсутствие строки — нет данных, а не ноль. Срез на 30.11 сформирован утром и не является итогом полного месяца.</p><p>Это рабочий региональный расчёт BIRT; федеральная методика для тестовой среды приведена отдельно ниже.</p></section> : null;
   const pageNumber = executionCriteria.pageMap[metric];
   const official = pageNumber ? executionCriteria.pages[String(pageNumber)] : undefined;
   const regional = executionCriteria.regionalOnly[metric];
-  const isRelated = executionCriteria.relatedOnly.includes(metric);
+  const isRelated = specialSix || executionCriteria.relatedOnly.includes(metric);
+  const federalPeriod = pageNumber ? verifiedPeriod(pageNumber) : null;
   const federalRows = [
     ...federalControl.agreement.map(row => ({ row, source: "agreement" })),
     ...federalControl.collegium.map(row => ({ row, source: "collegium" })),
@@ -12327,7 +12433,7 @@ function IndicatorExecutionRequirements({ metric, methodology }: { metric: strin
     dataset?.plan !== null && dataset?.plan !== undefined ?
       `${dataset.direction === "lower" ? "Не более " : "Не менее "}${format(dataset.plan, 2)}${dataset.unit === "%" ? "%" : dataset.unit ? " " + dataset.unit : ""}` : null;
   const important = official?.summary ?? regional ?? methodology?.note;
-  if (!important && !matched.length && !localPlan) return null;
+  if (!specialSix && !important && !matched.length && !localPlan) return null;
   const mismatch: Record<string, string> = {
     semd228: "В рабочем расчёте BIRT используется MAX(122; 228) по каждой МО; отдельный компонент репродуктивного здоровья требует подключения исходника. Федеральный итог — за II полугодие.",
     ambulatoryCase: "Рабочий знаменатель BIRT — случаи, поданные на оплату. Для федеральной оценки необходимы предусмотренные методикой категории ФОМС за сопоставимый период.",
@@ -12340,20 +12446,25 @@ function IndicatorExecutionRequirements({ metric, methodology }: { metric: strin
   };
   return (
     <div data-testid="indicator-execution-requirements" style={{ display: "grid", gap: 12, minWidth: 0 }}>
+      {specialSixContent}
+      {specialSix && official && <h3 style={{ margin: "4px 0 0", fontSize: 17 }}>Федеральная методика (тестовый РЭМД)</h3>}
       {matched.length > 0 && <div style={{ padding: 14, borderRadius: 8, background: "#eef8f3", borderLeft: "4px solid #166354", color: "#14532d" }}>
         <strong style={{ display: "block" }}>Целевое значение / план</strong>
         {matched.map(({ row, source }) => <p key={source + ":" + row.id} style={{ margin: "5px 0 0", fontWeight: 600 }}>{source === "agreement" ? "Соглашение" : "Коллегия"} · № {row.id}: {row.plan}</p>)}
       </div>}
       {localPlan && !metric.startsWith("federal:") && <div style={{ padding: 14, borderRadius: 8, background: "#eef8f3", borderLeft: "4px solid #166354", color: "#14532d" }}><strong>Рабочий план BIRT: {localPlan}</strong><p style={{ margin: "4px 0 0", fontSize: 14 }}>Период и периметр рабочего плана указаны в карточке. Федеральная оценка может иметь иной период.</p></div>}
-      {important && <div style={{ padding: 16, borderRadius: 8, background: "#fff1f2", borderLeft: "4px solid #b91c1c", color: "#7f1d1d" }}>
+      {official && <FederalMethodologyFormula extract={official.extract} page={pageNumber} related={isRelated} />}
+      {federalPeriod && <div data-testid="federal-methodology-period" style={{ borderBottom: "1px solid #e2e8f0", paddingBottom: 10 }}><strong>Федеральный период расчёта</strong><p style={{ margin: "4px 0 0" }}>{federalPeriod}</p></div>}
+      {important && <div style={{ padding: "12px 0", borderTop: "1px solid #e2e8f0", borderBottom: "1px solid #e2e8f0" }}>
         <strong style={{ display: "block", fontSize: 17, marginBottom: 8 }}>{isRelated ? "Связанный федеральный критерий (не равен рабочему показателю)" : official ? "Обязательные требования к выполнению" : "Условия расчёта и ограничения"}</strong>
-        <p style={{ margin: 0, fontWeight: 500 }}>{important}</p>
+        <p style={{ margin: 0, fontWeight: 400 }}>{important}</p>
       </div>}
       {mismatch[metric] && <div style={{ padding: 14, borderRadius: 8, background: "#fff7ed", borderLeft: "4px solid #c2410c", color: "#7c2d12" }}><strong style={{ display: "block" }}>Внимание: условие зачёта</strong><p style={{ margin: "4px 0 0" }}>{mismatch[metric]}</p></div>}
-      {official && <div style={{ padding: 14, borderRadius: 8, background: "#eff6ff", borderLeft: "4px solid #2563eb", color: "#1e3a8a" }}>
+      {official && <VerifiedOidTable page={pageNumber} />}
+      {official && <div style={{ padding: "12px 0", borderTop: "1px solid #e2e8f0", color: "#172b45" }}>
         <strong style={{ display: "block" }}>Источник федеральной методики</strong>
         <p style={{ margin: "4px 0 8px" }}>{executionCriteria.source}, стр. {pageNumber}. {isRelated ? "Приведена связанная методика; не применять её автоматически к рабочему показателю." : "Для зачёта применяются все условия, перечисленные в источнике."}</p>
-        <details><summary style={{ cursor: "pointer", fontWeight: 600 }}>Все условия и полный текст страницы методики</summary><div style={{ marginTop: 10, whiteSpace: "pre-wrap", overflowWrap: "anywhere", color: "#172b45", fontSize: 14, lineHeight: 1.5 }}>{official.extract}</div></details>
+        <details><summary style={{ cursor: "pointer", fontWeight: 600 }}>Все условия и полный текст страницы методики</summary><FederalMethodologyText extract={official.extract} page={pageNumber} /></details>
       </div>}
       {!official && (regional || matched.length > 0) && <p style={{ margin: 0, color: "#475569", fontSize: 14 }}>Источник: план и рабочая методика BIRT. Отдельная федеральная формула в проверенном документе не подтверждена; неизвестные условия не заменяются предположениями.</p>}
     </div>
