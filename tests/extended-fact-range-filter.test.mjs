@@ -1,16 +1,19 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import ts from "typescript";
+import vm from "node:vm";
+import { createSemdLinkedFacts } from "../lib/semd-linked-facts.js";
 
 const page = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 const start = page.indexOf('{tab === "unified" && (');
 const end = page.indexOf('{tab === "ranking" && (', start);
 const summary = page.slice(start, end);
 
-test("section 01 shows four plan-attainment bands plus contract and reference categories", () => {
+test("section 01 shows four plan-attainment bands plus missing-data and reference categories", () => {
   assert.ok(start >= 0 && end > start, "section 01 must render");
   assert.match(page, /type FederalPlanZone = "critical" \| "lag" \| "near" \| "achieved" \| "other" \| "reference"/u);
-  for (const label of ["Критическое", "Отставание", "Близко к плану", "План достигнут", "В контракте", "Справочно"]) {
+  for (const label of ["Критическое", "Отставание", "Близко к плану", "План достигнут", "Нет подтверждённых данных", "Справочно"]) {
     assert.ok(summary.includes(label), "summary must include " + label);
   }
   assert.match(summary, /Менее 80% плана/u);
@@ -42,6 +45,72 @@ test("section 01 retains the five top KPI values but removes their explanatory p
 test("missing values are not converted into zero in the plan-attainment group", () => {
   assert.match(page, /useState<FederalPlanZone \| "all">\("all"\)/u);
   assert.match(page, /if \(value === null \|\| plan\.value === null/u);
-  assert.match(page, /zone: manual === "reference" \? "reference" : "other", score: null/u);
-  assert.match(summary, /В контракте · расчёт не представлен/u);
+  assert.match(page, /zone: federalReferenceOnly\(row\) \? "reference" : "other", score: null/u);
+  assert.match(summary, /Расчёт не представлен/u);
+  assert.doesNotMatch(summary, /В контракте · расчёт не представлен/u);
+});
+
+/* Execute the production assessment functions, not a duplicated test implementation. */
+const metricStart = page.indexOf("function federalMetric(");
+const metricEnd = page.indexOf("function federalCategory(", metricStart);
+const assessmentStart = page.indexOf("function federalLowerIsBetter(");
+const assessmentEnd = page.indexOf("function snapshotDate(", assessmentStart);
+assert.ok(metricStart >= 0 && metricEnd > metricStart && assessmentStart >= 0 && assessmentEnd > assessmentStart);
+const runtime = {
+  calculatedIndicatorById: {},
+  format: (value, digits) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: digits }).format(value),
+};
+vm.runInNewContext(ts.transpileModule(
+  page.slice(metricStart, metricEnd) + page.slice(assessmentStart, assessmentEnd) +
+    "\nglobalThis.assess = assessFederalPlan; globalThis.inContract = federalInContract; globalThis.displayStatus = federalDisplayStatus;",
+  { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } },
+).outputText, runtime);
+const assess = runtime.assess;
+const base = {id:"11", type:"Дополнительный", name:"Заключение охранника", plan:"Да", federal:"Нет", status:"В контракте"};
+
+test("contract and performance are independent; registration counts cannot substitute for qualitative criteria", () => {
+  const unknown = {...base, regionalFact:"4 584 СЭМД", regionalManualStatus:"reference"};
+  assert.equal(assess(unknown).zone, "other");
+  assert.equal(assess(unknown).score, null);
+  assert.equal(runtime.inContract(unknown), true);
+  assert.equal(runtime.displayStatus(assess(unknown).zone), "Нет подтверждённых данных");
+  assert.equal(assess({...base, regionalManualStatus:"achieved"}).zone, "achieved");
+  assert.equal(runtime.inContract({...base, regionalManualStatus:"achieved"}), true);
+  assert.equal(assess({...base, regionalManualStatus:"notAchieved", regionalFact:"0 СЭМД"}).zone, "critical");
+  assert.equal(runtime.inContract({...base, status:"Нет расчёта"}), false);
+  assert.equal(assess({...base, status:"Нет расчёта"}).score, null);
+});
+
+test("FRLOZ preliminary deviation reports 24 of 35 and cannot claim verified achievement even at 35 of 35", () => {
+  const row = {...base, id:"6", name:"Доля видов СЭМД ФРЛОЗ", plan:"100% · 35 видов", regionalManualStatus:"reference", regionalFact:"24 из 35 · 68,57% (предварительно)"};
+  const result = assess(row);
+  assert.equal(result.zone, "critical");
+  assert.equal(result.score, 68.57);
+  assert.equal(result.shortage, 11);
+  assert.match(result.fact, /предварительно/u);
+  assert.match(result.deviation, /Предварительно/u);
+  assert.equal(assess({...row, regionalFact:"35 из 35 · 100% (предварительно)"}).zone, "other");
+  assert.equal(assess({...row, regionalFact:"24 из 35 · 68,57% (неполный срез)"}).score, null);
+});
+
+test("production snapshot: mandatory agreement rows never enter the reference-only group", () => {
+  const read = name => JSON.parse(readFileSync(new URL("../app/" + name, import.meta.url), "utf8"));
+  const control = read("federal-control.json");
+  const args = [read("frloz-types.json"),read("test-remd-six-types.json"),read("frllo-october-2026.json"),read("contract-semd-monitoring.json"),control];
+  const monthly = createSemdLinkedFacts(read("semd-summary-2026-11.json"), ...args);
+  const operational = createSemdLinkedFacts(read("semd-summary.json"), ...args);
+  const rows = control.agreement.filter(row => row.type !== "Компонент").map(row => ({
+    ...row, ...(row.id === "7" ? operational.patches[row.id] : monthly.patches[row.id]), status: row.status,
+  }));
+  for (const row of rows) {
+    assert.notEqual(assess(row).zone, "reference", "mandatory agreement row " + row.id);
+    if (row.regionalManualStatus === "reference" && row.id !== "6") {
+      assert.equal(assess(row).zone, "other", row.id);
+      assert.equal(assess(row).score, null, row.id);
+    }
+  }
+  const reference = control.collegium.find(row => row.id === "1.18.1");
+  assert.ok(reference);
+  assert.equal(assess(reference).zone, "reference");
+  assert.equal(assess(reference).score, null);
 });
