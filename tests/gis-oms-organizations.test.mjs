@@ -57,12 +57,12 @@ test("attachment component identifies the only achieved organization", () => {
   );
 });
 
-test("federal rows and UI expose the organization lists", () => {
+test("federal historical rows remain archived and UI opens operational card", () => {
   const rows = Object.fromEntries(federal.agreement.map((row) => [row.id, row]));
   assert.equal(rows["1.2.2"].regionalFact, "1 из 83 · 1,2%");
   assert.match(page, /gisOmsOrganizations\.indicators\[row\.id\]/);
-  assert.match(page, /Не исполнено:/);
-  assert.match(page, /Исполнено/);
+  assert.match(page, /Оперативный мониторинг ГИС ОМС/);
+  assert.match(page, /federalDetailKey === "federal:agreement:1" \? <GisOmsOperational/);
 });
 
 test("dedicated GIS OMS page loads the verified organization drilldown", () => {
