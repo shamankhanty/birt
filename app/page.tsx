@@ -1,6 +1,7 @@
 "use client";
 
 import FaqDashboard, { knowledgeItems } from "./faq-dashboard";
+import indicatorReferenceData from "./indicator-reference.json";
 import Incident38Dashboard from "./incident38-dashboard";
 import VitrinaDashboard from "./vitrina-dashboard";
 import FrlozTypesTable from "./frloz-types-table";
@@ -9357,6 +9358,7 @@ export default function Home() {
                       <h1>{selectedFederalDetail.row.name}</h1>
                     </div>
                   </div>
+                  <IndicatorHelp key={selectedFederalDetail.key} metric={selectedFederalDetail.key} name={selectedFederalDetail.row.name} />
                   <div className="federalDetailFacts">
                     <article><small>Факт РТ</small><strong>{selectedFederalDetail.row.regionalFact ?? "Нет данных"}</strong><span>{selectedFederalAssessment.period}</span></article>
                     <article><small>План</small><strong>{selectedFederalAssessment.plan}</strong><span>{selectedFederalAssessment.deviation}</span></article>
@@ -12215,9 +12217,10 @@ function RatingPanel({
 }
 
 function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string; name: string; guidance?: Guidance; methodology?: Methodology }) {
-  const [panel, setPanel] = useState<"purpose" | "method" | "actions" | "faq" | null>(null);
+  const [panel, setPanel] = useState<"purpose" | "method" | "mis" | "actions" | "faq" | null>(null);
   const questions = knowledgeItems.filter((item) => item.metrics.includes(metric));
-  const purpose = metric === "egpu" ? "Показатель позволяет контролировать, чтобы каждое поступившее через ЕПГУ заявление о прикреплении было обработано, а гражданин получил окончательный результат услуги: успешное прикрепление либо мотивированный отказ. Он помогает выявлять незавершённые заявления и не измеряет долю исключительно успешных прикреплений." : null;
+  const reference = (indicatorReferenceData as Record<string, { navigatorId: string; purpose: string; mis?: { action: string; title: string; url: string } }>)[metric];
+  const purpose = reference?.purpose;
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const close = useCallback(() => {
@@ -12234,7 +12237,7 @@ function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string
     return () => window.removeEventListener("keydown", onKey);
   }, [panel, close]);
   const controlStyle = { padding: "5px 10px", border: "1px solid #d5dfe9", borderRadius: 6, background: "transparent", color: "inherit", font: "inherit", fontSize: 13, cursor: "pointer" };
-  const controls = [ ...(purpose ? [{ key: "purpose" as const, label: "Зачем нужен показатель" }] : []), ...(methodology ? [{ key: "method" as const, label: "Методика расчёта" }] : []), ...(guidance ? [{ key: "actions" as const, label: "Что делать МО" }] : []), ...(questions.length ? [{ key: "faq" as const, label: `Вопросы и ответы (${questions.length})` }] : []) ];
+  const controls = [ ...(purpose ? [{ key: "purpose" as const, label: "Что это и зачем" }] : []), ...(methodology ? [{ key: "method" as const, label: "Методика расчёта" }] : []), ...(reference?.mis ? [{ key: "mis" as const, label: "Как выполнить в МИС" }] : []), ...(guidance ? [{ key: "actions" as const, label: "Что делать МО" }] : []), ...(questions.length ? [{ key: "faq" as const, label: `Вопросы и ответы (${questions.length})` }] : []) ];
   if (!controls.length) return null;
   return (
     <section data-testid="indicator-help" aria-label="Справка о показателе" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "8px 0 12px" }}>
@@ -12254,6 +12257,11 @@ function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string
           </div>
           {panel === "purpose" && purpose ? (
             <p>{purpose}</p>
+          ) : panel === "mis" && reference?.mis ? (
+            <div style={{ display: "grid", gap: 16 }}>
+              <p style={{ margin: 0 }}>{reference.mis.action}</p>
+              <a href={reference.mis.url} target="_blank" rel="noopener noreferrer">Инструкция Wiki Витакор: {reference.mis.title} ↗</a>
+            </div>
           ) : panel === "method" && methodology ? (
             <div data-testid="egpu-panel-method" style={{ display: "grid", gap: 16, minWidth: 0 }}>
               <div style={{ padding: 16, borderRadius: 10, background: "#eef5f4", overflowWrap: "anywhere" }}>
