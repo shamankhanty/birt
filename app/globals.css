@@ -873,3 +873,18 @@ body{font-size:14px}
 /* Keep the status filters on one line on desktop; narrower screens scroll the filter group. */
 @media(min-width:701px){.federalToolbar .federalStatusButtons{flex:1 1 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 1px 5px}.federalStatusButtons button{flex:0 0 auto}.federalToolbar>input{flex:0 1 190px;min-width:140px}.federalToolbar>span{flex:0 0 auto}}
 @media(min-width:701px) and (max-width:900px){.federalToolbar .federalStatusButtons{order:3;flex:1 1 100%;width:100%}.federalToolbar>span{margin-left:auto}}
+
+/* Compact executive federal status overview. */
+.federalPlanSummary.workSummary{gap:8px;margin:10px 0}
+.workSummary .federalPlanTile{padding:9px 12px;gap:4px;border-radius:10px;box-shadow:none}
+.workSummary .federalPlanTile strong{font-size:25px}
+.workSummary .federalPlanTile.reference{--federal-band:#2563eb}
+.federalPlanCard.compactFederalCard{padding:11px 13px 10px;border-radius:12px;box-shadow:none}
+.compactFederalCard h3{min-height:0;margin:6px 0;font-size:14px;line-height:1.35}
+.compactFederalCard .federalPlanFacts{margin-bottom:6px;gap:8px}
+.compactFederalCard .federalPlanFacts strong{font-size:22px;line-height:1.15;overflow-wrap:anywhere}
+.compactFederalCard .federalPlanFacts>div:last-child strong{font-size:17px}
+.compactFederalCard .federalPlanCardAudit{padding-top:5px}
+.compactFederalCard .sourceDataNote{font-size:10px;margin:4px 0 0}
+.compactFederalCard .federalPlanCardLink::after{border-radius:12px}
+@media(min-width:1350px){.federalPlanCardGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
