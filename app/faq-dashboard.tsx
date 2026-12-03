@@ -41,13 +41,34 @@ const title = (item: KnowledgeItem) => titles[item.id - 1] || item.question.repl
 const questionLink = (id: number) => `?tab=faq&faq=question-${id}`;
 const categoryLink = (topic: string) => `?tab=faq&faqCategory=${encodeURIComponent(topic)}`;
 
+type FaqIconName = "chat" | "layers" | "check" | "clock" | "search" | "grid" | "file" | "clipboard" | "monitor" | "calendar" | "pulse" | "truck" | "settings";
+const faqIconPaths: Record<FaqIconName, string> = {
+  chat: "M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 1-2z M8 9h9 M8 13h6",
+  layers: "m12 3 10 5-10 5L2 8l10-5z M2 12l10 5 10-5 M2 16l10 5 10-5",
+  check: "m5 12 4 4L19 6",
+  clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3 2",
+  search: "M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M15 15l6 6",
+  grid: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  file: "M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8 M8 17h8",
+  clipboard: "M9 5H5v16h14V5h-4 M9 3h6v4H9z M8 12h8 M8 16h6",
+  monitor: "M3 4h18v13H3z M12 17v4 M8 21h8",
+  calendar: "M3 5h18v16H3z M7 3v4 M17 3v4 M3 10h18 M7 14h3 M14 14h3",
+  pulse: "M2 12h5l3-7 4 14 3-7h5",
+  truck: "M2 5h13v13H2z M15 10h4l3 4v4h-7 M5 18a2 2 0 1 0 4 0 M17 18a2 2 0 1 0 4 0",
+  settings: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2",
+};
+const faqTopicIcons: FaqIconName[] = ["grid", "file", "clipboard", "monitor", "calendar", "pulse", "layers", "truck", "settings"];
+function FaqIcon({ name }: { name: FaqIconName }) {
+  return <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={faqIconPaths[name]} /></svg>;
+}
+
 function Item({ item, open, onToggle, compact = false }: { item: KnowledgeItem; open: boolean; onToggle: () => void; compact?: boolean }) {
   return <details className="faqItem" id={`question-${item.id}`} open={open}>
     <summary onClick={(event) => { event.preventDefault(); onToggle(); }}>
       <span className="faqNumber">№ {item.sourceNumber}</span><span className="faqQuestionTitle">{title(item)}</span>
-      {!compact && <span className={`faqStatus ${inProgress(item) ? "pending" : ""}`}>{inProgress(item) ? "В проработке" : "Есть ответ"}</span>}
+      {!compact && <span className={`faqStatus ${inProgress(item) ? "pending" : ""}`}><FaqIcon name={inProgress(item) ? "clock" : "check"} />{inProgress(item) ? "В проработке" : "Есть ответ"}</span>}
     </summary>
-    <div className="faqText"><p>{item.question}</p><div className="faqAnswer"><h4>Ответ</h4><p>{item.answer || "Ответ в исходном документе отсутствует."}</p>{item.needsReview && <p>Ответ требует уточнения по исходным материалам.</p>}</div>
+    <div className="faqText"><p className="faqQuestionBody">{item.question}</p><div className={`faqAnswer ${inProgress(item) ? "pending" : ""}`}><h4><FaqIcon name={inProgress(item) ? "clock" : "check"} />Ответ</h4><p>{item.answer || "Ответ в исходном документе отсутствует."}</p>{item.needsReview && <p>Ответ требует уточнения по исходным материалам.</p>}</div>
       {!compact && <p className="faqMeta">Источник: {item.source} · актуализация: {item.updatedAt} · <a href={questionLink(item.id)}>прямая ссылка</a></p>}
     </div>
   </details>;
@@ -79,11 +100,89 @@ export default function FaqDashboard() {
   const setSelection = (nextTopic: Topic | "", nextStatus = status) => { setTopic(nextTopic); setStatus(nextStatus); setOpenIds([]); };
   return <section className="faqWorkspace" aria-label="Вопросы и ответы">
     <style>{`
-      .faqWorkspace{color:var(--ink,#18362d);min-width:0}.faqHead,.faqToolbar,.faqMainHead,.faqActions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.faqHead{justify-content:space-between;margin:0 0 16px}.faqHead h1{font-size:25px;margin:0 0 4px}.faqSub,.faqMeta{color:var(--muted,#6e7f79);font-size:12px;margin:0}.faqStats{display:flex;gap:14px;font-size:12px;color:var(--muted,#6e7f79)}.faqStats b{font-size:16px;margin-right:4px;color:inherit}.faqToolbar{margin-bottom:14px}.faqSearch{flex:1 1 280px;min-width:0;border:1px solid var(--line,#dfe8e3);border-radius:9px;padding:10px 12px;font:inherit}.faqFilters{display:flex;padding:3px;border:1px solid var(--line,#dfe8e3);border-radius:9px}.faqWorkspace button{font:inherit;cursor:pointer}.faqFilters button,.faqActions button,.knowledgeInline>button{border:0;background:transparent;padding:7px 10px;border-radius:6px;font-size:12px}.faqFilters button[aria-pressed=true],.knowledgeInline>button{background:#176653;color:#fff;font-weight:700}.faqLayout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:14px}.faqNav,.faqMain{background:var(--faq-surface,#fff);border:1px solid var(--line,#dfe8e3);border-radius:12px;min-width:0}.faqNav{padding:8px}.faqNav h2{font-size:11px;color:var(--muted,#6e7f79);margin:8px 9px;text-transform:uppercase}.faqNav button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;gap:8px;border:0;background:transparent;padding:10px 9px;border-radius:7px;font-size:13px}.faqNav button[aria-pressed=true]{background:#176653;color:#fff;font-weight:700}.faqCount{font-size:12px;color:var(--muted,#6e7f79)}.faqNav button[aria-pressed=true] .faqCount{color:#fff}.faqMain{padding:18px}.faqMainHead{justify-content:space-between;margin-bottom:12px}.faqMainHead h2{font-size:19px;margin:0}.faqGroup{margin:0 0 20px}.faqGroup h3{font-size:12px;color:var(--muted,#6e7f79);margin:0 0 6px}.faqItem{border-bottom:1px solid var(--line,#dfe8e3)}.faqItem summary{list-style:none;display:grid;grid-template-columns:38px minmax(0,1fr) auto 18px;gap:9px;align-items:center;cursor:pointer;padding:13px 2px;font-size:15px;line-height:1.45}.faqItem summary::-webkit-details-marker{display:none}.faqItem summary:after{content:"+";font-size:19px;color:var(--muted,#6e7f79);grid-column:4;text-align:center}.faqItem[open] summary:after{content:"−"}.faqNumber,.faqStatus{font-size:11px;color:var(--muted,#6e7f79)}.faqStatus{color:#247a59;white-space:nowrap}.faqStatus.pending{color:#9b690b}.faqQuestionTitle{font-weight:650;overflow-wrap:anywhere}.faqText{padding:4px 4px 16px 47px;font-size:15px;line-height:1.58;overflow-wrap:anywhere}.faqText p{white-space:pre-wrap;margin:0 0 12px}.faqAnswer{background:var(--soft,#f3f7f4);padding:12px 14px;border-radius:8px;border-left:3px solid var(--green,#268c64)}.faqAnswer h4{font-size:11px;color:var(--muted,#6e7f79);margin:0 0 7px}.faqMeta{margin-top:10px!important}.knowledgeInline{width:100%;margin:8px 0 12px}.knowledgeInlineList{margin-top:10px;border:1px solid #dfe8e3;border-radius:10px;padding:0 12px}.knowledgeInline .faqText{padding-left:42px}.knowledgeInline .faqItem summary{font-size:14px;grid-template-columns:38px minmax(0,1fr) 18px}.knowledgeInline .faqItem summary:after{grid-column:3}.faqSource{margin:13px 0 0}@media(max-width:900px){.faqLayout{grid-template-columns:1fr}.faqNav{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:3px}.faqNav h2{grid-column:1/-1}}@media(max-width:600px){.faqMain{padding:12px}.faqItem summary{grid-template-columns:34px minmax(0,1fr) 15px}.faqStatus{grid-column:2;grid-row:2}.faqItem summary:after{grid-column:3;grid-row:1}.faqText{padding-left:3px}}
-    `}</style>
-    <header className="faqHead"><div><h1>Вопросы и ответы</h1><p className="faqSub">Единая база знаний для медицинских организаций</p></div><div className="faqStats"><span><b>{knowledgeItems.length}</b>вопроса</span><span><b>{knowledgeItems.length - pending}</b>с ответами</span><span><b>{pending}</b>в проработке</span></div></header>
-    <div className="faqToolbar"><input className="faqSearch" aria-label="Поиск вопросов и ответов" placeholder="Поиск по номеру, вопросу или ответу" value={query} onChange={(event) => { setQuery(event.target.value); setOpenIds([]); }} /><div className="faqFilters" role="group" aria-label="Статус ответа">{[["", "Все"], ["ready", "С ответами"], ["pending", "В проработке"]].map(([value, label]) => <button key={value} type="button" aria-pressed={status === value} onClick={() => setSelection(topic, value as typeof status)}>{label}</button>)}</div></div>
-    <div className="faqLayout"><nav className="faqNav" aria-label="Тематические категории"><h2>Категории</h2>{["", ...topics].map((current) => <button key={current} type="button" aria-pressed={topic === current} onClick={() => setSelection(current as Topic | "")}><span>{current || "Все категории"}</span><span className="faqCount">{matches.filter((item) => !current || item.topic === current).length}</span></button>)}</nav>
+      .faqWorkspace{color:#102a27;min-width:0;container-type:inline-size}
+      .faqWorkspace button{font:inherit;cursor:pointer}
+      .faqWorkspace button:focus-visible,.faqWorkspace a:focus-visible,.faqWorkspace summary:focus-visible{outline:2px solid #168766;outline-offset:3px}
+      .faqWorkspace .faqHead,.faqWorkspace .faqToolbar,.faqWorkspace .faqMainHead,.faqWorkspace .faqActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+      .faqWorkspace .faqHead{justify-content:space-between;margin:0 0 18px;padding:8px 0}
+      .faqWorkspace .faqHeading{display:flex;align-items:center;gap:16px;min-width:0}
+      .faqWorkspace .faqHeadingIcon{display:grid;place-items:center;flex:none;width:62px;height:62px;color:#0b7056;background:#dbf0e9;border-radius:17px}
+      .faqWorkspace .faqHeadingIcon svg{width:32px;height:32px}
+      .faqWorkspace .faqHead h1{font-size:clamp(23px,3cqi,34px);line-height:1.15;letter-spacing:-.035em;margin:0 0 6px}
+      .faqWorkspace .faqSub,.faqWorkspace .faqMeta{font-size:13px;color:#637a74;margin:0}
+      .faqWorkspace .faqStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+      .faqWorkspace .faqStat{display:flex;align-items:center;gap:10px;background:#f8fcfa;border:1px solid #d5e8e0;border-radius:13px;padding:12px 14px;min-width:120px;box-shadow:0 5px 16px #163d3010}
+      .faqWorkspace .faqStatIcon{display:grid;place-items:center;width:34px;height:34px;background:#e1f1eb;border-radius:50%;color:#0e7357;flex:none}
+      .faqWorkspace .faqStat.ready .faqStatIcon{background:#d9f0e1;color:#288649}
+      .faqWorkspace .faqStat.pending{background:#fffcf6;border-color:#eee3cf}
+      .faqWorkspace .faqStat.pending .faqStatIcon{background:#faedd5;color:#a36512}
+      .faqWorkspace .faqStat b{display:block;color:#123e33;font-size:25px;line-height:1.05;font-variant-numeric:tabular-nums}
+      .faqWorkspace .faqStat small{display:block;font-size:11px;color:#526b63;white-space:nowrap;margin-top:3px}
+      .faqWorkspace .faqToolbar{margin:0 0 20px;gap:12px}
+      .faqWorkspace .faqSearchWrap{display:flex;align-items:center;gap:10px;flex:1 1 280px;min-width:0;padding:0 14px;border:1px solid #d6e5df;border-radius:12px;background:#fff;color:#617971;box-shadow:0 3px 12px #163d3008}
+      .faqWorkspace .faqSearchWrap:focus-within{border-color:#168766;box-shadow:0 0 0 3px #1687661c}
+      .faqWorkspace .faqSearch{width:100%;min-width:0;max-width:none;outline:none;border:0;background:transparent;padding:14px 0;color:#102a27;font-size:14px}
+      .faqWorkspace .faqFilters{display:flex;gap:7px;flex-wrap:wrap}
+      .faqWorkspace .faqFilters button{border:1px solid #d6e5df;background:#fff;color:#24463e;border-radius:10px;padding:10px 13px;font-size:13px;white-space:nowrap}
+      .faqWorkspace .faqFilters button[aria-pressed=true]{background:#12674f;border-color:#12674f;color:#fff;font-weight:700;box-shadow:0 4px 10px #12674f20}
+      .faqWorkspace .faqLayout{display:grid;grid-template-columns:minmax(210px,250px) minmax(0,1fr);gap:16px;align-items:start}
+      .faqWorkspace .faqNav,.faqWorkspace .faqMain{min-width:0;background:#fff;border:1px solid #dce8e3;border-radius:16px;box-shadow:0 6px 24px #153d3010}
+      .faqWorkspace .faqNav{padding:12px;align-self:start}
+      .faqWorkspace .faqNav h2{display:flex;align-items:center;gap:9px;color:#163b31;font-size:18px;margin:6px 8px 14px;letter-spacing:-.02em}
+      .faqWorkspace .faqNav h2 svg{color:#12674f}
+      .faqWorkspace .faqNav button{width:100%;display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;text-align:left;gap:9px;border:0;border-bottom:1px solid #edf2ef;background:transparent;padding:12px 9px;border-radius:8px;font-size:13px;line-height:1.4;color:#24453c}
+      .faqWorkspace .faqNav button:last-child{border-bottom-color:transparent}
+      .faqWorkspace .faqNav button:hover,.faqWorkspace .faqFilters button:not([aria-pressed=true]):hover{background:#eef6f2}
+      .faqWorkspace .faqNav button[aria-pressed=true]{background:#12674f;border-color:transparent;color:#fff;font-weight:700;box-shadow:0 4px 12px #12674f1c}
+      .faqWorkspace .faqCount{font-size:12px;color:#62776f;font-variant-numeric:tabular-nums;white-space:nowrap}
+      .faqWorkspace .faqNav .faqCount{display:grid;place-items:center;min-width:25px;height:25px;background:#eef4f1;border-radius:20px;padding:0 6px;font-weight:700}
+      .faqWorkspace .faqNav button[aria-pressed=true] .faqCount{color:#fff;background:#ffffff25}
+      .faqWorkspace .faqMain{padding:18px;max-width:none}
+      .faqWorkspace .faqMainHead{justify-content:space-between;margin-bottom:16px}
+      .faqWorkspace .faqMainHead h2{font-size:21px;letter-spacing:-.025em;margin:0}
+      .faqWorkspace .faqActions{gap:7px}
+      .faqWorkspace .faqActions button{border:0;background:transparent;color:#245448;padding:7px;border-radius:6px;font-size:12px}
+      .faqWorkspace .faqActions button:hover:not(:disabled){background:#eff6f2}
+      .faqWorkspace .faqActions button:disabled{opacity:.42;cursor:default}
+      .faqWorkspace .faqGroup{margin:0 0 19px}
+      .faqWorkspace .faqGroup:last-of-type{margin-bottom:0}
+      .faqWorkspace .faqGroup h3{margin:0 0 10px;font-size:12px}
+      .faqWorkspace .faqGroup h3 a{display:inline-block;text-decoration:none;background:#e9f4ef;color:#12674f;font-weight:700;padding:5px 10px;border-radius:7px}
+      .faqWorkspace .faqGroup h3 a:hover{text-decoration:underline}
+      .faqWorkspace .faqItem{border:1px solid #e0e9e5;border-radius:13px;margin:0 0 9px;background:#fff;overflow:hidden;scroll-margin-top:100px}
+      .faqWorkspace .faqItem[open]{border-color:#cddfd6;box-shadow:0 5px 18px #183d3010}
+      .faqWorkspace .faqItem summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto 16px;gap:11px;align-items:center;cursor:pointer;padding:15px 16px;font-size:15px;line-height:1.4}
+      .faqWorkspace .faqItem summary:hover{background:#f7faf8}
+      .faqWorkspace .faqItem summary::-webkit-details-marker{display:none}
+      .faqWorkspace .faqItem summary:after{content:"";width:8px;height:8px;border-right:2px solid #527269;border-bottom:2px solid #527269;transform:rotate(45deg);grid-column:4;justify-self:center;align-self:center}
+      .faqWorkspace .faqItem[open] summary:after{transform:rotate(225deg)}
+      .faqWorkspace .faqNumber{font-size:11px;color:#3e5650;font-weight:700;background:#edf2f0;padding:5px 8px;border-radius:6px;white-space:nowrap}
+      .faqWorkspace .faqStatus{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:5px 8px;color:#216b46;background:#e7f4e9;font-size:11px;font-weight:700;white-space:nowrap}
+      .faqWorkspace .faqStatus svg{width:14px;height:14px}
+      .faqWorkspace .faqStatus.pending{color:#8e5c10;background:#fbf0dc}
+      .faqWorkspace .faqQuestionTitle{font-weight:700;overflow-wrap:anywhere;letter-spacing:-.012em}
+      .faqWorkspace .faqText{padding:10px 17px 17px;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+      .faqWorkspace .faqText p{white-space:pre-wrap;margin:0 0 12px;max-width:none;width:auto;color:inherit}
+      .faqWorkspace .faqText .faqQuestionBody{color:#263d36;margin:0 0 17px}
+      .faqWorkspace .faqAnswer{background:#eef7f3;border:1px solid #d4e9de;border-left:4px solid #178863;padding:15px 17px;border-radius:11px}
+      .faqWorkspace .faqAnswer.pending{background:#fffaf0;border-color:#f0e1c4;border-left-color:#b17b25}
+      .faqWorkspace .faqAnswer h4{display:flex;align-items:center;gap:8px;font-size:15px;color:#12674f;margin:0 0 11px;font-weight:750}
+      .faqWorkspace .faqAnswer.pending h4{color:#8e5c10}
+      .faqWorkspace .faqAnswer p:last-child{margin-bottom:0}
+      .faqWorkspace .faqText .faqMeta{font-size:11px;color:#637a74;margin:12px 0 0}
+      .faqWorkspace .faqMeta a{color:#12674f;text-underline-offset:2px}
+      .faqWorkspace .faqSource{margin:14px 0 0;color:#637a74;font-size:12px;line-height:1.5}
+      @container (max-width:1000px){.faqWorkspace .faqHead{align-items:flex-start}.faqWorkspace .faqLayout{grid-template-columns:minmax(185px,220px) minmax(0,1fr);gap:12px}.faqWorkspace .faqMain{padding:14px}}
+      @container (max-width:740px){.faqWorkspace .faqLayout{grid-template-columns:1fr}.faqWorkspace .faqNav{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:4px}.faqWorkspace .faqNav h2{grid-column:1/-1}.faqWorkspace .faqNav button{border-bottom:0}.faqWorkspace .faqStats{width:100%}}
+      @container (max-width:480px){.faqWorkspace .faqStat{min-width:0;padding:9px 5px;gap:5px}.faqWorkspace .faqStatIcon{display:none}.faqWorkspace .faqStat small{font-size:10px;white-space:normal}.faqWorkspace .faqHeadingIcon{width:46px;height:46px}.faqWorkspace .faqHeadingIcon svg{width:26px;height:26px}.faqWorkspace .faqMain{padding:10px}.faqWorkspace .faqItem summary{grid-template-columns:auto minmax(0,1fr) 15px;padding:12px;gap:8px}.faqWorkspace .faqItem summary:after{grid-column:3;grid-row:1}.faqWorkspace .faqStatus{grid-column:2;grid-row:2;justify-self:start}.faqWorkspace .faqText{padding:8px 12px 12px;font-size:14px}.faqWorkspace .faqAnswer{padding:12px}}
+        `}</style>
+    <header className="faqHead"><div className="faqHeading"><span className="faqHeadingIcon"><FaqIcon name="chat" /></span><div><h1>Вопросы и ответы</h1><p className="faqSub">Единая база знаний для медицинских организаций</p></div></div><div className="faqStats">
+      <div className="faqStat"><span className="faqStatIcon"><FaqIcon name="layers" /></span><div><b>{knowledgeItems.length}</b><small>вопроса</small></div></div>
+      <div className="faqStat ready"><span className="faqStatIcon"><FaqIcon name="check" /></span><div><b>{knowledgeItems.length - pending}</b><small>с ответами</small></div></div>
+      <div className="faqStat pending"><span className="faqStatIcon"><FaqIcon name="clock" /></span><div><b>{pending}</b><small>в проработке</small></div></div>
+    </div></header>
+    <div className="faqToolbar"><div className="faqSearchWrap"><FaqIcon name="search" /><input className="faqSearch" aria-label="Поиск вопросов и ответов" placeholder="Поиск по номеру, вопросу или ответу" value={query} onChange={(event) => { setQuery(event.target.value); setOpenIds([]); }} /></div><div className="faqFilters" role="group" aria-label="Статус ответа">{[["", "Все"], ["ready", "С ответами"], ["pending", "В проработке"]].map(([value, label]) => <button key={value} type="button" aria-pressed={status === value} onClick={() => setSelection(topic, value as typeof status)}>{label}</button>)}</div></div>
+    <div className="faqLayout"><nav className="faqNav" aria-label="Тематические категории"><h2><FaqIcon name="layers" />Категории</h2>{["", ...topics].map((current, index) => <button key={current} type="button" aria-pressed={topic === current} onClick={() => setSelection(current as Topic | "")}><FaqIcon name={faqTopicIcons[index]} /><span>{current || "Все категории"}</span><span className="faqCount">{matches.filter((item) => !current || item.topic === current).length}</span></button>)}</nav>
       <main className="faqMain"><div className="faqMainHead"><h2>{topic || "Все вопросы"}</h2><div className="faqActions"><span className="faqCount">Найдено: {filtered.length}</span><button type="button" disabled={!filtered.length || filtered.every((item) => openIds.includes(item.id))} onClick={() => setOpenIds(filtered.map((item) => item.id))}>Развернуть все</button><button type="button" disabled={!filtered.some((item) => openIds.includes(item.id))} onClick={() => setOpenIds([])}>Свернуть все</button></div></div>
         {topics.filter((current) => filtered.some((item) => item.topic === current)).map((current) => <section className="faqGroup" key={current}>{!topic && <h3><a href={categoryLink(current)}>{current}</a></h3>}{filtered.filter((item) => item.topic === current).map((item) => <Item key={item.id} item={item} open={openIds.includes(item.id)} onToggle={() => setOpenIds((value) => value.includes(item.id) ? value.filter((id) => id !== item.id) : [...value, item.id])} />)}</section>)}
         {!filtered.length && <p className="faqSub">Нет вопросов по выбранным условиям.</p>}</main></div>
