@@ -1,6 +1,7 @@
 "use client";
 
 import FaqDashboard, { knowledgeItems } from "./faq-dashboard";
+import GisOmsOperational from "./gis-oms-operational";
 import indicatorReferenceData from "./indicator-reference.json";
 import executionCriteriaRaw from "./indicator-execution-criteria.json";
 import { methodologyBlocks, simpleFederalFormula } from "../lib/methodology-format.js";
@@ -1820,7 +1821,7 @@ function readDashboardDeepLink(): {
   }
   const params = new URLSearchParams(window.location.search);
   const requestedTab = params.get("tab") as DashboardTab | null;
-  const tab = requestedTab && deepLinkTabs.has(requestedTab) ? requestedTab : "unified";
+  const tab = requestedTab === "gisOms" ? "matrix" : requestedTab && deepLinkTabs.has(requestedTab) ? requestedTab : "unified";
   const remdView = ["semd", "errors", "time"].includes(params.get("remdView") ?? "")
     ? params.get("remdView") as "semd" | "errors" | "time"
     : "errors";
@@ -1831,7 +1832,7 @@ function readDashboardDeepLink(): {
     errorCategory: params.get("errorCategory"),
     errorOrganization: params.get("errorOrganization") ?? params.get("errorMo"),
     oid: params.get("oid"),
-    federal: params.get("federal"),
+    federal: requestedTab === "gisOms" ? "agreement:1" : params.get("federal"),
   };
 }
 const historicalCalcErrors = [
@@ -3856,7 +3857,7 @@ export default function Home() {
     point: string;
     scrollY: number;
   } | null>(null);
-  const [showMatrixSections, setShowMatrixSections] = useState(false);
+  const [showMatrixSections, setShowMatrixSections] = useState(initialDeepLink.federal === "agreement:1");
 
   const copyDeepLink = useCallback(async () => {
     const url = window.location.href;
@@ -3872,6 +3873,7 @@ export default function Home() {
       const link = readDashboardDeepLink(); skipUrlPush.current = true;
       setTab(link.tab); setMatrixMetric(link.metric && metricIds.includes(link.metric) ? link.metric : "egpu");
       setFederalDetailKey(federalDetailKeyFromUrl(link.federal, federalDetailCatalog));
+      setShowMatrixSections(link.federal === "agreement:1");
       setFrmrTargetOid(link.oid); setRemdView(link.remdView); setSelectedErrorCategory(link.errorCategory); setSelectedErrorOrganization(link.errorOrganization);
     };
     window.addEventListener("popstate", onPopState);
@@ -4793,6 +4795,7 @@ export default function Home() {
   const chooseDetailMetric = (key: string) => {
     if (key.startsWith("federal:")) {
       setFederalDetailKey(key);
+      if (key === "federal:agreement:1") setShowMatrixSections(true);
     } else {
       setFederalDetailKey(null);
       setMatrixMetric(key);
@@ -4801,10 +4804,11 @@ export default function Home() {
   };
   const openExtendedMetric = (row: FederalControlRow, source = federalSet) => {
     setExtendedReturn({ point: row.id, scrollY: window.scrollY });
-    chooseDetailMetric(federalMetricTarget(row, source, metricIds));
+    const target = federalMetricTarget(row, source, metricIds);
+    chooseDetailMetric(target);
     setMetricQuery("");
     setTab("matrix");
-    setShowMatrixSections(false);
+    setShowMatrixSections(target === "federal:agreement:1");
     window.scrollTo({ top: 0, behavior: "auto" });
   };
   const returnToExtended = () => {
@@ -6356,7 +6360,6 @@ export default function Home() {
               ["devDivider", "В разработке", ""],
               ["history", "История обновлений", "10"],
               ["errors", "Ошибки методик", "12"],
-              ["gisOms", "ГИС ОМС", "13"],
               ["faq", "Вопросы и ответы (FAQ)", "15"],
             ].map(([id, label, number]) =>
               id === "extraDivider" || id === "devDivider" ? (
@@ -6514,12 +6517,6 @@ export default function Home() {
               >
                 <span>12</span> Ошибки методик <b>{calcErrors.length}</b>
               </button>
-              <button
-                className={tab === "gisOms" ? "developmentSection active" : "developmentSection"}
-                onClick={() => { setTab("gisOms"); setShowMatrixSections(false); }}
-              >
-                <span>13</span> ГИС ОМС
-              </button>
               <button className={tab === "faq" ? "developmentSection active" : "developmentSection"} onClick={() => { setTab("faq"); setShowMatrixSections(false); }}><span>15</span> Вопросы и ответы (FAQ)</button>
               <div className="sideFoot">
                 <p>Версия {DASHBOARD_VERSION}</p>
@@ -6534,16 +6531,6 @@ export default function Home() {
 
         <section className="content">
           {tab === "faq" && <FaqDashboard />}
-          {tab === "gisOms" && (
-            <section aria-label="ГИС ОМС — федеральный мониторинг">
-              <IndicatorHelp metric="gisOms" name="ГИС ОМС" />
-              <iframe
-                title="ГИС ОМС — федеральный мониторинг за III квартал 2026"
-                src="./gis-oms-2026-q3.html"
-                style={{ display: "block", width: "100%", height: "min(1200px, 85vh)", minHeight: 720, border: 0, borderRadius: 12, background: "#f5f7fa" }}
-              />
-            </section>
-          )}
           {tab === "frmr" && <FrmrReconciliation key={frmrTargetOid ?? "overview"} targetOid={frmrTargetOid} />}
           {tab === "summary" && (
             <>
@@ -7066,61 +7053,9 @@ export default function Home() {
                               </small>
                             )}
                             {gisOmsIndicator && (
-                              <details className="gisOmsDetails">
-                                <summary>
-                                  <span>
-                                    Список МО: {gisOmsIndicator.denominator}
-                                  </span>
-                                  <small>
-                                    Не исполнено: {gisOmsIndicator.denominator - gisOmsIndicator.numerator}
-                                    {gisOmsIndicator.numerator > 0
-                                      ? ` · исполнено: ${gisOmsIndicator.numerator}`
-                                      : ""}
-                                  </small>
-                                </summary>
-                                <div className="gisOmsListWrap">
-                                  <table className="gisOmsList">
-                                    <thead>
-                                      <tr>
-                                        <th>Медицинская организация</th>
-                                        <th>OID</th>
-                                        <th>Фактический объём</th>
-                                        <th>Статус</th>
-                                      </tr>
-                                    </thead>
-                                    <tbody>
-                                      {gisOmsIndicator.rows.map((organization) => (
-                                        <tr key={`${row.id}-${organization.oid}`}>
-                                          <td title={organization.fullName}>
-                                            {organization.name}
-                                          </td>
-                                          <td>
-                                            <code>{organization.oid}</code>
-                                          </td>
-                                          <td>
-                                            {organization.volume === null
-                                              ? "—"
-                                              : format(organization.volume, 0)}
-                                          </td>
-                                          <td>
-                                            <span
-                                              className={`gisOmsStatus ${organization.achieved ? "good" : "bad"}`}
-                                            >
-                                              {organization.achieved
-                                                ? "Исполнено"
-                                                : "Не исполнено"}
-                                            </span>
-                                          </td>
-                                        </tr>
-                                      ))}
-                                    </tbody>
-                                  </table>
-                                </div>
-                                <small className="gisOmsSource">
-                                  {gisOmsOrganizations.period} · федеральная
-                                  детализация по МО
-                                </small>
-                              </details>
+                              <button type="button" className="extendedBack" onClick={() => { chooseDetailMetric("federal:agreement:1"); setTab("matrix"); setShowMatrixSections(true); window.scrollTo({ top: 0, behavior: "auto" }); }}>
+                                Оперативный мониторинг ГИС ОМС →
+                              </button>
                             )}
                           </td>
                           <td>
@@ -9379,7 +9314,7 @@ export default function Home() {
                   {federalSidebarCatalog.map((item) => <option key={item.key} value={item.key}>{item.row.name}</option>)}
                 </select>
               </div>
-              {selectedFederalDetail && selectedFederalAssessment ? (
+              {federalDetailKey === "federal:agreement:1" ? <GisOmsOperational /> : selectedFederalDetail && selectedFederalAssessment ? (
                 <section className="federalIndicatorDetail" data-testid="federal-indicator-detail">
                   <div className="pageHead compactHead indicatorTitle">
                     <div>
