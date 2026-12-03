@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import rawItems from "./faq-data.json";
+import { formatFaqText } from "./faq-format.mjs";
 
 export const topics = ["СЭМД 500+", "Эпикризы и ТВСП", "ТМК и ЛВН через МАХ", "Запись на приём, И38 и Витрина", "Профосмотры", "СЭМД и РЭМД", "Электронный путевой лист и оснащение", "Организационные вопросы"] as const;
 type Topic = typeof topics[number];
@@ -62,13 +63,23 @@ function FaqIcon({ name }: { name: FaqIconName }) {
   return <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={faqIconPaths[name]} /></svg>;
 }
 
+// Shared by the FAQ workspace and the indicator detail panels.
+export function FaqBody({ item, field, fallback = "" }: { item: KnowledgeItem; field: "question" | "answer"; fallback?: string }) {
+  const blocks = formatFaqText(item[field] || fallback, item.id, field);
+  return <div className="faqReflow" style={{ width: "100%", maxWidth: "none", minWidth: 0, whiteSpace: "normal", overflowWrap: "anywhere", display: "grid", gap: 8 }}>
+    {blocks.map((block, index) => block.kind === "table"
+      ? <pre key={index} aria-label="Таблица из исходного документа" tabIndex={0} style={{ maxWidth: "100%", minWidth: 0, overflowX: "auto", whiteSpace: "pre", fontSize: 12, margin: 0, padding: 10, background: "#f5f8f7", borderRadius: 8 }}>{block.text}</pre>
+      : <p key={index} style={{ width: "100%", maxWidth: "none", whiteSpace: "normal", margin: 0, overflowWrap: "anywhere" }}>{block.text}</p>)}
+  </div>;
+}
+
 function Item({ item, open, onToggle, compact = false }: { item: KnowledgeItem; open: boolean; onToggle: () => void; compact?: boolean }) {
   return <details className="faqItem" id={`question-${item.id}`} open={open}>
     <summary onClick={(event) => { event.preventDefault(); onToggle(); }}>
       <span className="faqNumber">№ {item.sourceNumber}</span><span className="faqQuestionTitle">{title(item)}</span>
       {!compact && <span className={`faqStatus ${inProgress(item) ? "pending" : ""}`}><FaqIcon name={inProgress(item) ? "clock" : "check"} />{inProgress(item) ? "В проработке" : "Есть ответ"}</span>}
     </summary>
-    <div className="faqText"><p className="faqQuestionBody">{item.question}</p><div className={`faqAnswer ${inProgress(item) ? "pending" : ""}`}><h4><FaqIcon name={inProgress(item) ? "clock" : "check"} />Ответ</h4><p>{item.answer || "Ответ в исходном документе отсутствует."}</p>{item.needsReview && <p>Ответ требует уточнения по исходным материалам.</p>}</div>
+    <div className="faqText"><div className="faqQuestionBody"><FaqBody item={item} field="question" /></div><div className={`faqAnswer ${inProgress(item) ? "pending" : ""}`}><h4><FaqIcon name={inProgress(item) ? "clock" : "check"} />Ответ</h4><FaqBody item={item} field="answer" fallback="Ответ в исходном документе отсутствует." />{item.needsReview && <p>Ответ требует уточнения по исходным материалам.</p>}</div>
       {!compact && <p className="faqMeta">Источник: {item.source} · актуализация: {item.updatedAt} · <a href={questionLink(item.id)}>прямая ссылка</a></p>}
     </div>
   </details>;
@@ -81,7 +92,7 @@ export function KnowledgeInline({ metric }: { metric: MetricId }) {
   if (!items.length) return null;
   return <section className="knowledgeInline" aria-label="Вопросы и ответы по показателю" style={{ width: "100%", margin: "8px 0 12px" }}>
     <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} style={{ border: "1px solid #d5dfe9", borderRadius: 6, background: expanded ? "#e8f0f8" : "transparent", padding: "5px 10px", color: "inherit", font: "inherit", fontSize: 13, cursor: "pointer" }}>ⓘ Вопросы и ответы ({items.length})</button>
-    {expanded && <div style={{ marginTop: 10, padding: "0 16px", border: "1px solid #dfe8e3", borderRadius: 10, background: "#fff" }}>{items.map((item) => <details key={item.id} open={open.includes(item.id)} style={{ borderBottom: "1px solid #dfe8e3", fontSize: 15, lineHeight: 1.6 }}><summary onClick={(event) => { event.preventDefault(); setOpen((value) => value.includes(item.id) ? value.filter((id) => id !== item.id) : [...value, item.id]); }} style={{ cursor: "pointer", padding: "12px 0", fontWeight: 600 }}>№ {item.sourceNumber}. {title(item)}</summary><div style={{ paddingBottom: 16, overflowWrap: "anywhere" }}><p style={{ whiteSpace: "pre-wrap" }}>{item.question}</p><div style={{ padding: 14, borderRadius: 8, background: "#f3f7f4", borderLeft: "3px solid #268c64" }}><strong>Ответ</strong><p style={{ whiteSpace: "pre-wrap", marginBottom: 0 }}>{item.answer}</p></div></div></details>)}</div>}
+    {expanded && <div style={{ marginTop: 10, padding: "0 16px", border: "1px solid #dfe8e3", borderRadius: 10, background: "#fff" }}>{items.map((item) => <details key={item.id} open={open.includes(item.id)} style={{ borderBottom: "1px solid #dfe8e3", fontSize: 15, lineHeight: 1.6 }}><summary onClick={(event) => { event.preventDefault(); setOpen((value) => value.includes(item.id) ? value.filter((id) => id !== item.id) : [...value, item.id]); }} style={{ cursor: "pointer", padding: "12px 0", fontWeight: 600 }}>№ {item.sourceNumber}. {title(item)}</summary><div style={{ paddingBottom: 16, overflowWrap: "anywhere" }}><FaqBody item={item} field="question" /><div style={{ padding: 14, borderRadius: 8, background: "#f3f7f4", borderLeft: "3px solid #268c64" }}><strong>Ответ</strong><FaqBody item={item} field="answer" fallback="Ответ в проработке" /></div></div></details>)}</div>}
   </section>;
 }
 
@@ -162,7 +173,7 @@ export default function FaqDashboard() {
       .faqWorkspace .faqStatus.pending{color:#8e5c10;background:#fbf0dc}
       .faqWorkspace .faqQuestionTitle{font-weight:700;overflow-wrap:anywhere;letter-spacing:-.012em}
       .faqWorkspace .faqText{padding:10px 17px 17px;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
-      .faqWorkspace .faqText p{white-space:pre-wrap;margin:0 0 12px;max-width:none;width:auto;color:inherit}
+      .faqWorkspace .faqText p{white-space:normal;margin:0 0 12px;max-width:none;width:auto;color:inherit}
       .faqWorkspace .faqText .faqQuestionBody{color:#263d36;margin:0 0 17px}
       .faqWorkspace .faqAnswer{background:#eef7f3;border:1px solid #d4e9de;border-left:4px solid #178863;padding:15px 17px;border-radius:11px}
       .faqWorkspace .faqAnswer.pending{background:#fffaf0;border-color:#f0e1c4;border-left-color:#b17b25}
