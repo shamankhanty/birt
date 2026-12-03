@@ -1,0 +1,1364 @@
+{
+  "snapshots": [
+    {
+      "period": "25.11–01.12.2026",
+      "source": "ТЕХ-002_МО_по_очередям_2026-12-01_Минздрав.xlsx",
+      "rows": [
+        {
+          "code": "166716",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1090",
+          "name": "ГАУЗ \"ГОРОДСКАЯ ДЕТСКАЯ ПОЛИКЛИНИКА № 6\"",
+          "total": 4,
+          "success": 4,
+          "identPlan": true,
+          "ident": 4,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166507",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1113",
+          "name": "ГАУЗ \"ГДП №7\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160224",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1048",
+          "name": "ГАУЗ \"СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА №2\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "160213",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1106",
+          "name": "ГАУЗ \"СТАНЦИЯ СКОРОЙ МЕДИЦИНСКОЙ ПОМОЩИ\"",
+          "total": 2230,
+          "success": 2201,
+          "identPlan": true,
+          "ident": 2201,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "166505",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1074",
+          "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 10\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166614",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1080",
+          "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №18\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166240",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1182",
+          "name": "ГАУЗ \"ДГП № 2\"",
+          "total": 4,
+          "success": 4,
+          "identPlan": true,
+          "ident": 4,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160225",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1062",
+          "name": "ГАУЗ \"СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА № 3\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "166310",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1122",
+          "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 4\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160221",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1066",
+          "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "161201",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1088",
+          "name": "ГАУЗ \"АГРЫЗСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160202",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1208",
+          "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №3\"",
+          "total": 4,
+          "success": 4,
+          "identPlan": true,
+          "ident": 4,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166208",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1086",
+          "name": "ГАУЗ \"РККВД\"",
+          "total": 4,
+          "success": 4,
+          "identPlan": true,
+          "ident": 4,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "166724",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1154",
+          "name": "ГАУЗ \"КЭД\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "166402",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1136",
+          "name": "ГАУЗ \"ГКБ №16\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "161101",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1072",
+          "name": "ГАУЗ \"ЗАИНСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "163201",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1101",
+          "name": "ГАУЗ \"МЕНЗЕЛИНСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160204",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1112",
+          "name": "ГАУЗ \"ГОРОДСКАЯ БОЛЬНИЦА №5\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166508",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1193",
+          "name": "ГАУЗ \"ДГП № 9\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166408",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1060",
+          "name": "ГАУЗ \"ДЕТСКАЯ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА № 1\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "163901",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1169",
+          "name": "ГАУЗ \"САРМАНОВСКАЯ ЦРБ\"",
+          "total": 61,
+          "success": 61,
+          "identPlan": true,
+          "ident": 61,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160223",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1110",
+          "name": "ГАУЗ \"СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА №1\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "164401",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1039",
+          "name": "ГАУЗ \"ТЮЛЯЧИНСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166212",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1158",
+          "name": "ГАУЗ \"ССМП\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "164301",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1162",
+          "name": "ГАУЗ \"ЧЕРЕМШАНСКАЯ ЦРБ\"",
+          "total": 3,
+          "success": 3,
+          "identPlan": true,
+          "ident": 3,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "161001",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1084",
+          "name": "АЗНАКАЕВСКАЯ ЦРБ",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160801",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1073",
+          "name": "ГАУЗ \"ЛЕНИНОГОРСКАЯ ЦРБ\"",
+          "total": 230,
+          "success": 228,
+          "identPlan": true,
+          "ident": 228,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "162501",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1105",
+          "name": "ГАУЗ \"ДРОЖЖАНОВСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160218",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1045",
+          "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №2\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166602",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1155",
+          "name": "ГАУЗ \"ДРКБ МЗ РТ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160208",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1040",
+          "name": "ГАУЗ РТ \"БСМП ИМ.Р.С.АКЧУРИНА\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166237",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1153",
+          "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 7\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160238",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1115",
+          "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №7\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "163601",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1109",
+          "name": "ГАУЗ \"ПЕСТРЕЧИНСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166713",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1202",
+          "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ БОЛЬНИЦА № 8\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "166608",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1151",
+          "name": "ГАУЗ \"ЦГКБ № 18 ИМ. ПРОФ. К.Ш. ЗЫЯТДИНОВА\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "162001",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1120",
+          "name": "ГАУЗ \"БУИНСКАЯ ЦРБ\"",
+          "total": 6,
+          "success": 6,
+          "identPlan": true,
+          "ident": 6,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160306",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1099",
+          "name": "ГАУЗ \"ДЦМР\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "160901",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1038",
+          "name": "ГАУЗ \"ЧИСТОПОЛЬСКАЯ ЦРБ\"",
+          "total": 55,
+          "success": 55,
+          "identPlan": true,
+          "ident": 55,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160201",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1116",
+          "name": "ГАУЗ \"ГОРОДСКАЯ БОЛЬНИЦА №2\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160265",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1065",
+          "name": "ГАУЗ \"КДМЦ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166104",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1123",
+          "name": "ГАУЗ \"ДГКБ № 7\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160248",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1061",
+          "name": "ГБУЗ \"ЦЕНТР РЕАБИЛИТАЦИИ СЛУХА\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "160220",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1089",
+          "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №5\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "163301",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1055",
+          "name": "МУСЛЮМОВСКАЯ ЦРБ",
+          "total": 4,
+          "success": 4,
+          "identPlan": true,
+          "ident": 4,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166401",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1135",
+          "name": "ГАУЗ \"ГОСПИТАЛЬ ДЛЯ ВЕТЕРАНОВ ВОЙН\" Г. КАЗАНИ",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "163801",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1126",
+          "name": "ГАУЗ \"САБИНСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160206",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1085",
+          "name": "ГАУЗ \"ГОСПИТАЛЬ ДЛЯ ВЕТЕРАНОВ ВОЙН\" Г. Н. ЧЕЛНЫ",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "160222",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1167",
+          "name": "ГАУЗ \"ДЕТСКАЯ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА №1\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "166736",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1082",
+          "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 8\" Г.КАЗАНИ",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "162701",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1044",
+          "name": "ГАУЗ \"КАМСКО-УСТЬИНСКАЯ ЦРБ\"",
+          "total": 77,
+          "success": 75,
+          "identPlan": true,
+          "ident": 73,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "162301",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1052",
+          "name": "ВЕРХНЕУСЛОНСКАЯ ЦРБ",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160219",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1127",
+          "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №4 ИМ. Ф.Г. АХМЕРОВОЙ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160229",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1051",
+          "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166502",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1163",
+          "name": "ГАУЗ \"ГКБ№7 ИМ. М.Н.САДЫКОВА\"",
+          "total": 301,
+          "success": 276,
+          "identPlan": true,
+          "ident": 266,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "161501",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1087",
+          "name": "ГАУЗ \"АЛЕКСЕЕВСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "162601",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1131",
+          "name": "ГАУЗ \"КАЙБИЦКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "163101",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1058",
+          "name": "ГАУЗ \"МЕНДЕЛЕЕВСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "162205",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1081",
+          "name": "ГАУЗ \"БАЛТАСИНСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "163501",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1138",
+          "name": "ГАУЗ \"НУРЛАТСКАЯ ЦРБ\"",
+          "total": 68,
+          "success": 66,
+          "identPlan": true,
+          "ident": 66,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160210",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1067",
+          "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ  ПОЛИКЛИНИКА №3\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "164101",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1130",
+          "name": "ГАУЗ \"ТЕТЮШСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166615",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1178",
+          "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 20\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "163401",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1059",
+          "name": "ГАУЗ \"НОВОШЕШМИНСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160312",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1192",
+          "name": "ГАУЗ \"НЦРМБ\"",
+          "total": 813,
+          "success": 800,
+          "identPlan": true,
+          "ident": 800,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160216",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1147",
+          "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №4 ИМ.Л.Н.ГАНИЕВОЙ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160002",
+          "oid": "1.2.643.5.1.13.13.12.2.16.44921",
+          "name": "ГАУЗ \"АЛЬМЕТЬЕВСКАЯ РМБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166102",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1070",
+          "name": "ГАУЗ \"ГОРОДСКАЯ БОЛЬНИЦА № 11\"",
+          "total": 26,
+          "success": 26,
+          "identPlan": true,
+          "ident": 26,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160313",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1171",
+          "name": "ГАУЗ НДРБ С ПЦ",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160401",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1108",
+          "name": "ГАУЗ \"АЛЬМЕТЬЕВСКАЯ ЦРБ\"",
+          "total": 303,
+          "success": 295,
+          "identPlan": true,
+          "ident": 295,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160601",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1093",
+          "name": "ГАУЗ \"ЕЦРБ\"",
+          "total": 90,
+          "success": 90,
+          "identPlan": true,
+          "ident": 90,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "162801",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1144",
+          "name": "ГАУЗ \"КУКМОРСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160211",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1064",
+          "name": "ГАУЗ \"НАБЕРЕЖНО-ЧЕЛНИНСКАЯ ИБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "160303",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1165",
+          "name": "ГАУЗ \"КПРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166616",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1179",
+          "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 21\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "164201",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1140",
+          "name": "ГАУЗ \"ТУКАЕВСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "162901",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1149",
+          "name": "ЛАИШЕВСКАЯ ЦРБ",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166617",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1199",
+          "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 10\"",
+          "total": 10,
+          "success": 10,
+          "identPlan": true,
+          "ident": 10,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166403",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1148",
+          "name": "ГАУЗ \"ГДБ № 1\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160501",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1042",
+          "name": "ГАУЗ \"БУГУЛЬМИНСКАЯ ЦРБ\"",
+          "total": 20,
+          "success": 20,
+          "identPlan": true,
+          "ident": 20,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160001",
+          "oid": "1.2.643.5.1.13.13.12.2.16.28030",
+          "name": "ГАУЗ \"ГКБ № 12\"",
+          "total": 6,
+          "success": 6,
+          "identPlan": true,
+          "ident": 6,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "161801",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1164",
+          "name": "ГАУЗ \"АРСКАЯ ЦРБ\"",
+          "total": 39,
+          "success": 38,
+          "identPlan": true,
+          "ident": 38,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "161701",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1152",
+          "name": "ГАУЗ \"АПАСТОВСКАЯ ЦРБ\"",
+          "total": 17,
+          "success": 17,
+          "identPlan": true,
+          "ident": 17,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "160701",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1139",
+          "name": "ГАУЗ \"ЗЕЛЕНОДОЛЬСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166205",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1121",
+          "name": "ГАУЗ \"РСП МЗ РТ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "166720",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1150",
+          "name": "ГАУЗ \"ДЕТСКАЯ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА № 6\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "161901",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1078",
+          "name": "ГАУЗ \"АТНИНСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "163701",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1133",
+          "name": "ГАУЗ \"РЫБНО-СЛОБОДСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166203",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1046",
+          "name": "ГАУЗ \"РКОБ МЗ РТ ИМ. ПРОФ. Е.В.АДАМЮКА\"",
+          "total": 2,
+          "success": 2,
+          "identPlan": true,
+          "ident": 2,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "166637",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1079",
+          "name": "ГАУЗ \"МКДЦ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "162401",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1050",
+          "name": "ГАУЗ \"ВЫСОКОГОРСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "161401",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1092",
+          "name": "ГАУЗ \"АКТАНЫШСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "162101",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1129",
+          "name": "ГАУЗ \"БАВЛИНСКАЯ ЦРБ\"",
+          "total": 39,
+          "success": 39,
+          "identPlan": true,
+          "ident": 39,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166302",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1185",
+          "name": "ГАУЗ \"КЛИНИЧЕСКАЯ БОЛЬНИЦА №2\"",
+          "total": 16,
+          "success": 16,
+          "identPlan": true,
+          "ident": 16,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166601",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1094",
+          "name": "ГАУЗ \"РКБ МЗ РТ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166618",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1200",
+          "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 11\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "163001",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1104",
+          "name": "ГАУЗ \"МАМАДЫШСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166270",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1125",
+          "name": "ГАУЗ \"КЛИНИКА МЕДИЦИНСКОГО УНИВЕРСИТЕТА\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "161301",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1156",
+          "name": "ГАУЗ \"АКСУБАЕВСКАЯ ЦРБ\"",
+          "total": 6,
+          "success": 6,
+          "identPlan": true,
+          "ident": 6,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "166219",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1041",
+          "name": "ГАУЗ \"РКИБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "166206",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1096",
+          "name": "ГАУЗ \"РЦОЗ И МП\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "166703",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1063",
+          "name": "ГАУЗ \"РКОД МЗ РТ ИМ. ПРОФ. М.З.СИГАЛА\"",
+          "total": 4,
+          "success": 4,
+          "identPlan": true,
+          "ident": 4,
+          "attachPlan": false,
+          "attach": 0
+        },
+        {
+          "code": "161601",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1161",
+          "name": "ГАУЗ \"БАЗАРНО-МАТАКСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        },
+        {
+          "code": "164501",
+          "oid": "1.2.643.5.1.13.13.12.2.16.1097",
+          "name": "ГАУЗ \"УРУССИНСКАЯ ЦРБ\"",
+          "total": 0,
+          "success": 0,
+          "identPlan": true,
+          "ident": 0,
+          "attachPlan": true,
+          "attach": 0
+        }
+      ],
+      "errorRows": [
+        {
+          "code": "161301",
+          "success": 6,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "160401",
+          "success": 295,
+          "flk": 0,
+          "e409": 8,
+          "e500": 0
+        },
+        {
+          "code": "161701",
+          "success": 17,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "161801",
+          "success": 38,
+          "flk": 0,
+          "e409": 1,
+          "e500": 0
+        },
+        {
+          "code": "162101",
+          "success": 39,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "160501",
+          "success": 20,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "162001",
+          "success": 6,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "160001",
+          "success": 6,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "166502",
+          "success": 250,
+          "flk": 5,
+          "e409": 6,
+          "e500": 0
+        },
+        {
+          "code": "166102",
+          "success": 26,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "166716",
+          "success": 4,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "160202",
+          "success": 4,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "166240",
+          "success": 4,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "166617",
+          "success": 10,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "160601",
+          "success": 90,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "162701",
+          "success": 69,
+          "flk": 0,
+          "e409": 1,
+          "e500": 0
+        },
+        {
+          "code": "166302",
+          "success": 16,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "160801",
+          "success": 228,
+          "flk": 0,
+          "e409": 2,
+          "e500": 0
+        },
+        {
+          "code": "163501",
+          "success": 66,
+          "flk": 0,
+          "e409": 2,
+          "e500": 0
+        },
+        {
+          "code": "160312",
+          "success": 800,
+          "flk": 0,
+          "e409": 13,
+          "e500": 0
+        },
+        {
+          "code": "166208",
+          "success": 4,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "166203",
+          "success": 2,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "166703",
+          "success": 4,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "163901",
+          "success": 61,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "160213",
+          "success": 2201,
+          "flk": 0,
+          "e409": 29,
+          "e500": 0
+        },
+        {
+          "code": "164301",
+          "success": 3,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "160901",
+          "success": 55,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        },
+        {
+          "code": "163301",
+          "success": 4,
+          "flk": 0,
+          "e409": 0,
+          "e500": 0
+        }
+      ],
+      "officialFerzl": {
+        "plan": 104,
+        "done": 4,
+        "identPlan": 104,
+        "identFact": 28,
+        "attachPlan": 83,
+        "attachFact": 0,
+        "active": 28,
+        "inactive": 76
+      },
+      "fpump": null,
+      "historyNote": "Сопоставимых недельных количественных срезов пока нет. Исторический итог 01.10.2025–24.11.2026: 2 МО, 47 запросов; не является сопоставимой неделей."
+    }
+  ]
+}
