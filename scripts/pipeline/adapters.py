@@ -746,9 +746,29 @@ def adapt_certificates(app: Path, source: Path, end: date, metric: str, family: 
                 # The existing source-name convention assigns this unqualified
                 # legal name to Kazan; Chelny has a distinct OID and alias.
                 item["name"] = 'ГАУЗ "Городская поликлиника №7" г.Казани'
-    cur=source_rows(raw,metric); prev=previous_resolved(mo.get(metric,{}),metric); rows=[]; dn={}
-    previous_date=mo.get(metric,{}).get('date')
-    if not previous_date or end > parse_ru_date(previous_date):
+    base = mo.get(metric, {})
+    history_path = app / "operational-history.json"
+    candidates = [base, *(load(app, "operational-history.json").get(metric, []) if history_path.exists() else [])]
+    # The 30 November-labelled source included December events. Its original
+    # rows remain available for coverage auditing but never serve as a previous
+    # November comparator.
+    contaminated = {"birth": (29355, 29397), "death": (37778, 38085)}
+    def comparable_cut(cut):
+        if not cut.get("date"):
+            return False
+        if cut.get("date") == "30.11.2026" and (cut.get("numerator"), cut.get("denominator")) == contaminated.get(metric):
+            return False
+        try:
+            return parse_ru_date(cut["date"]) < end
+        except ValueError:
+            return False
+    comparable = [cut for cut in candidates if comparable_cut(cut)]
+    previous_base = max(comparable, key=lambda cut: parse_ru_date(cut["date"])) if comparable else {}
+    cur = source_rows(raw, metric)
+    prev = previous_resolved(previous_base, metric)
+    rows = []
+    dn = {}
+    if previous_base:
         assert_cumulative_not_decreased(metric, list(prev.values()), cur)
     for x in cur:
         old=prev.get(x.get('oid') or norm(x["name"]))
@@ -760,9 +780,8 @@ def adapt_certificates(app: Path, source: Path, end: date, metric: str, family: 
             row["sourceWarning"]="Строка источника не сопоставлена с утверждённым OID; не включена в рейтинг МО."
         rows.append(row)
         dn[norm(x["name"]) ]={"volume":x["volume"],"registered":x["count"]}
-    base=mo.get(metric,{})
     total=sum(x["volume"] for x in cur); num=sum(x["count"] for x in cur)
-    final_rows=retain_no_source_rows(prev, rows)
+    final_rows=retain_no_source_rows(previous_resolved(base, metric), rows)
     if metric == "death":
         chelny_oid="1.2.643.5.1.13.13.12.2.16.1115"
         if not any(row.get("oid") == chelny_oid for row in final_rows):
@@ -771,15 +790,13 @@ def adapt_certificates(app: Path, source: Path, end: date, metric: str, family: 
                 "sourceStatus": "no_source_row",
                 "sourceWarning": "Нет данных в актуальной выгрузке по ГП №7 Набережных Челнов; случаи не подтверждены, значение не заменено нулём."})
     mo[metric]={**base,"date":date_ru(end),"period":period_cumulative(end),
-                **previous_cut_metadata(base,end),**previous_summary_metadata(base,end),
+                **previous_cut_metadata(previous_base,end),**previous_summary_metadata(previous_base,end),
                 "numerator":num,"denominator":total,"rows":final_rows}; details[metric]=dn
     # Only the previous calendar month-end is a valid comparator for the closed month.
     if is_full_month(end):
         previous_month_end = end.replace(day=1).toordinal() - 1
         previous_month_date = date.fromordinal(previous_month_end)
-        history_path = app / "operational-history.json"
-        candidates = [base, *(load(app, "operational-history.json").get(metric, []) if history_path.exists() else [])]
-        comparator = next((cut for cut in candidates if cut.get("date") == date_ru(previous_month_date)), None)
+        comparator = next((cut for cut in comparable if cut.get("date") == date_ru(previous_month_date)), None)
         monthly[metric] = monthly_payload(previous_resolved(comparator, metric) if comparator else {}, cur, end)
     mo[metric]["note"] = "ГИС ЭЗ РТ; включены только записи по явно указанной дате события до конца отчётного периода включительно. Уникальные номера свидетельств, статус «Зарегистрирован». Дата формирования файла не заменяет период."
     for name,data in [("mo-data.json",mo),("mo-details.json",details),("monthly-mo.json",monthly)]:save(app,name,data)
