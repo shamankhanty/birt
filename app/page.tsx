@@ -249,6 +249,7 @@ type ExtendedStatus =
   | "achieved"
   | "notAchieved"
   | "contract"
+  | "reference"
   | "noData";
 type ExtendedFactRange = "all" | "lt50" | "50to70" | "70to90";
 type ExtendedCardItem = {
@@ -269,7 +270,7 @@ const federalControl = {
   agreement: federalControlRaw.agreement.map((row) => ({
     ...row, ...(row.id === "7" ? semdOperationalLinkedFacts.patches[row.id] : semdLinkedFacts.patches[row.id]),
     // The historical federal assessment is never overwritten by the regional snapshot.
-    status: ["37", "38", "39"].includes(row.id) && /Нет\s*$/u.test(row.federal) ? "В контракте" : row.status,
+    status: row.status,
   })),
 } as FederalControlData;
 const mvdAgreementMetrics = federalControl.agreement
@@ -2672,7 +2673,7 @@ function regionalControlStatus(
   const assessment = assessFederalPlan(effectiveRow);
   if (assessment.zone === "achieved") return "achieved";
   if (["critical", "lag", "near"].includes(assessment.zone)) return "notAchieved";
-  if (assessment.zone === "reference" || row.status === "В контракте" || row.status === "Нет расчёта") return "contract";
+  if (assessment.zone === "reference") return "reference";
   return "noData";
 }
 
@@ -2699,6 +2700,22 @@ function quantityDenominator(label?: string) {
 }
 
 
+// Reference evidence is not a reference-only indicator.
+function federalReferenceOnly(row: FederalControlRow) {
+  return row.id === "1.18.1" && row.type === "Коллегия";
+}
+function federalInContract(row: FederalControlRow) {
+  return row.status === "В контракте";
+}
+function federalPreliminaryFrloz(row: FederalControlRow) {
+  return row.id === "6" && /ФРЛОЗ/iu.test(row.name) &&
+    row.regionalManualStatus === "reference" && /предварительно/iu.test(row.regionalFact ?? "");
+}
+function federalDisplayStatus(zone: FederalPlanZone) {
+  return zone === "achieved" ? "Достигнут"
+    : zone === "other" ? "Нет подтверждённых данных"
+      : zone === "reference" ? "Справочно" : "Отклонение";
+}
 type FederalPlanZone = "critical" | "lag" | "near" | "achieved" | "other" | "reference";
 type FederalPlanAssessment = {
   zone: FederalPlanZone;
@@ -2756,6 +2773,7 @@ function assessFederalPlan(row: FederalControlRow): FederalPlanAssessment {
       ? format(regional.quantity, 0) + " " + regional.quantityLabel
       : volumePair ? row.regionalFact ?? null : null;
   const isBoolean = row.plan.trim() === "Да";
+  const preliminary = federalPreliminaryFrloz(row);
   const manual = row.regionalManualStatus;
   const booleanFact = manual === "achieved" ? true
     : manual === "notAchieved" ? false
@@ -2763,12 +2781,12 @@ function assessFederalPlan(row: FederalControlRow): FederalPlanAssessment {
         : /^Нет$/iu.test(row.regionalFact?.trim() ?? "") ? false : null;
   const warning = row.sourceNote ?? null;
   const otherwise = (fact: string): FederalPlanAssessment => ({
-    zone: manual === "reference" ? "reference" : "other", score: null, fact, plan: planLabel, period,
-    deviation: manual === "reference" ? "Справочно: план и факт несопоставимы" : "Сопоставимый региональный расчёт по методике показателя не представлен",
+    zone: federalReferenceOnly(row) ? "reference" : "other", score: null, fact, plan: planLabel, period,
+    deviation: federalReferenceOnly(row) ? "Справочный показатель" : "Сопоставимый региональный расчёт по методике показателя не представлен",
     volume: null, shortage: null, warning,
   });
-  if (manual === "reference") {
-    return otherwise(row.regionalFact || "—");
+  if (federalReferenceOnly(row) || (manual === "reference" && !preliminary)) {
+    return otherwise(federalReferenceOnly(row) ? row.regionalFact || "—" : "—");
   }
   if (isBoolean) {
     if (booleanFact === null) return otherwise("—");
@@ -2805,8 +2823,8 @@ function assessFederalPlan(row: FederalControlRow): FederalPlanAssessment {
     : null;
   return {
     zone, score,
-    fact: unit === "%" ? format(value, 2) + "%" : format(value, 0),
-    plan: planLabel, period, deviation, volume, shortage,
+    fact: preliminary ? row.regionalFact! : unit === "%" ? format(value, 2) + "%" : format(value, 0),
+    plan: planLabel, period, deviation: preliminary ? "Предварительно: " + deviation : deviation, volume, shortage,
     warning: unit === "%" && value > 100
       ? "Доля превышает 100%: необходимо проверить числитель и знаменатель. " + (warning ?? "")
       : warning,
@@ -4551,14 +4569,12 @@ export default function Home() {
     () =>
       federalControl[federalSet].filter((row) => {
         const zone = assessFederalPlan(row).zone;
-        const displayStatus = zone === "achieved" ? "Достигнут"
-          : zone === "other" ? "В контракте"
-            : zone === "reference" ? "Справочно" : "Отклонение";
+        const displayStatus = federalDisplayStatus(zone);
         const statusMatches =
           federalStatus === "all" ||
           (federalStatus === "except-contract"
-            ? displayStatus !== "В контракте"
-            : displayStatus === federalStatus);
+            ? !federalInContract(row)
+            : federalStatus === "В контракте" ? federalInContract(row) : displayStatus === federalStatus);
         return (
           statusMatches &&
           (row.id + " " + row.name + " " + row.type)
@@ -4690,7 +4706,7 @@ export default function Home() {
   }, []);
   const extendedRegionalFactPercent = (item: ExtendedCardItem) => {
     const { row } = item;
-    if (row.regionalManualStatus === "reference") return null;
+    if (row.regionalManualStatus === "reference" && !federalPreliminaryFrloz(row)) return null;
     const regional = row.regionalId
       ? calculatedIndicatorById[row.regionalId]
       : undefined;
@@ -4721,8 +4737,8 @@ export default function Home() {
           (extendedCategory === "all" || category === extendedCategory) &&
           (extendedStatusFilter === "all" ||
             (extendedStatusFilter === "exceptContract"
-              ? status !== "contract"
-              : status === extendedStatusFilter)) &&
+              ? !federalInContract(row)
+              : extendedStatusFilter === "contract" ? federalInContract(row) : status === extendedStatusFilter)) &&
           factRangeMatches &&
           (row.id + " " + row.name + " " + (item.collegium?.id ?? ""))
             .toLowerCase()
@@ -4750,7 +4766,7 @@ export default function Home() {
           acc[regionalControlStatus(item.row, item.collegium)]++;
           return acc;
         },
-        { achieved: 0, notAchieved: 0, contract: 0, noData: 0 },
+        { achieved: 0, notAchieved: 0, contract: 0, reference: 0, noData: 0 },
       ),
     [extendedCatalog],
   );
@@ -4804,8 +4820,8 @@ export default function Home() {
       const regionalStatus = regionalControlStatus(row);
       if (regionalStatus === "achieved") regionalAchieved += 1;
       else if (regionalStatus === "notAchieved") regionalNotAchieved += 1;
-      else if (regionalStatus === "contract") contract += 1;
-      else noData += 1;
+      else if (regionalStatus === "noData") noData += 1;
+      if (federalInContract(row)) contract += 1;
       const regional = row.regionalId
         ? calculatedIndicatorById[row.regionalId]
         : undefined;
@@ -6745,8 +6761,8 @@ export default function Home() {
                   ["lag", "Отставание", "80–94,9% плана"],
                   ["near", "Близко к плану", "95–99,9% плана"],
                   ["achieved", "План достигнут", "100% и более"],
-                  ["other", "В контракте", "Нет сопоставимого факта"],
-                  ["reference", "Справочно", "Нет сопоставимого планового значения"],
+                  ["other", "Нет подтверждённых данных", "Нет сопоставимого факта"],
+                  ["reference", "Справочно", "Справочные показатели источника"],
                 ] as const).map(([zone, label, description]) => (
                   <button
                     type="button"
@@ -6794,6 +6810,7 @@ export default function Home() {
                     ["Достигнут", "Достигнут"],
                     ["Отклонение", "Отклонение"],
                     ["В контракте", "В контракте"],
+                    ["Нет подтверждённых данных", "Нет подтверждённых данных"],
                     ["Справочно", "Справочно"],
                   ] as const).map(([key, label]) => (
                     <button key={key} type="button" aria-pressed={federalStatus === key}
@@ -6814,7 +6831,7 @@ export default function Home() {
               <div className="federalPlanCardsIntro">
                 <div>
                   <h2>{federalPlanBand === "all" ? "Все показатели: от худших к выполненным" : (
-                    { critical: "Критическое отставание", lag: "Есть отставание", near: "Близко к плану", achieved: "План достигнут", other: "В контракте", reference: "Справочно" }[federalPlanBand]
+                    { critical: "Критическое отставание", lag: "Есть отставание", near: "Близко к плану", achieved: "План достигнут", other: "Нет подтверждённых данных", reference: "Справочно" }[federalPlanBand]
                   )}</h2>
                   <p>
                     Показано {federalPlanVisible.length} из {federalPlanAll.length} самостоятельных показателей.
@@ -6835,9 +6852,10 @@ export default function Home() {
                         lag: "Есть отставание",
                         near: "Близко к плану",
                         achieved: "План достигнут",
-                        other: "В контракте", reference: "Справочно",
+                        other: "Нет подтверждённых данных", reference: "Справочно",
                       } as const)[assessment.zone]}</b>
                     </div>
+                    {federalInContract(row) && <small className="sourceDataNote">В контракте · отдельный признак</small>}
                     <h3>
                       <button
                         type="button"
@@ -6852,7 +6870,7 @@ export default function Home() {
                     <div className="federalPlanFacts">
                       <div>
                         <small>Факт РТ · {assessment.period}</small>
-                        <strong>{assessment.fact}</strong>
+                        <strong>{assessment.zone === "other" ? "Нет подтверждённых данных" : assessment.fact}</strong>
                       </div>
                       <div>
                         <small>План</small>
@@ -6878,7 +6896,7 @@ export default function Home() {
                       </div>
                     )}
                     <div className="federalPlanProgress">
-                      <span>{row.semdEvidence ? "Регистрации по МО: отдельный исторический срез" : assessment.plan === "Да" ? "Качественный критерий" : assessment.score === null ? "В контракте · расчёт не представлен" : "Исполнение плана: " + format(assessment.score, 2) + "%"}</span>
+                      <span>{row.semdEvidence ? "Регистрации по МО: отдельный исторический срез" : assessment.plan === "Да" ? "Качественный критерий" : assessment.score === null ? "Расчёт не представлен" : "Исполнение плана: " + format(assessment.score, 2) + "%"}</span>
                       <b>{assessment.deviation}</b>
                     </div>
                     {(assessment.volume || assessment.shortage !== null) && (
@@ -6953,8 +6971,9 @@ export default function Home() {
                             ? regional.fact
                             : (regional.quantity ?? regional.fact)
                           : null);
-                      const regionalComparableToPlan =
-                        row.regionalManualStatus !== "reference" && regionalValue !== null &&
+                      const regionalAssessment = assessFederalPlan(row);
+                       const regionalComparableToPlan =
+                         (row.regionalManualStatus !== "reference" || federalPreliminaryFrloz(row)) && regionalValue !== null &&
                         planMetric.value !== null &&
                         ((regionalIsPercent && planMetric.unit === "%") ||
                           (!regionalIsPercent && planMetric.unit === "count"));
@@ -6994,19 +7013,8 @@ export default function Home() {
                             : delta < 0
                               ? "bad"
                               : "warn";
-                      const fallbackStatus =
-                        row.status === "Нет расчёта"
-                          ? "В контракте"
-                          : row.status;
-                      const fallbackTone =
-                        row.status === "Достигнут"
-                          ? "good"
-                          : row.status === "Отклонение"
-                            ? "bad"
-                            : row.status === "Нет расчёта" ||
-                                row.status === "В контракте"
-                              ? "contract"
-                              : "na";
+                      const fallbackStatus = federalDisplayStatus(regionalAssessment.zone);
+                       const fallbackTone = regionalAssessment.zone === "achieved" ? "good" : ["critical", "lag", "near"].includes(regionalAssessment.zone) ? "bad" : "na";
                       const denominator =
                         regionalIsPercent && !fileRegional
                           ? quantityDenominator(regional?.quantityLabel)
@@ -7189,21 +7197,10 @@ export default function Home() {
                             )}
                           </td>
                           <td>
-                            {regionalValue !== null ? (
-                              <span
-                                className={`federalStatus ${regionalStatus}`}
-                              >
-                                {regionalStatus === "good"
-                                  ? "Достигнут"
-                                  : regionalStatus === "na"
-                                    ? "Справочно / критерий не подтверждён"
-                                    : "Отклонение"}
-                              </span>
-                            ) : (
-                              <span className={`federalStatus ${fallbackTone}`}>
-                                {fallbackStatus}
-                              </span>
-                            )}
+                            <span className={`federalStatus ${fallbackTone}`}>
+                              {fallbackStatus}{federalPreliminaryFrloz(row) ? " · предварительно" : ""}
+                            </span>
+                            {federalInContract(row) && <small>В контракте</small>}
                           </td>
                         </tr>
                       );
@@ -9383,9 +9380,9 @@ export default function Home() {
                   </div>
                   <IndicatorHelp key={selectedFederalDetail.key} metric={selectedFederalDetail.key} name={selectedFederalDetail.row.name} />
                   <div className="federalDetailFacts">
-                    <article><small>{selectedFederalDetail.row.regionalManualStatus === "reference" ? "Справочный факт регистрации" : "Факт РТ"}</small><strong>{selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? selectedFederalAssessment.fact : selectedFederalDetail.row.regionalFact ?? "Нет данных"}</strong><span>{selectedFederalAssessment.period}</span></article>
+                    <article><small>{selectedFederalDetail.row.regionalManualStatus === "reference" && !federalPreliminaryFrloz(selectedFederalDetail.row) ? "Справочный факт регистрации" : "Факт РТ"}</small><strong>{selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? selectedFederalAssessment.fact : selectedFederalDetail.row.regionalFact ?? "Нет данных"}</strong><span>{selectedFederalAssessment.period}</span></article>
                     <article><small>План</small><strong>{selectedFederalAssessment.plan}</strong><span>{selectedFederalAssessment.deviation}</span></article>
-                    <article><small>Статус исполнения</small><strong>{selectedFederalAssessment.zone === "achieved" ? "Достигнут" : selectedFederalAssessment.zone === "reference" || selectedFederalAssessment.zone === "other" ? "Не подтверждён" : "Не достигнут"}</strong><span>{selectedFederalAssessment.volume ?? selectedFederalAssessment.deviation}</span></article>
+                    <article><small>Статус исполнения</small><strong>{federalDisplayStatus(selectedFederalAssessment.zone) + (federalPreliminaryFrloz(selectedFederalDetail.row) ? " · предварительно" : "")}</strong><span>{selectedFederalAssessment.volume ?? selectedFederalAssessment.deviation}</span>{federalInContract(selectedFederalDetail.row) && <small>В контракте · отдельный признак</small>}</article>
                   </div>
                   <p className="sourceDataNote"><b>Источник регионального факта:</b> {selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? moData[selectedFederalDetail.row.regionalId]?.note : selectedFederalDetail.row.sourceNote ?? "Региональный факт сохранён в перечне федерального контроля. Отдельная первичная выгрузка для этого показателя не подключена."}</p>
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "6" && <FrlozTypesTable />}
