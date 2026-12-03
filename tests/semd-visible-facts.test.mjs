@@ -21,13 +21,13 @@ test('FRLOZ reports coverage, not sum; missing data are not zeros',()=>{
  assert.deepEqual([f.kind,f.november,f.operational,f.total],['types',2,3,3]);
  assert.equal(getVisibleSemdFacts(nov,mk({}),key).operational,null);
 });
-test('production REMD volumes never imply test REMD execution',()=>{
+test('six production types count threshold, missing stays unknown',()=>{
  const key='federal:agreement:7';
- const a=mk({[key]:[row('A',10000,'1'),row('B',15000,'2')]});
- const f=getVisibleSemdFacts(a,a,key);
- assert.equal(f.kind,'test');assert.equal(f.november,null);assert.equal(f.operational,null);
- const b=mk({[key]:[row('A',10000,'1',100),row('B',15000,'2',99)]});
- assert.equal(getVisibleSemdFacts(b,b,key).november,1);
+ const a=mk({[key]:[row('A',10000,'1'),row('B',99,'2'),row('C',null,'3')]});
+ const b=mk({[key]:[row('C',0,'3'),row('A',10000,'1'),row('B',100,'2')]});
+ const f=getVisibleSemdFacts(a,b,key);
+ assert.equal(f.kind,'sixTypes');assert.equal(f.november,1);assert.equal(f.operational,2);
+ assert.equal(f.novemberMissing,1);assert.equal(f.operationalMissing,0);
 });
 test('visible facts are wired in sidebar, indicator headers, and federal overview',()=>{
  const page=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');

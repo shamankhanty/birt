@@ -11,7 +11,9 @@ test('latest SEMD snapshot: exact counts and separate status',()=>{
  assert.equal(a.frlozMissing,0);
  assert.match(a.patches['6'].regionalFact,/24 из 35/);
  assert.equal(a.patches['6'].regionalManualStatus,'reference');
- assert.equal(a.patches['7'],undefined);
+ assert.match(a.patches['7'].regionalFact,/50% подтверждено · 3 из 6 · без данных: 1/);
+ assert.equal(a.patches['7'].regionalManualStatus,'notAchieved');
+ assert.deepEqual(a.references['federal:agreement:7'].map(x=>x.count),[17619,null,1,1840,0,891996]);
  assert.match(a.patches['8'].regionalFact,/0 из 5/);
  assert.equal(a.patches['8'].regionalPeriod,'январь–октябрь 2026');
  for(const [id,n] of [['11',4652],['12',6],['13',0],['14',1],['15',3829],['37',2660],['38',17619],['39.1',1519623],['39.2',29185]]) {
@@ -34,17 +36,21 @@ test('new snapshot refreshes linked facts, missing data never becomes zero',()=>
  assert.equal(build(r).references['federal:agreement:11'][0].count,null);
  assert.equal(build(r).patches['11'].regionalManualStatus,'reference');
 });
-test('production is not test; six unique OIDs and per-kind threshold required',()=>{
- const t={...remd,source:'test report',period:'2026',environment:'production',types:remd.types.map(x=>({...x,count:100}))};
- assert.equal(build(report,t).patches['7'],undefined);
- t.environment='test';
- assert.equal(build(report,t).patches['7'].regionalManualStatus,'achieved');
- t.types[0].count=99; t.types[1].count=101;
- assert.equal(build(report,t).patches['7'].regionalManualStatus,'notAchieved');
- t.types[0].oid=t.types[1].oid;
- assert.equal(build(report,t).patches['7'],undefined);
+test('six production types: unique OIDs, per-kind threshold and unknown versus zero',()=>{
+ const r=structuredClone(report);
+ r.items=r.items.filter(x=>!remd.types.some(t=>t.name===x.name));
+ r.items.push(...remd.types.map(x=>({name:x.name,count:100})));
+ assert.equal(build(r).patches['7'].regionalManualStatus,'achieved');
+ r.items.find(x=>x.name===remd.types[0].name).count=99;
+ r.items.find(x=>x.name===remd.types[1].name).count=101;
+ assert.equal(build(r).patches['7'].regionalManualStatus,'notAchieved');
+ r.items=r.items.filter(x=>x.name!==remd.types[0].name);
+ assert.equal(build(r).patches['7'].regionalManualStatus,'reference');
+ assert.match(build(r).patches['7'].regionalFact,/без данных: 1/);
+ const invalid=structuredClone(remd);invalid.types[0].oid=invalid.types[1].oid;
+ assert.equal(build(r,invalid).patches['7'],undefined);
 });
-
+ 
 test('November archive and December operational report are distinct snapshots',()=>{
  const nov=load('semd-summary-2026-11');
  assert.equal(nov.period,'01.01.2026–30.11.2026');
