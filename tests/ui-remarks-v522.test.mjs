@@ -5,7 +5,7 @@ import fs from "node:fs";
 const page = fs.readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 const css = fs.readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
 
-test("relocated summary provides the all-except-contract status filter and the contract band", () => {
+test("relocated summary provides the all-except-contract status filter and the independent contract flag", () => {
   const start = page.indexOf('{tab === "unified" && (');
   const end = page.indexOf('{tab === "ranking" && (', start);
   const summary = page.slice(start, end);
@@ -17,7 +17,11 @@ test("relocated summary provides the all-except-contract status filter and the c
   assert.match(summary, /\["except-contract", "Все, кроме «В контракте»"\]/u);
   assert.match(summary, /\["В контракте", "В контракте"\]/u);
   assert.doesNotMatch(summary, /<select\s+aria-label="Статус показателя"/u);
-  assert.match(summary, /\["other", "В контракте"/u);
+  assert.match(summary, /\["other", "Нет подтверждённых данных"/u);
+  assert.match(summary, /\["Нет подтверждённых данных", "Нет подтверждённых данных"\]/u);
+  assert.match(summary, /federalInContract\(row\) && <small/u);
+  assert.match(page, /\? !federalInContract\(row\)\s*:\s*federalStatus === "В контракте" \? federalInContract\(row\) : displayStatus === federalStatus/u);
+  assert.doesNotMatch(summary, /\["other", "В контракте"/u);
   assert.doesNotMatch(page, /<span>08<\/span> Показатели на контроле РФ/u);
 });
 
