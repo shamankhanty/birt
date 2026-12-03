@@ -3,6 +3,7 @@
 import FaqDashboard, { knowledgeItems } from "./faq-dashboard";
 import indicatorReferenceData from "./indicator-reference.json";
 import executionCriteriaRaw from "./indicator-execution-criteria.json";
+import { applySourcePeriodAudit, hasAuditedCertificateSnapshot, novemberPeriodAudit, stationaryPeriodAudit } from "../lib/source-period-audit.js";
 import Incident38Dashboard from "./incident38-dashboard";
 import VitrinaDashboard from "./vitrina-dashboard";
 import FrlozTypesTable from "./frloz-types-table";
@@ -614,7 +615,7 @@ const baselineIndicators: Indicator[] = [
 // Operational facts are always read from the accepted production datasets. The
 // table above contains stable presentation fallbacks only; it is never the
 // source of a current date, period, total, numerator or denominator.
-const activeMoDataRaw = filterActiveDatasetMap(moDataRaw as Record<string, any>, {detailsByMetric: moDetailOidsRaw});
+const activeMoDataRaw = filterActiveDatasetMap(applySourcePeriodAudit(moDataRaw) as Record<string, any>, {detailsByMetric: moDetailOidsRaw});
 const activeOperationalMoRaw = filterActiveDatasetMap(operationalMoRaw as Record<string, any>);
 const activeOrganizationStatusRaw = filterActiveDatasetMap(organizationStatusRaw as Record<string, any>);
 const activeOperationalHistory = Object.fromEntries(Object.entries(operationalHistoryRaw).map(([id,cuts]) => [id, cuts.map(cut=>filterActiveOrganizationRows(cut)).filter(cut=>!cut.activeComparisonUnavailable)])) as Record<string, MoDataset[]>;
@@ -9384,6 +9385,7 @@ export default function Home() {
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "8" && <FrlloOctoberTable />}
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "7" && <TestRemdSixTypesTable />}
                   <SemdLinkedReference metric={selectedFederalDetail.key} />
+                  <SourcePeriodAuditNotice metric={selectedFederalDetail.row.regionalId ?? selectedFederalDetail.key} />
                   {selectedFederalDetail.row.semdEvidence && (
                     <div className="federalDetailAvailability">
                       <h2>Исторический срез регистрации СЭМД по медицинским организациям</h2>
@@ -9447,6 +9449,7 @@ export default function Home() {
               </div>
               <IndicatorHelp key={matrixMetric} metric={matrixMetric} name={selectedDataset.name} guidance={selectedGuidance} methodology={selectedMethodology} />
               <SemdLinkedReference metric={matrixMetric} />
+              <SourcePeriodAuditNotice metric={matrixMetric} />
               {(matrixMetric === "egpu" || matrixMetric === "egpu2days") && (
                 <section className="attachmentInflowStrip" data-testid="attachment-inflow" aria-label="Ориентир новых заявлений на прикрепление">
                   <div className="attachmentInflowValue">
@@ -12241,6 +12244,25 @@ type ExecutionCriteria = {
   regionalOnly: Record<string, string>;
 };
 const executionCriteria = executionCriteriaRaw as ExecutionCriteria;
+
+function SourcePeriodAuditNotice({metric}: {metric: string}) {
+  const datasets = moDataRaw as Record<string, {date: string; period?: string; numerator?: number; denominator?: number}>;
+  if ((metric === "birth" || metric === "death") && hasAuditedCertificateSnapshot(metric,datasets[metric])) {
+    const audit = novemberPeriodAudit[metric];
+    return <section className="sourceDataNote" data-testid="certificate-period-audit" style={{borderLeft:"4px solid #d97706",padding:"12px 16px",background:"#fff7ed",color:"#7c2d12",borderRadius:8}}>
+      <strong>Ноябрьский итог РТ · предварительный пересчёт по датам событий</strong>
+      <p style={{margin:"6px 0"}}><b>{format(audit.numerator,0)} / {format(audit.denominator,0)} = {format(audit.numerator/audit.denominator*100,2)}%</b> за 01.01–30.11.2026. По переданным результатам аудита исключены {audit.excludedRecords} декабрьские записи. Первичные строки не доступны для независимой сверки.</p>
+      <p style={{margin:"6px 0"}}>Таблица МО и основной оперативный факт ниже относятся к выгрузке от 02.12.2026 с декабрьскими записями. Они не являются закрытым ноябрьским рейтингом. Для завершения пересчёта по МО нужен исходный Excel.</p>
+    </section>;
+  }
+  if(metric==="tvspStationary" && datasets[metric]?.date===stationaryPeriodAudit.date && datasets[metric]?.period===stationaryPeriodAudit.period) {
+    return <section className="sourceDataNote" data-testid="stationary-period-audit" style={{borderLeft:"4px solid #d97706",padding:"12px 16px",background:"#fff7ed",color:"#7c2d12",borderRadius:8}}>
+      <strong>Период отчёта: январь–декабрь 2026</strong>
+      <p style={{margin:"6px 0"}}>Выгрузка 02.12 содержит декабрьский период, несмотря на название файла. Архивный ноябрьский срез от {stationaryPeriodAudit.novemberDate}: {stationaryPeriodAudit.novemberObjects.fact}/{stationaryPeriodAudit.novemberObjects.plan} федеральных объектов контроля; {stationaryPeriodAudit.novemberSubunits.fact}/{stationaryPeriodAudit.novemberSubunits.plan} СП. Эти уровни учёта не смешиваются. <a href={"https://github.com/shamankhanty/birt/tree/"+stationaryPeriodAudit.sourceCommit} target="_blank" rel="noopener noreferrer">Источник архивного среза</a>.</p>
+    </section>;
+  }
+  return null;
+}
 
 function SemdLinkedReference({metric}: {metric: string}) {
   const rows = semdLinkedFacts.references[metric];
