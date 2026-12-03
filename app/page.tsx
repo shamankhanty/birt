@@ -2,6 +2,7 @@
 
 import FaqDashboard, { knowledgeItems } from "./faq-dashboard";
 import indicatorReferenceData from "./indicator-reference.json";
+import executionCriteriaRaw from "./indicator-execution-criteria.json";
 import Incident38Dashboard from "./incident38-dashboard";
 import VitrinaDashboard from "./vitrina-dashboard";
 import FrlozTypesTable from "./frloz-types-table";
@@ -12220,11 +12221,73 @@ function RatingPanel({
   );
 }
 
+type ExecutionCriteria = {
+  source: string;
+  pages: Record<string, { summary: string; extract: string }>;
+  pageMap: Record<string, number>;
+  relatedOnly: string[];
+  regionalOnly: Record<string, string>;
+};
+const executionCriteria = executionCriteriaRaw as ExecutionCriteria;
+
+function IndicatorExecutionRequirements({ metric, methodology }: { metric: string; methodology?: Methodology }) {
+  const pageNumber = executionCriteria.pageMap[metric];
+  const official = pageNumber ? executionCriteria.pages[String(pageNumber)] : undefined;
+  const regional = executionCriteria.regionalOnly[metric];
+  const isRelated = executionCriteria.relatedOnly.includes(metric);
+  const federalRows = [
+    ...federalControl.agreement.map(row => ({ row, source: "agreement" })),
+    ...federalControl.collegium.map(row => ({ row, source: "collegium" })),
+  ];
+  const matched = federalRows.filter(({ row, source }) =>
+    metric === `federal:${source}:${row.id}` || (!metric.startsWith("federal:") && row.regionalId === metric));
+  const dataset = moData[metric];
+  const localPlan = metric === "visitMax" ? "654 000 записей за 2026 год" :
+    metric === "tmkMaxCount" ? "193 000 ТМК за 2026 год" :
+    metric === "elnMaxCount" ? "99 000 ЛВН за 2026 год" :
+    dataset?.plan !== null && dataset?.plan !== undefined ?
+      `${dataset.direction === "lower" ? "Не более " : "Не менее "}${format(dataset.plan, 2)}${dataset.unit === "%" ? "%" : dataset.unit ? " " + dataset.unit : ""}` : null;
+  const important = official?.summary ?? regional ?? methodology?.note;
+  if (!important && !matched.length && !localPlan) return null;
+  const mismatch: Record<string, string> = {
+    semd228: "В рабочем расчёте BIRT используется MAX(122; 228) по каждой МО; отдельный компонент репродуктивного здоровья требует подключения исходника. Федеральный итог — за II полугодие.",
+    ambulatoryCase: "Рабочий знаменатель BIRT — случаи, поданные на оплату. Для федеральной оценки необходимы предусмотренные методикой категории ФОМС за сопоставимый период.",
+    smp: "Рабочий расчёт BIRT использует АСУ СМП; федеральный знаменатель — ФОМС. Сопоставимость требует проверки.",
+    "federal:agreement:7": "Наличие документов в промышленном РЭМД не подтверждает тестовые регистрации. При отсутствии тестовой выгрузки факт не установлен.",
+    "federal:agreement:15": "Промышленная регистрация заключений водителей не доказывает выполнение федерального критерия.",
+    "federal:agreement:38": "Общий объём выписок ВК не подтверждает требуемую цель. Необходимо проверить содержимое документа и отчёт о внедрении.",
+    "federal:agreement:39": "Оба вида рецептов обязательны; количество одного вида не компенсирует отсутствие другого.",
+    "federal:agreement:6": "Сопоставление по названию из сводной выгрузки без OID предварительное; требуется проверка перечня и автоматизированного формирования.",
+    doctorsAll: "Федеральный показатель накопительный; оперативная месячная выгрузка не заменяет накопительный расчёт.",
+  };
+  return (
+    <div data-testid="indicator-execution-requirements" style={{ display: "grid", gap: 12, minWidth: 0 }}>
+      {matched.length > 0 && <div style={{ padding: 14, borderRadius: 8, background: "#eef8f3", borderLeft: "4px solid #166354", color: "#14532d" }}>
+        <strong style={{ display: "block" }}>Целевое значение / план</strong>
+        {matched.map(({ row, source }) => <p key={source + ":" + row.id} style={{ margin: "5px 0 0", fontWeight: 600 }}>{source === "agreement" ? "Соглашение" : "Коллегия"} · № {row.id}: {row.plan}</p>)}
+      </div>}
+      {localPlan && !metric.startsWith("federal:") && <div style={{ padding: 14, borderRadius: 8, background: "#eef8f3", borderLeft: "4px solid #166354", color: "#14532d" }}><strong>Рабочий план BIRT: {localPlan}</strong><p style={{ margin: "4px 0 0", fontSize: 14 }}>Период и периметр рабочего плана указаны в карточке. Федеральная оценка может иметь иной период.</p></div>}
+      {important && <div style={{ padding: 16, borderRadius: 8, background: "#fff1f2", borderLeft: "4px solid #b91c1c", color: "#7f1d1d" }}>
+        <strong style={{ display: "block", fontSize: 17, marginBottom: 8 }}>{isRelated ? "Связанный федеральный критерий (не равен рабочему показателю)" : official ? "Обязательные требования к выполнению" : "Условия расчёта и ограничения"}</strong>
+        <p style={{ margin: 0, fontWeight: 500 }}>{important}</p>
+      </div>}
+      {mismatch[metric] && <div style={{ padding: 14, borderRadius: 8, background: "#fff7ed", borderLeft: "4px solid #c2410c", color: "#7c2d12" }}><strong style={{ display: "block" }}>Внимание: условие зачёта</strong><p style={{ margin: "4px 0 0" }}>{mismatch[metric]}</p></div>}
+      {official && <div style={{ padding: 14, borderRadius: 8, background: "#eff6ff", borderLeft: "4px solid #2563eb", color: "#1e3a8a" }}>
+        <strong style={{ display: "block" }}>Источник федеральной методики</strong>
+        <p style={{ margin: "4px 0 8px" }}>{executionCriteria.source}, стр. {pageNumber}. {isRelated ? "Приведена связанная методика; не применять её автоматически к рабочему показателю." : "Для зачёта применяются все условия, перечисленные в источнике."}</p>
+        <details><summary style={{ cursor: "pointer", fontWeight: 600 }}>Все условия и полный текст страницы методики</summary><div style={{ marginTop: 10, whiteSpace: "pre-wrap", overflowWrap: "anywhere", color: "#172b45", fontSize: 14, lineHeight: 1.5 }}>{official.extract}</div></details>
+      </div>}
+      {!official && (regional || matched.length > 0) && <p style={{ margin: 0, color: "#475569", fontSize: 14 }}>Источник: план и рабочая методика BIRT. Отдельная федеральная формула в проверенном документе не подтверждена; неизвестные условия не заменяются предположениями.</p>}
+    </div>
+  );
+}
+
 function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string; name: string; guidance?: Guidance; methodology?: Methodology }) {
   const [panel, setPanel] = useState<"purpose" | "method" | "mis" | "actions" | "faq" | null>(null);
   const questions = knowledgeItems.filter((item) => item.metrics.includes(metric));
   const reference = (indicatorReferenceData as Record<string, { navigatorId: string; purpose: string; mis?: { action: string; title: string; url: string } }>)[metric];
   const purpose = reference?.purpose;
+  const hasExecutionRequirements = Boolean(executionCriteria.pageMap[metric] || executionCriteria.regionalOnly[metric]);
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const close = useCallback(() => {
@@ -12241,7 +12304,7 @@ function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string
     return () => window.removeEventListener("keydown", onKey);
   }, [panel, close]);
   const controlStyle = { padding: "5px 10px", border: "1px solid #d5dfe9", borderRadius: 6, background: "transparent", color: "inherit", font: "inherit", fontSize: 13, cursor: "pointer" };
-  const controls = [ ...(purpose ? [{ key: "purpose" as const, label: "Что это и зачем" }] : []), ...(methodology ? [{ key: "method" as const, label: "Методика расчёта" }] : []), ...(reference?.mis ? [{ key: "mis" as const, label: "Как выполнить в МИС" }] : []), ...(guidance ? [{ key: "actions" as const, label: "Что делать МО" }] : []), ...(questions.length ? [{ key: "faq" as const, label: `Вопросы и ответы (${questions.length})` }] : []) ];
+  const controls = [ ...(purpose ? [{ key: "purpose" as const, label: "Что это и зачем" }] : []), ...(methodology || hasExecutionRequirements ? [{ key: "method" as const, label: "Методика расчёта" }] : []), ...(reference?.mis ? [{ key: "mis" as const, label: "Как выполнить в МИС" }] : []), ...(guidance ? [{ key: "actions" as const, label: "Что делать МО" }] : []), ...(questions.length ? [{ key: "faq" as const, label: `Вопросы и ответы (${questions.length})` }] : []) ];
   if (!controls.length) return null;
   return (
     <section data-testid="indicator-help" aria-label="Справка о показателе" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "8px 0 12px" }}>
@@ -12266,8 +12329,11 @@ function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string
               <p style={{ margin: 0 }}>{reference.mis.action}</p>
               <a href={reference.mis.url} target="_blank" rel="noopener noreferrer">Инструкция Wiki Витакор: {reference.mis.title} ↗</a>
             </div>
-          ) : panel === "method" && methodology ? (
+          ) : panel === "method" && (methodology || hasExecutionRequirements) ? (
             <div data-testid="egpu-panel-method" style={{ display: "grid", gap: 16, minWidth: 0 }}>
+              <IndicatorExecutionRequirements metric={metric} methodology={methodology} />
+              {methodology && <>
+              {hasExecutionRequirements && <h3 style={{ margin: "4px 0 0", fontSize: 17 }}>Рабочий расчёт BIRT</h3>}
               <div style={{ padding: 16, borderRadius: 10, background: "#eef5f4", overflowWrap: "anywhere" }}>
                 <small style={{ display: "block", color: "#475569", marginBottom: 6 }}>Формула</small>
                 <strong style={{ fontSize: 17 }}>{methodology.formula}</strong>
@@ -12284,6 +12350,7 @@ function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string
                   <p style={{ margin: 0, overflowWrap: "anywhere" }}>{value}</p>
                 </div>
               ))}
+              </>}
             </div>
           ) : panel === "actions" && guidance ? (
             <div data-testid="egpu-panel-actions" style={{ display: "grid", gap: 16, minWidth: 0 }}>
