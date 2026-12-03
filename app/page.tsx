@@ -6496,6 +6496,7 @@ export default function Home() {
           {tab === "faq" && <FaqDashboard />}
           {tab === "gisOms" && (
             <section aria-label="ГИС ОМС — федеральный мониторинг">
+              <IndicatorHelp metric="gisOms" name="ГИС ОМС" />
               <iframe
                 title="ГИС ОМС — федеральный мониторинг за III квартал 2026"
                 src="./gis-oms-2026-q3.html"
@@ -8276,8 +8277,8 @@ export default function Home() {
             </>
           )}
 
-          {tab === "incident38" && <Incident38Dashboard onOpenFrmrMo={(oid) => { setFrmrTargetOid(oid); setShowMatrixSections(false); setMobileMenuOpen(false); setTab("frmr"); }} />}
-          {tab === "vitrina" && <VitrinaDashboard />}
+          {tab === "incident38" && <><IndicatorHelp metric="incident38" name="И38 · Запись к врачу" /><Incident38Dashboard onOpenFrmrMo={(oid) => { setFrmrTargetOid(oid); setShowMatrixSections(false); setMobileMenuOpen(false); setTab("frmr"); }} /></>}
+          {tab === "vitrina" && <><IndicatorHelp metric="vitrina" name="Витрина записи к врачу" /><VitrinaDashboard /></>}
 
           {tab === "waybill" && (
             <>
@@ -8294,6 +8295,7 @@ export default function Home() {
                   </strong>
                 </div>
               </div>
+              <IndicatorHelp metric="waybill" name="Электронный путевой лист" />
               <section className="waybillDynamics">
                 <div className="dynamicsHead">
                   <div>
@@ -9166,6 +9168,7 @@ export default function Home() {
             </>
           )}
 
+          {tab === "remdErrors" && remdView === "errors" && <IndicatorHelp metric="remdErrors" name="Ошибки регистрации СЭМД" />}
           {tab === "remdErrors" && (
             <div className="remdSectionTabs" role="tablist" aria-label="Разделы РЭМД">
               {([
@@ -9183,6 +9186,7 @@ export default function Home() {
 
           {(tab === "semd" || (tab === "remdErrors" && remdView === "semd")) && (
             <>
+              <IndicatorHelp metric="semd" name="Все виды СЭМД" />
               <div className="pageHead semdHead">
                 <div>
                   <p className="eyebrow">РЭМД · БЕЗ ДЕТАЛИЗАЦИИ ПО МО</p>
