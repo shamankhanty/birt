@@ -12287,8 +12287,8 @@ function EgpuFinalStatusHelp({ guidance, methodology }: { guidance?: Guidance; m
 }
 
 function ActionGuide({ guidance, expanded = false }: { guidance: Guidance; expanded?: boolean }) {
-  return (
-    <details className="actionGuide" open={expanded || undefined}>
+  const content = (
+    <>
       <summary>
         <span>
           <b>Что сделать медицинской организации</b>
@@ -12314,8 +12314,9 @@ function ActionGuide({ guidance, expanded = false }: { guidance: Guidance; expan
           {guidance.caution && <p>{guidance.caution}</p>}
         </div>
       </div>
-    </details>
+    </>
   );
+  return expanded ? <details className="actionGuide" open={true}>{content}</details> : <details className="actionGuide">{content}</details>;
 }
 
 function MethodologyGuide({ methodology }: { methodology: Methodology }) {
