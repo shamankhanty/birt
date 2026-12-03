@@ -4,7 +4,7 @@ import FaqDashboard, { knowledgeItems } from "./faq-dashboard";
 import indicatorReferenceData from "./indicator-reference.json";
 import executionCriteriaRaw from "./indicator-execution-criteria.json";
 import { methodologyBlocks, simpleFederalFormula } from "../lib/methodology-format.js";
-import { verifiedFormula, verifiedPeriod, verifiedOidList } from "../lib/methodology-verified.js";
+import { verifiedFormula, verifiedPeriod, verifiedOidList, hideVerifiedFormula } from "../lib/methodology-verified.js";
 import { getVisibleSemdFacts } from "../lib/semd-visible-facts.js";
 import { applySourcePeriodAudit, hasAuditedCertificateSnapshot, novemberPeriodAudit, stationaryPeriodAudit } from "../lib/source-period-audit.js";
 import Incident38Dashboard from "./incident38-dashboard";
@@ -12363,6 +12363,7 @@ function VerifiedOidTable({ page }: { page: number | string }) {
     <div style={{ border: "1px solid #e2e8f0", borderRadius: 8, overflow: "hidden" }}>{rows.map(([oid, name]) => <div key={oid} style={{ display: "grid", gridTemplateColumns: "minmax(65px, 85px) minmax(0, 1fr)", gap: 9, padding: "8px 10px", borderBottom: "1px solid #e2e8f0", fontSize: 14 }}>
       <b>{oid}</b><span>{name}</span>
     </div>)}</div>
+    {Number(page) === 45 && <small>В оригинале: OID 324, 330, 331 — публикация в тестовой среде в мае 2026 г., в продуктивной — в июле; OID 332, 333, 334 — в тестовой среде в июне, в продуктивной — в сентябре 2026 г.</small>}
     <small>Соответствие OID и названий сверено с расположением строк в оригинале федеральной методики, стр. {page}.</small>
     <a href="https://nsi.rosminzdrav.ru/dictionaries/1.2.643.5.1.13.13.11.1520" target="_blank" rel="noopener noreferrer" style={{ fontSize: 14 }}>Справочник «ЭМД»</a>
   </section>;
@@ -12386,7 +12387,7 @@ function readableFederalExtract(extract: string, page: number | string) {
 }
 
 function FederalMethodologyText({ extract, page }: { extract: string; page: number | string }) {
-  const blocks = methodologyBlocks(readableFederalExtract(extract, page), page);
+  const blocks = methodologyBlocks(hideVerifiedFormula(readableFederalExtract(extract, page), page), page);
   const formula = simpleFederalFormula(extract);
   const rendered = [];
   for (let i = 0; i < blocks.length; i++) {
