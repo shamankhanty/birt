@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { getVisibleSemdFacts } from '../lib/semd-visible-facts.js';
+const mk=(references,period='01.01.2026–30.11.2026')=>({references,period,patches:{}});
+const row=(name,count,oid=null,testCount=null)=>({name,oid,count,testCount});
+test('multi-document references keep separate counts and exact matching, including zero and missing',()=>{
+ const nov=mk({hospital:[row('Эпикриз в стационаре выписной',100),row('Выписной эпикриз из родильного дома',0),row('unknown',null)]});
+ const op=mk({hospital:[row('Выписной эпикриз из родильного дома',5),row('Эпикриз в стационаре выписной',110)]},'01.01.2026–02.12.2026');
+ const f=getVisibleSemdFacts(nov,op,'federal:agreement:99','hospital');
+ assert.equal(f.kind,'registrations');
+ assert.deepEqual(f.rows.map(r=>[r.november,r.operational]),[[100,110],[0,5],[null,null]]);
+ assert.equal(f.novemberPeriod,nov.period);assert.equal(f.operationalPeriod,op.period);
+ assert.equal(getVisibleSemdFacts(nov,op,'unmapped'),null);
+});
+test('FRLOZ reports coverage, not sum; missing data are not zeros',()=>{
+ const key='federal:agreement:6';
+ const nov=mk({[key]:[row('A',1,'1'),row('B',0,'2'),row('C',5,'3')]});
+ const op=mk({[key]:[row('A',2,'1'),row('B',1,'2'),row('C',5,'3')]});
+ const f=getVisibleSemdFacts(nov,op,key);
+ assert.deepEqual([f.kind,f.november,f.operational,f.total],['types',2,3,3]);
+ assert.equal(getVisibleSemdFacts(nov,mk({}),key).operational,null);
+});
+test('production REMD volumes never imply test REMD execution',()=>{
+ const key='federal:agreement:7';
+ const a=mk({[key]:[row('A',10000,'1'),row('B',15000,'2')]});
+ const f=getVisibleSemdFacts(a,a,key);
+ assert.equal(f.kind,'test');assert.equal(f.november,null);assert.equal(f.operational,null);
+ const b=mk({[key]:[row('A',10000,'1',100),row('B',15000,'2',99)]});
+ assert.equal(getVisibleSemdFacts(b,b,key).november,1);
+});
+test('visible facts are wired in sidebar, indicator headers, and federal overview',()=>{
+ const page=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
+ for(const fragment of ['<SemdVisibleFacts metric={id} compact','<SemdVisibleFacts metric={item.key}', '<SemdVisibleFacts metric={selectedFederalDetail.key}', '<SemdVisibleFacts metric={matrixMetric}', '<SemdVisibleFacts metric={i.id}', '<SemdVisibleFacts metric={`federal:${federalSet}:${row.id}`}']) assert.ok(page.includes(fragment),fragment);
+});

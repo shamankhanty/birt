@@ -805,3 +805,22 @@ body{font-size:14px}
 .maxToneLegend span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:currentColor}
 
 .hearingList>article.directoryOnly{border-left-color:#a1ada9}.hearingList>article.directoryOnly .hearingRank>span{background:#edf3f1;color:#506a62}
+
+
+/* Linked registrations are always separate from KPI fact and plan colours. */
+.semdVisibleFacts{margin:8px 0;padding:8px 10px;border:1px solid #d5e0e5;border-radius:8px;background:#f4f8fa;color:#385463;font-size:12px;line-height:1.35;min-width:0;font-variant-numeric:tabular-nums}
+.semdVisibleLabel{font-size:11px;font-weight:750;color:#385463;margin-bottom:4px}
+.semdVisibleLine{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:start;padding:3px 0}
+.semdVisibleLine>span{display:block;color:inherit;font-size:inherit;line-height:inherit;white-space:normal;overflow-wrap:anywhere;overflow:visible}
+.semdVisibleLine>span:nth-child(n+2){text-align:right;font-weight:700}
+.semdVisibleDates{border-bottom:1px solid #d5e0e5;font-size:10px}
+.semdVisibleDates>span:nth-child(n+2){font-weight:500}
+.semdVisibleSingle{font-weight:700}
+.sideMetricButton .semdVisibleCompact{grid-column:1/-1;width:100%;margin:2px 0 0;padding:5px 6px;text-align:left;font-size:10px;box-sizing:border-box}
+.sideMetricButton .semdVisibleCompact .semdVisibleLabel{font-size:9px}
+.sideMetricButton .semdVisibleCompact .semdVisibleLine{gap:4px;padding:2px 0}
+.sideMetricButton .semdVisibleCompact .semdVisibleLine>span{display:block;-webkit-line-clamp:unset;color:inherit;font-size:inherit;line-height:inherit;white-space:normal;text-overflow:clip;overflow:visible}
+.sideMetricButton .semdVisibleCompact .semdVisibleDates{font-size:9px}
+.indicatorTitleBody{flex:1;min-width:0}
+.indicatorTitle .semdVisibleFacts{max-width:760px}
+@media(max-width:600px){.semdVisibleFacts{font-size:11px;padding:6px}.semdVisibleDates{font-size:9px}}

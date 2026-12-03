@@ -3,6 +3,7 @@
 import FaqDashboard, { knowledgeItems } from "./faq-dashboard";
 import indicatorReferenceData from "./indicator-reference.json";
 import executionCriteriaRaw from "./indicator-execution-criteria.json";
+import { getVisibleSemdFacts } from "../lib/semd-visible-facts.js";
 import { applySourcePeriodAudit, hasAuditedCertificateSnapshot, novemberPeriodAudit, stationaryPeriodAudit } from "../lib/source-period-audit.js";
 import Incident38Dashboard from "./incident38-dashboard";
 import VitrinaDashboard from "./vitrina-dashboard";
@@ -6390,6 +6391,7 @@ export default function Home() {
                     >
                       <span>{metricDisplayName(id)}</span>
                       <b className={isPhysicianMetric(id) || id === "visitMax" || id === "tmkMaxCount" || id === "elnMaxCount" ? "periodValue" : ""}>{sidebarMetricValue(id)}</b>
+                      <SemdVisibleFacts metric={id} compact />
                     </button>
                   ))}
                   {federalSidebarCatalog.filter(({ row }) => row.name.toLowerCase().includes(metricQuery.trim().toLowerCase())).map((item) => (
@@ -6400,7 +6402,8 @@ export default function Home() {
                       title={item.row.name}
                     >
                       <span>{item.row.name}</span>
-                      <b>{item.row.regionalFact ?? "Нет данных"}</b>
+                      <b>{assessFederalPlan(item.row).fact === "—" ? "Нет данных" : assessFederalPlan(item.row).fact}</b>
+                      <SemdVisibleFacts metric={item.key} regionalId={item.row.regionalId} compact />
                     </button>
                   ))}
                 </div>
@@ -6617,6 +6620,7 @@ export default function Home() {
                         </i>
                       </div>
                       <h3>{i.name}</h3>
+                      <SemdVisibleFacts metric={i.id} />
                       <div className="kpiValue">
                         <strong>
                           {i.quantity !== undefined
@@ -6844,6 +6848,7 @@ export default function Home() {
                         {row.name}
                       </button>
                     </h3>
+                    <SemdVisibleFacts metric={`federal:${federalSet}:${row.id}`} regionalId={row.regionalId} />
                     <div className="federalPlanFacts">
                       <div>
                         <small>Факт РТ · {assessment.period}</small>
@@ -7156,6 +7161,7 @@ export default function Home() {
                                 Нет сопоставимых данных
                               </span>
                             )}
+                            <SemdVisibleFacts metric={`federal:${federalSet}:${row.id}`} regionalId={row.regionalId} />
                           </td>
                           <td>
                             {delta !== null ? (
@@ -9372,6 +9378,7 @@ export default function Home() {
                     <div>
                       <p className="eyebrow">02 · ПОКАЗАТЕЛИ · {selectedFederalDetail.source === "agreement" ? "СОГЛАШЕНИЕ" : "КОЛЛЕГИЯ"} · № {selectedFederalDetail.row.id}</p>
                       <h1>{selectedFederalDetail.row.name}</h1>
+                      <SemdVisibleFacts metric={selectedFederalDetail.key} regionalId={selectedFederalDetail.row.regionalId} />
                     </div>
                   </div>
                   <IndicatorHelp key={selectedFederalDetail.key} metric={selectedFederalDetail.key} name={selectedFederalDetail.row.name} />
@@ -9416,11 +9423,13 @@ export default function Home() {
               ) : (
                 <>
               <div className="pageHead compactHead indicatorTitle">
-                <h1>
+                <div className="indicatorTitleBody"><h1>
                   {isMaxMetric
                     ? metricDisplayName(matrixMetric)
                     : selectedDataset.name}
                 </h1>
+                  <SemdVisibleFacts metric={matrixMetric} />
+                </div>
                 <div
                   className={`titlePlan ${isMaxMetric ? "neutral" : selectedDataset.plan === null ? "neutral" : statusFor(isOperationalPhysicianSnapshot ? operationalRegionalCurrent : regionalFact, selectedDataset.plan, lowerIsBetter)}`}
                 >
@@ -12262,6 +12271,27 @@ function SourcePeriodAuditNotice({metric}: {metric: string}) {
     </section>;
   }
   return null;
+}
+
+type VisibleSemdRow = { name: string; label: string; november: number | null; operational: number | null; test: number | null };
+type VisibleSemdFacts = { kind: string; rows: VisibleSemdRow[]; novemberPeriod: string; operationalPeriod: string; november?: number | null; operational?: number | null; total?: number; testPeriod?: string | null };
+function SemdVisibleFacts({metric, regionalId, compact = false}: {metric: string; regionalId?: string; compact?: boolean}) {
+  const facts = getVisibleSemdFacts(semdLinkedFacts, semdOperationalLinkedFacts, metric, regionalId) as VisibleSemdFacts | null;
+  if (!facts) return null;
+  const count = (n: number | null | undefined) => n == null ? "Нет данных" : format(n, 0);
+  const endDate = (period: string) => period.match(/(\d{2}\.\d{2})\.\d{4}$/u)?.[1] ?? period;
+  const dates = compact ? [endDate(facts.novemberPeriod), endDate(facts.operationalPeriod)] : [facts.novemberPeriod, facts.operationalPeriod];
+  return <div className={"semdVisibleFacts" + (compact ? " semdVisibleCompact" : "")} data-testid="semd-visible-facts" title={"Справочные регистрации РЭМД. Ноябрьский срез: " + facts.novemberPeriod + "; оперативный: " + facts.operationalPeriod + ". Не заменяет расчёт показателя."}>
+    {facts.kind === "test" ? <>
+      <div className="semdVisibleLabel">Тест РЭМД · виды ≥100</div>
+      <div className="semdVisibleSingle">{facts.november == null ? "Нет данных теста" : count(facts.november) + " из " + facts.total}{facts.testPeriod ? " · " + facts.testPeriod : ""}</div>
+    </> : <>
+      <div className="semdVisibleLabel">{facts.kind === "types" ? "Виды с регистрацией · справочно" : "Регистрации РЭМД · справочно"}</div>
+      <div className="semdVisibleLine semdVisibleDates"><span>Вид</span><span>{dates[0]}</span><span>{dates[1]}</span></div>
+      {facts.kind === "types" ? <div className="semdVisibleLine"><span>ФРЛОЗ</span><span>{facts.november == null ? "Нет данных" : count(facts.november) + "/" + facts.total}</span><span>{facts.operational == null ? "Нет данных" : count(facts.operational) + "/" + facts.total}</span></div> :
+        facts.rows.map((row, i) => <div className="semdVisibleLine" key={row.name + i}><span title={row.name}>{facts.rows.length === 1 ? "СЭМД" : row.label}</span><span>{count(row.november)}</span><span>{count(row.operational)}</span></div>)}
+    </>}
+  </div>;
 }
 
 function SemdLinkedReference({metric}: {metric: string}) {
