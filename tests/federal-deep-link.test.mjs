@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
 
 test('federal parameter is parsed and restored on browser history navigation', () => {
-  assert.match(page, /federal:\s*params\.get\("federal"\)/);
+  assert.match(page, /federal:\s*requestedTab === "gisOms" \? "agreement:1" : params\.get\("federal"\)/);
   assert.match(page, /setFederalDetailKey\(federalDetailKeyFromUrl\(link\.federal, federalDetailCatalog\)\)/);
   assert.match(page, /window\.addEventListener\("popstate", onPopState\)/);
 });
