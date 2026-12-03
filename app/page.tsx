@@ -36,6 +36,7 @@ import moDataRaw from "./mo-data.json";
 import moDetailsRaw from "./mo-details.json";
 import moDetailOidsRaw from "./mo-detail-oids.json";
 import semdSummaryRaw from "./semd-summary.json";
+import semdNovemberRaw from "./semd-summary-2026-11.json";
 import frlozCatalogRaw from "./frloz-types.json";
 import testRemdRaw from "./test-remd-six-types.json";
 import frlloSnapshotRaw from "./frllo-october-2026.json";
@@ -255,17 +256,18 @@ type ExtendedCardItem = {
   collegium?: FederalControlRow;
 };
 type LinkedSemdReference = {name: string; oid: string | null; count: number | null; testCount?: number | null};
-const semdLinkedFacts = createSemdLinkedFacts(semdSummaryRaw, frlozCatalogRaw, testRemdRaw, frlloSnapshotRaw, contractSemdRaw, federalControlRaw) as {
+const semdLinkedFacts = createSemdLinkedFacts(semdNovemberRaw, frlozCatalogRaw, testRemdRaw, frlloSnapshotRaw, contractSemdRaw, federalControlRaw) as {
   references: Record<string, LinkedSemdReference[]>;
   patches: Record<string, Partial<FederalControlRow>>;
   period: string; formed: string; source: string;
 };
+const semdOperationalLinkedFacts = createSemdLinkedFacts(semdSummaryRaw, frlozCatalogRaw, testRemdRaw, frlloSnapshotRaw, contractSemdRaw, federalControlRaw) as typeof semdLinkedFacts;
 const federalControl = {
   ...federalControlRaw,
   agreement: federalControlRaw.agreement.map((row) => ({
     ...row, ...semdLinkedFacts.patches[row.id],
     // The historical federal assessment is never overwritten by the regional snapshot.
-    status: row.status,
+    status: ["37", "38", "39"].includes(row.id) && /Нет\s*$/u.test(row.federal) ? "В контракте" : row.status,
   })),
 } as FederalControlData;
 const mvdAgreementMetrics = federalControl.agreement
@@ -6725,6 +6727,7 @@ export default function Home() {
                       <span>С № {row.id}</span>
                       <strong>{count === null ? "Нет данных" : format(count, 0)}</strong>
                       <small>Регистрации в проде · {semdLinkedFacts.period} · справочно</small>
+                      <small>Оперативно {semdOperationalLinkedFacts.period}: {semdOperationalLinkedFacts.references["federal:agreement:" + row.id]?.[0]?.count == null ? "Нет данных" : format(semdOperationalLinkedFacts.references["federal:agreement:" + row.id][0].count, 0)}</small>
                       <b>{row.id === "15" ? "Водители" : row.id === "11" || row.id === "14" ? "Частные охранники" : "Частные детективы"}</b>
                     </button>
                   ))}
@@ -12241,15 +12244,16 @@ const executionCriteria = executionCriteriaRaw as ExecutionCriteria;
 
 function SemdLinkedReference({metric}: {metric: string}) {
   const rows = semdLinkedFacts.references[metric];
-  if (!rows?.length || metric === "federal:agreement:6") return null;
+  if (!rows?.length) return null;
+  const operationalRows = semdOperationalLinkedFacts.references[metric] ?? [];
   const isTest = metric === "federal:agreement:7";
   return <details className="federalDetailAvailability" data-testid="semd-linked-reference">
-    <summary><b>Регистрации СЭМД в РЭМД · справочно</b> · {semdLinkedFacts.period}</summary>
-    <p>Промышленная сводка; сформирована {semdLinkedFacts.formed}. Сопоставление по названию, без подтверждения OID, периода зачёта, МО или дополнительных условий. Не заменяет числитель федерального показателя.</p>
-    <div className="tableWrap"><table className="matrix"><thead><tr><th>Вид СЭМД</th><th>Регистрации в проде</th>{isTest && <th>Регистрации в тесте</th>}</tr></thead><tbody>
-      {rows.map((entry,i) => <tr key={entry.name + i}><td>{entry.name}{entry.oid && <small>Требуемый OID: {entry.oid}</small>}</td><td>{entry.count === null ? "Нет данных" : format(entry.count,0)}</td>{isTest && <td>{entry.testCount == null ? "Нет данных" : format(entry.testCount,0)}</td>}</tr>)}
+    <summary><b>Регистрации СЭМД в РЭМД · ноябрьский и оперативный срезы</b></summary>
+    <p>Накопительный ноябрьский срез: {semdLinkedFacts.period}, сформирован {semdLinkedFacts.formed}; не является итогом полного календарного месяца. Оперативный срез: {semdOperationalLinkedFacts.period}, сформирован {semdOperationalLinkedFacts.formed}. Промышленная сводка, сопоставление по названию без OID и детализации по МО. Не заменяет федеральный числитель.</p>
+    <div className="tableWrap"><table className="matrix"><thead><tr><th>Вид СЭМД</th><th>Прод · на 30.11</th><th>Прод · оперативно</th>{isTest && <th>Регистрации в тесте</th>}</tr></thead><tbody>
+      {rows.map((entry,i) => <tr key={entry.name + i}><td>{entry.name}{entry.oid && <small>Требуемый OID: {entry.oid}</small>}</td><td>{entry.count === null ? "Нет данных" : format(entry.count,0)}</td><td>{operationalRows[i]?.count == null ? "Нет данных" : format(operationalRows[i].count,0)}</td>{isTest && <td>{entry.testCount == null ? "Нет данных" : format(entry.testCount,0)}</td>}</tr>)}
     </tbody></table></div>
-    <small>Источник: {semdLinkedFacts.source}</small>
+    <small>Источники: {semdLinkedFacts.source}; {semdOperationalLinkedFacts.source}.</small>
   </details>;
 }
 
