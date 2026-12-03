@@ -12253,23 +12253,55 @@ function EgpuFinalStatusHelp({ guidance, methodology }: { guidance?: Guidance; m
         </button>
       ))}
       {panel && (
-        <aside id="egpu-final-status-help-panel" aria-labelledby="egpu-final-status-help-heading" style={{ position: "fixed", zIndex: 1000, top: 0, right: 0, bottom: 0, width: "min(620px, 100vw)", boxSizing: "border-box", padding: "24px", overflowY: "auto", background: "#ffffff", color: "#172b45", borderLeft: "1px solid #cbd5e1", boxShadow: "-8px 0 30px rgba(15,23,42,0.15)", lineHeight: 1.6, overscrollBehavior: "contain" }}>
-          <div style={{ display: "flex", alignItems: "start", justifyContent: "space-between", gap: 12 }}>
-            <div>
+        <aside id="egpu-final-status-help-panel" aria-labelledby="egpu-final-status-help-heading" style={{ position: "fixed", zIndex: 1000, top: 0, right: 0, bottom: 0, width: "min(620px, 100vw)", boxSizing: "border-box", padding: "24px", overflowY: "auto", background: "#ffffff", color: "#172b45", borderLeft: "1px solid #cbd5e1", boxShadow: "-8px 0 30px rgba(15,23,42,0.15)", fontSize: 16, lineHeight: 1.65, overflowWrap: "anywhere", overscrollBehavior: "contain" }}>
+          <div style={{ display: "flex", alignItems: "start", justifyContent: "space-between", gap: 12, marginBottom: 12 }}>
+            <div style={{ minWidth: 0 }}>
               <small>ЕПГУ · Прикрепление · Финальный статус</small>
               <h2 id="egpu-final-status-help-heading" style={{ margin: "4px 0 14px", fontSize: 20 }}>{controls.find((control) => control.key === panel)?.label}</h2>
             </div>
-            <button ref={closeRef} type="button" style={controlStyle} onClick={close} aria-label="Закрыть справочную панель">Закрыть ×</button>
+            <button ref={closeRef} type="button" style={{ ...controlStyle, flexShrink: 0 }} onClick={close} aria-label="Закрыть справочную панель">Закрыть ×</button>
           </div>
           {panel === "purpose" ? (
             <p>Показатель позволяет контролировать, чтобы каждое поступившее через ЕПГУ заявление о прикреплении было обработано, а гражданин получил окончательный результат услуги: успешное прикрепление либо мотивированный отказ. Он помогает выявлять незавершённые заявления и не измеряет долю исключительно успешных прикреплений.</p>
           ) : panel === "method" && methodology ? (
-            <MethodologyGuide methodology={methodology} />
+            <div data-testid="egpu-panel-method" style={{ display: "grid", gap: 16, minWidth: 0 }}>
+              <div style={{ padding: 16, borderRadius: 10, background: "#eef5f4", overflowWrap: "anywhere" }}>
+                <small style={{ display: "block", color: "#475569", marginBottom: 6 }}>Формула</small>
+                <strong style={{ fontSize: 17 }}>{methodology.formula}</strong>
+              </div>
+              {[
+                ["Числитель / учитываемое значение", methodology.numerator],
+                ["Знаменатель", methodology.denominator],
+                ["Источник", methodology.source],
+                ["Период расчёта", methodology.cadence],
+                ...(methodology.note ? [["Важные условия", methodology.note]] : []),
+              ].map(([label, value]) => (
+                <div key={label} style={{ minWidth: 0, paddingBottom: 12, borderBottom: "1px solid #e2e8f0" }}>
+                  <strong style={{ display: "block", marginBottom: 4 }}>{label}</strong>
+                  <p style={{ margin: 0, overflowWrap: "anywhere" }}>{value}</p>
+                </div>
+              ))}
+            </div>
           ) : panel === "actions" && guidance ? (
-            <ActionGuide guidance={guidance} expanded />
+            <div data-testid="egpu-panel-actions" style={{ display: "grid", gap: 16, minWidth: 0 }}>
+              <p style={{ margin: 0, padding: 14, background: "#eef5f4", borderRadius: 10, overflowWrap: "anywhere" }}>{guidance.goal}</p>
+              <ol style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 10, margin: 0, padding: 0, listStyle: "none" }}>
+                {guidance.actions.map((action, index) => (
+                  <li key={index} style={{ display: "grid", gridTemplateColumns: "28px minmax(0, 1fr)", gap: 12, alignItems: "start", padding: "12px 0", borderBottom: "1px solid #e2e8f0", minWidth: 0 }}>
+                    <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 28, height: 28, borderRadius: 8, color: "#fff", background: "#166354", fontWeight: 600 }}>{index + 1}</span>
+                    <span style={{ overflowWrap: "anywhere", minWidth: 0 }}>{action}</span>
+                  </li>
+                ))}
+              </ol>
+              <div style={{ display: "grid", gap: 12, padding: 16, background: "#f3f6f8", borderRadius: 10, minWidth: 0 }}>
+                <div><small style={{ display: "block", color: "#475569" }}>Ответственные</small><strong style={{ overflowWrap: "anywhere" }}>{guidance.owner}</strong></div>
+                <div><small style={{ display: "block", color: "#475569" }}>Контроль</small><strong style={{ overflowWrap: "anywhere" }}>{guidance.cadence}</strong></div>
+                {guidance.caution && <p style={{ margin: 0, overflowWrap: "anywhere" }}>{guidance.caution}</p>}
+              </div>
+            </div>
           ) : (
             <>
-              <p style={{ fontSize: 13, color: "#475569" }}>Справочные вопросы на основе действующей методики BIRT. В представленном перечне обращений МО прямых вопросов по этому показателю нет.</p>
+              <p style={{ fontSize: 14, color: "#475569" }}>Справочные вопросы на основе действующей методики BIRT. В представленном перечне обращений МО прямых вопросов по этому показателю нет.</p>
               <details open style={{ padding: "12px 0", borderTop: "1px solid #cbd5e1" }}>
                 <summary style={{ fontWeight: 600, cursor: "pointer" }}>Считается ли мотивированный отказ финальным статусом?</summary>
                 <p>Да. Согласно действующей методике BIRT, финальный статус включает успешное прикрепление и мотивированный отказ. Незавершённые заявления в числитель не включаются.</p>
