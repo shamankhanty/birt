@@ -44,3 +44,19 @@ test('production is not test; six unique OIDs and per-kind threshold required',(
  t.types[0].oid=t.types[1].oid;
  assert.equal(build(report,t).patches['7'],undefined);
 });
+
+test('November archive and December operational report are distinct snapshots',()=>{
+ const nov=load('semd-summary-2026-11');
+ assert.equal(nov.period,'01.01.2026–30.11.2026');
+ assert.equal(nov.formed,'30.11.2026 08:45');
+ assert.equal(nov.total,94450148);
+ const a=build(nov), b=build();
+ assert.equal(a.frlozRegistered,24);
+ assert.equal(a.references['federal:agreement:11'][0].count,4584);
+ assert.equal(a.references['federal:agreement:15'][0].count,3820);
+ assert.equal(a.references['federal:agreement:37'][0].count,2653);
+ assert.equal(a.references['federal:agreement:38'][0].count,17529);
+ assert.equal(a.references['federal:agreement:39.1'][0].count,1513796);
+ assert.equal(a.references['federal:agreement:39.2'][0].count,29026);
+ assert.notEqual(a.period,b.period);
+});
