@@ -1,5 +1,6 @@
 "use client";
 
+import FaqDashboard from "./faq-dashboard";
 import Incident38Dashboard from "./incident38-dashboard";
 import VitrinaDashboard from "./vitrina-dashboard";
 import FrlozTypesTable from "./frloz-types-table";
@@ -1783,11 +1784,11 @@ const federalSidebarCatalog = buildFederalDetailCatalog(federalControl, metricId
 type DashboardTab =
   | "summary" | "unified" | "federal" | "matrix" | "ranking" | "hearings"
   | "incident38" | "frmr" | "waybill" | "vitrina" | "semd" | "remdErrors"
-  | "errors" | "methods" | "history" | "gisOms";
+  | "errors" | "methods" | "history" | "gisOms" | "faq";
 
 const deepLinkTabs = new Set<DashboardTab>([
   "summary", "unified", "federal", "matrix", "ranking", "hearings", "incident38",
-  "frmr", "waybill", "vitrina", "semd", "remdErrors", "errors", "methods", "history", "gisOms",
+  "frmr", "waybill", "vitrina", "semd", "remdErrors", "errors", "methods", "history", "gisOms", "faq",
 ]);
 
 function readDashboardDeepLink(): {
@@ -6317,6 +6318,7 @@ export default function Home() {
               ["history", "История обновлений", "10"],
               ["errors", "Ошибки методик", "12"],
               ["gisOms", "ГИС ОМС", "13"],
+              ["faq", "Вопросы и ответы (FAQ)", "15"],
             ].map(([id, label, number]) =>
               id === "extraDivider" || id === "devDivider" ? (
                 <div className="mobileSectionDivider" key={id}>
@@ -6477,6 +6479,7 @@ export default function Home() {
               >
                 <span>13</span> ГИС ОМС
               </button>
+              <button className={tab === "faq" ? "developmentSection active" : "developmentSection"} onClick={() => { setTab("faq"); setShowMatrixSections(false); }}><span>15</span> Вопросы и ответы (FAQ)</button>
               <div className="sideFoot">
                 <p>Версия {DASHBOARD_VERSION}</p>
                 <small>
@@ -6489,6 +6492,7 @@ export default function Home() {
         </aside>
 
         <section className="content">
+          {tab === "faq" && <FaqDashboard />}
           {tab === "gisOms" && (
             <section aria-label="ГИС ОМС — федеральный мониторинг">
               <iframe
