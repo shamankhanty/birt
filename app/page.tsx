@@ -1,6 +1,6 @@
 "use client";
 
-import FaqDashboard, { knowledgeItems } from "./faq-dashboard";
+import FaqDashboard, { knowledgeItems, FaqBody } from "./faq-dashboard";
 import GisOmsOperational from "./gis-oms-operational";
 import indicatorReferenceData from "./indicator-reference.json";
 import executionCriteriaRaw from "./indicator-execution-criteria.json";
@@ -12504,7 +12504,7 @@ function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string
               {questions.map((item) => (
                 <details key={item.id} style={{ border: "1px solid #d5dfe9", borderRadius: 8, padding: 12 }}>
                   <summary style={{ cursor: "pointer", fontWeight: 600, overflowWrap: "anywhere" }}>№ {item.sourceNumber}. {item.question}</summary>
-                  <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", marginTop: 12 }}>{item.answer || "Ответ в проработке"}</div>
+                  <div style={{ minWidth: 0, marginTop: 12 }}><FaqBody item={item} field="answer" fallback="Ответ в проработке" /></div>
                   {item.source && <small style={{ display: "block", marginTop: 12 }}>Источник: {item.source}</small>}
                   {item.updatedAt && <small style={{ display: "block" }}>Актуализация: {item.updatedAt}</small>}
                   <a href={`?tab=faq&faq=question-${item.id}`} style={{ display: "inline-block", marginTop: 8 }}>Ссылка на вопрос</a>
