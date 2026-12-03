@@ -32,6 +32,7 @@ import {
 import { maxHearingPlan, maxHearingDeficit } from "../lib/max-hearing-plan.js";
 import { planTransition } from "../lib/plan-transitions.js";
 import {
+  buildIndicatorMenuGroups,
   buildFederalDetailCatalog,
   federalDetailKeyFromUrl,
   federalDetailUrlValue,
@@ -1796,6 +1797,7 @@ const metricIds = [
 // regional indicator. The sidebar keeps those duplicates hidden.
 const federalDetailCatalog = buildFederalDetailCatalog(federalControl, metricIds, { includeRegional: true });
 const federalSidebarCatalog = buildFederalDetailCatalog(federalControl, metricIds);
+const indicatorMenuGroups = buildIndicatorMenuGroups(federalControl, metricIds);
 
 type DashboardTab =
   | "summary" | "unified" | "federal" | "matrix" | "ranking" | "hearings"
@@ -3806,6 +3808,9 @@ export default function Home() {
   const maxPeriodView = maxNewMethod ? "operational" : maxPeriodViewChoice;
   const maxControlMonth = maxNewMethod ? "2026-11" : maxControlMonthChoice;
   const [metricQuery, setMetricQuery] = useState("");
+  const [openMetricGroups, setOpenMetricGroups] = useState<Set<string>>(
+    () => new Set(["agreement-regular"]),
+  );
   const [moStatus, setMoStatus] = useState("all");
   const [moOwnership, setMoOwnership] = useState<"state" | "all">("state");
   const [moSortKey, setMoSortKey] = useState<MoSortKey>("fact");
@@ -4793,6 +4798,13 @@ export default function Home() {
   const selectedFederalDetail = federalDetailCatalog.find((item) => item.key === federalDetailKey);
   const selectedFederalAssessment = selectedFederalDetail ? assessFederalPlan(selectedFederalDetail.row) : null;
   const chooseDetailMetric = (key: string) => {
+    if (key === "errors") {
+      setFederalDetailKey(null);
+      setTab("remdErrors");
+      setShowMatrixSections(false);
+      setDynamicsMode("operational");
+      return;
+    }
     if (key.startsWith("federal:")) {
       setFederalDetailKey(key);
       if (key === "federal:agreement:1") setShowMatrixSections(true);
@@ -5929,11 +5941,6 @@ export default function Home() {
       : id === "elnMaxCount"
         ? "ЛВН после ТМК посредством МАХ"
         : moData[id].name;
-  const filteredMetricIds = metricIds.filter((id) =>
-    metricDisplayName(id)
-      .toLowerCase()
-      .includes(metricQuery.trim().toLowerCase()),
-  );
   const maxSidebarSnapshot = (id: string) => {
     const service = id === "visitMax" ? "visit" : id === "tmkMaxCount" ? "tmk" : "eln";
     const slice = service !== "visit" && !maxArchive ? maxPeriodViews.operational : maxPeriodView === "operational" ? maxOperationalSlice : maxPeriodViews.cumulative;
@@ -6011,6 +6018,51 @@ export default function Home() {
         : fact >= dataset.plan * 0.9;
     return near ? "warn" : "bad";
   };
+  const indicatorMenuTone = (item: (typeof indicatorMenuGroups)[number]["items"][number]) => {
+    if (item.source !== "regional" && item.row) {
+      const zone = assessFederalPlan(item.row).zone;
+      if (zone === "achieved") return "good";
+      if (zone === "near") return "warn";
+      if (zone === "critical" || zone === "lag") return "bad";
+      if (zone === "other") return "noData";
+      return "neutral";
+    }
+    if (item.target === "errors") return "neutral";
+    if (["visitMax", "tmkMaxCount", "elnMaxCount"].includes(item.target)) {
+      return maxSidebarSnapshot(item.target).fact === null ? "noData" : sidebarMetricTone(item.target);
+    }
+    const dataset = moData[item.target];
+    if (!dataset || dataset.rows.length === 0 || dataset.rows.every((row) => row.fact === null)) return "noData";
+    return sidebarMetricTone(item.target);
+  };
+  const menuToneRank: Record<string, number> = { bad: 0, warn: 1, noData: 2, good: 3, neutral: 4 };
+  const normalizedMetricQuery = metricQuery.trim().toLocaleLowerCase("ru");
+  const visibleIndicatorMenuGroups = indicatorMenuGroups
+    .map((group) => ({
+      ...group,
+      items: group.items
+        .map((item, index) => ({ item, index, tone: indicatorMenuTone(item) }))
+        .filter(({ item }) => !normalizedMetricQuery || `${item.shortName} ${item.row?.name ?? ""} ${item.sourceKey}`
+          .toLocaleLowerCase("ru").includes(normalizedMetricQuery))
+        .sort((a, b) => menuToneRank[a.tone] - menuToneRank[b.tone] || a.index - b.index),
+    }))
+    .filter((group) => group.items.length > 0);
+  const indicatorMenuValue = (item: (typeof indicatorMenuGroups)[number]["items"][number]) => {
+    if (item.source !== "regional" && item.row) {
+      const fact = assessFederalPlan(item.row).fact;
+      return fact === "—" ? "Нет данных" : fact;
+    }
+    if (item.target === "errors") {
+      const fact = calculatedIndicatorById.errors?.fact;
+      return fact === null || fact === undefined ? "Нет данных" : format(fact, 0);
+    }
+    return sidebarMetricValue(item.target);
+  };
+  const toggleMetricGroup = (id: string) => setOpenMetricGroups((current) => {
+    const next = new Set(current);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    return next;
+  });
   const quantityFor = (row: MoRow) =>
     row.count ?? getMoDetail(matrixMetric, row)?.registered ?? 0;
   const managementRows = indicatorRows.filter(
@@ -6401,7 +6453,7 @@ export default function Home() {
               <div className="sideMetrics">
                 <div className="sideMetricsHead">
                   <span>ПОКАЗАТЕЛИ</span>
-                  <b>{metricIds.length + federalSidebarCatalog.length}</b>
+                  <b>{indicatorMenuGroups.reduce((sum, group) => sum + group.items.length, 0)}</b>
                 </div>
                 <input
                   className="sideMetricSearch"
@@ -6411,30 +6463,37 @@ export default function Home() {
                   aria-label="Найти показатель"
                 />
                 <div className="sideMetricList">
-                  {filteredMetricIds.map((id) => (
-                    <button
-                      key={id}
-                      className={`sideMetricButton ${sidebarMetricTone(id)} ${!selectedFederalDetail && matrixMetric === id ? "active" : ""}`}
-                      onClick={() => chooseDetailMetric(id)}
-                      title={metricDisplayName(id)}
-                    >
-                      <span>{metricDisplayName(id)}</span>
-                      <b className={isPhysicianMetric(id) || id === "visitMax" || id === "tmkMaxCount" || id === "elnMaxCount" ? "periodValue" : ""}>{sidebarMetricValue(id)}</b>
-                      <SemdVisibleFacts metric={id} compact />
-                    </button>
-                  ))}
-                  {federalSidebarCatalog.filter(({ row }) => row.name.toLowerCase().includes(metricQuery.trim().toLowerCase())).map((item) => (
-                    <button
-                      key={item.key}
-                      className={`sideMetricButton ${federalDetailKey === item.key ? "active" : ""}`}
-                      onClick={() => chooseDetailMetric(item.key)}
-                      title={item.row.name}
-                    >
-                      <span>{item.row.name}</span>
-                      <b>{assessFederalPlan(item.row).fact === "—" ? "Нет данных" : assessFederalPlan(item.row).fact}</b>
-                      <SemdVisibleFacts metric={item.key} regionalId={item.row.regionalId} compact />
-                    </button>
-                  ))}
+                  {visibleIndicatorMenuGroups.map((group) => {
+                    const expanded = Boolean(normalizedMetricQuery) || openMetricGroups.has(group.id);
+                    return <section className="sideMetricGroup" key={group.id}>
+                      <button
+                        type="button"
+                        className="sideMetricGroupToggle"
+                        aria-expanded={expanded}
+                        onClick={() => toggleMetricGroup(group.id)}
+                      >
+                        <span>{group.label}</span><b>{group.items.length}</b><i aria-hidden="true">{expanded ? "−" : "+"}</i>
+                      </button>
+                      {expanded && <div className="sideMetricGroupItems">
+                        {group.items.map(({ item, tone }) => {
+                          const id = item.target;
+                          const periodValue = isPhysicianMetric(id) || ["visitMax", "tmkMaxCount", "elnMaxCount"].includes(id);
+                          return <button
+                            key={item.sourceKey}
+                            className={`sideMetricButton ${tone} ${id.startsWith("federal:") ? federalDetailKey === id ? "active" : "" : !selectedFederalDetail ? matrixMetric === id ? "active" : "" : ""}`}
+                            onClick={() => chooseDetailMetric(id)}
+                            title={item.row?.name ?? item.shortName}
+                          >
+                            <span>{item.shortName}</span>
+                            <b className={periodValue ? "periodValue" : ""}>{indicatorMenuValue(item)}</b>
+                            {id !== "errors" && (item.source === "regional"
+                              ? <SemdVisibleFacts metric={id} compact />
+                              : <SemdVisibleFacts metric={item.key} regionalId={item.row?.regionalId} compact />)}
+                          </button>;
+                        })}
+                      </div>}
+                    </section>;
+                  })}
                 </div>
               </div>
             </>
