@@ -8,16 +8,33 @@ type Topic = typeof topics[number];
 type MetricId = "egpu" | "doctor500_dentist";
 type KnowledgeItem = typeof rawItems[number] & { sourceNumber: number; status: "ready" | "pending"; source: string; updatedAt: string; metrics: string[]; attachments: string[] };
 
-const metricLinks: Record<string, string[]> = {
-  doctor500_dentist: [27].map(String),
-  egpu: [],
+const specialty500 = ["doctor500_pediatrician", "doctor500_therapist", "doctor500_gp", "doctor500_cardiologist", "doctor500_oncologist", "doctor500_obgyn", "doctor500_surgeon", "doctor500_ophthalmologist", "doctor500_dentist"];
+// Одна связь может вести к нескольким показателям; текст ответа хранится только здесь.
+const questionMetrics: Record<number, string[]> = {
+  1: ["hospital", "federal:agreement:32"], 2: ["tvspStationary", "federal:agreement:32"],
+  3: ["doctor500_therapist", "doctor500_pediatrician"], 4: ["remdErrors", "federal:agreement:29"],
+  5: ["tmkMaxCount"], 6: ["visitMax"], 7: ["doctor500_ophthalmologist"],
+  8: ["gisOms", "federal:agreement:1"], 9: ["tmkMaxCount"], 10: ["tmkMaxCount", "elnMaxCount"],
+  11: specialty500, 12: ["doctor500_surgeon"], 13: ["doctor500_cardiologist"],
+  14: ["semd228", "federal:agreement:31"], 15: ["incident38"], 16: specialty500,
+  17: ["tmkMaxCount", "waybill"], 18: ["waybill"],
+  19: ["remdErrors", "federal:agreement:29"], 20: ["remdErrors", "federal:agreement:29"],
+  21: ["remdErrors", "federal:agreement:29"], 22: ["remdErrors", "federal:agreement:29"],
+  23: specialty500, 24: ["hospital", "federal:agreement:32"], 25: ["incident38"],
+  26: ["tmkMaxCount"], 27: ["doctor500_dentist"], 28: ["incident38"],
+  29: ["semd"], 30: ["tmkMaxCount", "elnMaxCount"], 31: ["tmkMaxCount", "elnMaxCount"],
+  32: ["vitrina"], 33: ["tmkMaxCount", "elnMaxCount"], 34: ["remdErrors", "federal:agreement:29"],
+  35: [], 36: [], 37: ["tmkMaxCount", "elnMaxCount"], 38: ["tmkMaxCount"],
+  39: ["visitMax"], 40: specialty500, 41: ["tmkMaxCount"],
+  42: ["remdErrors", "federal:agreement:22"],
+  43: ["tmkMaxCount", "elnMaxCount"], 44: ["tmkMaxCount", "elnMaxCount"],
 };
 const titles = ["Расхождения в отчётах по выписным эпикризам", "Учёт ТВСП и диагностических кабинетов", "СЭМД 500+ в специализированных МО и у совместителей", "Паспортные данные для СЭМД 49", "Запись на ТМК к врачу другого профиля", "Условия учёта записи через МАХ", "СЭМД 500+ у офтальмологов на профосмотрах", "Сроки исправления ошибок после подписания СЭМД", "Допустимые случаи ТМК и оформление для ОМС", "Дефектная ведомость по ТМК и ЭЛН", "Учёт врачей с длительным отсутствием в ФРМР", "СЭМД 500+ у детских хирургов на неполной ставке", "СЭМД 500+ у детских кардиологов", "СЭМД 122/228 при профосмотрах детей", "Слоты И38 у стоматологов на профосмотрах", "СЭМД 500+ при закрытии диспансеризации", "Оснащение врачей и водителей смартфонами", "Методика и контроль показателей ЭПЛ", "Системные ошибки регистрации СЭМД", "Понятные сообщения об ошибках валидации", "Обязательные поля при автоматическом формировании СЭМД", "СНИЛС пациента для регистрации СЭМД", "Учёт доли ставки в показателе 500+", "Автоматическое создание СЭМД 233", "Учёт отпусков врачей в доступности слотов", "Ошибки создания комнаты ТМК", "СЭМД 500+ у стоматологов-совместителей", "Слоты кабинетов без предварительной записи", "Автоматическое формирование контролируемых видов СЭМД", "Контроль места проведения ТМК при закрытии случая", "Условия учёта ТМК: ссылка, соединение и СЭМД 40", "Отображение СП и ТВСП на Витрине", "Учёт ЭЛН при ТМК в разных случаях", "Разделение ошибок МО и технических ошибок шлюза", "Предварительная сверка показателей перед ВКС", "Распределение ответственности между ИТ и МО", "Низкая востребованность ТМК и МАХ пациентами", "Запись на ТМК через ГИС и формирование СЭМД 40", "Упрощение записи через МАХ", "Исключение врачей на неполной ставке из 500+", "Личные аккаунты МАХ для проведения ТМК", "Подписание СЭМД и исправление реестров ОМС", "Количество посещений для закрытия ЛВН через МАХ", "Разные специальности врачей при закрытии ЛВН"];
 
 export const knowledgeItems: KnowledgeItem[] = rawItems.map((item) => ({
   ...item, sourceNumber: item.id, status: item.answer && !item.needsReview ? "ready" : "pending",
   source: "«Все вопросы (1).docx»", updatedAt: "03.12.2026",
-  metrics: Object.entries(metricLinks).filter(([, ids]) => ids.includes(String(item.id))).map(([metric]) => metric), attachments: [],
+  metrics: questionMetrics[item.id] ?? [], attachments: [],
 }));
 const inProgress = (item: KnowledgeItem) => item.status === "pending";
 const title = (item: KnowledgeItem) => titles[item.id - 1] || item.question.replace(/\s+/g, " ");
