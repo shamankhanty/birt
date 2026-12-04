@@ -593,7 +593,7 @@ body{font-size:14px}
 .federalPlanCardsIntro p{margin:0;font-size:11px;line-height:1.45;color:#617a70}
 .federalPlanCardsIntro button{flex-shrink:0;padding:8px 11px;border:1px solid #b5d3c8;border-radius:9px;background:#f5faf8;color:#12674f;font:inherit;font-size:11px;font-weight:750;cursor:pointer}
 .federalPlanCardGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;margin-bottom:13px}
-.federalPlanCard{min-width:0;display:flex;flex-direction:column;padding:17px 19px 13px;border:1px solid #d9e4e0;border-radius:17px;background:#fff;box-shadow:0 4px 11px rgba(25,64,52,.06)}
+.federalPlanCard{min-width:0;display:flex;flex-direction:column;padding:13px 15px 11px;border:1px solid #d9e4e0;border-radius:17px;background:#fff;box-shadow:0 4px 11px rgba(25,64,52,.06)}
 .federalPlanCard{position:relative}
 .federalPlanCardLink{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
 .federalPlanCardLink::after{content:"";position:absolute;inset:0;border-radius:17px}
@@ -605,13 +605,13 @@ body{font-size:14px}
 .federalPlanCardTop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .federalPlanCardTop span{font-size:10px;font-weight:800;line-height:1.4;letter-spacing:.015em;color:#707d79}
 .federalPlanCardTop b{max-width:45%;color:var(--federal-band);font-size:10px;font-weight:800;text-align:right;line-height:1.35}
-.federalPlanCard h3{min-height:45px;margin:12px 0 10px;color:#263138;font-size:16px;line-height:1.35;font-weight:800;overflow-wrap:anywhere}
-.federalPlanFacts{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:11px}
+.federalPlanCard h3{min-height:35px;margin:9px 0 8px;color:#263138;font-size:14px;line-height:1.3;font-weight:750;overflow-wrap:anywhere}
+.federalPlanFacts{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:8px}
 .federalPlanFacts>div{display:flex;min-width:0;flex-direction:column;gap:4px}
 .federalPlanFacts>div:last-child{text-align:right;align-items:flex-end;max-width:46%}
 .federalPlanFacts small{color:#7b8885;font-size:10px;line-height:1.3}
-.federalPlanFacts strong{color:#273136;font-size:29px;line-height:1;font-variant-numeric:tabular-nums}
-.federalPlanFacts>div:last-child strong{font-size:22px}
+.federalPlanFacts strong{color:#273136;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.federalPlanFacts>div:last-child strong{font-size:18px}
 .federalPlanTrack{height:9px;overflow:hidden;border-radius:999px;background:#e7eeeb}
 .federalPlanTrack>span{display:block;height:100%;border-radius:999px;background:var(--federal-band)}
 .federalPlanProgress{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:9px}
@@ -635,7 +635,7 @@ body{font-size:14px}
 @media(max-width:850px){.federalPlanCardGrid{grid-template-columns:1fr}.federalPlanSummary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.mvdAgreementHead{flex-direction:column;gap:8px}.mvdAgreementHead p:last-child{max-width:none}}
 @media(max-width:560px){.mvdAgreementPanel{padding:13px}.mvdAgreementGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mvdAgreementCard>strong{font-size:20px}}
-@media(max-width:560px){.federalPlanCard{padding:14px}.federalPlanCard h3{font-size:14px;min-height:0}.federalPlanFacts strong{font-size:26px}.federalPlanFacts>div:last-child strong{font-size:20px}.federalPlanCardsIntro{align-items:flex-start;flex-direction:column}.federalPlanTile{padding:10px}.federalPlanTile strong{font-size:24px}.federalPlanTile span{font-size:10px}}
+@media(max-width:560px){.federalPlanCard{padding:12px}.federalPlanCard h3{font-size:13px;min-height:0}.federalPlanFacts strong{font-size:20px}.federalPlanFacts>div:last-child strong{font-size:17px}.federalPlanCardsIntro{align-items:flex-start;flex-direction:column}.federalPlanTile{padding:10px}.federalPlanTile strong{font-size:24px}.federalPlanTile span{font-size:10px}}
 
 
 /* Section 01: retained operational totals without captions */
