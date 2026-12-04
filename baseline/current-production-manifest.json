@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "current-production",
-  "promotedFrom": "2026-12-04 I38 and FRMR source refresh",
+  "promotedFrom": "2026-12-04 I38, FRMR and I38.13 source refresh",
   "promotedAt": "2026-12-03T14:16:37.816Z",
   "files": {
     "app/contract-semd-monitoring.json": "0c1880605fb5f27758be179cbc39e237eccdb188f6ff0eb0b0aefb43d0e5097d",
@@ -65,9 +65,9 @@
     "app/tvsp-excluded-objects.json": "b89f904d350e910dc034ba66c797f03a59d6c78f2fd650cc78f658622eeb9fc3",
     "app/unit-data.json": "0b6d25129189680a843c057bb1f2433fbc2e2ff249d8c31cefc1c4dfc38ea1ec",
     "app/unit-mo-snapshots.json": "d526aa5535704e917d09acb72e0e3eef8dbc6d5796e727bc3248d9da647a9aca",
-    "app/vitrina-resource-details.json": "9bf7533f1ea20ace78ae7bc1443b9995e7a9fadc12e048a30c75af7c8f007936",
-    "app/vitrina-resource-fields.json": "48cdd36f83ab24f4ffd5978480c894eaf797077beaea89be4ea48f5643f2a1ab",
-    "app/vitrina-resource-report.json": "ec4d3efac4924b246664c420567ae0afceb245d5707027d2f4f1810abd56bbc7",
+    "app/vitrina-resource-details.json": "3ec70e9579d162273ab52278722cb2572d3cd0554dbbd9db07d1056e7a23f98d",
+    "app/vitrina-resource-fields.json": "7f621cbfe4f7f114c30a37d227f018f0beba7d03756fd077deb4b12e54ce9af3",
+    "app/vitrina-resource-report.json": "db2fe6476368ae07dc5e23179027112b4c0c848f0b3df0bd5d70837036a0c1b1",
     "app/vitrina-snapshots.json": "4757716ba09d3b7df64bc0655a3bb581dcd0ab431d1a0c7a45077c6106e28b8a",
     "baseline/calculation-runtime-snapshot.json": "7db52f5c96390fdf4e20673bd444061f9a7d52b8630d2f1072a21d74a379645e",
     "baseline/validation-snapshot.json": "333a991207d44685b72442dea563be4ff522ca1cb0a5f03af377f7e42e30f732",

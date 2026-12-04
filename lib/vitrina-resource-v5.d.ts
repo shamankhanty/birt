@@ -1,0 +1,9 @@
+export type VitrinaCounts={yes:number;no:number;controlledYes:number;controlled:number;outside:number;mode:number;position:number;federal:number;specialty:number;specialtyAll:number};
+export type VitrinaFlag={key:"mode"|"position"|"federal"|"specialty"|"participation";bit:number;letter:string;label:string;meaning:string;action:string};
+export const VITRINA_FLAGS:VitrinaFlag[];
+export function sourcePass(mask:number):boolean;
+export function resourceStatus(mask:number):"outside"|"pass"|"fail";
+export function emptyVitrinaCounts():VitrinaCounts;
+export function countVitrinaResources(rows:{mask:number}[]):VitrinaCounts;
+export function sumVitrinaCounts(rows:VitrinaCounts[]):VitrinaCounts;
+export function vitrinaRate(n:number,d:number):number|null;

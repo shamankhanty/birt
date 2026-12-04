@@ -53,3 +53,24 @@
 @media(max-width:700px){.v213-tablewrap{overflow-x:auto}.v213-tablewrap td:first-child{min-width:120px}.v213-criterion>div:first-child{align-items:flex-start}}
 
 .v213-resource-table td:nth-child(2),.v213-resource-table td:nth-child(3),.v213-resource-table td:nth-child(5),.v213-resource-table td:nth-child(6){text-align:left;white-space:normal;overflow-wrap:anywhere}.v213-resource-table th:nth-child(2),.v213-resource-table th:nth-child(3),.v213-resource-table th:nth-child(5),.v213-resource-table th:nth-child(6){text-align:left;white-space:normal}.v213-resource-table td:nth-child(4){font-variant-numeric:tabular-nums}
+
+/* I38.13 v5: source status and control status are different metrics. */
+.v5 .v5-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+.v5 .v5-cards strong{font-size:23px}
+.v5 .v5-cards small{line-height:1.35}
+.v5-neutral{color:#66776d}
+.v5-rates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.v5-rates>div{display:grid;gap:4px;padding:12px 14px;background:#fff;border:1px solid #dce7df;border-radius:10px}
+.v5-rates span,.v5-rates small{font-size:12px;color:#60766a}
+.v5-rates strong{font-size:26px;font-variant-numeric:tabular-nums}
+.v5-rates>div:first-child strong{color:#176747}
+.v5-nav button,.v5-helpnav button{font-weight:600;border-color:#8ba99a}
+.v5-help{padding:14px;background:#fff;border:1px solid #dce7df;border-radius:10px;font-size:13px;line-height:1.5}
+.v5-help table td,.v5-help table th{text-align:left;white-space:normal;vertical-align:top}
+.v5-help p{margin:8px 0}
+.v5 .v5-subdivisions{max-height:300px}
+.v5 .v213-resource-table td:last-child{white-space:normal;min-width:105px}
+.v5 .v213-resource-table th:nth-child(3),.v5 .v213-resource-table td:nth-child(3){white-space:normal;text-align:left;min-width:100px}
+.v5 .v213-resource-card p{font-size:13px;line-height:1.4;margin:6px 0}
+@media(max-width:1100px){.v5 .v5-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.v5 .v5-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.v5-rates{grid-template-columns:1fr}.v5 .v213-layout{grid-template-columns:1fr}}
