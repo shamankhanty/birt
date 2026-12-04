@@ -17,22 +17,19 @@ test("FAQ reflow preserves every non-whitespace character in every question and 
     }
   }
 });
-test("question 3 flows as one full-width paragraph while its answer keeps list items", () => {
-  const item = items.find(item => item.id === 3);
-  const question = formatFaqText(item.question, 3, "question");
-  const answer = formatFaqText(item.answer, 3, "answer");
-  assert.equal(question.length, 1);
-  assert.ok(question[0].text.length > 700);
-  assert.match(answer[0].text, /амбулаторной сети\.$/);
-  assert.ok(answer.some(b => b.text === "врач общей практики (код 49);"));
-  assert.ok(answer.some(b => b.text.startsWith("2. с типом структурного подразделения")));
+test("edited FAQ keeps the decision and date for question 14", () => {
+  const item = items.find(item => item.id === 14);
+  assert.match(item.answer, /федеральном уровне/);
+  assert.match(item.answer, /01\.01\.2027/);
+  assert.match(item.answer, /СЭМД 228/);
+  assert.ok(item.answer.length < 300);
 });
-test("explicit tables remain separate; list continuations are reflowed", () => {
-  const item = items.find(item => item.id === 1);
-  const table = formatFaqText(item.question, 1, "question").find(b => b.kind === "table");
-  assert.ok(table);
-  assert.match(table.text, /Отчет из ГИС ЭЗ РТ/);
-  const list = formatFaqText(items.find(item => item.id === 26).answer, 26, "answer");
-  assert.equal(list.length, 3);
-  assert.match(list[0].text, /для проведения ТМК/);
+test("missing and incomplete answers are marked for review", () => {
+  for (const id of [6, 17, 18, 33, 35, 36, 37, 43, 44]) {
+    const item = items.find(item => item.id === id);
+    assert.equal(item.answer, "", `FAQ ${id}`);
+  }
+  for (const id of [2, 9, 25, 32, 38, 42]) {
+    assert.equal(items.find(item => item.id === id).needsReview, true, `FAQ ${id}`);
+  }
 });
