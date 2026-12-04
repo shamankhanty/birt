@@ -74,6 +74,7 @@ import { activeMaxPlanMetric, maxPlanTone } from "../lib/max-active-control.js";
 import electronicWaybillRaw from "./electronic-waybill.json";
 import electronicWaybillWeeklyRaw from "./electronic-waybill-weekly.json";
 import federalControlRaw from "./federal-control.json";
+import indicatorOwnersData from "./indicator-owners.json";
 import oncologyCouncilCurrent from "./oncology-council-current.json";
 import gisOmsOrganizationsRaw from "./gis-oms-organizations.json";
 import hearingSnapshotsRaw from "./hearing-snapshots.json";
@@ -1478,6 +1479,7 @@ type Guidance = {
   cadence: string;
   caution?: string;
 };
+const indicatorOwners = indicatorOwnersData as Record<string, string>;
 const guidance: Record<string, Guidance> = {
   egpu: {
     goal: "Направить гражданину финальный статус по каждому заявлению о прикреплении.",
@@ -12529,7 +12531,7 @@ function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string
     return () => window.removeEventListener("keydown", onKey);
   }, [panel, close]);
   const controlStyle = { padding: "5px 10px", border: "1px solid #d5dfe9", borderRadius: 6, background: "transparent", color: "inherit", font: "inherit", fontSize: 13, cursor: "pointer" };
-  const controls = [ ...(purpose ? [{ key: "purpose" as const, label: "Что это и зачем" }] : []), ...(methodology || hasExecutionRequirements ? [{ key: "method" as const, label: "Методика расчёта" }] : []), ...(reference?.mis ? [{ key: "mis" as const, label: "Как выполнить в МИС" }] : []), ...(guidance ? [{ key: "actions" as const, label: "Что делать МО" }] : []), ...(questions.length ? [{ key: "faq" as const, label: `Вопросы и ответы (${questions.length})` }] : []) ];
+  const controls = [ ...(purpose ? [{ key: "purpose" as const, label: "Что это и зачем" }] : []), ...(methodology || hasExecutionRequirements ? [{ key: "method" as const, label: "Методика расчёта" }] : []), ...(reference?.mis ? [{ key: "mis" as const, label: "Как выполнить в МИС" }] : []), ...(guidance || indicatorOwners[metric] ? [{ key: "actions" as const, label: "Что делать МО" }] : []), ...(questions.length ? [{ key: "faq" as const, label: `Вопросы и ответы (${questions.length})` }] : []) ];
   const hasMaxElnGuide = metric === "elnMaxCount" || metric === "tmkMaxCount";
   if (!controls.length && !hasMaxElnGuide) return null;
   return (
@@ -12583,21 +12585,21 @@ function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string
               ))}
               </>}
             </div>
-          ) : panel === "actions" && guidance ? (
+          ) : panel === "actions" && (guidance || indicatorOwners[metric]) ? (
             <div data-testid="egpu-panel-actions" style={{ display: "grid", gap: 16, minWidth: 0 }}>
-              <p style={{ margin: 0, padding: 14, background: "#eef5f4", borderRadius: 10, overflowWrap: "anywhere" }}>{guidance.goal}</p>
-              <ol style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 10, margin: 0, padding: 0, listStyle: "none" }}>
+              {guidance && <p style={{ margin: 0, padding: 14, background: "#eef5f4", borderRadius: 10, overflowWrap: "anywhere" }}>{guidance.goal}</p>}
+              {guidance && <ol style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 10, margin: 0, padding: 0, listStyle: "none" }}>
                 {guidance.actions.map((action, index) => (
                   <li key={index} style={{ display: "grid", gridTemplateColumns: "28px minmax(0, 1fr)", gap: 12, alignItems: "start", padding: "12px 0", borderBottom: "1px solid #e2e8f0", minWidth: 0 }}>
                     <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 28, height: 28, borderRadius: 8, color: "#fff", background: "#166354", fontWeight: 600 }}>{index + 1}</span>
                     <span style={{ overflowWrap: "anywhere", minWidth: 0 }}>{action}</span>
                   </li>
                 ))}
-              </ol>
+              </ol>}
               <div style={{ display: "grid", gap: 12, padding: 16, background: "#f3f6f8", borderRadius: 10, minWidth: 0 }}>
-                <div><small style={{ display: "block", color: "#475569" }}>Ответственные</small><strong style={{ overflowWrap: "anywhere" }}>{guidance.owner}</strong></div>
-                <div><small style={{ display: "block", color: "#475569" }}>Контроль</small><strong style={{ overflowWrap: "anywhere" }}>{guidance.cadence}</strong></div>
-                {guidance.caution && <p style={{ margin: 0, overflowWrap: "anywhere" }}>{guidance.caution}</p>}
+                <div><small style={{ display: "block", color: "#475569" }}>Ответственные</small><strong style={{ overflowWrap: "anywhere" }}>{indicatorOwners[metric] ?? guidance?.owner}</strong></div>
+                {guidance && <div><small style={{ display: "block", color: "#475569" }}>Контроль</small><strong style={{ overflowWrap: "anywhere" }}>{guidance.cadence}</strong></div>}
+                {guidance?.caution && <p style={{ margin: 0, overflowWrap: "anywhere" }}>{guidance.caution}</p>}
               </div>
             </div>
           ) : panel === "faq" ? (
