@@ -922,3 +922,66 @@ body{font-size:14px}
   outline: 2px solid #1d4ed8;
   outline-offset: 3px;
 }
+
+/* TVSP / KDL / SMP: readable organization and object tables, scoped to unit views. */
+.matrix.unitMoTable th,
+.matrix.unitTable th {
+  font-size: 13px;
+  line-height: 1.35;
+}
+.matrix.unitMoTable td,
+.matrix.unitTable td {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.matrix.unitMoTable th:first-child,
+.matrix.unitTable th:first-child {
+  min-width: 0;
+  width: 52px;
+}
+.unitMoTable th button,
+.unitTable th button {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+.matrix.unitMoTable .unitMoOpen strong,
+.matrix.unitTable td strong {
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.matrix.unitMoTable .unitMoOpen small,
+.matrix.unitTable td small,
+.matrix.unitTable .oidCell,
+.matrix.unitMoTable .unitMoIssues article small {
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.matrix.unitMoTable .unitMoMainRow td > b,
+.matrix.unitTable .countValue {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.matrix.unitMoTable .statusChip,
+.matrix.unitTable .statusChip {
+  font-size: 12px;
+  line-height: 1.3;
+}
+.unitMoTable .unitMoIssues td > div > b,
+.unitMoTable .unitMoIssues p {
+  font-size: 14px;
+}
+.unitMoTable .unitMoIssues article {
+  font-size: 14px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(100px, auto);
+}
+.unitMoRank span, .unitMoRank strong { font-size: 14px; }
+.unitMoRank small, .unitMoRank i { font-size: 12px; }
+.unitMoRank span { white-space: normal; overflow-wrap: anywhere; }
+.unitMoRank { grid-template-columns: 24px minmax(0, 1fr) 100px; }
+.matrix.unitMoTable { min-width: 900px; }
+.matrix.unitTable { min-width: 1050px; }
+@media (max-width: 650px) {
+  .unitMoTable .unitMoIssues article { grid-template-columns: minmax(0, 1fr) auto; }
+}
