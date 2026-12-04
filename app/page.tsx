@@ -9369,6 +9369,16 @@ export default function Home() {
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "8" && <FrlloOctoberTable />}
                   <SemdLinkedReference metric={selectedFederalDetail.key} />
                   <SourcePeriodAuditNotice metric={selectedFederalDetail.row.regionalId ?? selectedFederalDetail.key} />
+                  {selectedFederalDetail.key === "federal:agreement:36" && (
+                    <div className="federalDetailAvailability">
+                      <h2>ФАП и ФП по медицинским организациям</h2>
+                      <p>Оперативная выгрузка СЭМД: {moData.fapSemdCount.period}. Нулевые ФАП/ФП требуют проверки OID и статуса подключения. Это отдельный срез: из него нельзя рассчитать факт 99% по соглашению № 36 без сопоставимого перечня подключённых ФАП/ФП.</p>
+                      <div className="tableWrap"><table className="matrix"><thead><tr><th>МО</th><th>ФАП/ФП в выгрузке</th><th>Без СЭМД</th><th>СЭМД</th></tr></thead><tbody>
+                        {[...moData.fapSemdCount.rows].sort((a, b) => (b.zeroUnits ?? 0) - (a.zeroUnits ?? 0) || a.name.localeCompare(b.name, "ru")).map((row) => <tr key={row.name}><td>{row.name}</td><td>{row.units ?? "Нет данных"}</td><td>{row.zeroUnits ?? "Нет данных"}</td><td>{row.fact === null ? "Нет данных" : format(row.fact, 0)}</td></tr>)}
+                      </tbody></table></div>
+                      <p>{moData.fapSemdCount.note}</p>
+                    </div>
+                  )}
                   {selectedFederalDetail.row.semdEvidence && (
                     <div className="federalDetailAvailability">
                       <h2>Исторический срез регистрации СЭМД по медицинским организациям</h2>
@@ -9381,7 +9391,7 @@ export default function Home() {
                       <p><b>Вывод:</b> Регистрации по МО приведены за указанный исторический период. Не подтверждают соблюдение всех обязательных условий федеральной методики.</p>
                     </div>
                   )}
-                  {selectedFederalDetail.key !== "federal:agreement:7" && <div className="federalDetailAvailability">
+                  {selectedFederalDetail.key !== "federal:agreement:7" && selectedFederalDetail.key !== "federal:agreement:36" && <div className="federalDetailAvailability">
                     <h2>{selectedFederalDetail.row.semdEvidence ? "Статус качественного критерия" : selectedFederalDetail.row.regionalFact ? "Региональный итог без детализации по МО" : "Региональные данные не представлены"}</h2>
                     <p>{selectedFederalDetail.row.semdEvidence ? "Имеется историческая детализация по МО. Актуальный объём регистраций приведён отдельно; статус исполнения определяется только по подтверждённым критериям. Федеральная оценка сохранена." : selectedFederalDetail.row.regionalFact
                       ? "Показано имеющееся значение по Республике Татарстан. Исходные строки медицинских организаций и подразделений к этому показателю не подключены."
