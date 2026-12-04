@@ -2788,7 +2788,10 @@ function assessFederalPlan(row: FederalControlRow): FederalPlanAssessment {
   const warning = row.sourceNote ?? null;
   const otherwise = (fact: string): FederalPlanAssessment => ({
     zone: federalReferenceOnly(row) ? "reference" : "other", score: null, fact, plan: planLabel, period,
-    deviation: federalReferenceOnly(row) ? "Справочный показатель" : "Сопоставимый региональный расчёт по методике показателя не представлен",
+    deviation: federalReferenceOnly(row) ? "Справочный показатель"
+      : row.id === "15" && row.type === "Дополнительный" ? "Нет данных о регистрации в тестовом РЭМД за II полугодие"
+      : row.id === "38" && row.type === "Дополнительный" ? "Нет данных о СЭМД с требуемой целью назначения"
+      : "Сопоставимый региональный расчёт по методике показателя не представлен",
     volume: null, shortage: null, warning,
   });
   if (federalReferenceOnly(row) || (manual === "reference" && !preliminary)) {
@@ -6931,6 +6934,7 @@ export default function Home() {
                       <span>{row.semdEvidence ? "Регистрации по МО: отдельный исторический срез" : assessment.plan === "Да" ? "Качественный критерий" : assessment.score === null ? "Расчёт не представлен" : "Исполнение плана: " + format(assessment.score, 2) + "%"}</span>
                       <b>{assessment.deviation}</b>
                     </div>
+                    {federalSet === "agreement" && row.id === "15" && <p className="sourceDataNote">Критерий: ≥1 заключения в тестовом РЭМД за II полугодие. Показанные регистрации относятся к промышленному РЭМД.</p>}
                     {(assessment.volume || assessment.shortage !== null) && (
                       <p className="federalPlanCount">
                         {assessment.volume ?? ""}
