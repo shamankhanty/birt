@@ -74,3 +74,14 @@
 .v5 .v213-resource-card p{font-size:13px;line-height:1.4;margin:6px 0}
 @media(max-width:1100px){.v5 .v5-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.v5 .v5-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.v5-rates{grid-template-columns:1fr}.v5 .v213-layout{grid-template-columns:1fr}}
+
+/* Plain-language headers: wrap rather than clip or shrink. Keep numeric rows compact. */
+.v5 .v213-tablewrap th{white-space:normal!important;overflow-wrap:normal;word-break:normal;vertical-align:bottom;line-height:1.2;padding:8px 6px;font-size:12px;min-width:88px}
+.v5 .v213-tablewrap th:first-child{min-width:155px;text-align:left}
+.v5 .v5-profiles table{min-width:680px}
+.v5 .v5-profiles th:nth-child(4){min-width:115px}
+.v5 .v5-profiles th:last-child{min-width:105px}
+.v5 .v213-tablewrap td{font-variant-numeric:tabular-nums}
+.v5 .v213-resource-table td:nth-child(n+4){white-space:normal;min-width:92px;line-height:1.25}
+.v5 .v5-table-explanation{font-size:12px;line-height:1.4;margin:0 0 8px}
+@media(max-width:1450px){.v5 .v213-layout{grid-template-columns:1fr}}
