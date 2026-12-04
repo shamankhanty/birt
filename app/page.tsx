@@ -178,6 +178,50 @@ type FederalControlRow = {
   semdEvidence?: ContractSemdItem;
 };
 
+
+const federalTvspCardIds = new Set(["1.1.1", "1.1.2", "1.15", "1.18"]);
+
+function FederalTvspEvidence({ row }: { row: FederalControlRow }) {
+  const current = (row.sourceNote ?? "").split(/Предыдущая федеральная оценка:/u)[0];
+  const dynamics = current.match(/Срезы по месяцам 2026 года: ([^.]+)\./u)?.[1] ?? "";
+  const period = current.match(/(?:Федеральный перечень должников|Должник) за (октябрь|сентябрь):/u);
+  const block = period ? current.slice((period.index ?? 0) + period[0].length).split(/(?:За август также|Процент сохранён)/u)[0] : "";
+  const entries = Array.from(block.matchAll(/(?:^|;\s*)([^();]+?)\s*\(OID ([\d.]+); ID здания (\d+); ([^;]+); ([^)]+)\)/gu), m => ({
+    mo: m[1].trim().replace(/^\d+ ТВСП\.\s*/u, ""), oid: m[2], building: m[3], unit: m[4], address: m[5],
+  }));
+  const declared = block.match(/^\s*(\d+) ТВСП\./u);
+  const complete = entries.length > 0 && (declared ? entries.length === Number(declared[1]) : entries.length === 1);
+  const monthLabels = ["август", "сентябрь", "октябрь", "ноябрь"];
+  return <>
+    <section className="federalDetailAvailability" data-testid="federal-tvsp-dynamics" style={{padding: 12}}>
+      <h2 style={{fontSize: 16}}>Динамика показателя · 2026</h2>
+      <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(105px, 1fr))", gap: 8}}>
+        {monthLabels.map(month => {
+          const value = dynamics.match(new RegExp(month + "\\s+(\\d+%)", "u"))?.[1];
+          return <div key={month} style={{border: "1px solid #d9e4e0", borderRadius: 8, padding: "8px 12px"}}>
+            <small style={{display: "block", textTransform: "capitalize"}}>{month}</small>
+            <strong style={{fontSize: value ? 18 : 13}}>{value ?? "Нет данных"}</strong>
+          </div>;
+        })}
+      </div>
+    </section>
+    <section className="federalDetailAvailability" data-testid="federal-tvsp-problems" style={{padding: 12}}>
+      <h2 style={{fontSize: 16}}>Проблемные ТВСП{complete ? " · " + entries.length : ""}</h2>
+      {complete ? <>
+        <p style={{fontSize: 12}}>Федеральный перечень за {period?.[1]} 2026 года. Не является полным перечнем ТВСП.</p>
+        <div className="tableWrap"><table className="matrix"><thead><tr><th>МО</th><th>ТВСП</th></tr></thead><tbody>
+          {entries.map(entry => <tr key={entry.oid + ":" + entry.building}><td>{entry.mo}</td><td>
+            <details><summary style={{cursor: "pointer"}}>{entry.unit}</summary>
+              <div style={{fontSize: 12, overflowWrap: "anywhere"}}>Адрес: {entry.address}<br/>OID МО: {entry.oid}<br/>ID здания: {entry.building}</div>
+            </details>
+          </td></tr>)}
+        </tbody></table></div>
+      </> : <p>Нет подтверждённого структурированного перечня. См. источник данных.</p>}
+      <p style={{fontSize: 12}}>Числитель и знаменатель не раскрыты. Процент сохранён по источнику; рейтинг МО не рассчитывается.</p>
+    </section>
+  </>;
+}
+
 type ContractSemdItem = {
   agreementId: string;
   semdName: string;
@@ -9368,7 +9412,7 @@ export default function Home() {
                     <article><small>План</small><strong>{selectedFederalAssessment.plan}</strong><span>{selectedFederalAssessment.deviation}</span></article>
                     <article><small>Статус исполнения</small><strong>{federalDisplayStatus(selectedFederalAssessment.zone) + (selectedFederalDetail.row.regionalRegistrationOperational ? " · оперативно" : federalPreliminaryFrloz(selectedFederalDetail.row) ? " · предварительно" : "")}</strong><span>{selectedFederalAssessment.volume ?? selectedFederalAssessment.deviation}</span>{federalInContract(selectedFederalDetail.row) && <small>В контракте · отдельный признак</small>}</article>
                   </div>
-                  <p className="sourceDataNote"><b>Источник регионального факта:</b> {selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? moData[selectedFederalDetail.row.regionalId]?.note : selectedFederalDetail.row.sourceNote ?? "Региональный факт сохранён в перечне федерального контроля. Отдельная первичная выгрузка для этого показателя не подключена."}</p>
+                  {!(selectedFederalDetail.source === "collegium" && federalTvspCardIds.has(selectedFederalDetail.row.id)) && <p className="sourceDataNote"><b>Источник регионального факта:</b> {selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? moData[selectedFederalDetail.row.regionalId]?.note : selectedFederalDetail.row.sourceNote ?? "Региональный факт сохранён в перечне федерального контроля. Отдельная первичная выгрузка для этого показателя не подключена."}</p>}
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "6" && <FrlozTypesTable />}
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "8" && <FrlloOctoberTable />}
                   <SemdLinkedReference metric={selectedFederalDetail.key} />
@@ -9395,7 +9439,8 @@ export default function Home() {
                       <p><b>Вывод:</b> Регистрации по МО приведены за указанный исторический период. Не подтверждают соблюдение всех обязательных условий федеральной методики.</p>
                     </div>
                   )}
-                  {selectedFederalDetail.key !== "federal:agreement:7" && selectedFederalDetail.key !== "federal:agreement:36" && <div className="federalDetailAvailability">
+                  {selectedFederalDetail.source === "collegium" && federalTvspCardIds.has(selectedFederalDetail.row.id) && <FederalTvspEvidence row={selectedFederalDetail.row} />}
+                  {!(selectedFederalDetail.source === "collegium" && federalTvspCardIds.has(selectedFederalDetail.row.id)) && selectedFederalDetail.key !== "federal:agreement:7" && selectedFederalDetail.key !== "federal:agreement:36" && <div className="federalDetailAvailability">
                     <h2>{selectedFederalDetail.row.semdEvidence ? "Статус качественного критерия" : selectedFederalDetail.row.regionalFact ? "Региональный итог без детализации по МО" : "Региональные данные не представлены"}</h2>
                     <p>{selectedFederalDetail.row.semdEvidence ? "Имеется историческая детализация по МО. Актуальный объём регистраций приведён отдельно; статус исполнения определяется только по подтверждённым критериям. Федеральная оценка сохранена." : selectedFederalDetail.row.regionalFact
                       ? "Показано имеющееся значение по Республике Татарстан. Исходные строки медицинских организаций и подразделений к этому показателю не подключены."
@@ -9404,7 +9449,8 @@ export default function Home() {
                     <p><b>Рейтинг МО и приоритет заслушивания:</b> по этому региональному итогу не рассчитываются.</p>
                   </div>}
                   <details className="federalDetailSource">
-                    <summary>Основание и федеральная оценка</summary>
+                    <summary>{selectedFederalDetail.source === "collegium" && federalTvspCardIds.has(selectedFederalDetail.row.id) ? "Источник данных · федеральная оценка" : "Основание и федеральная оценка"}</summary>
+                    {selectedFederalDetail.source === "collegium" && federalTvspCardIds.has(selectedFederalDetail.row.id) && <p>{selectedFederalDetail.row.sourceNote}</p>}
                     <p>{selectedFederalDetail.row.federalSource ?? federalControl.source}</p>
                     <p><b>Федеральная оценка:</b> {selectedFederalDetail.row.federal} · {selectedFederalDetail.row.federalPeriod ?? federalControl.federalPeriod}</p>
                     <p>Федеральная оценка не подставляется вместо факта РТ и не используется как предыдущий срез.</p>
