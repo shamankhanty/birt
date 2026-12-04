@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "current-production",
-  "promotedFrom": "2026-12-03 approved source refresh",
+  "promotedFrom": "2026-12-04 I38 source refresh",
   "promotedAt": "2026-12-03T14:16:37.816Z",
   "files": {
     "app/contract-semd-monitoring.json": "0c1880605fb5f27758be179cbc39e237eccdb188f6ff0eb0b0aefb43d0e5097d",
@@ -30,9 +30,9 @@
     "app/gis-oms-organizations.json": "aaaec0bc62589267d5dba880ccfa6c8cc68ff9226cfb9e5ffd675edf75ae540b",
     "app/hearing-priority-policy.json": "fbcd82250f0bd81f7bf601a7f5637384632b6c1d8fb072acddf061c5ca7e8817",
     "app/hearing-snapshots.json": "54c2f55708aa3ef8165a058142f468d2b6f104d5ecab2d02c377d1447d44e965",
-    "app/incident38-cities.json": "b9cddb5ef70e3756a36c4892fc8b31997ddd90823eb1ec1fc98f3726a00cead8",
-    "app/incident38-districts.json": "61ee269165572d2bae90a8b095f2bf5a9d240779bd05361c4ed8bc804cd1b5ba",
-    "app/incident38-history.json": "48995d1cf099c8b768044557d1b42e30464e3818822997678bd269c3d499d0c7",
+    "app/incident38-cities.json": "edc36c2a77bf33e6bf23653c3036317ec9184166d1d0a025d78b499fd2295569",
+    "app/incident38-districts.json": "80439d5004339068129900a90015ef330749ea5577c5f6b0ee0d83b599a7e2f8",
+    "app/incident38-history.json": "59f908e487b12a113a6a2b110065372e67c436da2b5d3ca292edefd7c5a4d4d9",
     "app/max-appointment-plan.json": "40514ca3c6a8276f2fceec31571443a90e4d8f84bf9ec1eb7c0916039cea1625",
     "app/max-appointments-municipal.json": "b951215cc53ca0e9eca54d6d1917dbe625f915b66764ef9d0a830dc57484202d",
     "app/max-hearing-november-202611.json": "15e28ebc9f1b38eab609da413c0b5f27e424bbefda63bb73f0dc3046ae5b4c84",

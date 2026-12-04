@@ -1,8 +1,8 @@
 {
-  "source": "И_38.9_КЗН_НЧ  Слоты по нормативам на дату. 26.11.2026.xlsx",
-  "reportDate": "26.11.2026",
-  "asOf": "26 ноября 2026",
-  "frmoDate": "26.11.2026",
+  "source": "И_38.9_КЗН_НЧ  Слоты по нормативам на дату. 03.12.2026.xlsx",
+  "reportDate": "03.12.2026",
+  "asOf": "3 декабря 2026",
+  "frmoDate": "01.12.2026",
   "forwardDays": 14,
   "orgCount": 57,
   "specialties": [
@@ -71,52 +71,52 @@
       "fullName": "ГАУЗ \"ГКБ № 12\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 8390,
-        "slots": 8496,
-        "epguNorm": 5280,
-        "epguSlots": 6605,
-        "sourcePercent": 78.72467222884386
+        "norm": 9735,
+        "slots": 8164,
+        "epguNorm": 6115,
+        "epguSlots": 6447,
+        "sourcePercent": 66.22496147919877
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 4620,
-          "slots": 4778,
-          "epguNorm": 2970,
-          "epguSlots": 3728
+          "norm": 5180,
+          "slots": 4311,
+          "epguNorm": 3330,
+          "epguSlots": 3414
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 1380,
-          "slots": 1273,
+          "slots": 1201,
           "epguNorm": 840,
-          "epguSlots": 876
+          "epguSlots": 840
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
-          "norm": 780,
-          "slots": 707,
-          "epguNorm": 480,
-          "epguSlots": 635
+          "norm": 1040,
+          "slots": 754,
+          "epguNorm": 640,
+          "epguSlots": 682
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 750,
-          "slots": 693,
+          "slots": 705,
           "epguNorm": 450,
-          "epguSlots": 572
+          "epguSlots": 584
         },
         {
           "code": "15",
           "name": "офтальмолог",
-          "norm": 350,
-          "slots": 448,
-          "epguNorm": 210,
-          "epguSlots": 364
+          "norm": 875,
+          "slots": 559,
+          "epguNorm": 525,
+          "epguSlots": 467
         },
         {
           "code": "16",
@@ -178,9 +178,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 510,
-          "slots": 597,
+          "slots": 634,
           "epguNorm": 330,
-          "epguSlots": 430
+          "epguSlots": 460
         },
         {
           "code": "26",
@@ -327,36 +327,36 @@
       "fullName": "ГАУЗ \"ГОРОДСКАЯ БОЛЬНИЦА №2\" (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 5245,
-        "slots": 4012,
-        "epguNorm": 3225,
-        "epguSlots": 2805,
-        "sourcePercent": 53.479504289799806
+        "norm": 5015,
+        "slots": 4292,
+        "epguNorm": 3085,
+        "epguSlots": 2796,
+        "sourcePercent": 55.752741774675975
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1120,
-          "slots": 1167,
+          "slots": 1140,
           "epguNorm": 720,
-          "epguSlots": 855
+          "epguSlots": 837
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
-          "norm": 1495,
-          "slots": 1583,
-          "epguNorm": 910,
-          "epguSlots": 970
+          "norm": 1265,
+          "slots": 1572,
+          "epguNorm": 770,
+          "epguSlots": 884
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 585,
-          "slots": 496,
+          "slots": 675,
           "epguNorm": 360,
-          "epguSlots": 344
+          "epguSlots": 404
         },
         {
           "code": "14",
@@ -370,9 +370,9 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 1575,
-          "slots": 370,
+          "slots": 509,
           "epguNorm": 945,
-          "epguSlots": 320
+          "epguSlots": 355
         },
         {
           "code": "16",
@@ -455,36 +455,36 @@
       "fullName": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №3\" (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 6327.5,
-        "slots": 5089,
-        "epguNorm": 4027.5,
-        "epguSlots": 3347,
-        "sourcePercent": 52.89608850256815
+        "norm": 6442.5,
+        "slots": 5745,
+        "epguNorm": 4097.5,
+        "epguSlots": 3785,
+        "sourcePercent": 58.75048506014746
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 4760,
-          "slots": 3355,
+          "slots": 3857,
           "epguNorm": 3060,
-          "epguSlots": 2190
+          "epguSlots": 2538
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
-          "norm": 575,
-          "slots": 796,
-          "epguNorm": 350,
-          "epguSlots": 499
+          "norm": 690,
+          "slots": 986,
+          "epguNorm": 420,
+          "epguSlots": 601
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 520,
-          "slots": 391,
+          "slots": 355,
           "epguNorm": 320,
-          "epguSlots": 296
+          "epguSlots": 284
         },
         {
           "code": "14",
@@ -583,36 +583,36 @@
       "fullName": "ГАУЗ \"ГОРОДСКАЯ БОЛЬНИЦА №5\" (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 15795,
-        "slots": 11931,
-        "epguNorm": 9900,
-        "epguSlots": 9641,
-        "sourcePercent": 61.03830326052548
+        "norm": 15885,
+        "slots": 12298,
+        "epguNorm": 9950,
+        "epguSlots": 9719,
+        "sourcePercent": 61.183506452628265
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 7700,
-          "slots": 6075,
+          "slots": 6140,
           "epguNorm": 4950,
-          "epguSlots": 4752
+          "epguSlots": 4662
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 3335,
-          "slots": 1604,
+          "slots": 1663,
           "epguNorm": 2030,
-          "epguSlots": 1470
+          "epguSlots": 1523
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
-          "norm": 2600,
-          "slots": 2624,
-          "epguNorm": 1600,
-          "epguSlots": 2203
+          "norm": 2860,
+          "slots": 2725,
+          "epguNorm": 1760,
+          "epguSlots": 2235
         },
         {
           "code": "14",
@@ -626,9 +626,9 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 1050,
-          "slots": 602,
+          "slots": 701,
           "epguNorm": 630,
-          "epguSlots": 451
+          "epguSlots": 526
         },
         {
           "code": "16",
@@ -689,10 +689,10 @@
         {
           "code": "23",
           "name": "хирург",
-          "norm": 510,
-          "slots": 487,
-          "epguNorm": 330,
-          "epguSlots": 358
+          "norm": 340,
+          "slots": 530,
+          "epguNorm": 220,
+          "epguSlots": 366
         },
         {
           "code": "26",
@@ -711,20 +711,20 @@
       "fullName": "ГАУЗ \"ГОСПИТАЛЬ ДЛЯ ВЕТЕРАНОВ ВОЙН\" Г. Н. ЧЕЛНЫ (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 3075.5,
-        "slots": 2289,
-        "epguNorm": 1950.5,
-        "epguSlots": 1710,
-        "sourcePercent": 55.60071533084051
+        "norm": 3160.5,
+        "slots": 2151,
+        "epguNorm": 2005.5,
+        "epguSlots": 1606,
+        "sourcePercent": 50.81474450245215
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 2268,
-          "slots": 1706,
+          "slots": 1665,
           "epguNorm": 1458,
-          "epguSlots": 1292
+          "epguSlots": 1273
         },
         {
           "code": "13",
@@ -746,9 +746,9 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 375,
-          "slots": 106,
+          "slots": 0,
           "epguNorm": 225,
-          "epguSlots": 90
+          "epguSlots": 0
         },
         {
           "code": "15",
@@ -817,10 +817,10 @@
         {
           "code": "23",
           "name": "хирург",
-          "norm": 170,
-          "slots": 214,
-          "epguNorm": 110,
-          "epguSlots": 152
+          "norm": 255,
+          "slots": 223,
+          "epguNorm": 165,
+          "epguSlots": 157
         },
         {
           "code": "26",
@@ -839,11 +839,11 @@
       "fullName": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №3\" (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 6060,
-        "slots": 4165,
-        "epguNorm": 3882.5,
-        "epguSlots": 2897,
-        "sourcePercent": 47.805280528052805
+        "norm": 5780,
+        "slots": 4102,
+        "epguNorm": 3702.5,
+        "epguSlots": 2839,
+        "sourcePercent": 49.11764705882353
       },
       "specialties": [
         {
@@ -874,9 +874,9 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 450,
-          "slots": 211,
+          "slots": 183,
           "epguNorm": 270,
-          "epguSlots": 163
+          "epguSlots": 140
         },
         {
           "code": "15",
@@ -889,10 +889,10 @@
         {
           "code": "16",
           "name": "педиатр",
-          "norm": 4270,
-          "slots": 3760,
-          "epguNorm": 2745,
-          "epguSlots": 2540
+          "norm": 3990,
+          "slots": 3742,
+          "epguNorm": 2565,
+          "epguSlots": 2522
         },
         {
           "code": "17",
@@ -954,9 +954,9 @@
           "code": "26",
           "name": "детский хирург",
           "norm": 800,
-          "slots": 194,
+          "slots": 177,
           "epguNorm": 540,
-          "epguSlots": 194
+          "epguSlots": 177
         }
       ]
     },
@@ -967,52 +967,52 @@
       "fullName": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №4 ИМ.Л.Н.ГАНИЕВОЙ\" (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 5837.5,
-        "slots": 4772,
-        "epguNorm": 3647.5,
-        "epguSlots": 3068,
-        "sourcePercent": 52.55674518201284
+        "norm": 5977.5,
+        "slots": 5082,
+        "epguNorm": 3737.5,
+        "epguSlots": 3258,
+        "sourcePercent": 54.50439146800502
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 2450,
-          "slots": 2442,
-          "epguNorm": 1575,
-          "epguSlots": 1375
+          "norm": 2590,
+          "slots": 2688,
+          "epguNorm": 1665,
+          "epguSlots": 1569
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 1380,
-          "slots": 1240,
+          "slots": 1207,
           "epguNorm": 840,
-          "epguSlots": 756
+          "epguSlots": 728
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 390,
-          "slots": 501,
+          "slots": 540,
           "epguNorm": 240,
-          "epguSlots": 387
+          "epguSlots": 412
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 450,
-          "slots": 102,
+          "slots": 166,
           "epguNorm": 270,
-          "epguSlots": 90
+          "epguSlots": 130
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 700,
-          "slots": 308,
+          "slots": 329,
           "epguNorm": 420,
-          "epguSlots": 281
+          "epguSlots": 267
         },
         {
           "code": "16",
@@ -1074,9 +1074,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 467.5,
-          "slots": 179,
+          "slots": 152,
           "epguNorm": 302.5,
-          "epguSlots": 179
+          "epguSlots": 152
         },
         {
           "code": "26",
@@ -1095,11 +1095,11 @@
       "fullName": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №2\" (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 5880,
-        "slots": 4669,
-        "epguNorm": 3780,
-        "epguSlots": 3773,
-        "sourcePercent": 64.16666666666667
+        "norm": 6160,
+        "slots": 4752,
+        "epguNorm": 3960,
+        "epguSlots": 3836,
+        "sourcePercent": 62.272727272727266
       },
       "specialties": [
         {
@@ -1138,17 +1138,17 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 0,
-          "slots": 40,
+          "slots": 30,
           "epguNorm": 0,
-          "epguSlots": 40
+          "epguSlots": 30
         },
         {
           "code": "16",
           "name": "педиатр",
-          "norm": 5880,
-          "slots": 4669,
-          "epguNorm": 3780,
-          "epguSlots": 3773
+          "norm": 6160,
+          "slots": 4752,
+          "epguNorm": 3960,
+          "epguSlots": 3836
         },
         {
           "code": "17",
@@ -1224,10 +1224,10 @@
       "city": "Набережные Челны",
       "totals": {
         "norm": 8407.5,
-        "slots": 7005,
+        "slots": 7117,
         "epguNorm": 5362.5,
-        "epguSlots": 4893,
-        "sourcePercent": 58.198037466547724
+        "epguSlots": 5005,
+        "sourcePercent": 59.53018138566756
       },
       "specialties": [
         {
@@ -1242,9 +1242,9 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 230,
-          "slots": 96,
+          "slots": 88,
           "epguNorm": 140,
-          "epguSlots": 96
+          "epguSlots": 88
         },
         {
           "code": "25",
@@ -1274,9 +1274,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 6230,
-          "slots": 6409,
+          "slots": 6529,
           "epguNorm": 4005,
-          "epguSlots": 4297
+          "epguSlots": 4417
         },
         {
           "code": "17",
@@ -1352,10 +1352,10 @@
       "city": "Набережные Челны",
       "totals": {
         "norm": 5955,
-        "slots": 6691,
+        "slots": 6495,
         "epguNorm": 3815,
-        "epguSlots": 5855,
-        "sourcePercent": 98.32073887489504
+        "epguSlots": 5677,
+        "sourcePercent": 95.33165407220822
       },
       "specialties": [
         {
@@ -1370,7 +1370,7 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 230,
-          "slots": 161,
+          "slots": 171,
           "epguNorm": 140,
           "epguSlots": 161
         },
@@ -1386,9 +1386,9 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 75,
-          "slots": 232,
+          "slots": 191,
           "epguNorm": 45,
-          "epguSlots": 232
+          "epguSlots": 191
         },
         {
           "code": "15",
@@ -1402,9 +1402,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 4900,
-          "slots": 5918,
+          "slots": 5753,
           "epguNorm": 3150,
-          "epguSlots": 5082
+          "epguSlots": 4945
         },
         {
           "code": "17",
@@ -1479,11 +1479,11 @@
       "fullName": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\" (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 5457.5,
-        "slots": 9812,
-        "epguNorm": 3467.5,
-        "epguSlots": 4280,
-        "sourcePercent": 78.42418689876317
+        "norm": 5737.5,
+        "slots": 9323,
+        "epguNorm": 3647.5,
+        "epguSlots": 3791,
+        "sourcePercent": 66.07407407407408
       },
       "specialties": [
         {
@@ -1498,9 +1498,9 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 287.5,
-          "slots": 1422,
+          "slots": 1457,
           "epguNorm": 175,
-          "epguSlots": 102
+          "epguSlots": 137
         },
         {
           "code": "25",
@@ -1514,25 +1514,25 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 909,
+          "slots": 958,
           "epguNorm": 180,
-          "epguSlots": 189
+          "epguSlots": 238
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 700,
-          "slots": 1529,
+          "slots": 1572,
           "epguNorm": 420,
-          "epguSlots": 209
+          "epguSlots": 252
         },
         {
           "code": "16",
           "name": "педиатр",
-          "norm": 3640,
-          "slots": 5092,
-          "epguNorm": 2340,
-          "epguSlots": 3640
+          "norm": 3920,
+          "slots": 4415,
+          "epguNorm": 2520,
+          "epguSlots": 2963
         },
         {
           "code": "17",
@@ -1594,9 +1594,9 @@
           "code": "26",
           "name": "детский хирург",
           "norm": 400,
-          "slots": 860,
+          "slots": 921,
           "epguNorm": 270,
-          "epguSlots": 140
+          "epguSlots": 201
         }
       ]
     },
@@ -1608,10 +1608,10 @@
       "city": "Набережные Челны",
       "totals": {
         "norm": 4725,
-        "slots": 2627,
+        "slots": 2647,
         "epguNorm": 2887.5,
-        "epguSlots": 1727,
-        "sourcePercent": 36.55026455026455
+        "epguSlots": 1601,
+        "sourcePercent": 33.88359788359788
       },
       "specialties": [
         {
@@ -1682,15 +1682,15 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 3780,
-          "slots": 2150,
+          "slots": 2165,
           "epguNorm": 2310,
-          "epguSlots": 1406
+          "epguSlots": 1280
         },
         {
           "code": "20",
           "name": "стоматолог детский",
           "norm": 945,
-          "slots": 477,
+          "slots": 482,
           "epguNorm": 577.5,
           "epguSlots": 321
         },
@@ -1735,11 +1735,11 @@
       "fullName": "ГАУЗ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА №1 (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 1305,
-        "slots": 1257,
-        "epguNorm": 815,
-        "epguSlots": 849,
-        "sourcePercent": 65.05747126436782
+        "norm": 1395,
+        "slots": 1247,
+        "epguNorm": 875,
+        "epguSlots": 845,
+        "sourcePercent": 60.57347670250897
       },
       "specialties": [
         {
@@ -1810,9 +1810,9 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 990,
-          "slots": 600,
+          "slots": 540,
           "epguNorm": 605,
-          "epguSlots": 432
+          "epguSlots": 388
         },
         {
           "code": "20",
@@ -1825,10 +1825,10 @@
         {
           "code": "21",
           "name": "стоматолог-терапевт",
-          "norm": 315,
-          "slots": 657,
-          "epguNorm": 210,
-          "epguSlots": 417
+          "norm": 405,
+          "slots": 707,
+          "epguNorm": 270,
+          "epguSlots": 457
         },
         {
           "code": "22",
@@ -1863,11 +1863,11 @@
       "fullName": "ГАУЗ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА №2 (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 2430,
-        "slots": 4042,
-        "epguNorm": 1580,
-        "epguSlots": 1353,
-        "sourcePercent": 55.67901234567901
+        "norm": 2700,
+        "slots": 4170,
+        "epguNorm": 1750,
+        "epguSlots": 1464,
+        "sourcePercent": 54.22222222222223
       },
       "specialties": [
         {
@@ -1937,10 +1937,10 @@
         {
           "code": "19",
           "name": "стоматолог",
-          "norm": 720,
-          "slots": 791,
-          "epguNorm": 440,
-          "epguSlots": 245
+          "norm": 900,
+          "slots": 852,
+          "epguNorm": 550,
+          "epguSlots": 272
         },
         {
           "code": "20",
@@ -1953,10 +1953,10 @@
         {
           "code": "21",
           "name": "стоматолог-терапевт",
-          "norm": 1710,
-          "slots": 3251,
-          "epguNorm": 1140,
-          "epguSlots": 1108
+          "norm": 1800,
+          "slots": 3318,
+          "epguNorm": 1200,
+          "epguSlots": 1192
         },
         {
           "code": "22",
@@ -1991,11 +1991,11 @@
       "fullName": "ГАУЗ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА № 3 (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 2880.018,
-        "slots": 3656,
-        "epguNorm": 1870.011,
-        "epguSlots": 2746,
-        "sourcePercent": 95.34662630580782
+        "norm": 2970.018,
+        "slots": 3620,
+        "epguNorm": 1930.011,
+        "epguSlots": 2720,
+        "sourcePercent": 91.58193654045195
       },
       "specialties": [
         {
@@ -2066,9 +2066,9 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 900.0179999999999,
-          "slots": 1087,
+          "slots": 1080,
           "epguNorm": 550.011,
-          "epguSlots": 890
+          "epguSlots": 888
         },
         {
           "code": "20",
@@ -2081,10 +2081,10 @@
         {
           "code": "21",
           "name": "стоматолог-терапевт",
-          "norm": 1980,
-          "slots": 2569,
-          "epguNorm": 1320,
-          "epguSlots": 1856
+          "norm": 2070,
+          "slots": 2540,
+          "epguNorm": 1380,
+          "epguSlots": 1832
         },
         {
           "code": "22",
@@ -2119,36 +2119,36 @@
       "fullName": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №6\" (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 7632.5,
-        "slots": 5385,
-        "epguNorm": 4832.5,
-        "epguSlots": 4268,
-        "sourcePercent": 55.918768424500485
+        "norm": 7282.5,
+        "slots": 5519,
+        "epguNorm": 4622.5,
+        "epguSlots": 4372,
+        "sourcePercent": 60.034328870580154
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 5180,
-          "slots": 3694,
+          "slots": 3817,
           "epguNorm": 3330,
-          "epguSlots": 2891
+          "epguSlots": 2984
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 1035,
-          "slots": 602,
+          "slots": 614,
           "epguNorm": 630,
-          "epguSlots": 602
+          "epguSlots": 614
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 260,
-          "slots": 231,
+          "slots": 241,
           "epguNorm": 160,
-          "epguSlots": 172
+          "epguSlots": 180
         },
         {
           "code": "14",
@@ -2161,10 +2161,10 @@
         {
           "code": "15",
           "name": "офтальмолог",
-          "norm": 700,
-          "slots": 367,
-          "epguNorm": 420,
-          "epguSlots": 229
+          "norm": 350,
+          "slots": 336,
+          "epguNorm": 210,
+          "epguSlots": 206
         },
         {
           "code": "16",
@@ -2226,9 +2226,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 382.5,
-          "slots": 455,
+          "slots": 475,
           "epguNorm": 247.5,
-          "epguSlots": 338
+          "epguSlots": 352
         },
         {
           "code": "26",
@@ -2248,41 +2248,41 @@
       "city": "Набережные Челны",
       "totals": {
         "norm": 9145,
-        "slots": 7828,
+        "slots": 8145,
         "epguNorm": 5755,
-        "epguSlots": 4997,
-        "sourcePercent": 54.64188080918535
+        "epguSlots": 5087,
+        "sourcePercent": 55.62602515035538
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 5390,
-          "slots": 4289,
+          "slots": 4511,
           "epguNorm": 3465,
-          "epguSlots": 2794
+          "epguSlots": 2866
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 920,
-          "slots": 1318,
+          "slots": 1371,
           "epguNorm": 560,
-          "epguSlots": 722
+          "epguSlots": 704
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1235,
-          "slots": 1120,
+          "slots": 1059,
           "epguNorm": 760,
-          "epguSlots": 738
+          "epguSlots": 695
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 600,
-          "slots": 576,
+          "slots": 574,
           "epguNorm": 360,
           "epguSlots": 306
         },
@@ -2290,9 +2290,9 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 787.5,
-          "slots": 197,
+          "slots": 286,
           "epguNorm": 472.5,
-          "epguSlots": 156
+          "epguSlots": 234
         },
         {
           "code": "16",
@@ -2354,9 +2354,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 212.5,
-          "slots": 328,
+          "slots": 344,
           "epguNorm": 137.5,
-          "epguSlots": 281
+          "epguSlots": 282
         },
         {
           "code": "26",
@@ -2375,11 +2375,11 @@
       "fullName": "ГАУЗ \"КДМЦ\" (Набережные Челны)",
       "city": "Набережные Челны",
       "totals": {
-        "norm": 4650,
-        "slots": 4007,
-        "epguNorm": 2952.5,
-        "epguSlots": 3699,
-        "sourcePercent": 79.54838709677419
+        "norm": 4920,
+        "slots": 4421,
+        "epguNorm": 3132.5,
+        "epguSlots": 4096,
+        "sourcePercent": 83.2520325203252
       },
       "specialties": [
         {
@@ -2410,25 +2410,25 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 375,
-          "slots": 219,
+          "slots": 241,
           "epguNorm": 225,
-          "epguSlots": 183
+          "epguSlots": 205
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 437.5,
-          "slots": 92,
+          "slots": 162,
           "epguNorm": 262.5,
-          "epguSlots": 72
+          "epguSlots": 131
         },
         {
           "code": "16",
           "name": "педиатр",
-          "norm": 3780,
-          "slots": 3696,
-          "epguNorm": 2430,
-          "epguSlots": 3444
+          "norm": 3850,
+          "slots": 3883,
+          "epguNorm": 2475,
+          "epguSlots": 3625
         },
         {
           "code": "17",
@@ -2489,10 +2489,10 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
-          "slots": 42,
-          "epguNorm": 0,
-          "epguSlots": 42
+          "norm": 200,
+          "slots": 135,
+          "epguNorm": 135,
+          "epguSlots": 135
         }
       ]
     },
@@ -2504,10 +2504,10 @@
       "city": "Казань",
       "totals": {
         "norm": 6165,
-        "slots": 2254,
+        "slots": 2177,
         "epguNorm": 3800,
-        "epguSlots": 2254,
-        "sourcePercent": 36.56123276561233
+        "epguSlots": 2177,
+        "sourcePercent": 35.31224655312247
       },
       "specialties": [
         {
@@ -2586,17 +2586,17 @@
           "code": "20",
           "name": "стоматолог детский",
           "norm": 1620,
-          "slots": 1029,
+          "slots": 928,
           "epguNorm": 990,
-          "epguSlots": 1029
+          "epguSlots": 928
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 585,
-          "slots": 1225,
+          "slots": 1249,
           "epguNorm": 390,
-          "epguSlots": 1225
+          "epguSlots": 1249
         },
         {
           "code": "22",
@@ -2632,51 +2632,51 @@
       "city": "Казань",
       "totals": {
         "norm": 6440,
-        "slots": 5216,
+        "slots": 5452,
         "epguNorm": 4030,
-        "epguSlots": 4145,
-        "sourcePercent": 64.36335403726709
+        "epguSlots": 4351,
+        "sourcePercent": 67.56211180124222
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 2520,
-          "slots": 1856,
+          "slots": 1958,
           "epguNorm": 1620,
-          "epguSlots": 1450
+          "epguSlots": 1524
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 1035,
-          "slots": 1144,
+          "slots": 1204,
           "epguNorm": 630,
-          "epguSlots": 943
+          "epguSlots": 1013
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1365,
-          "slots": 1015,
+          "slots": 1084,
           "epguNorm": 840,
-          "epguSlots": 799
+          "epguSlots": 857
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 102,
+          "slots": 132,
           "epguNorm": 180,
-          "epguSlots": 102
+          "epguSlots": 132
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 700,
-          "slots": 383,
+          "slots": 332,
           "epguNorm": 420,
-          "epguSlots": 283
+          "epguSlots": 231
         },
         {
           "code": "16",
@@ -2738,9 +2738,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 340,
-          "slots": 452,
+          "slots": 478,
           "epguNorm": 220,
-          "epguSlots": 392
+          "epguSlots": 418
         },
         {
           "code": "26",
@@ -2759,11 +2759,11 @@
       "fullName": "ГАУЗ \"ДГКБ № 7\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 8552.5,
-        "slots": 11033,
-        "epguNorm": 5470,
-        "epguSlots": 7329,
-        "sourcePercent": 85.69424144986846
+        "norm": 8652.5,
+        "slots": 10172,
+        "epguNorm": 5537.5,
+        "epguSlots": 6714,
+        "sourcePercent": 77.59607049985553
       },
       "specialties": [
         {
@@ -2778,9 +2778,9 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 230,
-          "slots": 818,
+          "slots": 489,
           "epguNorm": 140,
-          "epguSlots": 720
+          "epguSlots": 440
         },
         {
           "code": "25",
@@ -2802,23 +2802,23 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 437.5,
-          "slots": 752,
+          "slots": 240,
           "epguNorm": 262.5,
-          "epguSlots": 527
+          "epguSlots": 228
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 7840,
-          "slots": 9418,
+          "slots": 9443,
           "epguNorm": 5040,
-          "epguSlots": 6037
+          "epguSlots": 6046
         },
         {
           "code": "17",
           "name": "психиатр детский",
           "norm": 0,
-          "slots": 51,
+          "slots": 1,
           "epguNorm": 0,
           "epguSlots": 0
         },
@@ -2842,9 +2842,9 @@
           "code": "20",
           "name": "стоматолог детский",
           "norm": 45,
-          "slots": 45,
+          "slots": 0,
           "epguNorm": 27.5,
-          "epguSlots": 45
+          "epguSlots": 0
         },
         {
           "code": "21",
@@ -2873,9 +2873,9 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
+          "norm": 100,
           "slots": 0,
-          "epguNorm": 0,
+          "epguNorm": 67.5,
           "epguSlots": 0
         }
       ]
@@ -2887,11 +2887,11 @@
       "fullName": "ГАУЗ \"РСП МЗ РТ\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 2880,
-        "slots": 2832,
-        "epguNorm": 1795,
-        "epguSlots": 1616,
-        "sourcePercent": 56.111111111111114
+        "norm": 3060,
+        "slots": 3060,
+        "epguNorm": 1905,
+        "epguSlots": 1754,
+        "sourcePercent": 57.32026143790849
       },
       "specialties": [
         {
@@ -2961,26 +2961,26 @@
         {
           "code": "19",
           "name": "стоматолог",
-          "norm": 1350,
-          "slots": 1158,
-          "epguNorm": 825,
-          "epguSlots": 693
+          "norm": 1530,
+          "slots": 1212,
+          "epguNorm": 935,
+          "epguSlots": 726
         },
         {
           "code": "20",
           "name": "стоматолог детский",
           "norm": 900,
-          "slots": 774,
+          "slots": 936,
           "epguNorm": 550,
-          "epguSlots": 473
+          "epguSlots": 572
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 630,
-          "slots": 900,
+          "slots": 912,
           "epguNorm": 420,
-          "epguSlots": 450
+          "epguSlots": 456
         },
         {
           "code": "22",
@@ -3016,10 +3016,10 @@
       "city": "Казань",
       "totals": {
         "norm": 145,
-        "slots": 36,
+        "slots": 24,
         "epguNorm": 88,
         "epguSlots": 0,
-        "sourcePercent": 0.0
+        "sourcePercent": 0
       },
       "specialties": [
         {
@@ -3034,7 +3034,7 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 115,
-          "slots": 36,
+          "slots": 24,
           "epguNorm": 70,
           "epguSlots": 0
         },
@@ -3143,20 +3143,20 @@
       "fullName": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 7\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 6060,
-        "slots": 4417,
-        "epguNorm": 3840,
-        "epguSlots": 3499,
-        "sourcePercent": 57.739273927392745
+        "norm": 5220,
+        "slots": 4272,
+        "epguNorm": 3300,
+        "epguSlots": 3388,
+        "sourcePercent": 64.90421455938697
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 4200,
-          "slots": 2917,
-          "epguNorm": 2700,
-          "epguSlots": 2302
+          "norm": 3360,
+          "slots": 2733,
+          "epguNorm": 2160,
+          "epguSlots": 2163
         },
         {
           "code": "13",
@@ -3170,9 +3170,9 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 520,
-          "slots": 483,
+          "slots": 437,
           "epguNorm": 320,
-          "epguSlots": 378
+          "epguSlots": 342
         },
         {
           "code": "14",
@@ -3186,9 +3186,9 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 700,
-          "slots": 453,
+          "slots": 429,
           "epguNorm": 420,
-          "epguSlots": 396
+          "epguSlots": 375
         },
         {
           "code": "16",
@@ -3250,9 +3250,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 340,
-          "slots": 300,
+          "slots": 409,
           "epguNorm": 220,
-          "epguSlots": 225
+          "epguSlots": 310
         },
         {
           "code": "26",
@@ -3271,11 +3271,11 @@
       "fullName": "ГАУЗ \"ДГП № 2\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 7110,
-        "slots": 5124,
-        "epguNorm": 4535,
-        "epguSlots": 4289,
-        "sourcePercent": 60.32348804500703
+        "norm": 6930,
+        "slots": 5512,
+        "epguNorm": 4422.5,
+        "epguSlots": 4590,
+        "sourcePercent": 66.23376623376623
       },
       "specialties": [
         {
@@ -3290,9 +3290,9 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 230,
-          "slots": 24,
+          "slots": 15,
           "epguNorm": 140,
-          "epguSlots": 24
+          "epguSlots": 15
         },
         {
           "code": "25",
@@ -3306,25 +3306,25 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 600,
-          "slots": 427,
+          "slots": 480,
           "epguNorm": 360,
-          "epguSlots": 330
+          "epguSlots": 379
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 350,
-          "slots": 64,
+          "slots": 118,
           "epguNorm": 210,
-          "epguSlots": 52
+          "epguSlots": 100
         },
         {
           "code": "16",
           "name": "педиатр",
-          "norm": 5530,
-          "slots": 4408,
-          "epguNorm": 3555,
-          "epguSlots": 3708
+          "norm": 5250,
+          "slots": 4603,
+          "epguNorm": 3375,
+          "epguSlots": 3844
         },
         {
           "code": "17",
@@ -3385,10 +3385,10 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 400,
-          "slots": 201,
-          "epguNorm": 270,
-          "epguSlots": 175
+          "norm": 500,
+          "slots": 296,
+          "epguNorm": 337.5,
+          "epguSlots": 252
         }
       ]
     },
@@ -3400,27 +3400,27 @@
       "city": "Казань",
       "totals": {
         "norm": 6120,
-        "slots": 8537,
+        "slots": 8525,
         "epguNorm": 3845,
-        "epguSlots": 5424,
-        "sourcePercent": 88.62745098039215
+        "epguSlots": 5526,
+        "sourcePercent": 90.29411764705883
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 3290,
-          "slots": 5325,
+          "slots": 5124,
           "epguNorm": 2115,
-          "epguSlots": 3457
+          "epguSlots": 3344
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 1840,
-          "slots": 1823,
+          "slots": 2008,
           "epguNorm": 1120,
-          "epguSlots": 1104
+          "epguSlots": 1283
         },
         {
           "code": "25",
@@ -3434,17 +3434,17 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 359,
+          "slots": 399,
           "epguNorm": 180,
-          "epguSlots": 212
+          "epguSlots": 232
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 350,
-          "slots": 252,
+          "slots": 216,
           "epguNorm": 210,
-          "epguSlots": 168
+          "epguSlots": 184
         },
         {
           "code": "16",
@@ -3523,56 +3523,56 @@
     {
       "oid": "1.2.643.5.1.13.13.12.2.16.1231",
       "code": "6284",
-      "name": "ФГАОУ ВО К(П)ФУ",
-      "fullName": "ФГАОУ ВО К(П)ФУ (Казань)",
+      "name": "ФГАОУ ВО \"КАЗАНСКИЙ (ПРИВОЛЖСКИЙ) ФЕДЕРАЛЬНЫЙ УНИВЕРСИТЕТ\", ФГАОУ ВО КФУ, КФУ, КАЗАНСКИЙ ФЕДЕРАЛЬНЫЙ УНИВЕРСИТЕТ, КАЗАНСКИЙ УНИВЕРСИТЕТ, КАЗАНСКИЙ (ПРИВОЛЖСКИЙ) ФЕДЕРАЛЬНЫЙ УНИВЕРСИТЕТ",
+      "fullName": "ФГАОУ ВО \"КАЗАНСКИЙ (ПРИВОЛЖСКИЙ) ФЕДЕРАЛЬНЫЙ УНИВЕРСИТЕТ\", ФГАОУ ВО КФУ, КФУ, КАЗАНСКИЙ ФЕДЕРАЛЬНЫЙ УНИВЕРСИТЕТ, КАЗАНСКИЙ УНИВЕРСИТЕТ, КАЗАНСКИЙ (ПРИВОЛЖСКИЙ) ФЕДЕРАЛЬНЫЙ УНИВЕРСИТЕТ (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 11637.5,
-        "slots": 8854,
-        "epguNorm": 7275,
-        "epguSlots": 4194,
-        "sourcePercent": 36.038668098818476
+        "norm": 11592.5,
+        "slots": 8903,
+        "epguNorm": 7247.5,
+        "epguSlots": 4201,
+        "sourcePercent": 36.23894759542808
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 5040,
-          "slots": 3607,
+          "slots": 3673,
           "epguNorm": 3240,
-          "epguSlots": 2584
+          "epguSlots": 2636
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 3220,
-          "slots": 2957,
+          "slots": 3141,
           "epguNorm": 1960,
-          "epguSlots": 313
+          "epguSlots": 401
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 520,
-          "slots": 452,
+          "slots": 456,
           "epguNorm": 320,
-          "epguSlots": 329
+          "epguSlots": 330
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 900,
-          "slots": 557,
+          "slots": 447,
           "epguNorm": 540,
-          "epguSlots": 361
+          "epguSlots": 296
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 875,
-          "slots": 360,
+          "slots": 337,
           "epguNorm": 525,
-          "epguSlots": 280
+          "epguSlots": 264
         },
         {
           "code": "16",
@@ -3601,9 +3601,9 @@
         {
           "code": "19",
           "name": "стоматолог",
-          "norm": 450,
+          "norm": 405,
           "slots": 264,
-          "epguNorm": 275,
+          "epguNorm": 247.5,
           "epguSlots": 0
         },
         {
@@ -3634,9 +3634,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 340,
-          "slots": 459,
+          "slots": 387,
           "epguNorm": 220,
-          "epguSlots": 327
+          "epguSlots": 274
         },
         {
           "code": "26",
@@ -3655,28 +3655,28 @@
       "fullName": "ГАУЗ \"КЛИНИЧЕСКАЯ БОЛЬНИЦА №2\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 12537.5,
-        "slots": 11163,
-        "epguNorm": 7907.5,
-        "epguSlots": 7207,
-        "sourcePercent": 57.48354935194416
+        "norm": 13072.5,
+        "slots": 10650,
+        "epguNorm": 8247.5,
+        "epguSlots": 5801,
+        "sourcePercent": 44.375597628609675
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 7420,
-          "slots": 6938,
-          "epguNorm": 4770,
-          "epguSlots": 4307
+          "norm": 7840,
+          "slots": 6392,
+          "epguNorm": 5040,
+          "epguSlots": 3086
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
-          "norm": 1955,
-          "slots": 2131,
-          "epguNorm": 1190,
-          "epguSlots": 1354
+          "norm": 2070,
+          "slots": 2114,
+          "epguNorm": 1260,
+          "epguSlots": 1332
         },
         {
           "code": "25",
@@ -3690,17 +3690,17 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 1050,
-          "slots": 533,
+          "slots": 564,
           "epguNorm": 630,
-          "epguSlots": 407
+          "epguSlots": 426
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 1050,
-          "slots": 857,
+          "slots": 861,
           "epguNorm": 630,
-          "epguSlots": 573
+          "epguSlots": 569
         },
         {
           "code": "16",
@@ -3762,9 +3762,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 1062.5,
-          "slots": 704,
+          "slots": 719,
           "epguNorm": 687.5,
-          "epguSlots": 566
+          "epguSlots": 388
         },
         {
           "code": "26",
@@ -3783,11 +3783,11 @@
       "fullName": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 4\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 9937.5,
-        "slots": 10720,
-        "epguNorm": 6342.5,
-        "epguSlots": 7787,
-        "sourcePercent": 78.35974842767295
+        "norm": 10305,
+        "slots": 11093,
+        "epguNorm": 6590,
+        "epguSlots": 8248,
+        "sourcePercent": 80.03881610868511
       },
       "specialties": [
         {
@@ -3802,9 +3802,9 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 230,
-          "slots": 211,
+          "slots": 190,
           "epguNorm": 140,
-          "epguSlots": 141
+          "epguSlots": 146
         },
         {
           "code": "25",
@@ -3818,33 +3818,33 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 375,
-          "slots": 433,
+          "slots": 670,
           "epguNorm": 225,
-          "epguSlots": 255
+          "epguSlots": 514
         },
         {
           "code": "15",
           "name": "офтальмолог",
-          "norm": 962.5,
-          "slots": 679,
-          "epguNorm": 577.5,
-          "epguSlots": 548
+          "norm": 700,
+          "slots": 530,
+          "epguNorm": 420,
+          "epguSlots": 423
         },
         {
           "code": "16",
           "name": "педиатр",
-          "norm": 7770,
-          "slots": 8983,
-          "epguNorm": 4995,
-          "epguSlots": 6537
+          "norm": 8400,
+          "slots": 9289,
+          "epguNorm": 5400,
+          "epguSlots": 6859
         },
         {
           "code": "17",
           "name": "психиатр детский",
           "norm": 0,
-          "slots": 0,
+          "slots": 24,
           "epguNorm": 0,
-          "epguSlots": 0
+          "epguSlots": 19
         },
         {
           "code": "18",
@@ -3912,10 +3912,10 @@
       "city": "Казань",
       "totals": {
         "norm": 662.5,
-        "slots": 364,
+        "slots": 367,
         "epguNorm": 412.5,
-        "epguSlots": 364,
-        "sourcePercent": 54.943396226415096
+        "epguSlots": 367,
+        "sourcePercent": 55.39622641509434
       },
       "specialties": [
         {
@@ -3930,17 +3930,17 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 57.5,
-          "slots": 13,
+          "slots": 24,
           "epguNorm": 35,
-          "epguSlots": 13
+          "epguSlots": 24
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 260,
-          "slots": 154,
+          "slots": 150,
           "epguNorm": 160,
-          "epguSlots": 154
+          "epguSlots": 150
         },
         {
           "code": "14",
@@ -4002,9 +4002,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 112.5,
-          "slots": 177,
+          "slots": 173,
           "epguNorm": 75,
-          "epguSlots": 177
+          "epguSlots": 173
         },
         {
           "code": "22",
@@ -4039,20 +4039,20 @@
       "fullName": "ГАУЗ \"ГОСПИТАЛЬ ДЛЯ ВЕТЕРАНОВ ВОЙН\" Г. КАЗАНИ (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 5570,
-        "slots": 4999,
-        "epguNorm": 3535,
-        "epguSlots": 3554,
-        "sourcePercent": 63.80610412926392
+        "norm": 5640,
+        "slots": 4914,
+        "epguNorm": 3580,
+        "epguSlots": 3492,
+        "sourcePercent": 61.91489361702127
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 3570,
-          "slots": 3146,
-          "epguNorm": 2295,
-          "epguSlots": 2134
+          "norm": 3640,
+          "slots": 3111,
+          "epguNorm": 2340,
+          "epguSlots": 2106
         },
         {
           "code": "13",
@@ -4114,9 +4114,9 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 0,
-          "slots": 30,
+          "slots": 75,
           "epguNorm": 0,
-          "epguSlots": 28
+          "epguSlots": 70
         },
         {
           "code": "20",
@@ -4130,9 +4130,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 315,
-          "slots": 303,
+          "slots": 254,
           "epguNorm": 210,
-          "epguSlots": 207
+          "epguSlots": 172
         },
         {
           "code": "22",
@@ -4146,9 +4146,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 340,
-          "slots": 411,
+          "slots": 410,
           "epguNorm": 220,
-          "epguSlots": 279
+          "epguSlots": 280
         },
         {
           "code": "26",
@@ -4167,52 +4167,52 @@
       "fullName": "ГАУЗ \"ГКБ №16\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 11985,
-        "slots": 11999,
-        "epguNorm": 7505,
-        "epguSlots": 8883,
-        "sourcePercent": 74.11764705882354
+        "norm": 12165,
+        "slots": 11735,
+        "epguNorm": 7615,
+        "epguSlots": 8675,
+        "sourcePercent": 71.31113851212496
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 5460,
-          "slots": 5878,
+          "slots": 5471,
           "epguNorm": 3510,
-          "epguSlots": 4627
+          "epguSlots": 4319
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 1725,
-          "slots": 1406,
+          "slots": 1403,
           "epguNorm": 1050,
-          "epguSlots": 1059
+          "epguSlots": 1056
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1300,
-          "slots": 1056,
+          "slots": 1034,
           "epguNorm": 800,
-          "epguSlots": 825
+          "epguSlots": 805
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 1800,
-          "slots": 1530,
+          "slots": 1650,
           "epguNorm": 1080,
-          "epguSlots": 1071
+          "epguSlots": 1155
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 875,
-          "slots": 751,
+          "slots": 671,
           "epguNorm": 525,
-          "epguSlots": 408
+          "epguSlots": 370
         },
         {
           "code": "16",
@@ -4241,10 +4241,10 @@
         {
           "code": "19",
           "name": "стоматолог",
-          "norm": 0,
-          "slots": 0,
-          "epguNorm": 0,
-          "epguSlots": 0
+          "norm": 180,
+          "slots": 63,
+          "epguNorm": 110,
+          "epguSlots": 42
         },
         {
           "code": "20",
@@ -4274,9 +4274,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 510,
-          "slots": 883,
+          "slots": 948,
           "epguNorm": 330,
-          "epguSlots": 563
+          "epguSlots": 598
         },
         {
           "code": "26",
@@ -4295,11 +4295,11 @@
       "fullName": "ГАУЗ \"ГДБ № 1 ИМ. М.Ш.УРАЗАЕВОЙ\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 6887.5,
-        "slots": 5931,
-        "epguNorm": 4352.5,
-        "epguSlots": 3862,
-        "sourcePercent": 56.07259528130671
+        "norm": 7987.5,
+        "slots": 7317,
+        "epguNorm": 5072.5,
+        "epguSlots": 4998,
+        "sourcePercent": 62.57276995305164
       },
       "specialties": [
         {
@@ -4329,26 +4329,26 @@
         {
           "code": "14",
           "name": "оториноларинголог",
-          "norm": 300,
-          "slots": 171,
-          "epguNorm": 180,
-          "epguSlots": 139
+          "norm": 600,
+          "slots": 384,
+          "epguNorm": 360,
+          "epguSlots": 326
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 1137.5,
-          "slots": 723,
+          "slots": 1005,
           "epguNorm": 682.5,
-          "epguSlots": 542
+          "epguSlots": 735
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 5040,
-          "slots": 4939,
+          "slots": 5104,
           "epguNorm": 3240,
-          "epguSlots": 3120
+          "epguSlots": 3328
         },
         {
           "code": "17",
@@ -4409,10 +4409,10 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
-          "slots": 503,
-          "epguNorm": 0,
-          "epguSlots": 378
+          "norm": 800,
+          "slots": 726,
+          "epguNorm": 540,
+          "epguSlots": 548
         }
       ]
     },
@@ -4551,52 +4551,52 @@
       "fullName": "ГАУЗ \"ГКБ№7 ИМ. М.Н.САДЫКОВА\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 27255,
-        "slots": 17610,
-        "epguNorm": 17092.5,
-        "epguSlots": 14200,
-        "sourcePercent": 52.10053201247477
+        "norm": 28025,
+        "slots": 18594,
+        "epguNorm": 17572.5,
+        "epguSlots": 15290,
+        "sourcePercent": 54.55842997323818
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 14280,
-          "slots": 10665,
-          "epguNorm": 9180,
-          "epguSlots": 8157
+          "norm": 14420,
+          "slots": 10964,
+          "epguNorm": 9270,
+          "epguSlots": 8380
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
-          "norm": 7532.5,
-          "slots": 4653,
-          "epguNorm": 4585,
-          "epguSlots": 3994
+          "norm": 7992.5,
+          "slots": 4668,
+          "epguNorm": 4865,
+          "epguSlots": 4481
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 650,
-          "slots": 189,
+          "slots": 584,
           "epguNorm": 400,
-          "epguSlots": 165
+          "epguSlots": 462
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 1500,
-          "slots": 186,
+          "slots": 271,
           "epguNorm": 900,
-          "epguSlots": 180
+          "epguSlots": 265
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 2187.5,
-          "slots": 863,
+          "slots": 996,
           "epguNorm": 1312.5,
-          "epguSlots": 825
+          "epguSlots": 863
         },
         {
           "code": "16",
@@ -4657,10 +4657,10 @@
         {
           "code": "23",
           "name": "хирург",
-          "norm": 1105,
-          "slots": 1054,
-          "epguNorm": 715,
-          "epguSlots": 879
+          "norm": 1275,
+          "slots": 1111,
+          "epguNorm": 825,
+          "epguSlots": 839
         },
         {
           "code": "26",
@@ -4679,26 +4679,26 @@
       "fullName": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 10\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 14217.5,
-        "slots": 15445,
-        "epguNorm": 9037.5,
-        "epguSlots": 11626,
-        "sourcePercent": 81.7724635132759
+        "norm": 14987.5,
+        "slots": 16021,
+        "epguNorm": 9517.5,
+        "epguSlots": 12291,
+        "sourcePercent": 82.00834028356964
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 10430,
-          "slots": 10973,
-          "epguNorm": 6705,
-          "epguSlots": 8260
+          "norm": 10850,
+          "slots": 11312,
+          "epguNorm": 6975,
+          "epguSlots": 8718
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 0,
-          "slots": 450,
+          "slots": 513,
           "epguNorm": 0,
           "epguSlots": 0
         },
@@ -4706,25 +4706,25 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 780,
-          "slots": 896,
+          "slots": 1029,
           "epguNorm": 480,
-          "epguSlots": 665
+          "epguSlots": 812
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 1200,
-          "slots": 1203,
+          "slots": 1204,
           "epguNorm": 720,
           "epguSlots": 913
         },
         {
           "code": "15",
           "name": "офтальмолог",
-          "norm": 787.5,
-          "slots": 1006,
-          "epguNorm": 472.5,
-          "epguSlots": 827
+          "norm": 1137.5,
+          "slots": 1090,
+          "epguNorm": 682.5,
+          "epguSlots": 873
         },
         {
           "code": "16",
@@ -4786,9 +4786,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 1020,
-          "slots": 1367,
+          "slots": 1386,
           "epguNorm": 660,
-          "epguSlots": 961
+          "epguSlots": 975
         },
         {
           "code": "26",
@@ -4807,11 +4807,11 @@
       "fullName": "ГАУЗ \"ГДП №7\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 10980,
-        "slots": 6735,
-        "epguNorm": 6975,
-        "epguSlots": 5662,
-        "sourcePercent": 51.56648451730419
+        "norm": 11780,
+        "slots": 7780,
+        "epguNorm": 7515,
+        "epguSlots": 6343,
+        "sourcePercent": 53.845500848896435
       },
       "specialties": [
         {
@@ -4826,9 +4826,9 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 0,
-          "slots": 292,
+          "slots": 302,
           "epguNorm": 0,
-          "epguSlots": 231
+          "epguSlots": 238
         },
         {
           "code": "25",
@@ -4842,25 +4842,25 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 900,
-          "slots": 334,
+          "slots": 359,
           "epguNorm": 540,
-          "epguSlots": 241
+          "epguSlots": 286
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 1050,
-          "slots": 346,
+          "slots": 364,
           "epguNorm": 630,
-          "epguSlots": 296
+          "epguSlots": 313
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 9030,
-          "slots": 6055,
+          "slots": 6884,
           "epguNorm": 5805,
-          "epguSlots": 5125
+          "epguSlots": 5598
         },
         {
           "code": "17",
@@ -4921,10 +4921,10 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
-          "slots": 233,
-          "epguNorm": 0,
-          "epguSlots": 200
+          "norm": 800,
+          "slots": 173,
+          "epguNorm": 540,
+          "epguSlots": 146
         }
       ]
     },
@@ -4936,10 +4936,10 @@
       "city": "Казань",
       "totals": {
         "norm": 9000,
-        "slots": 9018,
+        "slots": 9097,
         "epguNorm": 5715,
-        "epguSlots": 5967,
-        "sourcePercent": 66.3
+        "epguSlots": 6036,
+        "sourcePercent": 67.06666666666666
       },
       "specialties": [
         {
@@ -4970,17 +4970,17 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 825,
-          "slots": 378,
+          "slots": 454,
           "epguNorm": 495,
-          "epguSlots": 279
+          "epguSlots": 344
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 875,
-          "slots": 204,
+          "slots": 206,
           "epguNorm": 525,
-          "epguSlots": 184
+          "epguSlots": 188
         },
         {
           "code": "16",
@@ -5050,7 +5050,7 @@
           "code": "26",
           "name": "детский хирург",
           "norm": 400,
-          "slots": 137,
+          "slots": 138,
           "epguNorm": 270,
           "epguSlots": 104
         }
@@ -5064,10 +5064,10 @@
       "city": "Казань",
       "totals": {
         "norm": 4288.5,
-        "slots": 155,
+        "slots": 140,
         "epguNorm": 2622.5,
-        "epguSlots": 155,
-        "sourcePercent": 3.614317360382418
+        "epguSlots": 140,
+        "sourcePercent": 3.264544712603475
       },
       "specialties": [
         {
@@ -5138,9 +5138,9 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 3645,
-          "slots": 155,
+          "slots": 140,
           "epguNorm": 2227.5,
-          "epguSlots": 155
+          "epguSlots": 140
         },
         {
           "code": "20",
@@ -5192,35 +5192,35 @@
       "city": "Казань",
       "totals": {
         "norm": 3677.5,
-        "slots": 3624,
+        "slots": 3739,
         "epguNorm": 2357.5,
-        "epguSlots": 2740,
-        "sourcePercent": 74.50713800135962
+        "epguSlots": 2819,
+        "sourcePercent": 76.65533650577838
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1120,
-          "slots": 1060,
+          "slots": 1082,
           "epguNorm": 720,
-          "epguSlots": 806
+          "epguSlots": 828
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 345,
-          "slots": 454,
+          "slots": 431,
           "epguNorm": 210,
-          "epguSlots": 367
+          "epguSlots": 350
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 260,
-          "slots": 339,
+          "slots": 338,
           "epguNorm": 160,
-          "epguSlots": 285
+          "epguSlots": 284
         },
         {
           "code": "14",
@@ -5242,9 +5242,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 980,
-          "slots": 940,
+          "slots": 1057,
           "epguNorm": 630,
-          "epguSlots": 623
+          "epguSlots": 698
         },
         {
           "code": "17",
@@ -5319,11 +5319,11 @@
       "fullName": "ГАУЗ \"ДРКБ МЗ РТ\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 12907.5,
-        "slots": 21710,
-        "epguNorm": 8202.5,
-        "epguSlots": 11271,
-        "sourcePercent": 87.3213248111563
+        "norm": 13707.5,
+        "slots": 21813,
+        "epguNorm": 8742.5,
+        "epguSlots": 11333,
+        "sourcePercent": 82.6773664052526
       },
       "specialties": [
         {
@@ -5338,7 +5338,7 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 230,
-          "slots": 478,
+          "slots": 431,
           "epguNorm": 140,
           "epguSlots": 0
         },
@@ -5354,25 +5354,25 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 1200,
-          "slots": 1008,
+          "slots": 1051,
           "epguNorm": 720,
-          "epguSlots": 502
+          "epguSlots": 467
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 1137.5,
-          "slots": 948,
+          "slots": 1040,
           "epguNorm": 682.5,
-          "epguSlots": 219
+          "epguSlots": 309
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 9940,
-          "slots": 18362,
+          "slots": 18359,
           "epguNorm": 6390,
-          "epguSlots": 10192
+          "epguSlots": 10181
         },
         {
           "code": "17",
@@ -5433,10 +5433,10 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 400,
-          "slots": 914,
-          "epguNorm": 270,
-          "epguSlots": 358
+          "norm": 1200,
+          "slots": 932,
+          "epguNorm": 810,
+          "epguSlots": 376
         }
       ]
     },
@@ -5448,51 +5448,51 @@
       "city": "Казань",
       "totals": {
         "norm": 12970,
-        "slots": 10017,
+        "slots": 13359,
         "epguNorm": 8200,
-        "epguSlots": 8081,
-        "sourcePercent": 62.3053199691596
+        "epguSlots": 10635,
+        "sourcePercent": 81.99691595990748
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 8680,
-          "slots": 5523,
+          "slots": 8886,
           "epguNorm": 5580,
-          "epguSlots": 4263
+          "epguSlots": 6871
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 1610,
-          "slots": 2177,
+          "slots": 1950,
           "epguNorm": 980,
-          "epguSlots": 2059
+          "epguSlots": 1859
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 520,
-          "slots": 381,
+          "slots": 531,
           "epguNorm": 320,
-          "epguSlots": 297
+          "epguSlots": 411
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 600,
-          "slots": 558,
+          "slots": 513,
           "epguNorm": 360,
-          "epguSlots": 408
+          "epguSlots": 369
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 1050,
-          "slots": 795,
+          "slots": 848,
           "epguNorm": 630,
-          "epguSlots": 617
+          "epguSlots": 650
         },
         {
           "code": "16",
@@ -5554,9 +5554,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 510,
-          "slots": 583,
+          "slots": 631,
           "epguNorm": 330,
-          "epguSlots": 437
+          "epguSlots": 475
         },
         {
           "code": "26",
@@ -5575,28 +5575,28 @@
       "fullName": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №18\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 14470,
-        "slots": 13707,
-        "epguNorm": 9162.5,
-        "epguSlots": 11376,
-        "sourcePercent": 78.61782999308915
+        "norm": 14120,
+        "slots": 13871,
+        "epguNorm": 8937.5,
+        "epguSlots": 11519,
+        "sourcePercent": 81.57932011331445
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 9030,
-          "slots": 10649,
-          "epguNorm": 5805,
+          "norm": 8680,
+          "slots": 10638,
+          "epguNorm": 5580,
           "epguSlots": 8650
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 2472.5,
-          "slots": 1895,
+          "slots": 1880,
           "epguNorm": 1505,
-          "epguSlots": 1621
+          "epguSlots": 1592
         },
         {
           "code": "25",
@@ -5610,17 +5610,17 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 450,
-          "slots": 0,
+          "slots": 32,
           "epguNorm": 270,
-          "epguSlots": 0
+          "epguSlots": 32
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 1050,
-          "slots": 371,
+          "slots": 538,
           "epguNorm": 630,
-          "epguSlots": 317
+          "epguSlots": 484
         },
         {
           "code": "16",
@@ -5650,9 +5650,9 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 225,
-          "slots": 213,
+          "slots": 216,
           "epguNorm": 137.5,
-          "epguSlots": 209
+          "epguSlots": 206
         },
         {
           "code": "20",
@@ -5666,9 +5666,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 562.5,
-          "slots": 378,
+          "slots": 388,
           "epguNorm": 375,
-          "epguSlots": 378
+          "epguSlots": 376
         },
         {
           "code": "22",
@@ -5682,9 +5682,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 680,
-          "slots": 201,
+          "slots": 179,
           "epguNorm": 440,
-          "epguSlots": 201
+          "epguSlots": 179
         },
         {
           "code": "26",
@@ -5703,34 +5703,34 @@
       "fullName": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 20\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 18261,
-        "slots": 18264,
-        "epguNorm": 11504.5,
-        "epguSlots": 14103,
-        "sourcePercent": 77.23016264169542
+        "norm": 18891,
+        "slots": 17948,
+        "epguNorm": 11894.5,
+        "epguSlots": 14049,
+        "sourcePercent": 74.36874702239162
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 10430,
-          "slots": 10993,
-          "epguNorm": 6705,
-          "epguSlots": 8886
+          "norm": 10710,
+          "slots": 11237,
+          "epguNorm": 6885,
+          "epguSlots": 9297
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 2875,
-          "slots": 2626,
+          "slots": 2050,
           "epguNorm": 1750,
-          "epguSlots": 1904
+          "epguSlots": 1399
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1300,
-          "slots": 1109,
+          "slots": 1116,
           "epguNorm": 800,
           "epguSlots": 944
         },
@@ -5738,17 +5738,17 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 1650,
-          "slots": 1223,
+          "slots": 1301,
           "epguNorm": 990,
-          "epguSlots": 858
+          "epguSlots": 921
         },
         {
           "code": "15",
           "name": "офтальмолог",
-          "norm": 787.5,
-          "slots": 812,
-          "epguNorm": 472.5,
-          "epguSlots": 590
+          "norm": 1137.5,
+          "slots": 794,
+          "epguNorm": 682.5,
+          "epguSlots": 570
         },
         {
           "code": "16",
@@ -5810,9 +5810,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 1147.5,
-          "slots": 1501,
+          "slots": 1450,
           "epguNorm": 742.5,
-          "epguSlots": 921
+          "epguSlots": 918
         },
         {
           "code": "26",
@@ -5832,27 +5832,27 @@
       "city": "Казань",
       "totals": {
         "norm": 17275,
-        "slots": 16999,
+        "slots": 18106,
         "epguNorm": 10950,
-        "epguSlots": 14293,
-        "sourcePercent": 82.73806078147612
+        "epguSlots": 15454,
+        "sourcePercent": 89.45875542691752
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 11480,
-          "slots": 10533,
+          "slots": 11627,
           "epguNorm": 7380,
-          "epguSlots": 9771
+          "epguSlots": 10634
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 2760,
-          "slots": 3468,
+          "slots": 3324,
           "epguNorm": 1680,
-          "epguSlots": 2034
+          "epguSlots": 2163
         },
         {
           "code": "25",
@@ -5866,17 +5866,17 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 600,
-          "slots": 762,
+          "slots": 924,
           "epguNorm": 360,
-          "epguSlots": 636
+          "epguSlots": 761
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 1050,
-          "slots": 906,
+          "slots": 894,
           "epguNorm": 630,
-          "epguSlots": 710
+          "epguSlots": 720
         },
         {
           "code": "16",
@@ -5906,9 +5906,9 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 180,
-          "slots": 198,
+          "slots": 163,
           "epguNorm": 110,
-          "epguSlots": 121
+          "epguSlots": 136
         },
         {
           "code": "20",
@@ -5922,9 +5922,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 585,
-          "slots": 621,
+          "slots": 620,
           "epguNorm": 390,
-          "epguSlots": 621
+          "epguSlots": 620
         },
         {
           "code": "22",
@@ -5938,9 +5938,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 340,
-          "slots": 511,
+          "slots": 554,
           "epguNorm": 220,
-          "epguSlots": 400
+          "epguSlots": 420
         },
         {
           "code": "26",
@@ -5959,11 +5959,11 @@
       "fullName": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 10\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 11110,
-        "slots": 8757,
-        "epguNorm": 7100,
-        "epguSlots": 7160,
-        "sourcePercent": 64.44644464446445
+        "norm": 11510,
+        "slots": 8865,
+        "epguNorm": 7370,
+        "epguSlots": 7274,
+        "sourcePercent": 63.19721980886186
       },
       "specialties": [
         {
@@ -5978,9 +5978,9 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 230,
-          "slots": 216,
+          "slots": 241,
           "epguNorm": 140,
-          "epguSlots": 176
+          "epguSlots": 197
         },
         {
           "code": "25",
@@ -5994,23 +5994,23 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 750,
-          "slots": 524,
+          "slots": 562,
           "epguNorm": 450,
-          "epguSlots": 445
+          "epguSlots": 495
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 350,
-          "slots": 107,
+          "slots": 151,
           "epguNorm": 210,
-          "epguSlots": 98
+          "epguSlots": 141
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 9380,
-          "slots": 7522,
+          "slots": 7523,
           "epguNorm": 6030,
           "epguSlots": 6113
         },
@@ -6073,9 +6073,9 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 400,
+          "norm": 800,
           "slots": 388,
-          "epguNorm": 270,
+          "epguNorm": 540,
           "epguSlots": 328
         }
       ]
@@ -6087,11 +6087,11 @@
       "fullName": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 11\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 8280.5,
-        "slots": 7132,
-        "epguNorm": 5289.5,
-        "epguSlots": 6264,
-        "sourcePercent": 75.64760582090454
+        "norm": 8520.5,
+        "slots": 7263,
+        "epguNorm": 5451.5,
+        "epguSlots": 6618,
+        "sourcePercent": 77.67149815151693
       },
       "specialties": [
         {
@@ -6122,25 +6122,25 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 450,
-          "slots": 348,
+          "slots": 372,
           "epguNorm": 270,
-          "epguSlots": 318
+          "epguSlots": 337
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 437.5,
-          "slots": 393,
+          "slots": 212,
           "epguNorm": 262.5,
-          "epguSlots": 362
+          "epguSlots": 204
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 7210,
-          "slots": 5939,
+          "slots": 6245,
           "epguNorm": 4635,
-          "epguSlots": 5140
+          "epguSlots": 5651
         },
         {
           "code": "17",
@@ -6201,10 +6201,10 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 160,
-          "slots": 388,
-          "epguNorm": 108,
-          "epguSlots": 380
+          "norm": 400,
+          "slots": 370,
+          "epguNorm": 270,
+          "epguSlots": 362
         }
       ]
     },
@@ -6215,28 +6215,28 @@
       "fullName": "ООО \"МО \"СПАСЕНИЕ\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 5042,
-        "slots": 2099,
-        "epguNorm": 3173.5,
-        "epguSlots": 1664,
-        "sourcePercent": 33.00277667592225
+        "norm": 4727,
+        "slots": 1947,
+        "epguNorm": 2978.5,
+        "epguSlots": 1524,
+        "sourcePercent": 32.240321557012905
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 2730,
-          "slots": 1139,
-          "epguNorm": 1755,
-          "epguSlots": 938
+          "norm": 2590,
+          "slots": 1000,
+          "epguNorm": 1665,
+          "epguSlots": 813
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 57.5,
-          "slots": 32,
+          "slots": 36,
           "epguNorm": 35,
-          "epguSlots": 31
+          "epguSlots": 36
         },
         {
           "code": "25",
@@ -6250,16 +6250,16 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 154,
+          "slots": 134,
           "epguNorm": 180,
-          "epguSlots": 131
+          "epguSlots": 114
         },
         {
           "code": "15",
           "name": "офтальмолог",
-          "norm": 350,
+          "norm": 175,
           "slots": 64,
-          "epguNorm": 210,
+          "epguNorm": 105,
           "epguSlots": 48
         },
         {
@@ -6298,17 +6298,17 @@
           "code": "20",
           "name": "стоматолог детский",
           "norm": 0,
-          "slots": 402,
+          "slots": 401,
           "epguNorm": 0,
-          "epguSlots": 270
+          "epguSlots": 271
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 112.5,
-          "slots": 554,
+          "slots": 562,
           "epguNorm": 75,
-          "epguSlots": 380
+          "epguSlots": 382
         },
         {
           "code": "22",
@@ -6322,9 +6322,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 187.00000000000003,
-          "slots": 156,
+          "slots": 151,
           "epguNorm": 121.00000000000001,
-          "epguSlots": 136
+          "epguSlots": 131
         },
         {
           "code": "26",
@@ -6344,27 +6344,27 @@
       "city": "Казань",
       "totals": {
         "norm": 5675,
-        "slots": 293,
+        "slots": 276,
         "epguNorm": 3595,
-        "epguSlots": 266,
-        "sourcePercent": 4.687224669603524
+        "epguSlots": 249,
+        "sourcePercent": 4.387665198237886
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 3430,
-          "slots": 235,
+          "slots": 222,
           "epguNorm": 2205,
-          "epguSlots": 208
+          "epguSlots": 195
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 575,
-          "slots": 17,
+          "slots": 5,
           "epguNorm": 350,
-          "epguSlots": 17
+          "epguSlots": 5
         },
         {
           "code": "25",
@@ -6450,9 +6450,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 340,
-          "slots": 27,
+          "slots": 35,
           "epguNorm": 220,
-          "epguSlots": 27
+          "epguSlots": 35
         },
         {
           "code": "26",
@@ -6471,11 +6471,11 @@
       "fullName": "ГАУЗ \"ГОРОДСКАЯ ДЕТСКАЯ ПОЛИКЛИНИКА № 6\" (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 16772.5,
-        "slots": 11776,
-        "epguNorm": 10655,
-        "epguSlots": 10633,
-        "sourcePercent": 63.39543896258757
+        "norm": 18252.5,
+        "slots": 12443,
+        "epguNorm": 11645,
+        "epguSlots": 11187,
+        "sourcePercent": 61.29023421449117
       },
       "specialties": [
         {
@@ -6490,9 +6490,9 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 230,
-          "slots": 194,
+          "slots": 176,
           "epguNorm": 140,
-          "epguSlots": 194
+          "epguSlots": 176
         },
         {
           "code": "25",
@@ -6506,24 +6506,24 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 1200,
-          "slots": 688,
+          "slots": 663,
           "epguNorm": 720,
-          "epguSlots": 636
+          "epguSlots": 503
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 1487.5,
-          "slots": 858,
+          "slots": 842,
           "epguNorm": 892.5,
-          "epguSlots": 827
+          "epguSlots": 806
         },
         {
           "code": "16",
           "name": "педиатр",
-          "norm": 13720,
+          "norm": 14000,
           "slots": 10036,
-          "epguNorm": 8820,
+          "epguNorm": 9000,
           "epguSlots": 8976
         },
         {
@@ -6585,9 +6585,9 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
+          "norm": 1200,
           "slots": 726,
-          "epguNorm": 0,
+          "epguNorm": 810,
           "epguSlots": 726
         }
       ]
@@ -6603,7 +6603,7 @@
         "slots": 616,
         "epguNorm": 1512.5,
         "epguSlots": 396,
-        "sourcePercent": 16.0
+        "sourcePercent": 16
       },
       "specialties": [
         {
@@ -6727,11 +6727,11 @@
       "fullName": "ООО СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА № 9 ДЕРБЫШКИ (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 4410,
-        "slots": 181,
-        "epguNorm": 2755,
-        "epguSlots": 181,
-        "sourcePercent": 4.104308390022675
+        "norm": 4230,
+        "slots": 132,
+        "epguNorm": 2645,
+        "epguSlots": 132,
+        "sourcePercent": 3.120567375886525
       },
       "specialties": [
         {
@@ -6801,18 +6801,18 @@
         {
           "code": "19",
           "name": "стоматолог",
-          "norm": 3060,
-          "slots": 85,
-          "epguNorm": 1870,
-          "epguSlots": 85
+          "norm": 2880,
+          "slots": 42,
+          "epguNorm": 1760,
+          "epguSlots": 42
         },
         {
           "code": "20",
           "name": "стоматолог детский",
           "norm": 270,
-          "slots": 9,
+          "slots": 3,
           "epguNorm": 165,
-          "epguSlots": 9
+          "epguSlots": 3
         },
         {
           "code": "21",
@@ -6855,50 +6855,50 @@
       "fullName": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 8\" Г.КАЗАНИ (Казань)",
       "city": "Казань",
       "totals": {
-        "norm": 14622.5,
-        "slots": 12349,
-        "epguNorm": 9202.5,
-        "epguSlots": 9827,
-        "sourcePercent": 67.20465036758421
+        "norm": 14832.5,
+        "slots": 12658,
+        "epguNorm": 9337.5,
+        "epguSlots": 9666,
+        "sourcePercent": 65.16770605090174
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 7910,
-          "slots": 7427,
-          "epguNorm": 5085,
-          "epguSlots": 5803
+          "norm": 8120,
+          "slots": 7370,
+          "epguNorm": 5220,
+          "epguSlots": 5552
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 3220,
-          "slots": 2146,
+          "slots": 2241,
           "epguNorm": 1960,
-          "epguSlots": 1676
+          "epguSlots": 1714
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1690,
-          "slots": 1249,
+          "slots": 1221,
           "epguNorm": 1040,
-          "epguSlots": 1249
+          "epguSlots": 1045
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 600,
-          "slots": 312,
+          "slots": 537,
           "epguNorm": 360,
-          "epguSlots": 234
+          "epguSlots": 430
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 437.5,
-          "slots": 395,
+          "slots": 394,
           "epguNorm": 262.5,
           "epguSlots": 220
         },
@@ -6962,9 +6962,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 765,
-          "slots": 820,
+          "slots": 895,
           "epguNorm": 495,
-          "epguSlots": 645
+          "epguSlots": 705
         },
         {
           "code": "26",
@@ -6984,10 +6984,10 @@
       "city": "Казань",
       "totals": {
         "norm": 5490,
-        "slots": 511,
+        "slots": 562,
         "epguNorm": 3413.5,
-        "epguSlots": 511,
-        "sourcePercent": 9.30783242258652
+        "epguSlots": 562,
+        "sourcePercent": 10.236794171220401
       },
       "specialties": [
         {
@@ -7058,25 +7058,25 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 3581.9999999999995,
-          "slots": 350,
+          "slots": 397,
           "epguNorm": 2189,
-          "epguSlots": 350
+          "epguSlots": 397
         },
         {
           "code": "20",
           "name": "стоматолог детский",
           "norm": 855,
-          "slots": 73,
+          "slots": 85,
           "epguNorm": 522.5,
-          "epguSlots": 73
+          "epguSlots": 85
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 1053,
-          "slots": 88,
+          "slots": 80,
           "epguNorm": 702,
-          "epguSlots": 88
+          "epguSlots": 80
         },
         {
           "code": "22",
@@ -7112,19 +7112,19 @@
       "city": "Казань",
       "totals": {
         "norm": 4275,
-        "slots": 1861,
+        "slots": 1839,
         "epguNorm": 2690.5,
-        "epguSlots": 1768,
-        "sourcePercent": 41.35672514619883
+        "epguSlots": 1746,
+        "sourcePercent": 40.8421052631579
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1610,
-          "slots": 813,
+          "slots": 807,
           "epguNorm": 1035,
-          "epguSlots": 756
+          "epguSlots": 750
         },
         {
           "code": "13",
@@ -7146,9 +7146,9 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 255,
-          "slots": 140,
+          "slots": 112,
           "epguNorm": 153,
-          "epguSlots": 116
+          "epguSlots": 100
         },
         {
           "code": "15",
@@ -7226,7 +7226,7 @@
           "code": "26",
           "name": "детский хирург",
           "norm": 100,
-          "slots": 30,
+          "slots": 42,
           "epguNorm": 67.5,
           "epguSlots": 18
         }
@@ -7243,7 +7243,7 @@
         "slots": 0,
         "epguNorm": 1072.5,
         "epguSlots": 0,
-        "sourcePercent": 0.0
+        "sourcePercent": 0
       },
       "specialties": [
         {
@@ -7322,17 +7322,17 @@
           "code": "20",
           "name": "стоматолог детский",
           "norm": 0,
-          "slots": 168,
+          "slots": 180,
           "epguNorm": 0,
-          "epguSlots": 168
+          "epguSlots": 180
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 0,
-          "slots": 882,
+          "slots": 879,
           "epguNorm": 0,
-          "epguSlots": 882
+          "epguSlots": 879
         },
         {
           "code": "22",

@@ -7,11 +7,11 @@ const districts = JSON.parse(fs.readFileSync("app/incident38-districts.json", "u
 const expectedCodes = ["11", "13", "25", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "26"];
 
 test("Incident 38 keeps city and district exports as separate dated datasets", () => {
-  assert.equal(cities.reportDate, "26.11.2026");
-  assert.equal(cities.frmoDate, "26.11.2026");
+  assert.equal(cities.reportDate, "03.12.2026");
+  assert.equal(cities.frmoDate, "01.12.2026");
   assert.equal(cities.orgCount, 57);
-  assert.equal(districts.reportDate, "26.11.2026");
-  assert.equal(districts.frmoDate, "26.11.2026");
+  assert.equal(districts.reportDate, "03.12.2026");
+  assert.equal(districts.frmoDate, "01.12.2026");
   assert.equal(districts.orgCount, 46);
   assert.equal(cities.reportDate, districts.reportDate);
 });
@@ -40,8 +40,8 @@ test("Incident 38 organization and specialty rows are complete and unique", () =
 
 test("Incident 38 specialty columns match source summary controls", () => {
   const controls = [
-    [cities, { "11": [146188, 127183, 93978, 97236], "16": [112840, 114619, 72540, 83987], "26": [5160, 5432, 3483, 3751] }],
-    [districts, { "11": [95424, 101235, 61344, 65803], "16": [96530, 90538, 62055, 64031], "26": [2638, 3124, 1780.65, 1820] }],
+    [cities, { "11": [147098, 131736, 94563, 100009], "16": [113820, 116090, 73170, 85242], "26": [9800, 5840, 6615, 4081] }],
+    [districts, { "11": [95704, 102119, 61524, 66733], "16": [96390, 91360, 61965, 64677], "26": [7174, 3437, 4842.45, 1847] }],
   ];
   for (const [dataset, expected] of controls) {
     for (const [code, totals] of Object.entries(expected)) {
@@ -55,8 +55,8 @@ test("Incident 38 specialty columns match source summary controls", () => {
 
 test("Incident 38 official totals reconcile and exclude slots with zero specialty norm", () => {
   const controls = [
-    [cities, [440180.018, 370737, 277930.011, 271494]],
-    [districts, [357902.25, 358853, 225906.9, 238751]],
+    [cities, [449097.518, 381198, 283747.011, 278919]],
+    [districts, [362634.5, 362319, 229079.95, 242146]],
   ];
   for (const [dataset, expected] of controls) {
     for (const [index, field] of ["norm", "slots", "epguNorm", "epguSlots"].entries()) {

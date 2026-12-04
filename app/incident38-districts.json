@@ -1,8 +1,8 @@
 {
-  "source": "И_38.9_РАЙОНЫ_Слоты по нормативам на дату. 26.11.2026.xlsx",
-  "reportDate": "26.11.2026",
-  "asOf": "26 ноября 2026",
-  "frmoDate": "26.11.2026",
+  "source": "И_38.9_РАЙОНЫ_Слоты по нормативам на дату. 03.12.2026.xlsx",
+  "reportDate": "03.12.2026",
+  "asOf": "3 декабря 2026",
+  "frmoDate": "01.12.2026",
   "forwardDays": 14,
   "orgCount": 46,
   "specialties": [
@@ -72,10 +72,10 @@
       "city": "Альметьевск",
       "totals": {
         "norm": 4920,
-        "slots": 5844,
+        "slots": 5870,
         "epguNorm": 3020,
-        "epguSlots": 2518,
-        "sourcePercent": 51.178861788617894
+        "epguSlots": 2696,
+        "sourcePercent": 54.796747967479675
       },
       "specialties": [
         {
@@ -90,17 +90,17 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 2530,
-          "slots": 3373,
+          "slots": 3333,
           "epguNorm": 1540,
-          "epguSlots": 1485
+          "epguSlots": 1444
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 520,
-          "slots": 1029,
+          "slots": 1059,
           "epguNorm": 320,
-          "epguSlots": 445
+          "epguSlots": 456
         },
         {
           "code": "14",
@@ -108,7 +108,7 @@
           "norm": 300,
           "slots": 134,
           "epguNorm": 180,
-          "epguSlots": 0
+          "epguSlots": 64
         },
         {
           "code": "15",
@@ -116,7 +116,7 @@
           "norm": 700,
           "slots": 326,
           "epguNorm": 420,
-          "epguSlots": 91
+          "epguSlots": 175
         },
         {
           "code": "16",
@@ -178,9 +178,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 170,
-          "slots": 294,
+          "slots": 330,
           "epguNorm": 110,
-          "epguSlots": 160
+          "epguSlots": 220
         },
         {
           "code": "26",
@@ -200,27 +200,27 @@
       "city": "Камские Поляны",
       "totals": {
         "norm": 4080,
-        "slots": 3321,
+        "slots": 3859,
         "epguNorm": 2585,
-        "epguSlots": 1919,
-        "sourcePercent": 47.03431372549019
+        "epguSlots": 2244,
+        "sourcePercent": 55.00000000000001
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1540,
-          "slots": 1597,
+          "slots": 1595,
           "epguNorm": 990,
-          "epguSlots": 973
+          "epguSlots": 971
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 632.5,
-          "slots": 492,
+          "slots": 676,
           "epguNorm": 385,
-          "epguSlots": 299
+          "epguSlots": 412
         },
         {
           "code": "25",
@@ -234,9 +234,9 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 142,
+          "slots": 120,
           "epguNorm": 180,
-          "epguSlots": 102
+          "epguSlots": 86
         },
         {
           "code": "15",
@@ -250,9 +250,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 1120,
-          "slots": 751,
+          "slots": 1218,
           "epguNorm": 720,
-          "epguSlots": 416
+          "epguSlots": 679
         },
         {
           "code": "17",
@@ -306,9 +306,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 170,
-          "slots": 339,
+          "slots": 250,
           "epguNorm": 110,
-          "epguSlots": 129
+          "epguSlots": 96
         },
         {
           "code": "26",
@@ -327,26 +327,26 @@
       "fullName": "ГАУЗ \"НЦРМБ\" (Нижнекамск)",
       "city": "Нижнекамск",
       "totals": {
-        "norm": 13292.5,
-        "slots": 7919,
-        "epguNorm": 8387.5,
-        "epguSlots": 4899,
-        "sourcePercent": 36.855369569306
+        "norm": 13132.5,
+        "slots": 8397,
+        "epguNorm": 8282.5,
+        "epguSlots": 5151,
+        "sourcePercent": 39.22330097087379
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 8120,
-          "slots": 5106,
-          "epguNorm": 5220,
-          "epguSlots": 3176
+          "norm": 8050,
+          "slots": 5290,
+          "epguNorm": 5175,
+          "epguSlots": 3326
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 0,
-          "slots": 72,
+          "slots": 60,
           "epguNorm": 0,
           "epguSlots": 0
         },
@@ -354,25 +354,25 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 2080,
-          "slots": 1393,
+          "slots": 1616,
           "epguNorm": 1280,
-          "epguSlots": 821
+          "epguSlots": 868
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 1050,
-          "slots": 353,
+          "slots": 587,
           "epguNorm": 630,
-          "epguSlots": 195
+          "epguSlots": 341
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 1400,
-          "slots": 463,
+          "slots": 338,
           "epguNorm": 840,
-          "epguSlots": 254
+          "epguSlots": 173
         },
         {
           "code": "16",
@@ -417,10 +417,10 @@
         {
           "code": "21",
           "name": "стоматолог-терапевт",
-          "norm": 90,
-          "slots": 40,
-          "epguNorm": 60,
-          "epguSlots": 26
+          "norm": 0,
+          "slots": 0,
+          "epguNorm": 0,
+          "epguSlots": 0
         },
         {
           "code": "22",
@@ -434,9 +434,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 552.5,
-          "slots": 564,
+          "slots": 566,
           "epguNorm": 357.5,
-          "epguSlots": 427
+          "epguSlots": 443
         },
         {
           "code": "26",
@@ -455,11 +455,11 @@
       "fullName": "ГАУЗ НДРБ С ПЦ (Нижнекамск)",
       "city": "Нижнекамск",
       "totals": {
-        "norm": 20000,
-        "slots": 13890,
-        "epguNorm": 12697.5,
-        "epguSlots": 11987,
-        "sourcePercent": 59.935
+        "norm": 20160,
+        "slots": 14253,
+        "epguNorm": 12814.5,
+        "epguSlots": 11966,
+        "sourcePercent": 59.35515873015873
       },
       "specialties": [
         {
@@ -474,9 +474,9 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 2760,
-          "slots": 2407,
+          "slots": 2546,
           "epguNorm": 1680,
-          "epguSlots": 2168
+          "epguSlots": 2296
         },
         {
           "code": "25",
@@ -498,17 +498,17 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 525,
-          "slots": 220,
+          "slots": 180,
           "epguNorm": 315,
           "epguSlots": 0
         },
         {
           "code": "16",
           "name": "педиатр",
-          "norm": 15680,
-          "slots": 11243,
-          "epguNorm": 10080,
-          "epguSlots": 9799
+          "norm": 15400,
+          "slots": 11389,
+          "epguNorm": 9900,
+          "epguSlots": 9532
         },
         {
           "code": "17",
@@ -569,10 +569,10 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
-          "slots": 92,
-          "epguNorm": 0,
-          "epguSlots": 92
+          "norm": 440.00000000000006,
+          "slots": 118,
+          "epguNorm": 297,
+          "epguSlots": 118
         }
       ]
     },
@@ -583,20 +583,20 @@
       "fullName": "ГАУЗ \"АЛЬМЕТЬЕВСКАЯ ЦРБ\" (Альметьевск)",
       "city": "Альметьевск",
       "totals": {
-        "norm": 33721.5,
-        "slots": 20757,
-        "epguNorm": 21301.5,
-        "epguSlots": 16024,
-        "sourcePercent": 47.51864537461263
+        "norm": 34251.5,
+        "slots": 23347,
+        "epguNorm": 21669,
+        "epguSlots": 18141,
+        "sourcePercent": 52.964103761879045
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 8428,
-          "slots": 5074,
-          "epguNorm": 5418,
-          "epguSlots": 3740
+          "norm": 8148,
+          "slots": 5102,
+          "epguNorm": 5238,
+          "epguSlots": 3712
         },
         {
           "code": "13",
@@ -604,39 +604,39 @@
           "norm": 805,
           "slots": 532,
           "epguNorm": 490,
-          "epguSlots": 270
+          "epguSlots": 512
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 5031,
-          "slots": 4688,
+          "slots": 4684,
           "epguNorm": 3096,
-          "epguSlots": 3427
+          "epguSlots": 3420
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 1875,
-          "slots": 763,
+          "slots": 915,
           "epguNorm": 1125,
-          "epguSlots": 400
+          "epguSlots": 360
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 1750,
-          "slots": 425,
+          "slots": 411,
           "epguNorm": 1050,
-          "epguSlots": 75
+          "epguSlots": 218
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 11410,
-          "slots": 5881,
+          "slots": 7742,
           "epguNorm": 7335,
-          "epguSlots": 5636
+          "epguSlots": 7358
         },
         {
           "code": "17",
@@ -658,48 +658,48 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 1395,
-          "slots": 680,
+          "slots": 761,
           "epguNorm": 852.5,
-          "epguSlots": 550
+          "epguSlots": 613
         },
         {
           "code": "20",
           "name": "стоматолог детский",
           "norm": 1215,
-          "slots": 635,
+          "slots": 648,
           "epguNorm": 742.5,
-          "epguSlots": 308
+          "epguSlots": 315
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
-          "norm": 945,
-          "slots": 1142,
-          "epguNorm": 630,
-          "epguSlots": 761
+          "norm": 855,
+          "slots": 1305,
+          "epguNorm": 570,
+          "epguSlots": 904
         },
         {
           "code": "22",
           "name": "фтизиатр",
           "norm": 60,
-          "slots": 40,
+          "slots": 20,
           "epguNorm": 40,
-          "epguSlots": 40
+          "epguSlots": 20
         },
         {
           "code": "23",
           "name": "хирург",
           "norm": 807.5,
-          "slots": 897,
+          "slots": 779,
           "epguNorm": 522.5,
-          "epguSlots": 817
+          "epguSlots": 709
         },
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
-          "slots": 320,
-          "epguNorm": 0,
+          "norm": 900,
+          "slots": 448,
+          "epguNorm": 607.5,
           "epguSlots": 0
         }
       ]
@@ -839,60 +839,60 @@
       "fullName": "ГАУЗ \"БУГУЛЬМИНСКАЯ ЦРБ\" (Бугульма)",
       "city": "Бугульма",
       "totals": {
-        "norm": 7993,
-        "slots": 6421,
-        "epguNorm": 5009.5,
-        "epguSlots": 4762,
-        "sourcePercent": 59.577129988740154
+        "norm": 8273,
+        "slots": 5844,
+        "epguNorm": 5189.5,
+        "epguSlots": 4456,
+        "sourcePercent": 53.86196059470567
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 798,
-          "slots": 988,
+          "slots": 999,
           "epguNorm": 513,
-          "epguSlots": 875
+          "epguSlots": 895
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 1265,
-          "slots": 1024,
+          "slots": 1094,
           "epguNorm": 770,
-          "epguSlots": 434
+          "epguSlots": 451
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 780,
-          "slots": 863,
+          "slots": 794,
           "epguNorm": 480,
-          "epguSlots": 843
+          "epguSlots": 718
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 345,
-          "slots": 300,
+          "slots": 184,
           "epguNorm": 206.99999999999997,
-          "epguSlots": 96
+          "epguSlots": 108
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 612.5,
-          "slots": 652,
+          "slots": 448,
           "epguNorm": 367.5,
-          "epguSlots": 310
+          "epguSlots": 226
         },
         {
           "code": "16",
           "name": "педиатр",
-          "norm": 2590,
-          "slots": 1195,
-          "epguNorm": 1665,
-          "epguSlots": 1195
+          "norm": 2870,
+          "slots": 1095,
+          "epguNorm": 1845,
+          "epguSlots": 1095
         },
         {
           "code": "17",
@@ -906,9 +906,9 @@
           "code": "18",
           "name": "психиатр-нарколог",
           "norm": 0,
-          "slots": 56,
+          "slots": 16,
           "epguNorm": 0,
-          "epguSlots": 56
+          "epguSlots": 16
         },
         {
           "code": "19",
@@ -946,9 +946,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 255,
-          "slots": 344,
+          "slots": 175,
           "epguNorm": 165,
-          "epguSlots": 128
+          "epguSlots": 82
         },
         {
           "code": "26",
@@ -967,82 +967,82 @@
       "fullName": "ГАУЗ \"ЕЦРБ\" (Елабуга)",
       "city": "Елабуга",
       "totals": {
-        "norm": 12093,
-        "slots": 17602,
-        "epguNorm": 7588.5,
-        "epguSlots": 8616,
-        "sourcePercent": 71.2478293227487
+        "norm": 12616.75,
+        "slots": 16620,
+        "epguNorm": 7929.75,
+        "epguSlots": 8192,
+        "sourcePercent": 64.92955792894367
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 2380,
-          "slots": 3253,
-          "epguNorm": 1530,
-          "epguSlots": 2063
+          "norm": 2660,
+          "slots": 3381,
+          "epguNorm": 1710,
+          "epguSlots": 2170
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 1092.5,
-          "slots": 1729,
+          "slots": 1621,
           "epguNorm": 665,
-          "epguSlots": 409
+          "epguSlots": 355
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 2795,
-          "slots": 6727,
+          "slots": 6303,
           "epguNorm": 1720,
-          "epguSlots": 2804
+          "epguSlots": 2459
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 900,
-          "slots": 667,
+          "slots": 560,
           "epguNorm": 540,
-          "epguSlots": 283
+          "epguSlots": 248
         },
         {
           "code": "15",
           "name": "офтальмолог",
-          "norm": 787.5,
-          "slots": 673,
-          "epguNorm": 472.5,
-          "epguSlots": 344
+          "norm": 831.25,
+          "slots": 633,
+          "epguNorm": 498.75,
+          "epguSlots": 389
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 2660,
-          "slots": 3066,
+          "slots": 2752,
           "epguNorm": 1710,
-          "epguSlots": 1564
+          "epguSlots": 1561
         },
         {
           "code": "17",
           "name": "психиатр детский",
           "norm": 212.5,
-          "slots": 140,
+          "slots": 80,
           "epguNorm": 137.5,
-          "epguSlots": 91
+          "epguSlots": 52
         },
         {
           "code": "18",
           "name": "психиатр-нарколог",
           "norm": 807.5,
-          "slots": 770,
+          "slots": 510,
           "epguNorm": 522.5,
-          "epguSlots": 770
+          "epguSlots": 510
         },
         {
           "code": "19",
           "name": "стоматолог",
           "norm": 18,
-          "slots": 120,
+          "slots": 64,
           "epguNorm": 11,
           "epguSlots": 0
         },
@@ -1058,7 +1058,7 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 0,
-          "slots": 120,
+          "slots": 56,
           "epguNorm": 0,
           "epguSlots": 0
         },
@@ -1066,24 +1066,24 @@
           "code": "22",
           "name": "фтизиатр",
           "norm": 90,
-          "slots": 139,
+          "slots": 91,
           "epguNorm": 60,
-          "epguSlots": 128
+          "epguSlots": 80
         },
         {
           "code": "23",
           "name": "хирург",
           "norm": 170,
-          "slots": 258,
+          "slots": 533,
           "epguNorm": 110,
-          "epguSlots": 160
+          "epguSlots": 368
         },
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
-          "slots": 18,
-          "epguNorm": 0,
+          "norm": 200,
+          "slots": 32,
+          "epguNorm": 135,
           "epguSlots": 0
         }
       ]
@@ -1095,60 +1095,60 @@
       "fullName": "ГАУЗ \"ЗЕЛЕНОДОЛЬСКАЯ ЦРБ\" (Зеленодольск)",
       "city": "Зеленодольск",
       "totals": {
-        "norm": 34105,
-        "slots": 31144,
-        "epguNorm": 21487.5,
-        "epguSlots": 22194,
-        "sourcePercent": 65.075502125788
+        "norm": 34725,
+        "slots": 31806,
+        "epguNorm": 21917.5,
+        "epguSlots": 22284,
+        "sourcePercent": 64.17278617710583
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 11410,
-          "slots": 10553,
+          "slots": 11078,
           "epguNorm": 7335,
-          "epguSlots": 8061
+          "epguSlots": 8365
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 1552.5,
-          "slots": 1849,
+          "slots": 1818,
           "epguNorm": 945,
-          "epguSlots": 1497
+          "epguSlots": 1431
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 2470,
-          "slots": 3568,
+          "slots": 3586,
           "epguNorm": 1520,
-          "epguSlots": 2059
+          "epguSlots": 2062
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 2475,
-          "slots": 1138,
+          "slots": 1147,
           "epguNorm": 1485,
-          "epguSlots": 982
+          "epguSlots": 828
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 2450,
-          "slots": 1625,
+          "slots": 1612,
           "epguNorm": 1470,
-          "epguSlots": 1436
+          "epguSlots": 1294
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 8050,
-          "slots": 6963,
+          "slots": 7145,
           "epguNorm": 5175,
-          "epguSlots": 5459
+          "epguSlots": 5593
         },
         {
           "code": "17",
@@ -1169,26 +1169,26 @@
         {
           "code": "19",
           "name": "стоматолог",
-          "norm": 3420,
-          "slots": 1747,
-          "epguNorm": 2090,
-          "epguSlots": 596
+          "norm": 3240,
+          "slots": 2110,
+          "epguNorm": 1980,
+          "epguSlots": 790
         },
         {
           "code": "20",
           "name": "стоматолог детский",
           "norm": 540,
-          "slots": 364,
+          "slots": 163,
           "epguNorm": 330,
-          "epguSlots": 232
+          "epguSlots": 123
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 675,
-          "slots": 1274,
+          "slots": 1083,
           "epguNorm": 450,
-          "epguSlots": 802
+          "epguSlots": 707
         },
         {
           "code": "22",
@@ -1202,17 +1202,17 @@
           "code": "23",
           "name": "хирург",
           "norm": 1062.5,
-          "slots": 2063,
+          "slots": 2012,
           "epguNorm": 687.5,
-          "epguSlots": 1070
+          "epguSlots": 1043
         },
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
-          "slots": 115,
-          "epguNorm": 0,
-          "epguSlots": 101
+          "norm": 800,
+          "slots": 52,
+          "epguNorm": 540,
+          "epguSlots": 48
         }
       ]
     },
@@ -1223,100 +1223,100 @@
       "fullName": "ГАУЗ \"ЛЕНИНОГОРСКАЯ ЦРБ\" (Лениногорск)",
       "city": "Лениногорск",
       "totals": {
-        "norm": 12132.5,
-        "slots": 9203,
-        "epguNorm": 7615,
-        "epguSlots": 6442,
-        "sourcePercent": 53.09705336905007
+        "norm": 12772.5,
+        "slots": 9063,
+        "epguNorm": 8042.5,
+        "epguSlots": 6359,
+        "sourcePercent": 49.78665100802505
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 3150,
-          "slots": 3144,
-          "epguNorm": 2025,
-          "epguSlots": 2160
+          "norm": 3430,
+          "slots": 2581,
+          "epguNorm": 2205,
+          "epguSlots": 1793
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 747.5,
-          "slots": 919,
+          "slots": 718,
           "epguNorm": 455,
-          "epguSlots": 899
+          "epguSlots": 718
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 910,
-          "slots": 74,
+          "slots": 85,
           "epguNorm": 560,
-          "epguSlots": 65
+          "epguSlots": 64
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 375,
-          "slots": 186,
+          "slots": 192,
           "epguNorm": 225,
-          "epguSlots": 144
+          "epguSlots": 150
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 1925,
-          "slots": 762,
+          "slots": 684,
           "epguNorm": 1155,
-          "epguSlots": 762
+          "epguSlots": 684
         },
         {
           "code": "16",
           "name": "педиатр",
-          "norm": 2660,
-          "slots": 2673,
-          "epguNorm": 1710,
-          "epguSlots": 1353
+          "norm": 2520,
+          "slots": 2795,
+          "epguNorm": 1620,
+          "epguSlots": 1446
         },
         {
           "code": "17",
           "name": "психиатр детский",
           "norm": 0,
-          "slots": 34,
+          "slots": 37,
           "epguNorm": 0,
-          "epguSlots": 34
+          "epguSlots": 37
         },
         {
           "code": "18",
           "name": "психиатр-нарколог",
           "norm": 510,
-          "slots": 571,
+          "slots": 586,
           "epguNorm": 330,
-          "epguSlots": 289
+          "epguSlots": 304
         },
         {
           "code": "19",
           "name": "стоматолог",
           "norm": 1080,
-          "slots": 382,
+          "slots": 557,
           "epguNorm": 660,
-          "epguSlots": 314
+          "epguSlots": 404
         },
         {
           "code": "20",
           "name": "стоматолог детский",
           "norm": 180,
-          "slots": 72,
+          "slots": 160,
           "epguNorm": 110,
-          "epguSlots": 48
+          "epguSlots": 106
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 0,
-          "slots": 22,
+          "slots": 52,
           "epguNorm": 0,
-          "epguSlots": 14
+          "epguSlots": 34
         },
         {
           "code": "22",
@@ -1330,16 +1330,16 @@
           "code": "23",
           "name": "хирург",
           "norm": 595,
-          "slots": 420,
+          "slots": 437,
           "epguNorm": 385,
-          "epguSlots": 408
+          "epguSlots": 422
         },
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
+          "norm": 500,
           "slots": 268,
-          "epguNorm": 0,
+          "epguNorm": 337.5,
           "epguSlots": 268
         }
       ]
@@ -1351,36 +1351,36 @@
       "fullName": "ГАУЗ \"ЧИСТОПОЛЬСКАЯ ЦРБ\" (Чистополь)",
       "city": "Чистополь",
       "totals": {
-        "norm": 15245,
-        "slots": 15056,
-        "epguNorm": 9655,
-        "epguSlots": 10755,
-        "sourcePercent": 70.54772056411939
+        "norm": 15295,
+        "slots": 15168,
+        "epguNorm": 9685,
+        "epguSlots": 10818,
+        "sourcePercent": 70.72899640405362
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 4340,
-          "slots": 4012,
-          "epguNorm": 2790,
-          "epguSlots": 2596
+          "norm": 4480,
+          "slots": 4169,
+          "epguNorm": 2880,
+          "epguSlots": 2699
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 1437.5,
-          "slots": 1189,
+          "slots": 1192,
           "epguNorm": 875,
-          "epguSlots": 964
+          "epguSlots": 971
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 2730,
-          "slots": 2921,
+          "slots": 2750,
           "epguNorm": 1680,
-          "epguSlots": 1964
+          "epguSlots": 1799
         },
         {
           "code": "14",
@@ -1394,17 +1394,17 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 437.5,
-          "slots": 511,
+          "slots": 583,
           "epguNorm": 262.5,
-          "epguSlots": 357
+          "epguSlots": 429
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 4200,
-          "slots": 4323,
+          "slots": 4168,
           "epguNorm": 2700,
-          "epguSlots": 3281
+          "epguSlots": 3174
         },
         {
           "code": "17",
@@ -1434,17 +1434,17 @@
           "code": "20",
           "name": "стоматолог детский",
           "norm": 225,
-          "slots": 174,
+          "slots": 225,
           "epguNorm": 137.5,
-          "epguSlots": 125
+          "epguSlots": 134
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
-          "norm": 675,
-          "slots": 704,
-          "epguNorm": 450,
-          "epguSlots": 463
+          "norm": 585,
+          "slots": 740,
+          "epguNorm": 390,
+          "epguSlots": 488
         },
         {
           "code": "22",
@@ -1458,15 +1458,15 @@
           "code": "23",
           "name": "хирург",
           "norm": 255,
-          "slots": 215,
+          "slots": 334,
           "epguNorm": 165,
-          "epguSlots": 215
+          "epguSlots": 334
         },
         {
           "code": "26",
           "name": "детский хирург",
           "norm": 0,
-          "slots": 321,
+          "slots": 393,
           "epguNorm": 0,
           "epguSlots": 0
         }
@@ -1479,60 +1479,60 @@
       "fullName": "АЗНАКАЕВСКАЯ ЦРБ (Азнакаево)",
       "city": "Азнакаево",
       "totals": {
-        "norm": 11555,
-        "slots": 12313,
-        "epguNorm": 7327.5,
-        "epguSlots": 7612,
-        "sourcePercent": 65.87624405019471
+        "norm": 11955,
+        "slots": 12663,
+        "epguNorm": 7597.5,
+        "epguSlots": 8140,
+        "sourcePercent": 68.08866583019658
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 3640,
-          "slots": 3721,
+          "slots": 3652,
           "epguNorm": 2340,
-          "epguSlots": 2399
+          "epguSlots": 2383
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 747.5,
-          "slots": 803,
+          "slots": 853,
           "epguNorm": 455,
-          "epguSlots": 491
+          "epguSlots": 597
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 780,
-          "slots": 1517,
+          "slots": 1508,
           "epguNorm": 480,
-          "epguSlots": 972
+          "epguSlots": 998
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 450,
-          "slots": 114,
+          "slots": 142,
           "epguNorm": 270,
-          "epguSlots": 87
+          "epguSlots": 65
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 437.5,
-          "slots": 253,
+          "slots": 203,
           "epguNorm": 262.5,
-          "epguSlots": 186
+          "epguSlots": 144
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 3360,
-          "slots": 3884,
+          "slots": 3731,
           "epguNorm": 2160,
-          "epguSlots": 2129
+          "epguSlots": 2215
         },
         {
           "code": "17",
@@ -1546,17 +1546,17 @@
           "code": "18",
           "name": "психиатр-нарколог",
           "norm": 255,
-          "slots": 106,
+          "slots": 114,
           "epguNorm": 165,
-          "epguSlots": 76
+          "epguSlots": 72
         },
         {
           "code": "19",
           "name": "стоматолог",
           "norm": 1080,
-          "slots": 779,
+          "slots": 753,
           "epguNorm": 660,
-          "epguSlots": 519
+          "epguSlots": 498
         },
         {
           "code": "20",
@@ -1570,9 +1570,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 540,
-          "slots": 604,
+          "slots": 754,
           "epguNorm": 360,
-          "epguSlots": 323
+          "epguSlots": 434
         },
         {
           "code": "22",
@@ -1586,17 +1586,17 @@
           "code": "23",
           "name": "хирург",
           "norm": 85,
-          "slots": 262,
+          "slots": 317,
           "epguNorm": 55,
-          "epguSlots": 196
+          "epguSlots": 251
         },
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
-          "slots": 303,
-          "epguNorm": 0,
-          "epguSlots": 205
+          "norm": 400,
+          "slots": 366,
+          "epguNorm": 270,
+          "epguSlots": 249
         }
       ]
     },
@@ -1608,10 +1608,10 @@
       "city": "Заинск",
       "totals": {
         "norm": 9219.5,
-        "slots": 13833,
+        "slots": 12874,
         "epguNorm": 5781,
-        "epguSlots": 6372,
-        "sourcePercent": 69.11437713541949
+        "epguSlots": 6193,
+        "sourcePercent": 67.17284017571453
       },
       "specialties": [
         {
@@ -1626,41 +1626,41 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 632.5,
-          "slots": 714,
+          "slots": 504,
           "epguNorm": 385,
-          "epguSlots": 442
+          "epguSlots": 398
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 2210,
-          "slots": 4155,
+          "slots": 4573,
           "epguNorm": 1360,
-          "epguSlots": 1972
+          "epguSlots": 2272
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 150,
-          "slots": 278,
+          "slots": 99,
           "epguNorm": 90,
-          "epguSlots": 80
+          "epguSlots": 44
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 875,
-          "slots": 750,
+          "slots": 622,
           "epguNorm": 525,
-          "epguSlots": 288
+          "epguSlots": 179
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 2800,
-          "slots": 4532,
+          "slots": 4614,
           "epguNorm": 1800,
-          "epguSlots": 1955
+          "epguSlots": 1887
         },
         {
           "code": "17",
@@ -1674,17 +1674,17 @@
           "code": "18",
           "name": "психиатр-нарколог",
           "norm": 144.5,
-          "slots": 192,
+          "slots": 0,
           "epguNorm": 93.5,
-          "epguSlots": 192
+          "epguSlots": 0
         },
         {
           "code": "19",
           "name": "стоматолог",
           "norm": 1080,
-          "slots": 384,
+          "slots": 414,
           "epguNorm": 660,
-          "epguSlots": 384
+          "epguSlots": 414
         },
         {
           "code": "20",
@@ -1698,9 +1698,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 540,
-          "slots": 349,
+          "slots": 355,
           "epguNorm": 360,
-          "epguSlots": 349
+          "epguSlots": 355
         },
         {
           "code": "22",
@@ -1714,9 +1714,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 85,
-          "slots": 1474,
+          "slots": 688,
           "epguNorm": 55,
-          "epguSlots": 242
+          "epguSlots": 176
         },
         {
           "code": "26",
@@ -1736,10 +1736,10 @@
       "city": "Агрыз",
       "totals": {
         "norm": 6412.5,
-        "slots": 2929,
+        "slots": 3037,
         "epguNorm": 4072.5,
-        "epguSlots": 1638,
-        "sourcePercent": 25.54385964912281
+        "epguSlots": 1698,
+        "sourcePercent": 26.479532163742693
       },
       "specialties": [
         {
@@ -1754,41 +1754,41 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 460,
-          "slots": 198,
+          "slots": 261,
           "epguNorm": 280,
-          "epguSlots": 99
+          "epguSlots": 131
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 260,
-          "slots": 141,
+          "slots": 131,
           "epguNorm": 160,
-          "epguSlots": 73
+          "epguSlots": 68
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 152,
+          "slots": 171,
           "epguNorm": 180,
-          "epguSlots": 72
+          "epguSlots": 81
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 525,
-          "slots": 6,
+          "slots": 24,
           "epguNorm": 315,
-          "epguSlots": 6
+          "epguSlots": 24
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 1960,
-          "slots": 790,
+          "slots": 808,
           "epguNorm": 1260,
-          "epguSlots": 491
+          "epguSlots": 497
         },
         {
           "code": "17",
@@ -1864,27 +1864,27 @@
       "city": "Аксубаево",
       "totals": {
         "norm": 4772.5,
-        "slots": 5089,
+        "slots": 5093,
         "epguNorm": 2997.5,
-        "epguSlots": 3792,
-        "sourcePercent": 79.45521215295966
+        "epguSlots": 3788,
+        "sourcePercent": 79.37139863803037
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 840,
-          "slots": 508,
+          "slots": 510,
           "epguNorm": 540,
-          "epguSlots": 334
+          "epguSlots": 339
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 460,
-          "slots": 493,
+          "slots": 524,
           "epguNorm": 280,
-          "epguSlots": 402
+          "epguSlots": 418
         },
         {
           "code": "25",
@@ -1898,7 +1898,7 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 375,
-          "slots": 435,
+          "slots": 431,
           "epguNorm": 225,
           "epguSlots": 273
         },
@@ -1906,9 +1906,9 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 700,
-          "slots": 556,
+          "slots": 531,
           "epguNorm": 420,
-          "epguSlots": 438
+          "epguSlots": 421
         },
         {
           "code": "16",
@@ -1916,7 +1916,7 @@
           "norm": 1400,
           "slots": 1496,
           "epguNorm": 900,
-          "epguSlots": 1122
+          "epguSlots": 1114
         },
         {
           "code": "17",
@@ -1992,19 +1992,19 @@
       "city": "Актаныш",
       "totals": {
         "norm": 6382.5,
-        "slots": 8571,
+        "slots": 8489,
         "epguNorm": 4007.5,
-        "epguSlots": 6737,
-        "sourcePercent": 105.55424990207598
+        "epguSlots": 6442,
+        "sourcePercent": 100.9322365844105
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 770,
-          "slots": 1577,
+          "slots": 1672,
           "epguNorm": 495,
-          "epguSlots": 1292
+          "epguSlots": 1358
         },
         {
           "code": "13",
@@ -2018,25 +2018,25 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1170,
-          "slots": 3327,
+          "slots": 3220,
           "epguNorm": 720,
-          "epguSlots": 2747
+          "epguSlots": 2440
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 525,
-          "slots": 286,
+          "slots": 262,
           "epguNorm": 315,
-          "epguSlots": 231
+          "epguSlots": 212
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 700,
-          "slots": 704,
+          "slots": 679,
           "epguNorm": 420,
-          "epguSlots": 396
+          "epguSlots": 378
         },
         {
           "code": "16",
@@ -2066,9 +2066,9 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 360,
-          "slots": 21,
+          "slots": 27,
           "epguNorm": 220,
-          "epguSlots": 21
+          "epguSlots": 27
         },
         {
           "code": "20",
@@ -2098,9 +2098,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 382.5,
-          "slots": 489,
+          "slots": 462,
           "epguNorm": 247.5,
-          "epguSlots": 400
+          "epguSlots": 377
         },
         {
           "code": "26",
@@ -2120,19 +2120,19 @@
       "city": "Алексеевское",
       "totals": {
         "norm": 5275,
-        "slots": 4109,
+        "slots": 3855,
         "epguNorm": 3350,
-        "epguSlots": 3562,
-        "sourcePercent": 67.5260663507109
+        "epguSlots": 3247,
+        "sourcePercent": 61.55450236966825
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1960,
-          "slots": 1392,
+          "slots": 1206,
           "epguNorm": 1260,
-          "epguSlots": 1289
+          "epguSlots": 1097
         },
         {
           "code": "13",
@@ -2140,39 +2140,39 @@
           "norm": 287.5,
           "slots": 191,
           "epguNorm": 175,
-          "epguSlots": 160
+          "epguSlots": 159
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 0,
-          "slots": 162,
+          "slots": 155,
           "epguNorm": 0,
-          "epguSlots": 162
+          "epguSlots": 155
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 189,
+          "slots": 209,
           "epguNorm": 180,
-          "epguSlots": 184
+          "epguSlots": 201
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 350,
-          "slots": 219,
+          "slots": 238,
           "epguNorm": 210,
-          "epguSlots": 171
+          "epguSlots": 183
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 1680,
-          "slots": 1622,
+          "slots": 1522,
           "epguNorm": 1080,
-          "epguSlots": 1339
+          "epguSlots": 1180
         },
         {
           "code": "17",
@@ -2186,9 +2186,9 @@
           "code": "18",
           "name": "психиатр-нарколог",
           "norm": 170,
-          "slots": 199,
+          "slots": 191,
           "epguNorm": 110,
-          "epguSlots": 166
+          "epguSlots": 158
         },
         {
           "code": "19",
@@ -2226,9 +2226,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 212.5,
-          "slots": 196,
+          "slots": 197,
           "epguNorm": 137.5,
-          "epguSlots": 152
+          "epguSlots": 168
         },
         {
           "code": "26",
@@ -2247,11 +2247,11 @@
       "fullName": "ГАУЗ \"БАЗАРНО-МАТАКСКАЯ ЦРБ\" (Базарные Матаки)",
       "city": "Базарные Матаки",
       "totals": {
-        "norm": 4400,
-        "slots": 6757,
-        "epguNorm": 2785,
-        "epguSlots": 4233,
-        "sourcePercent": 96.20454545454545
+        "norm": 4660,
+        "slots": 6784,
+        "epguNorm": 2945,
+        "epguSlots": 4241,
+        "sourcePercent": 91.00858369098712
       },
       "specialties": [
         {
@@ -2273,10 +2273,10 @@
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
-          "norm": 910,
-          "slots": 1892,
-          "epguNorm": 560,
-          "epguSlots": 1056
+          "norm": 1170,
+          "slots": 1891,
+          "epguNorm": 720,
+          "epguSlots": 1046
         },
         {
           "code": "14",
@@ -2338,9 +2338,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 135,
-          "slots": 126,
+          "slots": 154,
           "epguNorm": 90,
-          "epguSlots": 81
+          "epguSlots": 99
         },
         {
           "code": "22",
@@ -2376,19 +2376,19 @@
       "city": "Апастово",
       "totals": {
         "norm": 4170,
-        "slots": 4789,
+        "slots": 5072,
         "epguNorm": 2615,
-        "epguSlots": 3083,
-        "sourcePercent": 73.93285371702638
+        "epguSlots": 3249,
+        "sourcePercent": 77.9136690647482
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 280,
-          "slots": 558,
+          "slots": 686,
           "epguNorm": 180,
-          "epguSlots": 119
+          "epguSlots": 190
         },
         {
           "code": "13",
@@ -2410,9 +2410,9 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 150,
-          "slots": 62,
+          "slots": 217,
           "epguNorm": 90,
-          "epguSlots": 38
+          "epguSlots": 133
         },
         {
           "code": "15",
@@ -2504,19 +2504,19 @@
       "city": "Арск",
       "totals": {
         "norm": 8937.5,
-        "slots": 8525,
+        "slots": 7885,
         "epguNorm": 5637.5,
-        "epguSlots": 6034,
-        "sourcePercent": 67.51328671328672
+        "epguSlots": 5740,
+        "sourcePercent": 64.22377622377621
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1470,
-          "slots": 1903,
+          "slots": 1634,
           "epguNorm": 945,
-          "epguSlots": 947
+          "epguSlots": 974
         },
         {
           "code": "13",
@@ -2530,33 +2530,33 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1820,
-          "slots": 2257,
+          "slots": 2572,
           "epguNorm": 1120,
-          "epguSlots": 1491
+          "epguSlots": 1755
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 168,
+          "slots": 147,
           "epguNorm": 180,
-          "epguSlots": 160
+          "epguSlots": 140
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 175,
-          "slots": 174,
+          "slots": 225,
           "epguNorm": 105,
-          "epguSlots": 174
+          "epguSlots": 225
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 2590,
-          "slots": 1758,
+          "slots": 1140,
           "epguNorm": 1665,
-          "epguSlots": 1554
+          "epguSlots": 1140
         },
         {
           "code": "17",
@@ -2578,7 +2578,7 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 900,
-          "slots": 453,
+          "slots": 454,
           "epguNorm": 550,
           "epguSlots": 403
         },
@@ -2586,17 +2586,17 @@
           "code": "20",
           "name": "стоматолог детский",
           "norm": 180,
-          "slots": 155,
+          "slots": 65,
           "epguNorm": 110,
-          "epguSlots": 87
+          "epguSlots": 40
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 225,
-          "slots": 261,
+          "slots": 229,
           "epguNorm": 150,
-          "epguSlots": 177
+          "epguSlots": 156
         },
         {
           "code": "22",
@@ -2610,9 +2610,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 340,
-          "slots": 308,
+          "slots": 331,
           "epguNorm": 220,
-          "epguSlots": 308
+          "epguSlots": 174
         },
         {
           "code": "26",
@@ -2632,27 +2632,27 @@
       "city": "Большая Атня",
       "totals": {
         "norm": 3920,
-        "slots": 4915,
+        "slots": 5022,
         "epguNorm": 2490,
-        "epguSlots": 3030,
-        "sourcePercent": 77.29591836734694
+        "epguSlots": 3356,
+        "sourcePercent": 85.61224489795919
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1820,
-          "slots": 2589,
+          "slots": 2391,
           "epguNorm": 1170,
-          "epguSlots": 1427
+          "epguSlots": 1501
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 460,
-          "slots": 475,
+          "slots": 542,
           "epguNorm": 280,
-          "epguSlots": 331
+          "epguSlots": 352
         },
         {
           "code": "25",
@@ -2666,9 +2666,9 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 384,
+          "slots": 510,
           "epguNorm": 180,
-          "epguSlots": 267
+          "epguSlots": 371
         },
         {
           "code": "15",
@@ -2682,9 +2682,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 700,
-          "slots": 660,
+          "slots": 680,
           "epguNorm": 450,
-          "epguSlots": 470
+          "epguSlots": 522
         },
         {
           "code": "17",
@@ -2698,9 +2698,9 @@
           "code": "18",
           "name": "психиатр-нарколог",
           "norm": 85,
-          "slots": 46,
+          "slots": 22,
           "epguNorm": 55,
-          "epguSlots": 27
+          "epguSlots": 12
         },
         {
           "code": "19",
@@ -2722,25 +2722,25 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 90,
-          "slots": 207,
+          "slots": 262,
           "epguNorm": 60,
-          "epguSlots": 130
+          "epguSlots": 166
         },
         {
           "code": "22",
           "name": "фтизиатр",
           "norm": 120,
-          "slots": 96,
+          "slots": 76,
           "epguNorm": 80,
-          "epguSlots": 59
+          "epguSlots": 52
         },
         {
           "code": "23",
           "name": "хирург",
           "norm": 170,
-          "slots": 442,
+          "slots": 523,
           "epguNorm": 110,
-          "epguSlots": 303
+          "epguSlots": 364
         },
         {
           "code": "26",
@@ -2760,19 +2760,19 @@
       "city": "Буинск",
       "totals": {
         "norm": 9882.5,
-        "slots": 9139,
+        "slots": 9595,
         "epguNorm": 6267.5,
-        "epguSlots": 6703,
-        "sourcePercent": 67.82696686061219
+        "epguSlots": 7043,
+        "sourcePercent": 71.2673918542879
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 3920,
-          "slots": 3210,
+          "slots": 3628,
           "epguNorm": 2520,
-          "epguSlots": 2381
+          "epguSlots": 2682
         },
         {
           "code": "13",
@@ -2786,9 +2786,9 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1040,
-          "slots": 940,
+          "slots": 1056,
           "epguNorm": 640,
-          "epguSlots": 759
+          "epguSlots": 853
         },
         {
           "code": "14",
@@ -2810,9 +2810,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 1960,
-          "slots": 2233,
+          "slots": 2175,
           "epguNorm": 1260,
-          "epguSlots": 1612
+          "epguSlots": 1571
         },
         {
           "code": "17",
@@ -2834,17 +2834,17 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 360,
-          "slots": 231,
+          "slots": 220,
           "epguNorm": 220,
-          "epguSlots": 147
+          "epguSlots": 140
         },
         {
           "code": "20",
           "name": "стоматолог детский",
           "norm": 180,
-          "slots": 86,
+          "slots": 77,
           "epguNorm": 110,
-          "epguSlots": 66
+          "epguSlots": 59
         },
         {
           "code": "21",
@@ -2887,20 +2887,20 @@
       "fullName": "ГАУЗ \"БАВЛИНСКАЯ ЦРБ\" (Бавлы)",
       "city": "Бавлы",
       "totals": {
-        "norm": 5813,
-        "slots": 7252,
-        "epguNorm": 3658,
-        "epguSlots": 4705,
-        "sourcePercent": 80.9392740409427
+        "norm": 6113,
+        "slots": 6809,
+        "epguNorm": 3860.5,
+        "epguSlots": 4373,
+        "sourcePercent": 71.53607066906592
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1708,
-          "slots": 2684,
+          "slots": 2644,
           "epguNorm": 1098,
-          "epguSlots": 1775
+          "epguSlots": 1751
         },
         {
           "code": "13",
@@ -2914,17 +2914,17 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 715,
-          "slots": 1288,
+          "slots": 1308,
           "epguNorm": 440,
-          "epguSlots": 865
+          "epguSlots": 880
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 450,
-          "slots": 74,
+          "slots": 110,
           "epguNorm": 270,
-          "epguSlots": 53
+          "epguSlots": 76
         },
         {
           "code": "15",
@@ -2938,9 +2938,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 1400,
-          "slots": 1307,
+          "slots": 623,
           "epguNorm": 900,
-          "epguSlots": 880
+          "epguSlots": 384
         },
         {
           "code": "17",
@@ -2986,7 +2986,7 @@
           "code": "22",
           "name": "фтизиатр",
           "norm": 0,
-          "slots": 182,
+          "slots": 162,
           "epguNorm": 0,
           "epguSlots": 88
         },
@@ -3001,9 +3001,9 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
+          "norm": 300,
           "slots": 225,
-          "epguNorm": 0,
+          "epguNorm": 202.5,
           "epguSlots": 150
         }
       ]
@@ -3016,19 +3016,19 @@
       "city": "Балтаси",
       "totals": {
         "norm": 7587.5,
-        "slots": 7506,
+        "slots": 7364,
         "epguNorm": 4785,
-        "epguSlots": 4708,
-        "sourcePercent": 62.0494233937397
+        "epguSlots": 4573,
+        "sourcePercent": 60.27018121911038
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1400,
-          "slots": 1854,
+          "slots": 1812,
           "epguNorm": 900,
-          "epguSlots": 1187
+          "epguSlots": 1115
         },
         {
           "code": "13",
@@ -3042,33 +3042,33 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1560,
-          "slots": 1764,
+          "slots": 1629,
           "epguNorm": 960,
-          "epguSlots": 1148
+          "epguSlots": 1057
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 244,
+          "slots": 237,
           "epguNorm": 180,
-          "epguSlots": 119
+          "epguSlots": 114
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 350,
-          "slots": 0,
+          "slots": 105,
           "epguNorm": 210,
-          "epguSlots": 0
+          "epguSlots": 70
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 2240,
-          "slots": 2495,
+          "slots": 2662,
           "epguNorm": 1440,
-          "epguSlots": 1512
+          "epguSlots": 1605
         },
         {
           "code": "17",
@@ -3090,33 +3090,33 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 540,
-          "slots": 53,
+          "slots": 91,
           "epguNorm": 330,
-          "epguSlots": 37
+          "epguSlots": 57
         },
         {
           "code": "20",
           "name": "стоматолог детский",
           "norm": 180,
-          "slots": 114,
+          "slots": 24,
           "epguNorm": 110,
-          "epguSlots": 69
+          "epguSlots": 14
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 270,
-          "slots": 282,
+          "slots": 78,
           "epguNorm": 180,
-          "epguSlots": 163
+          "epguSlots": 46
         },
         {
           "code": "22",
           "name": "фтизиатр",
           "norm": 120,
-          "slots": 117,
+          "slots": 143,
           "epguNorm": 80,
-          "epguSlots": 99
+          "epguSlots": 121
         },
         {
           "code": "23",
@@ -3144,59 +3144,59 @@
       "city": "Верхний Услон",
       "totals": {
         "norm": 2615,
-        "slots": 2580,
+        "slots": 2662,
         "epguNorm": 1670,
-        "epguSlots": 1721,
-        "sourcePercent": 65.81261950286806
+        "epguSlots": 1807,
+        "sourcePercent": 69.10133843212238
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1120,
-          "slots": 1037,
+          "slots": 985,
           "epguNorm": 720,
-          "epguSlots": 641
+          "epguSlots": 645
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 230,
-          "slots": 202,
+          "slots": 236,
           "epguNorm": 140,
-          "epguSlots": 146
+          "epguSlots": 169
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 0,
-          "slots": 128,
+          "slots": 208,
           "epguNorm": 0,
-          "epguSlots": 104
+          "epguSlots": 169
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 0,
-          "slots": 38,
+          "slots": 19,
           "epguNorm": 0,
-          "epguSlots": 30
+          "epguSlots": 15
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 175,
-          "slots": 198,
+          "slots": 324,
           "epguNorm": 105,
-          "epguSlots": 132
+          "epguSlots": 216
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 560,
-          "slots": 542,
+          "slots": 525,
           "epguNorm": 360,
-          "epguSlots": 336
+          "epguSlots": 320
         },
         {
           "code": "17",
@@ -3250,9 +3250,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 340,
-          "slots": 370,
+          "slots": 361,
           "epguNorm": 220,
-          "epguSlots": 274
+          "epguSlots": 265
         },
         {
           "code": "26",
@@ -3272,19 +3272,19 @@
       "city": "ж/д станции Высокая Гора",
       "totals": {
         "norm": 5770,
-        "slots": 7057,
+        "slots": 7398,
         "epguNorm": 3607.5,
-        "epguSlots": 4936,
-        "sourcePercent": 85.54592720970537
+        "epguSlots": 5028,
+        "sourcePercent": 87.14038128249567
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 840,
-          "slots": 2308,
+          "slots": 2396,
           "epguNorm": 540,
-          "epguSlots": 1287
+          "epguSlots": 1213
         },
         {
           "code": "13",
@@ -3298,7 +3298,7 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1040,
-          "slots": 1686,
+          "slots": 1876,
           "epguNorm": 640,
           "epguSlots": 1072
         },
@@ -3322,9 +3322,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 910,
-          "slots": 1704,
+          "slots": 1712,
           "epguNorm": 585,
-          "epguSlots": 1660
+          "epguSlots": 1668
         },
         {
           "code": "17",
@@ -3346,7 +3346,7 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 720,
-          "slots": 343,
+          "slots": 339,
           "epguNorm": 440,
           "epguSlots": 164
         },
@@ -3354,15 +3354,15 @@
           "code": "20",
           "name": "стоматолог детский",
           "norm": 180,
-          "slots": 75,
+          "slots": 76,
           "epguNorm": 110,
-          "epguSlots": 20
+          "epguSlots": 22
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 180,
-          "slots": 154,
+          "slots": 155,
           "epguNorm": 120,
           "epguSlots": 45
         },
@@ -3372,15 +3372,15 @@
           "norm": 120,
           "slots": 99,
           "epguNorm": 80,
-          "epguSlots": 0
+          "epguSlots": 99
         },
         {
           "code": "23",
           "name": "хирург",
           "norm": 170,
-          "slots": 261,
+          "slots": 318,
           "epguNorm": 110,
-          "epguSlots": 261
+          "epguSlots": 318
         },
         {
           "code": "26",
@@ -3400,10 +3400,10 @@
       "city": "Старое Дрожжаное",
       "totals": {
         "norm": 4345,
-        "slots": 5660,
+        "slots": 5489,
         "epguNorm": 2742.5,
-        "epguSlots": 3371,
-        "sourcePercent": 77.58342922899885
+        "epguSlots": 3207,
+        "sourcePercent": 73.80897583429228
       },
       "specialties": [
         {
@@ -3426,17 +3426,17 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 780,
-          "slots": 1045,
+          "slots": 1141,
           "epguNorm": 480,
-          "epguSlots": 538
+          "epguSlots": 556
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 150,
-          "slots": 24,
+          "slots": 34,
           "epguNorm": 90,
-          "epguSlots": 21
+          "epguSlots": 28
         },
         {
           "code": "15",
@@ -3450,9 +3450,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 700,
-          "slots": 1284,
+          "slots": 1060,
           "epguNorm": 450,
-          "epguSlots": 741
+          "epguSlots": 605
         },
         {
           "code": "17",
@@ -3490,9 +3490,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 180,
-          "slots": 116,
+          "slots": 63,
           "epguNorm": 120,
-          "epguSlots": 116
+          "epguSlots": 63
         },
         {
           "code": "22",
@@ -3528,10 +3528,10 @@
       "city": "Большие Кайбицы",
       "totals": {
         "norm": 2245,
-        "slots": 2903,
+        "slots": 3013,
         "epguNorm": 1412.5,
-        "epguSlots": 2026,
-        "sourcePercent": 90.24498886414254
+        "epguSlots": 2038,
+        "sourcePercent": 90.77951002227171
       },
       "specialties": [
         {
@@ -3562,9 +3562,9 @@
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 317,
+          "slots": 299,
           "epguNorm": 180,
-          "epguSlots": 184
+          "epguSlots": 191
         },
         {
           "code": "15",
@@ -3578,9 +3578,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 560,
-          "slots": 814,
+          "slots": 925,
           "epguNorm": 360,
-          "epguSlots": 594
+          "epguSlots": 586
         },
         {
           "code": "17",
@@ -3634,9 +3634,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 212.5,
-          "slots": 255,
+          "slots": 272,
           "epguNorm": 137.5,
-          "epguSlots": 198
+          "epguSlots": 211
         },
         {
           "code": "26",
@@ -3656,10 +3656,10 @@
       "city": "Камское Устье",
       "totals": {
         "norm": 3515.5,
-        "slots": 4467,
+        "slots": 4472,
         "epguNorm": 2218.5,
-        "epguSlots": 2932,
-        "sourcePercent": 83.4020765182762
+        "epguSlots": 2917,
+        "sourcePercent": 82.97539468069975
       },
       "specialties": [
         {
@@ -3674,9 +3674,9 @@
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 287.5,
-          "slots": 105,
+          "slots": 100,
           "epguNorm": 175,
-          "epguSlots": 105
+          "epguSlots": 100
         },
         {
           "code": "25",
@@ -3706,9 +3706,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 630,
-          "slots": 694,
+          "slots": 710,
           "epguNorm": 405,
-          "epguSlots": 413
+          "epguSlots": 409
         },
         {
           "code": "17",
@@ -3722,9 +3722,9 @@
           "code": "18",
           "name": "психиатр-нарколог",
           "norm": 85,
-          "slots": 209,
+          "slots": 204,
           "epguNorm": 55,
-          "epguSlots": 209
+          "epguSlots": 204
         },
         {
           "code": "19",
@@ -3746,9 +3746,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 90,
-          "slots": 252,
+          "slots": 251,
           "epguNorm": 60,
-          "epguSlots": 241
+          "epguSlots": 240
         },
         {
           "code": "22",
@@ -3784,19 +3784,19 @@
       "city": "Кукмор",
       "totals": {
         "norm": 8640,
-        "slots": 8058,
+        "slots": 8396,
         "epguNorm": 5517.5,
-        "epguSlots": 5926,
-        "sourcePercent": 68.58796296296296
+        "epguSlots": 6221,
+        "sourcePercent": 72.00231481481481
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 3780,
-          "slots": 2775,
+          "slots": 3081,
           "epguNorm": 2430,
-          "epguSlots": 2313
+          "epguSlots": 2545
         },
         {
           "code": "13",
@@ -3804,23 +3804,23 @@
           "norm": 172.5,
           "slots": 84,
           "epguNorm": 105,
-          "epguSlots": 42
+          "epguSlots": 51
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 845,
-          "slots": 1018,
+          "slots": 1034,
           "epguNorm": 520,
-          "epguSlots": 858
+          "epguSlots": 870
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 75,
-          "slots": 104,
+          "slots": 108,
           "epguNorm": 45,
-          "epguSlots": 60
+          "epguSlots": 68
         },
         {
           "code": "15",
@@ -3834,9 +3834,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 2240,
-          "slots": 2552,
+          "slots": 2507,
           "epguNorm": 1440,
-          "epguSlots": 1286
+          "epguSlots": 1255
         },
         {
           "code": "17",
@@ -3858,9 +3858,9 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 450,
-          "slots": 283,
+          "slots": 338,
           "epguNorm": 275,
-          "epguSlots": 236
+          "epguSlots": 283
         },
         {
           "code": "20",
@@ -3874,9 +3874,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 360,
-          "slots": 422,
+          "slots": 425,
           "epguNorm": 240,
-          "epguSlots": 360
+          "epguSlots": 363
         },
         {
           "code": "22",
@@ -3890,9 +3890,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 340,
-          "slots": 442,
+          "slots": 441,
           "epguNorm": 220,
-          "epguSlots": 426
+          "epguSlots": 441
         },
         {
           "code": "26",
@@ -3911,60 +3911,60 @@
       "fullName": "ЛАИШЕВСКАЯ ЦРБ (Лаишево)",
       "city": "Лаишево",
       "totals": {
-        "norm": 5210,
-        "slots": 7554,
-        "epguNorm": 3282.5,
-        "epguSlots": 5829,
-        "sourcePercent": 111.8809980806142
+        "norm": 5610,
+        "slots": 7837,
+        "epguNorm": 3552.5,
+        "epguSlots": 6028,
+        "sourcePercent": 107.45098039215686
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1400,
-          "slots": 2705,
+          "slots": 2713,
           "epguNorm": 900,
-          "epguSlots": 2060
+          "epguSlots": 2035
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 460,
-          "slots": 451,
+          "slots": 452,
           "epguNorm": 280,
-          "epguSlots": 329
+          "epguSlots": 331
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 520,
-          "slots": 978,
+          "slots": 874,
           "epguNorm": 320,
-          "epguSlots": 709
+          "epguSlots": 636
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 73,
+          "slots": 146,
           "epguNorm": 180,
-          "epguSlots": 73
+          "epguSlots": 146
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 350,
-          "slots": 228,
+          "slots": 260,
           "epguNorm": 210,
-          "epguSlots": 172
+          "epguSlots": 198
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 1400,
-          "slots": 2112,
+          "slots": 2179,
           "epguNorm": 900,
-          "epguSlots": 1697
+          "epguSlots": 1747
         },
         {
           "code": "17",
@@ -3994,17 +3994,17 @@
           "code": "20",
           "name": "стоматолог детский",
           "norm": 45,
-          "slots": 23,
+          "slots": 26,
           "epguNorm": 27.5,
-          "epguSlots": 23
+          "epguSlots": 26
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 0,
-          "slots": 36,
+          "slots": 42,
           "epguNorm": 0,
-          "epguSlots": 18
+          "epguSlots": 21
         },
         {
           "code": "22",
@@ -4025,10 +4025,10 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
-          "slots": 204,
-          "epguNorm": 0,
-          "epguSlots": 144
+          "norm": 400,
+          "slots": 203,
+          "epguNorm": 270,
+          "epguSlots": 143
         }
       ]
     },
@@ -4039,60 +4039,60 @@
       "fullName": "ГАУЗ \"МАМАДЫШСКАЯ ЦРБ\" (Мамадыш)",
       "city": "Мамадыш",
       "totals": {
-        "norm": 6530,
-        "slots": 7307,
-        "epguNorm": 4122.5,
-        "epguSlots": 4193,
-        "sourcePercent": 64.2113323124043
+        "norm": 6626,
+        "slots": 7652,
+        "epguNorm": 4187.3,
+        "epguSlots": 4720,
+        "sourcePercent": 71.234530636885
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1680,
-          "slots": 2392,
+          "slots": 2549,
           "epguNorm": 1080,
-          "epguSlots": 1122
+          "epguSlots": 1364
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 460,
-          "slots": 310,
+          "slots": 240,
           "epguNorm": 280,
-          "epguSlots": 70
+          "epguSlots": 60
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 780,
-          "slots": 1561,
+          "slots": 1645,
           "epguNorm": 480,
-          "epguSlots": 883
+          "epguSlots": 1022
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 345,
+          "slots": 454,
           "epguNorm": 180,
-          "epguSlots": 236
+          "epguSlots": 338
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 437.5,
-          "slots": 78,
+          "slots": 81,
           "epguNorm": 262.5,
-          "epguSlots": 78
+          "epguSlots": 81
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 1470,
-          "slots": 1395,
+          "slots": 1429,
           "epguNorm": 945,
-          "epguSlots": 840
+          "epguSlots": 877
         },
         {
           "code": "17",
@@ -4114,9 +4114,9 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 360,
-          "slots": 18,
+          "slots": 38,
           "epguNorm": 220,
-          "epguSlots": 6
+          "epguSlots": 16
         },
         {
           "code": "20",
@@ -4124,15 +4124,15 @@
           "norm": 225,
           "slots": 9,
           "epguNorm": 137.5,
-          "epguSlots": 4
+          "epguSlots": 5
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 315,
-          "slots": 594,
+          "slots": 602,
           "epguNorm": 210,
-          "epguSlots": 580
+          "epguSlots": 583
         },
         {
           "code": "22",
@@ -4153,9 +4153,9 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
+          "norm": 96,
           "slots": 0,
-          "epguNorm": 0,
+          "epguNorm": 64.8,
           "epguSlots": 0
         }
       ]
@@ -4168,19 +4168,19 @@
       "city": "Менделеевск",
       "totals": {
         "norm": 4580.5,
-        "slots": 3024,
+        "slots": 3202,
         "epguNorm": 2911.5,
-        "epguSlots": 2398,
-        "sourcePercent": 52.352363279117995
+        "epguSlots": 2525,
+        "sourcePercent": 55.1249863552014
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1400,
-          "slots": 875,
+          "slots": 887,
           "epguNorm": 900,
-          "epguSlots": 580
+          "epguSlots": 577
         },
         {
           "code": "13",
@@ -4194,9 +4194,9 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 325,
-          "slots": 247,
+          "slots": 319,
           "epguNorm": 200,
-          "epguSlots": 191
+          "epguSlots": 243
         },
         {
           "code": "14",
@@ -4218,9 +4218,9 @@
           "code": "16",
           "name": "педиатр",
           "norm": 1120,
-          "slots": 381,
+          "slots": 346,
           "epguNorm": 720,
-          "epguSlots": 344
+          "epguSlots": 336
         },
         {
           "code": "17",
@@ -4266,17 +4266,17 @@
           "code": "22",
           "name": "фтизиатр",
           "norm": 180,
-          "slots": 88,
+          "slots": 198,
           "epguNorm": 120,
-          "epguSlots": 56
+          "epguSlots": 126
         },
         {
           "code": "23",
           "name": "хирург",
           "norm": 212.5,
-          "slots": 366,
+          "slots": 385,
           "epguNorm": 137.5,
-          "epguSlots": 303
+          "epguSlots": 319
         },
         {
           "code": "26",
@@ -4296,10 +4296,10 @@
       "city": "Мензелинск",
       "totals": {
         "norm": 5605,
-        "slots": 5559,
+        "slots": 5674,
         "epguNorm": 3536.25,
-        "epguSlots": 3761,
-        "sourcePercent": 67.10080285459411
+        "epguSlots": 3783,
+        "sourcePercent": 67.49330954504906
       },
       "specialties": [
         {
@@ -4322,9 +4322,9 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1040,
-          "slots": 1338,
+          "slots": 1437,
           "epguNorm": 640,
-          "epguSlots": 920
+          "epguSlots": 894
         },
         {
           "code": "14",
@@ -4338,17 +4338,17 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 350,
-          "slots": 423,
+          "slots": 404,
           "epguNorm": 210,
-          "epguSlots": 256
+          "epguSlots": 247
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 1400,
-          "slots": 1008,
+          "slots": 1033,
           "epguNorm": 900,
-          "epguSlots": 549
+          "epguSlots": 597
         },
         {
           "code": "17",
@@ -4386,9 +4386,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 180,
-          "slots": 278,
+          "slots": 288,
           "epguNorm": 120,
-          "epguSlots": 204
+          "epguSlots": 213
         },
         {
           "code": "22",
@@ -4424,10 +4424,10 @@
       "city": "Муслюмово",
       "totals": {
         "norm": 5167.5,
-        "slots": 5332,
+        "slots": 5372,
         "epguNorm": 3280,
-        "epguSlots": 2959,
-        "sourcePercent": 57.261731978713115
+        "epguSlots": 3009,
+        "sourcePercent": 58.22931785195936
       },
       "specialties": [
         {
@@ -4490,9 +4490,9 @@
           "code": "18",
           "name": "психиатр-нарколог",
           "norm": 42.5,
-          "slots": 8,
+          "slots": 48,
           "epguNorm": 27.5,
-          "epguSlots": 0
+          "epguSlots": 24
         },
         {
           "code": "19",
@@ -4524,7 +4524,7 @@
           "norm": 60,
           "slots": 7,
           "epguNorm": 40,
-          "epguSlots": 0
+          "epguSlots": 4
         },
         {
           "code": "23",
@@ -4540,7 +4540,7 @@
           "norm": 100,
           "slots": 38,
           "epguNorm": 67.5,
-          "epguSlots": 0
+          "epguSlots": 22
         }
       ]
     },
@@ -4551,19 +4551,19 @@
       "fullName": "ГАУЗ \"НОВОШЕШМИНСКАЯ ЦРБ\" (Новошешминск)",
       "city": "Новошешминск",
       "totals": {
-        "norm": 3660,
+        "norm": 3380,
         "slots": 2632,
-        "epguNorm": 2317.5,
+        "epguNorm": 2137.5,
         "epguSlots": 2239,
-        "sourcePercent": 61.17486338797814
+        "sourcePercent": 66.24260355029585
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 1120,
+          "norm": 840,
           "slots": 462,
-          "epguNorm": 720,
+          "epguNorm": 540,
           "epguSlots": 330
         },
         {
@@ -4680,35 +4680,35 @@
       "city": "Нурлат",
       "totals": {
         "norm": 8381.25,
-        "slots": 9613,
+        "slots": 9008,
         "epguNorm": 5308.75,
-        "epguSlots": 5888,
-        "sourcePercent": 70.25205070842655
+        "epguSlots": 5464,
+        "sourcePercent": 65.19313944817301
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 2240,
-          "slots": 3075,
+          "slots": 2802,
           "epguNorm": 1440,
-          "epguSlots": 1591
+          "epguSlots": 1383
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 575,
-          "slots": 726,
+          "slots": 611,
           "epguNorm": 350,
-          "epguSlots": 455
+          "epguSlots": 385
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1820,
-          "slots": 2190,
+          "slots": 1993,
           "epguNorm": 1120,
-          "epguSlots": 1450
+          "epguSlots": 1305
         },
         {
           "code": "14",
@@ -4722,17 +4722,17 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 350,
-          "slots": 25,
+          "slots": 148,
           "epguNorm": 210,
-          "epguSlots": 25
+          "epguSlots": 112
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 1820,
-          "slots": 1760,
+          "slots": 1683,
           "epguNorm": 1170,
-          "epguSlots": 1180
+          "epguSlots": 1132
         },
         {
           "code": "17",
@@ -4778,17 +4778,17 @@
           "code": "22",
           "name": "фтизиатр",
           "norm": 90,
-          "slots": 226,
+          "slots": 244,
           "epguNorm": 60,
-          "epguSlots": 158
+          "epguSlots": 170
         },
         {
           "code": "23",
           "name": "хирург",
           "norm": 255,
-          "slots": 231,
+          "slots": 147,
           "epguNorm": 165,
-          "epguSlots": 143
+          "epguSlots": 91
         },
         {
           "code": "26",
@@ -4808,25 +4808,25 @@
       "city": "Пестрецы",
       "totals": {
         "norm": 5515,
-        "slots": 14232,
+        "slots": 14262,
         "epguNorm": 3490,
-        "epguSlots": 5771,
-        "sourcePercent": 104.64188576609249
+        "epguSlots": 5659,
+        "sourcePercent": 102.611060743427
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1820,
-          "slots": 6040,
+          "slots": 6273,
           "epguNorm": 1170,
-          "epguSlots": 2145
+          "epguSlots": 2229
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 690,
-          "slots": 865,
+          "slots": 858,
           "epguNorm": 420,
           "epguSlots": 423
         },
@@ -4834,33 +4834,33 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 260,
-          "slots": 1100,
+          "slots": 1097,
           "epguNorm": 160,
-          "epguSlots": 493
+          "epguSlots": 499
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 586,
+          "slots": 443,
           "epguNorm": 180,
-          "epguSlots": 147
+          "epguSlots": 86
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 525,
-          "slots": 717,
+          "slots": 673,
           "epguNorm": 315,
-          "epguSlots": 276
+          "epguSlots": 248
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 1190,
-          "slots": 2902,
+          "slots": 2844,
           "epguNorm": 765,
-          "epguSlots": 1327
+          "epguSlots": 1184
         },
         {
           "code": "17",
@@ -4890,7 +4890,7 @@
           "code": "20",
           "name": "стоматолог детский",
           "norm": 45,
-          "slots": 36,
+          "slots": 48,
           "epguNorm": 27.5,
           "epguSlots": 0
         },
@@ -4898,9 +4898,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 270,
-          "slots": 1369,
+          "slots": 1409,
           "epguNorm": 180,
-          "epguSlots": 651
+          "epguSlots": 681
         },
         {
           "code": "22",
@@ -4935,11 +4935,11 @@
       "fullName": "ГАУЗ РЫБНО-СЛОБОДСКАЯ ЦРБ (Рыбная Слобода)",
       "city": "Рыбная Слобода",
       "totals": {
-        "norm": 4630,
-        "slots": 7011,
-        "epguNorm": 2905,
-        "epguSlots": 4592,
-        "sourcePercent": 99.1792656587473
+        "norm": 4730,
+        "slots": 7353,
+        "epguNorm": 2972.5,
+        "epguSlots": 4756,
+        "sourcePercent": 100.54968287526427
       },
       "specialties": [
         {
@@ -4948,23 +4948,23 @@
           "norm": 1120,
           "slots": 1781,
           "epguNorm": 720,
-          "epguSlots": 1241
+          "epguSlots": 1233
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 690,
-          "slots": 512,
+          "slots": 603,
           "epguNorm": 420,
-          "epguSlots": 354
+          "epguSlots": 417
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 780,
-          "slots": 1131,
+          "slots": 1413,
           "epguNorm": 480,
-          "epguSlots": 789
+          "epguSlots": 974
         },
         {
           "code": "14",
@@ -4978,9 +4978,9 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 350,
-          "slots": 245,
+          "slots": 118,
           "epguNorm": 210,
-          "epguSlots": 193
+          "epguSlots": 92
         },
         {
           "code": "16",
@@ -4988,7 +4988,7 @@
           "norm": 840,
           "slots": 2124,
           "epguNorm": 540,
-          "epguSlots": 1103
+          "epguSlots": 1118
         },
         {
           "code": "17",
@@ -5026,9 +5026,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 157.5,
-          "slots": 282,
+          "slots": 302,
           "epguNorm": 105,
-          "epguSlots": 196
+          "epguSlots": 210
         },
         {
           "code": "22",
@@ -5042,16 +5042,16 @@
           "code": "23",
           "name": "хирург",
           "norm": 212.5,
-          "slots": 236,
+          "slots": 227,
           "epguNorm": 137.5,
-          "epguSlots": 169
+          "epguSlots": 165
         },
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
-          "slots": 0,
-          "epguNorm": 0,
+          "norm": 100,
+          "slots": 85,
+          "epguNorm": 67.5,
           "epguSlots": 0
         }
       ]
@@ -5064,59 +5064,59 @@
       "city": "Богатые Сабы",
       "totals": {
         "norm": 7022.5,
-        "slots": 7983,
+        "slots": 8163,
         "epguNorm": 4460,
-        "epguSlots": 5495,
-        "sourcePercent": 78.24848700605199
+        "epguSlots": 5642,
+        "sourcePercent": 80.34175863296547
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 2520,
-          "slots": 2965,
+          "slots": 2807,
           "epguNorm": 1620,
-          "epguSlots": 2027
+          "epguSlots": 1919
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 460,
-          "slots": 457,
+          "slots": 347,
           "epguNorm": 280,
-          "epguSlots": 334
+          "epguSlots": 258
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 260,
-          "slots": 526,
+          "slots": 531,
           "epguNorm": 160,
-          "epguSlots": 372
+          "epguSlots": 374
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 258,
+          "slots": 355,
           "epguNorm": 180,
-          "epguSlots": 168
+          "epguSlots": 233
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 350,
-          "slots": 347,
+          "slots": 340,
           "epguNorm": 210,
-          "epguSlots": 248
+          "epguSlots": 257
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 2240,
-          "slots": 2293,
+          "slots": 2567,
           "epguNorm": 1440,
-          "epguSlots": 1592
+          "epguSlots": 1791
         },
         {
           "code": "17",
@@ -5138,25 +5138,25 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 180,
-          "slots": 200,
+          "slots": 220,
           "epguNorm": 110,
-          "epguSlots": 129
+          "epguSlots": 143
         },
         {
           "code": "20",
           "name": "стоматолог детский",
           "norm": 180,
-          "slots": 161,
+          "slots": 181,
           "epguNorm": 110,
-          "epguSlots": 103
+          "epguSlots": 121
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 157.5,
-          "slots": 208,
+          "slots": 247,
           "epguNorm": 105,
-          "epguSlots": 128
+          "epguSlots": 152
         },
         {
           "code": "22",
@@ -5191,36 +5191,36 @@
       "fullName": "ГАУЗ \"САРМАНОВСКАЯ ЦРБ\" (Сарманово)",
       "city": "Сарманово",
       "totals": {
-        "norm": 8670,
-        "slots": 10187,
-        "epguNorm": 5480,
-        "epguSlots": 7241,
-        "sourcePercent": 83.51787773933103
+        "norm": 8812.5,
+        "slots": 10118,
+        "epguNorm": 5580,
+        "epguSlots": 7227,
+        "sourcePercent": 82.00851063829788
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 3290,
-          "slots": 4087,
+          "slots": 4149,
           "epguNorm": 2115,
-          "epguSlots": 2792
+          "epguSlots": 2836
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
-          "norm": 402.5,
+          "norm": 345,
           "slots": 726,
-          "epguNorm": 245,
-          "epguSlots": 487
+          "epguNorm": 210,
+          "epguSlots": 491
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1040,
-          "slots": 2115,
+          "slots": 2002,
           "epguNorm": 640,
-          "epguSlots": 1659
+          "epguSlots": 1603
         },
         {
           "code": "14",
@@ -5282,9 +5282,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 202.5,
-          "slots": 650,
+          "slots": 608,
           "epguNorm": 135,
-          "epguSlots": 429
+          "epguSlots": 399
         },
         {
           "code": "22",
@@ -5305,9 +5305,9 @@
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
+          "norm": 200,
           "slots": 24,
-          "epguNorm": 0,
+          "epguNorm": 135,
           "epguSlots": 24
         }
       ]
@@ -5320,51 +5320,51 @@
       "city": "Тетюши",
       "totals": {
         "norm": 4240,
-        "slots": 4561,
+        "slots": 4371,
         "epguNorm": 2655,
-        "epguSlots": 3192,
-        "sourcePercent": 75.28301886792454
+        "epguSlots": 3054,
+        "sourcePercent": 72.02830188679246
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 840,
-          "slots": 1155,
+          "slots": 1000,
           "epguNorm": 540,
-          "epguSlots": 757
+          "epguSlots": 650
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 460,
-          "slots": 390,
+          "slots": 490,
           "epguNorm": 280,
-          "epguSlots": 232
+          "epguSlots": 307
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 1560,
-          "slots": 1505,
+          "slots": 1340,
           "epguNorm": 960,
-          "epguSlots": 1053
+          "epguSlots": 925
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 300,
-          "slots": 324,
+          "slots": 396,
           "epguNorm": 180,
-          "epguSlots": 225
+          "epguSlots": 275
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 175,
-          "slots": 187,
+          "slots": 162,
           "epguNorm": 105,
-          "epguSlots": 132
+          "epguSlots": 117
         },
         {
           "code": "16",
@@ -5410,9 +5410,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 270,
-          "slots": 341,
+          "slots": 324,
           "epguNorm": 180,
-          "epguSlots": 264
+          "epguSlots": 251
         },
         {
           "code": "22",
@@ -5426,9 +5426,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 0,
-          "slots": 570,
+          "slots": 513,
           "epguNorm": 0,
-          "epguSlots": 438
+          "epguSlots": 402
         },
         {
           "code": "26",
@@ -5447,60 +5447,60 @@
       "fullName": "ГАУЗ \"ТУКАЕВСКАЯ ЦРБ\" (совхоза Татарстан)",
       "city": "совхоза Татарстан",
       "totals": {
-        "norm": 3460,
-        "slots": 4539,
-        "epguNorm": 2180,
-        "epguSlots": 3004,
-        "sourcePercent": 86.82080924855491
+        "norm": 3590,
+        "slots": 3647,
+        "epguNorm": 2270,
+        "epguSlots": 2529,
+        "sourcePercent": 70.44568245125348
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 1120,
-          "slots": 1779,
-          "epguNorm": 720,
-          "epguSlots": 1126
+          "norm": 1050,
+          "slots": 1529,
+          "epguNorm": 675,
+          "epguSlots": 977
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 690,
-          "slots": 681,
+          "slots": 112,
           "epguNorm": 420,
-          "epguSlots": 327
+          "epguSlots": 52
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 0,
-          "slots": 556,
+          "slots": 510,
           "epguNorm": 0,
-          "epguSlots": 393
+          "epguSlots": 386
         },
         {
           "code": "14",
           "name": "оториноларинголог",
           "norm": 150,
-          "slots": 44,
+          "slots": 56,
           "epguNorm": 90,
-          "epguSlots": 20
+          "epguSlots": 44
         },
         {
           "code": "15",
           "name": "офтальмолог",
           "norm": 262.5,
-          "slots": 0,
+          "slots": 18,
           "epguNorm": 157.5,
-          "epguSlots": 0
+          "epguSlots": 13
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 280,
-          "slots": 1188,
+          "slots": 1091,
           "epguNorm": 180,
-          "epguSlots": 800
+          "epguSlots": 723
         },
         {
           "code": "17",
@@ -5538,9 +5538,9 @@
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 180,
-          "slots": 368,
+          "slots": 418,
           "epguNorm": 120,
-          "epguSlots": 340
+          "epguSlots": 385
         },
         {
           "code": "22",
@@ -5554,16 +5554,16 @@
           "code": "23",
           "name": "хирург",
           "norm": 127.5,
-          "slots": 72,
+          "slots": 16,
           "epguNorm": 82.5,
-          "epguSlots": 72
+          "epguSlots": 16
         },
         {
           "code": "26",
           "name": "детский хирург",
-          "norm": 0,
+          "norm": 200,
           "slots": 0,
-          "epguNorm": 0,
+          "epguNorm": 135,
           "epguSlots": 0
         }
       ]
@@ -5576,7 +5576,7 @@
       "city": "Черемшан",
       "totals": {
         "norm": 4118,
-        "slots": 4269,
+        "slots": 4283,
         "epguNorm": 2592.4,
         "epguSlots": 3096,
         "sourcePercent": 75.18212724623604
@@ -5586,25 +5586,25 @@
           "code": "11",
           "name": "терапевт",
           "norm": 1260,
-          "slots": 873,
+          "slots": 832,
           "epguNorm": 810,
-          "epguSlots": 686
+          "epguSlots": 653
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 460,
-          "slots": 526,
+          "slots": 520,
           "epguNorm": 280,
-          "epguSlots": 379
+          "epguSlots": 377
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 260,
-          "slots": 835,
+          "slots": 857,
           "epguNorm": 160,
-          "epguSlots": 497
+          "epguSlots": 511
         },
         {
           "code": "14",
@@ -5642,17 +5642,17 @@
           "code": "18",
           "name": "психиатр-нарколог",
           "norm": 85,
-          "slots": 0,
+          "slots": 44,
           "epguNorm": 55,
-          "epguSlots": 0
+          "epguSlots": 28
         },
         {
           "code": "19",
           "name": "стоматолог",
           "norm": 495,
-          "slots": 322,
+          "slots": 328,
           "epguNorm": 302.5,
-          "epguSlots": 211
+          "epguSlots": 215
         },
         {
           "code": "20",
@@ -5690,9 +5690,9 @@
           "code": "26",
           "name": "детский хирург",
           "norm": 48,
-          "slots": 11,
+          "slots": 0,
           "epguNorm": 32.4,
-          "epguSlots": 11
+          "epguSlots": 0
         }
       ]
     },
@@ -5703,36 +5703,36 @@
       "fullName": "ГАУЗ \"ТЮЛЯЧИНСКАЯ ЦРБ\" (Тюлячи)",
       "city": "Тюлячи",
       "totals": {
-        "norm": 3724.5,
-        "slots": 3802,
-        "epguNorm": 2343.5,
-        "epguSlots": 2795,
-        "sourcePercent": 75.04363001745202
+        "norm": 4264.5,
+        "slots": 4227,
+        "epguNorm": 2683.5,
+        "epguSlots": 3134,
+        "sourcePercent": 73.49044436627975
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
-          "norm": 840,
-          "slots": 1024,
-          "epguNorm": 540,
-          "epguSlots": 785
+          "norm": 1120,
+          "slots": 1446,
+          "epguNorm": 720,
+          "epguSlots": 1123
         },
         {
           "code": "13",
           "name": "акушер-гинеколог",
           "norm": 345,
-          "slots": 323,
+          "slots": 391,
           "epguNorm": 210,
-          "epguSlots": 255
+          "epguSlots": 306
         },
         {
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
-          "norm": 260,
-          "slots": 282,
-          "epguNorm": 160,
-          "epguSlots": 232
+          "norm": 520,
+          "slots": 299,
+          "epguNorm": 320,
+          "epguSlots": 245
         },
         {
           "code": "14",
@@ -5778,25 +5778,25 @@
           "code": "19",
           "name": "стоматолог",
           "norm": 270,
-          "slots": 82,
+          "slots": 27,
           "epguNorm": 165,
-          "epguSlots": 64
+          "epguSlots": 19
         },
         {
           "code": "20",
           "name": "стоматолог детский",
           "norm": 0,
-          "slots": 45,
+          "slots": 40,
           "epguNorm": 0,
-          "epguSlots": 36
+          "epguSlots": 32
         },
         {
           "code": "21",
           "name": "стоматолог-терапевт",
           "norm": 180,
-          "slots": 270,
+          "slots": 243,
           "epguNorm": 120,
-          "epguSlots": 177
+          "epguSlots": 159
         },
         {
           "code": "22",
@@ -5832,19 +5832,19 @@
       "city": "Уруссу",
       "totals": {
         "norm": 4347.5,
-        "slots": 3639,
+        "slots": 4319,
         "epguNorm": 2752.5,
-        "epguSlots": 3061,
-        "sourcePercent": 70.40828062104659
+        "epguSlots": 3673,
+        "sourcePercent": 84.48533640023001
       },
       "specialties": [
         {
           "code": "11",
           "name": "терапевт",
           "norm": 1400,
-          "slots": 853,
+          "slots": 1071,
           "epguNorm": 900,
-          "epguSlots": 718
+          "epguSlots": 892
         },
         {
           "code": "13",
@@ -5858,9 +5858,9 @@
           "code": "25",
           "name": "ВОП — семейный врач (семейный врач)",
           "norm": 520,
-          "slots": 404,
+          "slots": 511,
           "epguNorm": 320,
-          "epguSlots": 344
+          "epguSlots": 429
         },
         {
           "code": "14",
@@ -5874,17 +5874,17 @@
           "code": "15",
           "name": "офтальмолог",
           "norm": 350,
-          "slots": 66,
+          "slots": 130,
           "epguNorm": 210,
-          "epguSlots": 56
+          "epguSlots": 112
         },
         {
           "code": "16",
           "name": "педиатр",
           "norm": 700,
-          "slots": 440,
+          "slots": 397,
           "epguNorm": 450,
-          "epguSlots": 339
+          "epguSlots": 313
         },
         {
           "code": "17",
@@ -5898,25 +5898,25 @@
           "code": "18",
           "name": "психиатр-нарколог",
           "norm": 85,
-          "slots": 360,
+          "slots": 660,
           "epguNorm": 55,
-          "epguSlots": 360
+          "epguSlots": 660
         },
         {
           "code": "19",
           "name": "стоматолог",
           "norm": 180,
-          "slots": 36,
+          "slots": 54,
           "epguNorm": 110,
-          "epguSlots": 36
+          "epguSlots": 54
         },
         {
           "code": "20",
           "name": "стоматолог детский",
           "norm": 180,
-          "slots": 56,
+          "slots": 64,
           "epguNorm": 110,
-          "epguSlots": 49
+          "epguSlots": 56
         },
         {
           "code": "21",
@@ -5938,9 +5938,9 @@
           "code": "23",
           "name": "хирург",
           "norm": 170,
-          "slots": 188,
+          "slots": 196,
           "epguNorm": 110,
-          "epguSlots": 139
+          "epguSlots": 137
         },
         {
           "code": "26",
