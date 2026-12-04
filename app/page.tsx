@@ -12530,7 +12530,8 @@ function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string
   }, [panel, close]);
   const controlStyle = { padding: "5px 10px", border: "1px solid #d5dfe9", borderRadius: 6, background: "transparent", color: "inherit", font: "inherit", fontSize: 13, cursor: "pointer" };
   const controls = [ ...(purpose ? [{ key: "purpose" as const, label: "Что это и зачем" }] : []), ...(methodology || hasExecutionRequirements ? [{ key: "method" as const, label: "Методика расчёта" }] : []), ...(reference?.mis ? [{ key: "mis" as const, label: "Как выполнить в МИС" }] : []), ...(guidance ? [{ key: "actions" as const, label: "Что делать МО" }] : []), ...(questions.length ? [{ key: "faq" as const, label: `Вопросы и ответы (${questions.length})` }] : []) ];
-  if (!controls.length) return null;
+  const hasMaxElnGuide = metric === "elnMaxCount" || metric === "tmkMaxCount";
+  if (!controls.length && !hasMaxElnGuide) return null;
   return (
     <section data-testid="indicator-help" aria-label="Справка о показателе" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "8px 0 12px" }}>
       {controls.map(({ key, label }) => (
@@ -12538,6 +12539,11 @@ function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string
           <span aria-hidden="true" style={{ marginRight: 6 }}>{key === "purpose" ? "ⓘ" : key === "method" ? "≡" : key === "actions" ? "✓" : "?"}</span>{label}
         </button>
       ))}
+      {hasMaxElnGuide && (
+        <a className="indicatorHelpControl" data-testid="max-eln-guide-download" href="./instructions/max-eln-guide.docx" download="Оформление ЭЛН для закрытия через ТМК в МАХ.docx" style={{ display: "inline-flex", alignItems: "center", gap: 6, textDecoration: "none" }}>
+          <span aria-hidden="true">↓</span> Инструкция по ЭЛН · Word
+        </a>
+      )}
       {panel && (
         <aside id="indicator-help-panel" aria-labelledby="indicator-help-heading" style={{ position: "fixed", zIndex: 1000, top: 0, right: 0, bottom: 0, width: "min(620px, 100vw)", boxSizing: "border-box", padding: "24px", overflowY: "auto", background: "#ffffff", color: "#172b45", borderLeft: "1px solid #cbd5e1", boxShadow: "-8px 0 30px rgba(15,23,42,0.15)", fontSize: 16, lineHeight: 1.65, overflowWrap: "anywhere", overscrollBehavior: "contain" }}>
           <div style={{ display: "flex", alignItems: "start", justifyContent: "space-between", gap: 12, marginBottom: 12 }}>
