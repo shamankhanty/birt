@@ -11316,26 +11316,39 @@ const tvspLabels: Record<string, string> = {
 function TvspObjectList({ rows }: { rows: UnitRow[] }) {
   return (
     <ul className="tvspObjectList">
-      {rows.map((row) => (
-        <li key={JSON.stringify([row.moOid, row.buildingIds, row.unitOid, row.unit])}>
-          <div>
-            <strong>{row.unit}</strong>
-            <span className={`statusChip ${!row.registered ? "bad" : row.partial ? "warn" : "good"}`}>
-              {!row.registered ? "Не передаёт" : row.partial ? "Частичная передача" : "Передаёт"}
-            </span>
-          </div>
-          {row.buildingIds && <small>ID здания {row.buildingIds}</small>}
-          {row.plannedSubunits !== undefined && row.registeredSubunits !== undefined && (
-            <small>Передают СП {row.registeredSubunits} из {row.plannedSubunits}</small>
-          )}
-          {!!row.missingUnitOids?.length && (
-            <small>Недостающие OID СП · {row.missingUnitOids.join(", ")}</small>
-          )}
-          {row.unitOid && row.unitOid !== row.buildingIds && (
-            <small>OID СП · {row.unitOid}</small>
-          )}
-        </li>
-      ))}
+      {rows.map((row) => {
+        const missing = row.missingUnitOids ?? [];
+        const allOids = row.unitOid === row.buildingIds ? [] : (row.unitOid ?? "").split(/[,;\s]+/).filter(Boolean);
+        const otherOids = allOids.filter((oid) => !missing.includes(oid));
+        return (
+          <li key={JSON.stringify([row.moOid, row.buildingIds, row.unitOid, row.unit])}>
+            <div className="tvspObjectHead">
+              <strong>{row.unit}</strong>
+              <span className={`statusChip ${!row.registered ? "bad" : row.partial ? "warn" : "good"}`}>
+                {!row.registered ? "Не передаёт" : row.partial ? "Частичная передача" : "Передаёт"}
+              </span>
+            </div>
+            <div className="tvspObjectMeta">
+              {row.buildingIds && row.unit !== `Здание ${row.buildingIds}` && <span>ID здания {row.buildingIds}</span>}
+              {row.plannedSubunits !== undefined && row.registeredSubunits !== undefined && (
+                <span>Передают СП {row.registeredSubunits} из {row.plannedSubunits}</span>
+              )}
+            </div>
+            {(missing.length > 0 || otherOids.length > 0) && (
+              <details className="tvspOids">
+                <summary>{missing.length ? `Недостающие OID · ${missing.length}` : `OID подразделений · ${otherOids.length}`}</summary>
+                {missing.length > 0 && <ul aria-label="Недостающие OID">{missing.map((oid) => <li key={oid}>{oid}</li>)}</ul>}
+                {missing.length > 0 && otherOids.length > 0 ? (
+                  <details>
+                    <summary>Остальные OID · {otherOids.length}</summary>
+                    <ul>{otherOids.map((oid) => <li key={oid}>{oid}</li>)}</ul>
+                  </details>
+                ) : otherOids.length > 0 && <ul>{otherOids.map((oid) => <li key={oid}>{oid}</li>)}</ul>}
+              </details>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -11397,7 +11410,7 @@ function TvspOverview() {
       </section>
       <section className="unitDetail">
         <h2>Медицинские организации с проблемами</h2>
-        <p>Один проблемный объект в одном направлении считается один раз. Включены объекты без передачи и с частичной передачей.</p>
+        <p className="unitMoMethodNote">В сводке учтены объекты без передачи или с частичной передачей по каждому направлению.</p>
         <div className="toolbar unitToolbar">
           <input aria-label="Поиск МО" placeholder="Название или OID МО" value={query} onChange={(event) => setQuery(event.target.value)} />
           <select aria-label="Направление" value={direction} onChange={(event) => setDirection(event.target.value)}>
@@ -11414,13 +11427,16 @@ function TvspOverview() {
             {ranked.map(([key, organization]) => (
               <details key={key}>
                 <summary>
-                  <strong>{organization.name}</strong>
-                  <span>{organization.total} · всего проблемных</span>
-                  <span className="tvspBreakdown" aria-label="Число проблемных объектов по направлениям">
-                    {datasets.filter(([id]) => !direction || id === direction).map(([id, dataset]) => (
-                      <small key={id}>{label(id)} · {organization.problems.get(id)?.length ?? (
-                        dataset.rows.some((row) => (row.moOid || row.mo) === key) ? 0 : "—"
-                      )}</small>
+                  <span className="tvspMoHead">
+                    <strong>{organization.name}</strong>
+                    <span className="statusChip bad">{organization.total} <span>проблемных</span></span>
+                  </span>
+                  <span className="tvspBreakdown" aria-label="Проблемные объекты по направлениям">
+                    {[...organization.problems].map(([id, rows]) => (
+                      <small key={id} title={label(id)}>
+                        {id === "tvspAmbulatory" ? "Амбулаторные" : id === "tvspStationary" ? "Выписные" : id === "tvspDiagnostic" ? "Диагностика" : label(id)}
+                        <b>{rows.length}</b>
+                      </small>
                     ))}
                   </span>
                 </summary>
