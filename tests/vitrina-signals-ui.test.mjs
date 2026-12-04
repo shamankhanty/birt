@@ -62,3 +62,19 @@ test("Organization rating sorts all 12 columns in both directions with missing n
  assert.match(view,/onClick=\{\(\)=>chooseSort\(k.key\)\}/);
  assert.match(view,/compareVitrinaOrganizations\(a,b,sort,direction\)/);
 });
+
+
+test("Rating colors distinguish genuine zero, partial and complete coverage, and no data",async()=>{
+ const {vitrinaCoverageTone:coverage,vitrinaIssueTone:issue}=await import("../lib/vitrina-resource-v5.js");
+ assert.equal(coverage(0,54),"critical");assert.equal(coverage(0,0),"neutral");
+ assert.equal(coverage(1,108),"low");assert.equal(coverage(49,100),"low");
+ assert.equal(coverage(50,100),"partial");assert.equal(coverage(99,100),"partial");
+ assert.equal(coverage(100,100),"good");
+ assert.equal(issue(0,54),"good");assert.equal(issue(0,0),"neutral");assert.equal(issue(1,54),"low");
+ const view=readFileSync("app/vitrina-dashboard.tsx","utf8");
+ assert.ok(view.includes("coverageClass(o.controlledYes,o.controlled)"));
+ assert.ok(view.includes("issueClass(o.no,o.controlled)"));
+ assert.ok(view.includes("issueClass(fieldCount(o,k.key),o.controlled)"));
+ assert.ok(view.includes("coverageClass(o.yes,total(o))"));
+ assert.ok(view.includes("v5-rating-legend"));
+});
