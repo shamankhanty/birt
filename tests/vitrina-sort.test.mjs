@@ -42,7 +42,7 @@ test("Vitrina sorting is stable, non-mutating and preserves original MO names", 
 test("Vitrina offers searchable organizations and source backed sorts",()=>{
   const view=readFileSync("app/vitrina-dashboard.tsx","utf8");
   assert.match(view,/Название или код/);
-  for(const option of ["Больше несоответствий","Худшая доля контроля","Больше соответствий","По названию"])assert.ok(view.includes(option));
+  for(const option of ["Больше несоответствий","Наименьшая доля соответствующих","Больше соответствий","По названию"])assert.ok(view.includes(option));
   assert.match(view,/short\(o\.name\)/);
 });
 test("Vitrina source-only registry uses the version 5 roster",()=>{
