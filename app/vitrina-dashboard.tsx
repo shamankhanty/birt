@@ -3,8 +3,8 @@ import {useMemo,useState} from "react";
 import reportData from "./vitrina-resource-report.json";
 import resourceData from "./vitrina-resource-details.json";
 import archiveData from "./vitrina-archive-20261130-report.json";
-import {VITRINA_FLAGS,sourcePass,resourceStatus,countVitrinaResources,sumVitrinaCounts,vitrinaRate} from "../lib/vitrina-resource-v5.js";
-import type {VitrinaCounts} from "../lib/vitrina-resource-v5.js";
+import {VITRINA_FLAGS,sourcePass,resourceStatus,countVitrinaResources,sumVitrinaCounts,vitrinaRate,compareVitrinaOrganizations} from "../lib/vitrina-resource-v5.js";
+import type {VitrinaCounts,VitrinaSort,VitrinaSortDirection} from "../lib/vitrina-resource-v5.js";
 import "./vitrina-dashboard.css";
 
 type Specialty=VitrinaCounts&{name:string;branches:(VitrinaCounts&{name:string})[]};
@@ -12,7 +12,22 @@ type Organization=VitrinaCounts&{code:string;name:string;government:string;speci
 type Resource={code:string;branch:string;department:string;specialty:string;mode:string;role:string;spType:string;federalPermission:string;id:string;mask:number};
 type Compact={date:string;version:number;sha256:string;dictionaries:Record<"branch"|"department"|"specialty"|"mode"|"role"|"spType"|"federalPermission",string[]>;rows:[string,number,number,number,number,number,number,number,number,number][]};
 type Status="pass"|"fail"|"outside";
-type Sort="rate"|"no"|"yes"|"name";
+type Sort=VitrinaSort;
+const ratingColumns:{key:Sort;label:string;title?:string}[]=[
+ {key:"name",label:"МО"},
+ {key:"total",label:"Всего ресурсов"},
+ {key:"controlled",label:"Подлежат контролю"},
+ {key:"yes",label:"Соответствуют"},
+ {key:"no",label:"Требуют исправления"},
+ {key:"outside",label:"Вне контроля"},
+ {key:"rate",label:"Доля соответствующих, %",title:"Соответствующие требованиям / все подлежащие контролю"},
+ {key:"reportRate",label:"Соответствие по отчёту, %"},
+ {key:"mode",label:"Режим приёма",title:"Ресурсы с недопустимым режимом приёма"},
+ {key:"position",label:"Привязка должности",title:"Не выполнена проверка привязки должности"},
+ {key:"federal",label:"Фед. запись",title:"Несоответствие разрешения федеральной записи"},
+ {key:"specialty",label:"Должность вне перечня",title:"Должность не входит в перечень"}
+];
+const defaultDirection=(key:Sort):VitrinaSortDirection=>key==="name"||key==="rate"?"asc":"desc";
 const report=reportData as unknown as {date:string;version:number;source:string;organizations:Organization[]};
 const compact=resourceData as unknown as Compact;
 const d=compact.dictionaries;
@@ -26,7 +41,6 @@ const options=(a:string[])=>[...new Set(a)].sort((a,b)=>a.localeCompare(b,"ru"))
 const short=(s:string)=>s.replace(/^(?:ГОСУДАРСТВЕННОЕ\s+(?:АВТОНОМНОЕ|БЮДЖЕТНОЕ)\s+УЧРЕЖДЕНИЕ\s+ЗДРАВООХРАНЕНИЯ)\s+/i,"");
 const shown=(v:string)=>v||"Не указано";
 const instruction="https://github.com/shamankhanty/birt/raw/refs/heads/main/instructions/vitrina-recording-2026.pdf";
-const rate=(o:VitrinaCounts)=>vitrinaRate(o.controlledYes,o.controlled);
 const total=(o:VitrinaCounts)=>o.yes+o.no;
 const controlPct=(o:VitrinaCounts)=>!o.controlled&&o.outside>0?"Вне контроля":pct(o.controlledYes,o.controlled);
 const fieldCount=(c:VitrinaCounts,k:string)=>c[k as keyof VitrinaCounts];
@@ -68,11 +82,12 @@ function Archive({government}:{government:string}){
  return <section className="v213-panel"><h2>Архив · {archiveData.date} · прежняя методика v4</h2><p className="v213-note">Архив не участвует в актуальном расчёте. Прежняя методика не учитывала участие СП в И38; динамика с 03.12 несопоставима.</p><div className="v213-cards"><article><span>Ресурсов</span><strong>{fmt(yes+no)}</strong></article><article><span>Соответствуют</span><strong>{fmt(yes)}</strong></article><article><span>Не соответствуют</span><strong>{fmt(no)}</strong></article><article><span>Доля по старой методике</span><strong>{pct(yes,yes+no)}</strong></article></div><div className="v213-filters"><label>Поиск МО в архиве<input value={q} onChange={e=>setQ(e.target.value)}/></label><a href="https://github.com/shamankhanty/birt/blob/main/archive/vitrina/2026-11-30/details.json" target="_blank" rel="noopener noreferrer">Архивная детализация ресурсов ↗</a></div><div className="v213-tablewrap"><table><thead><tr><th>МО</th><th>Соответствуют</th><th>Не соответствуют</th><th>Доля соответствующих, %</th></tr></thead><tbody>{[...a].sort((a,b)=>b.no-a.no).map(o=><tr key={o.code}><td>{short(o.name)}<small>{o.code}</small></td><td>{o.yes+o.no?fmt(o.yes):"—"}</td><td>{o.yes+o.no?fmt(o.no):"—"}</td><td>{pct(o.yes,o.yes+o.no)}</td></tr>)}</tbody></table></div></section>;
 }
 export default function VitrinaDashboard(){
- const [government,setGovernment]=useState("Да"),[query,setQuery]=useState(""),[sort,setSort]=useState<Sort>("rate"),[selected,setSelected]=useState(""),[level,setLevel]=useState<"ministry"|"organization"|"archive">("ministry"),[help,setHelp]=useState("");
+ const [government,setGovernment]=useState("Да"),[query,setQuery]=useState(""),[sort,setSort]=useState<Sort>("rate"),[direction,setDirection]=useState<VitrinaSortDirection>("asc"),[selected,setSelected]=useState(""),[level,setLevel]=useState<"ministry"|"organization"|"archive">("ministry"),[help,setHelp]=useState("");
  const [status,setStatus]=useState<Status|"all">("fail"),[specialty,setSpecialty]=useState(""),[branch,setBranch]=useState(""),[department,setDepartment]=useState(""),[spType,setSpType]=useState(""),[failure,setFailure]=useState(0),[resourceQuery,setResourceQuery]=useState(""),[activeId,setActiveId]=useState(""),[limit,setLimit]=useState(100);
  const reset=()=>{setStatus("fail");setSpecialty("");setBranch("");setDepartment("");setSpType("");setFailure(0);setResourceQuery("");setActiveId("");setLimit(100);};
  const clearDetail=()=>{setActiveId("");setLimit(100);};
- const orgs=useMemo(()=>report.organizations.filter(o=>(government==="all"||o.government===government)&&[o.code,o.name].some(s=>s.toLocaleLowerCase("ru").includes(query.trim().toLocaleLowerCase("ru")))).sort((a,b)=>{if(sort==="name")return a.name.localeCompare(b.name,"ru");const ar=rate(a),br=rate(b);if(ar===null||br===null)return ar!==null?-1:br!==null?1:a.name.localeCompare(b.name,"ru");return (sort==="rate"?ar-br:sort==="yes"?b.controlledYes-a.controlledYes:b.no-a.no)||b.no-a.no||a.name.localeCompare(b.name,"ru");}),[government,query,sort]);
+ const chooseSort=(key:Sort)=>{if(key===sort)setDirection(d=>d==="asc"?"desc":"asc");else{setSort(key);setDirection(defaultDirection(key));}};
+ const orgs=useMemo(()=>report.organizations.filter(o=>(government==="all"||o.government===government)&&[o.code,o.name].some(s=>s.toLocaleLowerCase("ru").includes(query.trim().toLocaleLowerCase("ru")))).sort((a,b)=>compareVitrinaOrganizations(a,b,sort,direction)),[government,query,sort,direction]);
  const scoped=useMemo(()=>{const ids=new Set(orgs.map(o=>o.code));return resources.filter(r=>ids.has(r.code));},[orgs]);
  const c=sumVitrinaCounts(orgs);const org=orgs.find(o=>o.code===selected);
  const orgRows=useMemo(()=>resources.filter(r=>r.code===selected),[selected]);
@@ -86,11 +101,11 @@ export default function VitrinaDashboard(){
  <nav className="v213-filters v5-nav" aria-label="Раздел витрины"><button aria-pressed={level==="ministry"} onClick={()=>setLevel("ministry")}>Обзор МЗ РТ</button><button aria-pressed={level==="organization"} onClick={()=>setLevel("organization")}>Карточка МО</button><button aria-pressed={level==="archive"} onClick={()=>setLevel("archive")}>Архив</button><a className="v213-instruction" href={instruction} target="_blank" rel="noopener noreferrer">Инструкция по настройке записи ↗</a></nav>
  <div className="v213-filters v5-helpnav" aria-label="Справка">{[["purpose","Что это и зачем"],["method","Методика"],["actions","Как выполнить в МИС"],["questions","Вопросы"]].map(([key,label])=><button key={key} aria-pressed={help===key} onClick={()=>setHelp(help===key?"":key)}>{label}</button>)}</div>
  {help&&<Help kind={help}/>}
- <div className="v213-filters"><label>МО<select value={government} onChange={e=>{setGovernment(e.target.value);setSelected("");reset();}}><option value="Да">Государственные</option><option value="Нет">Негосударственные</option><option value="all">Все</option></select></label>{level!=="archive"&&<label>Поиск МО<input placeholder="Название или код" value={query} onChange={e=>setQuery(e.target.value)}/></label>}{level==="ministry"&&<label>Рейтинг<select value={sort} onChange={e=>setSort(e.target.value as Sort)}><option value="rate">Наименьшая доля соответствующих</option><option value="no">Больше несоответствий</option><option value="yes">Больше соответствий</option><option value="name">По названию</option></select></label>}</div>
+ <div className="v213-filters"><label>МО<select value={government} onChange={e=>{setGovernment(e.target.value);setSelected("");reset();}}><option value="Да">Государственные</option><option value="Нет">Негосударственные</option><option value="all">Все</option></select></label>{level!=="archive"&&<label>Поиск МО<input placeholder="Название или код" value={query} onChange={e=>setQuery(e.target.value)}/></label>}{level==="ministry"&&<><label>Рейтинг<select value={sort} onChange={e=>{const key=e.target.value as Sort;setSort(key);setDirection(defaultDirection(key));}}>{ratingColumns.map(k=><option key={k.key} value={k.key}>{k.label}</option>)}</select></label><label>Порядок<select value={direction} onChange={e=>setDirection(e.target.value as VitrinaSortDirection)}><option value="asc">По возрастанию</option><option value="desc">По убыванию</option></select></label></>}</div>
  {level==="archive"?<Archive government={government}/>:level==="ministry"?<>
  <Cards c={c}/><p className="v213-note">В выборке {fmt(orgs.length)} МО; {fmt(orgs.filter(o=>!total(o)).length)} без строк ресурсов. «Вне контроля» — не ошибка и не исправленный ресурс. Рост относительно 30.11 не рассчитывается из-за смены методики.</p>
  <div className="v213-layout"><Reasons c={c}/><Profiles rows={scoped}/></div>
- <section className="v213-panel"><h2>Рейтинг МО · {fmt(orgs.length)}</h2><div className="v213-tablewrap"><table><thead><tr><th>МО</th><th>Всего ресурсов</th><th>Подлежат контролю</th><th>Соответствуют</th><th>Требуют исправления</th><th>Вне контроля</th><th title="Соответствующие требованиям / все подлежащие контролю">Доля соответствующих, %</th><th>Соответствие по отчёту, %</th><th title="Ресурсы с недопустимым режимом приёма">Режим приёма</th><th title="Не выполнена проверка привязки должности">Привязка должности</th><th title="Несоответствие разрешения федеральной записи">Фед. запись</th><th title="Должность не входит в перечень">Должность вне перечня</th></tr></thead><tbody>{orgs.map(o=><tr key={o.code}><td><button onClick={()=>open(o.code)}>{short(o.name)}<small>Код {o.code}</small></button></td>{[total(o),o.controlled,o.controlledYes,o.no,o.outside].map((n,i)=><td key={i} className={i===2?"v213-good":i===3?"v213-bad":""}>{total(o)?fmt(n):"—"}</td>)}<td>{controlPct(o)}</td><td>{pct(o.yes,total(o))}</td>{VITRINA_FLAGS.slice(0,4).map(k=><td key={k.bit}>{o.controlled?fmt(fieldCount(o,k.key)):"—"}</td>)}</tr>)}</tbody></table>{!orgs.length&&<p>Нет МО по фильтрам</p>}</div><p className="v213-muted">Четыре последних столбца — количество ресурсов с несоответствием конкретной настройки или должности. Нажмите на МО для детализации.</p></section>
+ <section className="v213-panel"><h2>Рейтинг МО · {fmt(orgs.length)}</h2><div className="v213-tablewrap v5-rating"><table><thead><tr>{ratingColumns.map(k=><th key={k.key} scope="col" aria-sort={sort===k.key?(direction==="asc"?"ascending":"descending"):undefined}><button type="button" className="v5-sort-header" onClick={()=>chooseSort(k.key)} title={k.title?k.title+" · Сортировать":"Сортировать: "+k.label}><span>{k.label}</span><span className="v5-sort-arrow" aria-hidden="true">{sort===k.key?(direction==="asc"?"↑":"↓"):"↕"}</span></button></th>)}</tr></thead><tbody>{orgs.map(o=><tr key={o.code}><td><button onClick={()=>open(o.code)}>{short(o.name)}<small>Код {o.code}</small></button></td>{[total(o),o.controlled,o.controlledYes,o.no,o.outside].map((n,i)=><td key={i} className={i===2?"v213-good":i===3?"v213-bad":""}>{total(o)?fmt(n):"—"}</td>)}<td>{controlPct(o)}</td><td>{pct(o.yes,total(o))}</td>{VITRINA_FLAGS.slice(0,4).map(k=><td key={k.bit}>{o.controlled?fmt(fieldCount(o,k.key)):"—"}</td>)}</tr>)}</tbody></table>{!orgs.length&&<p>Нет МО по фильтрам</p>}</div><p className="v213-muted">Четыре последних столбца — количество ресурсов с несоответствием конкретной настройки или должности. Нажмите на заголовок столбца для сортировки; повторное нажатие меняет направление. Нажмите на МО для детализации.</p></section>
  </>:<section className="v213-panel v213-detail"><div className="v213-filters"><button onClick={()=>setLevel("ministry")}>← К рейтингу</button><label>Медицинская организация<select value={org?.code??""} onChange={e=>open(e.target.value)}><option value="">Выберите МО</option>{orgs.map(o=><option key={o.code} value={o.code}>{short(o.name)} · {o.code}</option>)}</select></label></div>
  {org?<><h2>{short(org.name)}</h2><Cards c={org}/>{!total(org)?<p className="v213-note">МО есть в «Итоги», но строк ресурсов нет. Это не нулевое выполнение.</p>:<>
  <div className="v213-layout"><Reasons c={org} onSelect={selectReason}/><Profiles rows={orgRows} onSelect={selectProfile}/></div>
