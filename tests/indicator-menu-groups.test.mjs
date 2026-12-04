@@ -17,14 +17,13 @@ const metricIds = Object.keys({
 });
 const groups = buildIndicatorMenuGroups(control, metricIds);
 
-test('all 78 indicator cards are assigned exactly once to the agreed seven groups', () => {
+test('all 78 indicator cards are assigned exactly once to the agreed six groups', () => {
   assert.deepEqual(groups.map(group => [group.id, group.items.length]), [
-    ['agreement-regular', 12],
-    ['agreement-periodic', 20],
-    ['contract', 9],
+    ['agreement-regular', 9],
+    ['agreement-periodic', 14],
+    ['contract', 18],
     ['max', 3],
-    ['collegium-regular', 17],
-    ['collegium-periodic', 11],
+    ['collegium', 28],
     ['reference', 6],
   ]);
   const items = groups.flatMap(group => group.items);
@@ -48,8 +47,14 @@ test('regional weekly error count stays separate from federal agreement indicato
 test('contract group uses the approved agreement numbers', () => {
   assert.deepEqual(
     groups.find(group => group.id === 'contract').items.map(item => item.row.id),
-    ['5', '6', '8', '11', '12', '13', '14', '21', '23'],
+    ['5', '6', '7', '8', '9', '11', '12', '13', '14', '15', '21', '23', '34', '35', '37', '38', '39', '40'],
   );
+});
+
+test('collegium remains one group in source numbering order', () => {
+  const collegium = groups.find(group => group.id === 'collegium');
+  assert.equal(collegium.label, 'Коллегия');
+  assert.deepEqual(collegium.items.map(item => item.row.id), control.collegium.filter(row => row.type !== 'Компонент').map(row => row.id));
 });
 
 test('sidebar has global search, collapsible groups, status sorting and untruncated labels', () => {
