@@ -6,13 +6,13 @@ import {findVitrinaQualityIssues} from "../lib/vitrina-quality.js";
 const view=readFileSync("app/vitrina-dashboard.tsx","utf8");
 test("Vitrina uses the resource report and opens an MO drill-down",()=>{
   assert.match(view,/vitrina-resource-report\.json/);
-  assert.match(view,/setSelected\(o\.code\)/);
-  assert.match(view,/Специальности и филиалы/);
+  assert.match(view,/open\(o\.code\)/);
+  assert.match(view,/Подразделения и филиалы/);
   assert.match(view,/Государственные/);
 });
 test("Vitrina labels the indicator as resource configuration rather than slot availability",()=>{
-  assert.match(view,/настройка ресурсов записи/);
-  assert.match(view,/не наличие свободных слотов/);
+  assert.match(view,/настройки ресурсов записи/);
+  assert.match(view,/не измеряет свободные слоты/);
   assert.doesNotMatch(view,/vitrina-snapshots\.json/);
 });
 test("Organization association requires exact normalized name and locality, refuses ambiguity",()=>{
@@ -31,13 +31,13 @@ test("Grouping of observed causes preserves absence and distinguishes punctuatio
   assert.equal(scheduleIdentity('ГАУЗ "РСП"'),scheduleIdentity("ГАУЗ РСП"));
 });
 
-test("Vitrina has expandable specialty and methodology panels",()=>{
-  assert.match(view,/<details open key=\{s\.name\}>/);
-  assert.match(view,/Как читать отчёт и что проверить/);
+test("Vitrina has specialty drill-down and expandable methodology panel",()=>{
+  assert.match(view,/onSelect\(s\.name\)/);
+  assert.match(view,/help&&<Help kind=\{help\}/);
 });
 test("Vitrina only reads the new resources, without legacy comparisons or incident imports",()=>{
 assert.doesNotMatch(view,/vitrina-snapshots\.json|incident38-dashboard|Инцидент 38|org\.incident/);
-assert.match(view,/Предыдущие выгрузки исключены из расчётов/);
-assert.match(view,/Базовый срез/);
-assert.match(view,/N = O × P × Q/);
+assert.match(view,/Архив не участвует в актуальном расчёте/);
+assert.match(view,/динамика с 03\.12 несопоставима/);
+assert.match(view,/Q × R × S ≥ U/);
 });
