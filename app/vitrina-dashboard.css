@@ -94,3 +94,14 @@
 .v5-rating .v5-sort-arrow{color:#60766a;flex:none;font-size:12px}
 .v5-rating th[aria-sort]{background:#dcece3}
 .v5-rating th[aria-sort] .v5-sort-arrow{color:#145a3d;font-weight:700}
+
+/* Rating heatmap: semantic colors, not target thresholds. No color-only change to data. */
+.v5-rating-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:12px}
+.v5-rating-legend>span{border-radius:4px;padding:4px 7px;font-weight:600}
+.v5-rating-legend>small{flex:1 1 100%;color:#526a5e;line-height:1.4}
+.v5-rating td[class*="v5-tone-"]{font-weight:600}
+.v5-tone-critical{color:#8e2020;background:#f8d7d7}
+.v5-tone-low{color:#9e2929;background:#fff0ee}
+.v5-tone-partial{color:#805000;background:#fff0ce}
+.v5-tone-good{color:#14633f;background:#e1f3e7}
+.v5-tone-neutral{color:#627168;background:#f2f5f3}
