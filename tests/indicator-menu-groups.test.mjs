@@ -20,8 +20,8 @@ const groups = buildIndicatorMenuGroups(control, metricIds);
 test('all 78 indicator cards are assigned exactly once to the agreed six groups', () => {
   assert.deepEqual(groups.map(group => [group.id, group.items.length]), [
     ['agreement-regular', 9],
-    ['agreement-periodic', 14],
-    ['contract', 18],
+    ['agreement-periodic', 13],
+    ['contract', 19],
     ['max', 3],
     ['collegium', 28],
     ['reference', 6],
@@ -47,7 +47,7 @@ test('regional weekly error count stays separate from federal agreement indicato
 test('contract group uses the approved agreement numbers', () => {
   assert.deepEqual(
     groups.find(group => group.id === 'contract').items.map(item => item.row.id),
-    ['5', '6', '7', '8', '9', '11', '12', '13', '14', '15', '21', '23', '34', '35', '37', '38', '39', '40'],
+    ['1', '5', '6', '7', '8', '9', '11', '12', '13', '14', '15', '21', '23', '34', '35', '37', '38', '39', '40'],
   );
 });
 
