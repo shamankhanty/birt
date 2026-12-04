@@ -35,7 +35,7 @@ test("Saby has one stable MO identity in both sources, without summing different
   assert.ok(rows.every(r => Array.isArray(r.flags)));
   const flagged = rows.filter(r => r.flags.length).length;
   assert.equal(flagged, 2);
-  assert.equal(data.summary.sourceCut, "01.12.2026");
+  assert.equal(data.summary.sourceCut, "04.12.2026");
   assert.equal(audit.sourceCut, "26.11.2026");
 });
 
