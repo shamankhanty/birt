@@ -197,6 +197,6 @@ export default function FaqDashboard() {
       <main className="faqMain"><div className="faqMainHead"><h2>{topic || "Все вопросы"}</h2><div className="faqActions"><span className="faqCount">Найдено: {filtered.length}</span><button type="button" disabled={!filtered.length || filtered.every((item) => openIds.includes(item.id))} onClick={() => setOpenIds(filtered.map((item) => item.id))}>Развернуть все</button><button type="button" disabled={!filtered.some((item) => openIds.includes(item.id))} onClick={() => setOpenIds([])}>Свернуть все</button></div></div>
         {topics.filter((current) => filtered.some((item) => item.topic === current)).map((current) => <section className="faqGroup" key={current}>{!topic && <h3><a href={categoryLink(current)}>{current}</a></h3>}{filtered.filter((item) => item.topic === current).map((item) => <Item key={item.id} item={item} open={openIds.includes(item.id)} onToggle={() => setOpenIds((value) => value.includes(item.id) ? value.filter((id) => id !== item.id) : [...value, item.id])} />)}</section>)}
         {!filtered.length && <p className="faqSub">Нет вопросов по выбранным условиям.</p>}</main></div>
-    <p className="faqSource">Источник: «Все вопросы (1).docx». Формулировки и ответы переданы без сокращения; если ответа нет в исходнике, он не подменяется предположением.</p>
+    <p className="faqSource">Источник: «Все вопросы (1).docx». Вопросы и ответы сокращены редакционно; неполные ответы отмечены как требующие уточнения, отсутствие ответа не подменяется предположением.</p>
   </section>;
 }
