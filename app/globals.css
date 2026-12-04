@@ -1034,49 +1034,147 @@ body{font-size:14px}
   max-width: 100%;
 }
 
-.tvspOverview summary {
-  cursor: pointer;
-  padding: 10px 0;
+.tvspRanked {
+  display: grid;
+  gap: 8px;
 }
 
 .tvspRanked > details,
-.tvspFullDirection,
-.tvspObjectList > li {
-  border-top: 1px solid #dbe3ec;
+.tvspOverview > details.unitDetail {
+  border: 1px solid #d5e3de;
+  border-radius: 14px;
+  background: #fff;
 }
 
-.tvspRanked summary > span:first-of-type {
-  margin-left: 12px;
+.tvspOverview summary {
+  cursor: pointer;
+}
+
+.tvspRanked > details > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 11px 14px;
+  list-style: none;
+}
+
+.tvspRanked > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tvspRanked > details > summary::after {
+  grid-column: 2;
+  grid-row: 1;
+  content: "▸";
+  color: #177257;
+}
+
+.tvspRanked > details[open] > summary::after {
+  content: "▾";
+}
+
+.tvspMoHead,
+.tvspObjectHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tvspMoHead strong,
+.tvspObjectHead strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.tvspMoHead .statusChip,
+.tvspObjectHead .statusChip {
+  flex: none;
+  font-size: 11px;
   white-space: nowrap;
-}
-
-.tvspRanked details > section,
-.tvspFullDirection > details {
-  margin-left: 16px;
 }
 
 .tvspBreakdown {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 16px;
-  padding-top: 6px;
+  gap: 5px;
 }
 
-.tvspObjectList {
-  list-style: none;
+.tvspBreakdown small {
+  display: inline-flex;
+  gap: 6px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: #edf5f2;
+  color: #245c4c;
+  font-size: 11px;
+}
+
+.tvspRanked > details > section {
+  padding: 10px 14px;
+  border-top: 1px solid #dce8e3;
+  background: #f5faf8;
+}
+
+.tvspRanked h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+
+.tvspObjectList,
+.tvspOids ul {
+  margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .tvspObjectList > li {
-  display: grid;
-  gap: 4px;
-  padding: 10px 0;
-  overflow-wrap: anywhere;
+  padding: 8px 0;
+  border-top: 1px solid #dde9e5;
 }
 
-.tvspObjectList > li > div {
+.tvspObjectMeta {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tvspOids {
+  color: #245c4c;
+  font-size: 11px;
+}
+
+.tvspOids summary {
+  padding: 5px 0;
+  width: fit-content;
+  font-weight: 700;
+}
+
+.tvspOids li {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  user-select: text;
+}
+
+.tvspOverview > details.unitDetail,
+.tvspFullDirection > details {
+  padding: 10px 14px;
+}
+
+.tvspFullDirection {
+  margin-top: 8px;
+}
+
+@media (max-width: 520px) {
+  .tvspMoHead .statusChip > span {
+    display: none;
+  }
+
+  .tvspObjectHead {
+    flex-wrap: wrap;
+  }
 }
