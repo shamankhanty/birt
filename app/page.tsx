@@ -6,7 +6,7 @@ import indicatorReferenceData from "./indicator-reference.json";
 import executionCriteriaRaw from "./indicator-execution-criteria.json";
 import { methodologyBlocks, simpleFederalFormula } from "../lib/methodology-format.js";
 import { verifiedFormula, verifiedPeriod, verifiedOidList, hideVerifiedFormula } from "../lib/methodology-verified.js";
-import { getVisibleSemdFacts } from "../lib/semd-visible-facts.js";
+import { getVisibleSemdFacts, hasDuplicateRegistrationDetail } from "../lib/semd-visible-facts.js";
 import { applySourcePeriodAudit, hasAuditedCertificateSnapshot, novemberPeriodAudit, stationaryPeriodAudit } from "../lib/source-period-audit.js";
 import Incident38Dashboard from "./incident38-dashboard";
 import VitrinaDashboard from "./vitrina-dashboard";
@@ -9355,7 +9355,7 @@ export default function Home() {
                     <div>
                       <p className="eyebrow">02 · ПОКАЗАТЕЛИ · {selectedFederalDetail.source === "agreement" ? "СОГЛАШЕНИЕ" : "КОЛЛЕГИЯ"} · № {selectedFederalDetail.row.id}</p>
                       <h1>{selectedFederalDetail.row.name}</h1>
-                      {selectedFederalDetail.key !== "federal:agreement:7" && <SemdVisibleFacts metric={selectedFederalDetail.key} regionalId={selectedFederalDetail.row.regionalId} />}
+                      {selectedFederalDetail.key !== "federal:agreement:7" && <SemdVisibleFacts metric={selectedFederalDetail.key} regionalId={selectedFederalDetail.row.regionalId} detail />}
                     </div>
                   </div>
                   <IndicatorHelp key={selectedFederalDetail.key} metric={selectedFederalDetail.key} name={selectedFederalDetail.row.name} />
@@ -9404,11 +9404,12 @@ export default function Home() {
                     ? metricDisplayName(matrixMetric)
                     : selectedDataset.name}
                 </h1>
-                  <SemdVisibleFacts metric={matrixMetric} />
+                  <SemdVisibleFacts metric={matrixMetric} detail />
                 </div>
                 <div
                   className={`titlePlan ${isMaxMetric ? "neutral" : selectedDataset.plan === null ? "neutral" : statusFor(isOperationalPhysicianSnapshot ? operationalRegionalCurrent : regionalFact, selectedDataset.plan, lowerIsBetter)}`}
                 >
+                  {preventiveTransition && !preventiveMonthMode && (preventiveSummary.denominator ?? 0) > 0 && <><small>Факт РТ · {selectedDataset.date}</small><strong>{format(regionalFact, 2)}%</strong>{selectedDataset.plan !== null && <span>Отклонение: {regionalFact - selectedDataset.plan > 0 ? "+" : ""}{format(regionalFact - selectedDataset.plan, 2)} п. п.</span>}</>}
                   <small>
                     {isMaxMetric
                       ? (maxPeriodView === "operational" ? "Месячный план" : "Накопительный план")
@@ -9631,9 +9632,7 @@ export default function Home() {
                     <span>{preventiveSummary.organizations} сопоставленных МО</span>
                   </div>
                   <p className="dataWarning">
-                    {preventiveMonthMode ? <>MAX зарегистрированных СЭМД 122 и 228 по каждой МО ÷ закрытые случаи ДОГВН и ПМО × 100%. Накопительный срез за 01.01–31.10.2026.</> : <><b>Федеральная формула 2026 года:</b> MAX(СЭМД 122; СЭМД
-                    228) по каждой МО ÷ обращения ФОМС с профилактической целью × 100%.
-                    СЭМД не суммируются. Динамика к прежнему файлу не
+                    {preventiveMonthMode ? <>MAX зарегистрированных СЭМД 122 и 228 по каждой МО ÷ закрытые случаи ДОГВН и ПМО × 100%. Накопительный срез за 01.01–31.10.2026.</> : <>{!selectedMethodology && <><b>Федеральная формула 2026 года:</b> MAX(СЭМД 122; СЭМД 228) по каждой МО ÷ обращения ФОМС с профилактической целью × 100%. СЭМД не суммируются. </>}Динамика к прежнему файлу не
                     подменяется месячным приростом: сравниваются накопительные срезы
                     на {selectedDataset.previousDate ?? "предыдущую дату"} и {selectedDataset.date}.</>}
                   </p>
@@ -9652,10 +9651,10 @@ export default function Home() {
                       <strong>{preventiveSummary.selected122 ?? 0} / {preventiveSummary.selected228 ?? 0}</strong>
                       <span>выбран СЭМД 122 / 228</span>
                     </div>
-                    <div>
+                    {(preventiveMonthMode || !((preventiveSummary.denominator ?? 0) > 0)) && <div>
                       <strong>{format(preventiveMonthMode ? currentMonthFact : regionalFact, 2)}%</strong>
                       <span>{preventiveMonthMode ? "факт по сопоставленным МО" : "факт РТ"}</span>
-                    </div>
+                    </div>}
                   </div>
                   <p className="methodNote">
                     <b>Контроль качества:</b> {preventiveMonthMode ? <>Сопоставимый сентябрьский срез по закрытым случаям отсутствует.</> : <>одна частная строка из Ижевска со
@@ -12251,7 +12250,8 @@ function SourcePeriodAuditNotice({metric}: {metric: string}) {
 
 type VisibleSemdRow = { name: string; label: string; november: number | null; operational: number | null; test: number | null };
 type VisibleSemdFacts = { kind: string; rows: VisibleSemdRow[]; novemberPeriod: string; operationalPeriod: string; november?: number | null; operational?: number | null; total?: number; testPeriod?: string | null; novemberMissing?: number; operationalMissing?: number };
-function SemdVisibleFacts({metric, regionalId, compact = false}: {metric: string; regionalId?: string; compact?: boolean}) {
+function SemdVisibleFacts({metric, regionalId, compact = false, detail = false}: {metric: string; regionalId?: string; compact?: boolean; detail?: boolean}) {
+  if (detail && hasDuplicateRegistrationDetail(semdLinkedFacts, semdOperationalLinkedFacts, metric, regionalId)) return null;
   const facts = getVisibleSemdFacts(semdLinkedFacts, semdOperationalLinkedFacts, metric, regionalId) as VisibleSemdFacts | null;
   if (!facts) return null;
   const count = (n: number | null | undefined) => n == null ? "Нет данных" : format(n, 0);

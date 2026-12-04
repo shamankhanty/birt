@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { getVisibleSemdFacts } from '../lib/semd-visible-facts.js';
+import { getVisibleSemdFacts, hasDuplicateRegistrationDetail } from '../lib/semd-visible-facts.js';
 const mk=(references,period='01.01.2026–30.11.2026')=>({references,period,patches:{}});
 const row=(name,count,oid=null,testCount=null)=>({name,oid,count,testCount});
 test('multi-document references keep separate counts and exact matching, including zero and missing',()=>{
@@ -37,4 +37,23 @@ test('visible facts remain in detailed indicators but are absent from overview c
  const sidebar=page.slice(page.indexOf('className="sideMetricList"'),page.indexOf('<p className="sideLabel">РАЗДЕЛЫ</p>'));
  assert.ok(sidebar.length>0);
  assert.doesNotMatch(sidebar, /<SemdVisibleFacts/u);
+});
+
+test('only identical registration rows on the same detailed page suppress the header',()=>{
+ const nov=mk({hospital:[row('A',100,'1'),row('B',0,'2'),row('C',null,'3')]});
+ const op=mk({hospital:[row('A',110,'1'),row('B',5,'2')]},'01.01.2026–02.12.2026');
+ assert.equal(hasDuplicateRegistrationDetail(nov,op,'hospital'),true);
+ assert.equal(hasDuplicateRegistrationDetail(nov,op,'federal:agreement:99','hospital'),false);
+ assert.equal(hasDuplicateRegistrationDetail(nov,op,'unknown'),false);
+ assert.equal(hasDuplicateRegistrationDetail(nov,mk({hospital:[row('B',5,'2'),row('A',110,'1')]}),'hospital'),false);
+ assert.equal(hasDuplicateRegistrationDetail(nov,mk({hospital:[row('A',110,'different'),row('B',5,'2')]}),'hospital'),false);
+ const key='federal:agreement:6';
+ assert.equal(hasDuplicateRegistrationDetail(mk({[key]:[row('A',1,'1')]}),mk({[key]:[row('A',2,'1')]}),key),false);
+ const page=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
+ assert.ok(page.includes('<SemdVisibleFacts metric={matrixMetric} detail />'));
+ assert.ok(page.includes('<SemdVisibleFacts metric={selectedFederalDetail.key} regionalId={selectedFederalDetail.row.regionalId} detail />'));
+ assert.ok(page.includes('if (detail && hasDuplicateRegistrationDetail('));
+ assert.ok(page.includes('<SemdLinkedReference metric={matrixMetric} />'));
+ assert.ok(page.includes('<SemdLinkedReference metric={selectedFederalDetail.key} />'));
+ assert.ok(page.includes('<SemdVisibleFacts metric={i.id} />'));
 });
