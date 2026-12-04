@@ -1009,3 +1009,74 @@ body{font-size:14px}
   .matrix.federalTvspTable .federalTvspMo { padding-bottom: 3px; }
   .matrix.federalTvspTable .federalTvspUnit { padding-top: 3px; }
 }
+
+.tvspOverview .tvspCards {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-bottom: 16px;
+}
+
+.tvspOverview .tvspCards article {
+  display: grid;
+  align-content: space-between;
+  gap: 6px;
+}
+
+.tvspOverview .unitDetail {
+  margin-bottom: 16px;
+}
+
+.tvspOverview .unitToolbar {
+  flex-wrap: wrap;
+}
+
+.tvspOverview .unitToolbar > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tvspOverview summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+.tvspRanked > details,
+.tvspFullDirection,
+.tvspObjectList > li {
+  border-top: 1px solid #dbe3ec;
+}
+
+.tvspRanked summary > span:first-of-type {
+  margin-left: 12px;
+  white-space: nowrap;
+}
+
+.tvspRanked details > section,
+.tvspFullDirection > details {
+  margin-left: 16px;
+}
+
+.tvspBreakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding-top: 6px;
+}
+
+.tvspObjectList {
+  list-style: none;
+  padding: 0;
+}
+
+.tvspObjectList > li {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.tvspObjectList > li > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
