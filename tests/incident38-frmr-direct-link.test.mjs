@@ -25,7 +25,7 @@ test("И38 → раздел 06: every 03.12.2026 organization resolves to exactl
   const saby = organizations.find(org => org.oid.endsWith(".1126"));
   assert.ok(saby);
   assert.ok(frmrSet.has("1126"));
-  assert.equal(frmr.summary.sourceCut, "01.12.2026");
+  assert.equal(frmr.summary.sourceCut, "04.12.2026");
   const reconciliation = readFileSync(new URL("../app/frmr-reconciliation.tsx", import.meta.url), "utf8");
   assert.match(reconciliation, /excludedInitialMo\.reason/);
 });

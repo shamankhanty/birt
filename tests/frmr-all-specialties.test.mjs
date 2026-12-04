@@ -6,12 +6,12 @@ const data=read('app/frmr-all-specialties.json');
 const links=read('app/frmo-linkage-data-20261126.json');
 const audit=read('app/frmr-sp-audit-20261126.json');
 const sum=(rows,i)=>rows.reduce((s,r)=>s+r[i],0);
-test('1 December source preserves all 6,479 problem positions and all 76 role names',()=>{
- assert.equal(data.summary.scope,'all_specialties');assert.equal(data.summary.sourceCut,'01.12.2026');assert.equal(data.summary.rows.length,135);
- assert.equal(sum(data.summary.rows,4),6479);assert.equal(sum(data.summary.rows,5),4404);assert.equal(sum(data.summary.rows,6),2075);
- assert.equal(data.departments.roles.length,76);assert.equal(data.records.rows.length,6479);
- assert.deepEqual(data.summary.trend,[['01.12.2026',6479]]);
- assert.equal(data.metadata.summaryCountColumn,19);assert.equal(data.metadata.sourceIssueCount,10887);
+test('4 December source preserves all 6,466 problem positions and all 76 role names',()=>{
+ assert.equal(data.summary.scope,'all_specialties');assert.equal(data.summary.sourceCut,'04.12.2026');assert.equal(data.summary.rows.length,135);
+ assert.equal(sum(data.summary.rows,4),6466);assert.equal(sum(data.summary.rows,5),4411);assert.equal(sum(data.summary.rows,6),2055);
+ assert.equal(data.departments.roles.length,76);assert.equal(data.records.rows.length,6466);
+ assert.deepEqual(data.summary.trend,[['04.12.2026',6466]]);
+ assert.equal(data.metadata.summaryCountColumn,19);assert.equal(data.metadata.sourceIssueCount,10881);
  for(const r of data.summary.rows){assert.equal(r[2],null);assert.equal(r[3],null);assert.equal(r[7],null);assert.equal(r[4],r[5]+r[6]);assert.equal(r[8].reduce((s,v)=>s+v[1],0),r[4]);}
  assert.ok(data.summary.topSpecialties.some(([r])=>r==='Врач-анестезиолог-реаниматолог'));
  assert.ok(data.summary.topSpecialties.some(([r])=>r==='Медицинский психолог'));
@@ -23,7 +23,7 @@ test('every staff reference reconciles to its organization, position and exact S
   assert.ok(last4===null);assert.ok(issue===0||issue===1);assert.ok(Number.isInteger(flags));assert.ok(!nums.has(row));nums.add(row);
   const k=[mo,role,sp].join('|');const c=by.get(k)??[0,0];c[issue]++;by.set(k,c);
  }
- assert.equal(Math.min(...nums),1);assert.equal(Math.max(...nums),6479);
+ assert.equal(Math.min(...nums),1);assert.equal(Math.max(...nums),6466);
  for(const [mo,role,sp,a,b] of data.departments.rows){assert.deepEqual(by.get([mo,role,sp].join('|')),[a,b]);by.delete([mo,role,sp].join('|'));}
  assert.equal(by.size,0);
  for(let mo=0;mo<data.departments.mos.length;mo++){
