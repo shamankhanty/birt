@@ -3,11 +3,11 @@
     "name": "Количество проведённых ТМК посредством МАХ",
     "plan": 16000,
     "unit": "",
-    "date": "03.12.2026",
-    "period": "01.12–03.12.2026",
+    "date": "04.12.2026",
+    "period": "01.12–04.12.2026",
     "mode": "count",
     "direction": "higher",
-    "note": "ГИС ЭЗ РТ, СЭМД 40: только декабрьский факт; первый срез, динамика не рассчитывается.",
+    "note": "Отчёт МАХ по новой логике, 01.12–04.12.2026: проведённые ТМК. Первый декабрьский срез, сравнение с ноябрём не выполняется.",
     "rows": [
       {
         "name": "АГРЫЗСКАЯ ЦРБ",
@@ -19,64 +19,64 @@
       },
       {
         "name": "АЗНАКАЕВСКАЯ ЦРБ",
-        "fact": 8,
-        "count": 8,
+        "fact": 22,
+        "count": 22,
         "oid": "1.2.643.5.1.13.13.12.2.16.1084",
         "previous": null,
         "trend": null
       },
       {
         "name": "АКСУБАЕВСКАЯ ЦРБ",
-        "fact": 17,
-        "count": 17,
+        "fact": 49,
+        "count": 49,
         "oid": "1.2.643.5.1.13.13.12.2.16.1156",
         "previous": null,
         "trend": null
       },
       {
         "name": "АКТАНЫШСКАЯ ЦРБ",
-        "fact": 10,
-        "count": 10,
+        "fact": 26,
+        "count": 26,
         "oid": "1.2.643.5.1.13.13.12.2.16.1092",
         "previous": null,
         "trend": null
       },
       {
         "name": "АЛЕКСЕЕВСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 39,
+        "count": 39,
         "oid": "1.2.643.5.1.13.13.12.2.16.1087",
         "previous": null,
         "trend": null
       },
       {
         "name": "АЛЬМЕТЬЕВСКАЯ РМБ",
-        "fact": 1,
-        "count": 1,
+        "fact": 7,
+        "count": 7,
         "oid": "1.2.643.5.1.13.13.12.2.16.44921",
         "previous": null,
         "trend": null
       },
       {
         "name": "АЛЬМЕТЬЕВСКАЯ ЦРБ",
-        "fact": 15,
-        "count": 15,
+        "fact": 55,
+        "count": 55,
         "oid": "1.2.643.5.1.13.13.12.2.16.1108",
         "previous": null,
         "trend": null
       },
       {
         "name": "АПАСТОВСКАЯ ЦРБ",
-        "fact": 5,
-        "count": 5,
+        "fact": 20,
+        "count": 20,
         "oid": "1.2.643.5.1.13.13.12.2.16.1152",
         "previous": null,
         "trend": null
       },
       {
         "name": "АРСКАЯ ЦРБ",
-        "fact": 8,
-        "count": 8,
+        "fact": 14,
+        "count": 14,
         "oid": "1.2.643.5.1.13.13.12.2.16.1164",
         "previous": null,
         "trend": null
@@ -91,112 +91,112 @@
       },
       {
         "name": "БАВЛИНСКАЯ ЦРБ",
-        "fact": 5,
-        "count": 5,
+        "fact": 9,
+        "count": 9,
         "oid": "1.2.643.5.1.13.13.12.2.16.1129",
         "previous": null,
         "trend": null
       },
       {
         "name": "БАЗАРНО-МАТАКСКАЯ ЦРБ",
-        "fact": 2,
-        "count": 2,
+        "fact": 7,
+        "count": 7,
         "oid": "1.2.643.5.1.13.13.12.2.16.1161",
         "previous": null,
         "trend": null
       },
       {
         "name": "БАЛТАСИНСКАЯ ЦРБ",
-        "fact": 9,
-        "count": 9,
+        "fact": 14,
+        "count": 14,
         "oid": "1.2.643.5.1.13.13.12.2.16.1081",
         "previous": null,
         "trend": null
       },
       {
         "name": "БУГУЛЬМИНСКАЯ ЦРБ",
-        "fact": 7,
-        "count": 7,
+        "fact": 101,
+        "count": 101,
         "oid": "1.2.643.5.1.13.13.12.2.16.1042",
         "previous": null,
         "trend": null
       },
       {
         "name": "БУИНСКАЯ ЦРБ",
-        "fact": 5,
-        "count": 5,
+        "fact": 10,
+        "count": 10,
         "oid": "1.2.643.5.1.13.13.12.2.16.1120",
         "previous": null,
         "trend": null
       },
       {
         "name": "ВЕРХНЕУСЛОНСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1052",
         "previous": null,
         "trend": null
       },
       {
         "name": "ВЫСОКОГОРСКАЯ ЦРБ",
-        "fact": 12,
-        "count": 12,
+        "fact": 46,
+        "count": 46,
         "oid": "1.2.643.5.1.13.13.12.2.16.1050",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГП №7 г.Казань",
-        "fact": 1,
-        "count": 1,
+        "fact": 18,
+        "count": 18,
         "oid": "1.2.643.5.1.13.13.12.2.16.1113",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГКБ № 12 г.Казань",
-        "fact": 6,
-        "count": 6,
+        "fact": 40,
+        "count": 40,
         "oid": "1.2.643.5.1.13.13.12.2.16.28030",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГКБ №16 г.Казань",
-        "fact": 2,
-        "count": 2,
+        "fact": 6,
+        "count": 6,
         "oid": "1.2.643.5.1.13.13.12.2.16.1136",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГКБ№7 ИМ. М.Н.САДЫКОВА г.Казань",
-        "fact": 34,
-        "count": 34,
+        "fact": 114,
+        "count": 114,
         "oid": "1.2.643.5.1.13.13.12.2.16.1163",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГБ № 11 г.Казань",
-        "fact": 1,
-        "count": 1,
+        "fact": 4,
+        "count": 4,
         "oid": "1.2.643.5.1.13.13.12.2.16.1070",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГБ №2 г.Наб.Челны",
-        "fact": 14,
-        "count": 14,
+        "fact": 31,
+        "count": 31,
         "oid": "1.2.643.5.1.13.13.12.2.16.1116",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГБ №5 г.Наб. Челны",
-        "fact": 33,
-        "count": 33,
+        "fact": 94,
+        "count": 94,
         "oid": "1.2.643.5.1.13.13.12.2.16.1112",
         "previous": null,
         "trend": null
@@ -211,48 +211,48 @@
       },
       {
         "name": "ДГП № 6 г.Казань",
-        "fact": 2,
-        "count": 2,
+        "fact": 13,
+        "count": 13,
         "oid": "1.2.643.5.1.13.13.12.2.16.1090",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГП № 10 г.Казань",
-        "fact": 6,
-        "count": 6,
+        "fact": 27,
+        "count": 27,
         "oid": "1.2.643.5.1.13.13.12.2.16.1074",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГП №18 г.Казань",
-        "fact": 7,
-        "count": 7,
+        "fact": 21,
+        "count": 21,
         "oid": "1.2.643.5.1.13.13.12.2.16.1080",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГП № 20 г.Казань",
-        "fact": 1,
-        "count": 1,
+        "fact": 11,
+        "count": 11,
         "oid": "1.2.643.5.1.13.13.12.2.16.1178",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГП № 21 г.Казань",
-        "fact": 1,
-        "count": 1,
+        "fact": 27,
+        "count": 27,
         "oid": "1.2.643.5.1.13.13.12.2.16.1179",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГП №3 г.Наб.Челны",
-        "fact": 3,
-        "count": 3,
+        "fact": 13,
+        "count": 13,
         "oid": "1.2.643.5.1.13.13.12.2.16.1208",
         "previous": null,
         "trend": null
@@ -267,16 +267,16 @@
       },
       {
         "name": "ГП №6 г.Наб.Челны",
-        "fact": 4,
-        "count": 4,
+        "fact": 38,
+        "count": 38,
         "oid": "1.2.643.5.1.13.13.12.2.16.1051",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №7\"",
-        "fact": 3,
-        "count": 3,
+        "fact": null,
+        "count": null,
         "previous": null,
         "trend": null,
         "sourceStatus": "external_source",
@@ -284,112 +284,112 @@
       },
       {
         "name": "ГП № 7 г. Казань",
-        "fact": 2,
-        "count": 2,
+        "fact": 14,
+        "count": 14,
         "oid": "1.2.643.5.1.13.13.12.2.16.1153",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГП № 8 г.Казань",
-        "fact": 3,
-        "count": 3,
+        "fact": 10,
+        "count": 10,
         "oid": "1.2.643.5.1.13.13.12.2.16.1082",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГВВ г.Казань",
-        "fact": 2,
-        "count": 2,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1135",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГВВ г.Наб.Челны",
-        "fact": 4,
-        "count": 4,
+        "fact": 22,
+        "count": 22,
         "oid": "1.2.643.5.1.13.13.12.2.16.1085",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГКБ № 7 г.Казань",
-        "fact": 9,
-        "count": 9,
+        "fact": 26,
+        "count": 26,
         "oid": "1.2.643.5.1.13.13.12.2.16.1123",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГП № 11 г.Казань",
-        "fact": 1,
-        "count": 1,
+        "fact": 10,
+        "count": 10,
         "oid": "1.2.643.5.1.13.13.12.2.16.1200",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГП № 10 г.Казань",
-        "fact": 0,
-        "count": 0,
+        "fact": 10,
+        "count": 10,
         "oid": "1.2.643.5.1.13.13.12.2.16.1199",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГП № 2 г.Казань",
-        "fact": 3,
-        "count": 3,
+        "fact": 11,
+        "count": 11,
         "oid": "1.2.643.5.1.13.13.12.2.16.1182",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГП №2 г.Наб.Челны",
-        "fact": 4,
-        "count": 4,
+        "fact": 23,
+        "count": 23,
         "oid": "1.2.643.5.1.13.13.12.2.16.1045",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГП №3 г.Наб.Челны",
-        "fact": 0,
-        "count": 0,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1067",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГП №4 ИМ. Ф.Г. АХМЕРОВОЙ г.Наб.Челны",
-        "fact": 1,
-        "count": 1,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1127",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГП № 4 г.Казань",
-        "fact": 6,
-        "count": 6,
+        "fact": 12,
+        "count": 12,
         "oid": "1.2.643.5.1.13.13.12.2.16.1122",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГП №5 г.Наб.Челны",
-        "fact": 6,
-        "count": 6,
+        "fact": 14,
+        "count": 14,
         "oid": "1.2.643.5.1.13.13.12.2.16.1089",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
-        "fact": 5,
-        "count": 5,
+        "fact": null,
+        "count": null,
         "previous": null,
         "trend": null,
         "sourceStatus": "external_source",
@@ -397,160 +397,160 @@
       },
       {
         "name": "ДГП № 9 г.Казань",
-        "fact": 0,
-        "count": 0,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1193",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДРКБ МЗ РТ",
-        "fact": 9,
-        "count": 9,
+        "fact": 59,
+        "count": 59,
         "oid": "1.2.643.5.1.13.13.12.2.16.1155",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДРОЖЖАНОВСКАЯ ЦРБ",
-        "fact": 8,
-        "count": 8,
+        "fact": 39,
+        "count": 39,
         "oid": "1.2.643.5.1.13.13.12.2.16.1105",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЕЛАБУЖСКАЯ ЦРБ",
-        "fact": 10,
-        "count": 10,
+        "fact": 34,
+        "count": 34,
         "oid": "1.2.643.5.1.13.13.12.2.16.1093",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЗАИНСКАЯ ЦРБ",
-        "fact": 7,
-        "count": 7,
+        "fact": 66,
+        "count": 66,
         "oid": "1.2.643.5.1.13.13.12.2.16.1072",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЗЕЛЕНОДОЛЬСКАЯ ЦРБ",
-        "fact": 5,
-        "count": 5,
+        "fact": 10,
+        "count": 10,
         "oid": "1.2.643.5.1.13.13.12.2.16.1139",
         "previous": null,
         "trend": null
       },
       {
         "name": "КАЙБИЦКАЯ ЦРБ",
-        "fact": 7,
-        "count": 7,
+        "fact": 20,
+        "count": 20,
         "oid": "1.2.643.5.1.13.13.12.2.16.1131",
         "previous": null,
         "trend": null
       },
       {
         "name": "КАМСКО-ПОЛЯНСКАЯ РБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 10,
+        "count": 10,
         "oid": "1.2.643.5.1.13.13.12.2.16.1165",
         "previous": null,
         "trend": null
       },
       {
         "name": "КАМСКО-УСТЬИНСКАЯ ЦРБ",
-        "fact": 5,
-        "count": 5,
+        "fact": 9,
+        "count": 9,
         "oid": "1.2.643.5.1.13.13.12.2.16.1044",
         "previous": null,
         "trend": null
       },
       {
         "name": "КДМЦ г.Наб.Челны",
-        "fact": 2,
-        "count": 2,
+        "fact": 9,
+        "count": 9,
         "oid": "1.2.643.5.1.13.13.12.2.16.1065",
         "previous": null,
         "trend": null
       },
       {
         "name": "КМУ г.Казань",
-        "fact": 3,
-        "count": 3,
+        "fact": 12,
+        "count": 12,
         "oid": "1.2.643.5.1.13.13.12.2.16.1125",
         "previous": null,
         "trend": null
       },
       {
         "name": "КБ №2 г.Казань",
-        "fact": 22,
-        "count": 22,
+        "fact": 46,
+        "count": 46,
         "oid": "1.2.643.5.1.13.13.12.2.16.1185",
         "previous": null,
         "trend": null
       },
       {
         "name": "КУКМОРСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 8,
+        "count": 8,
         "oid": "1.2.643.5.1.13.13.12.2.16.1144",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЛАИШЕВСКАЯ ЦРБ",
-        "fact": 1,
-        "count": 1,
+        "fact": 15,
+        "count": 15,
         "oid": "1.2.643.5.1.13.13.12.2.16.1149",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЛЕНИНОГОРСКАЯ ЦРБ",
-        "fact": 3,
-        "count": 3,
+        "fact": 11,
+        "count": 11,
         "oid": "1.2.643.5.1.13.13.12.2.16.1073",
         "previous": null,
         "trend": null
       },
       {
         "name": "МАМАДЫШСКАЯ ЦРБ",
-        "fact": 4,
-        "count": 4,
+        "fact": 8,
+        "count": 8,
         "oid": "1.2.643.5.1.13.13.12.2.16.1104",
         "previous": null,
         "trend": null
       },
       {
         "name": "МЕНДЕЛЕЕВСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 6,
+        "count": 6,
         "oid": "1.2.643.5.1.13.13.12.2.16.1058",
         "previous": null,
         "trend": null
       },
       {
         "name": "МЕНЗЕЛИНСКАЯ ЦРБ",
-        "fact": 7,
-        "count": 7,
+        "fact": 9,
+        "count": 9,
         "oid": "1.2.643.5.1.13.13.12.2.16.1101",
         "previous": null,
         "trend": null
       },
       {
         "name": "МУСЛЮМОВСКАЯ ЦРБ",
-        "fact": 7,
-        "count": 7,
+        "fact": 18,
+        "count": 18,
         "oid": "1.2.643.5.1.13.13.12.2.16.1055",
         "previous": null,
         "trend": null
       },
       {
         "name": "НДРБ С ПЦ г.Нижнекамск",
-        "fact": 18,
-        "count": 18,
+        "fact": 50,
+        "count": 50,
         "oid": "1.2.643.5.1.13.13.12.2.16.1171",
         "previous": null,
         "trend": null
@@ -565,16 +565,16 @@
       },
       {
         "name": "НУРЛАТСКАЯ ЦРБ",
-        "fact": 3,
-        "count": 3,
+        "fact": 13,
+        "count": 13,
         "oid": "1.2.643.5.1.13.13.12.2.16.1138",
         "previous": null,
         "trend": null
       },
       {
         "name": "НЦРМБ г.Нижнекамск",
-        "fact": 12,
-        "count": 12,
+        "fact": 49,
+        "count": 49,
         "oid": "1.2.643.5.1.13.13.12.2.16.1192",
         "previous": null,
         "trend": null
@@ -589,112 +589,112 @@
       },
       {
         "name": "РКБ МЗ РТ",
-        "fact": 2,
-        "count": 2,
+        "fact": null,
+        "count": null,
         "oid": "1.2.643.5.1.13.13.12.2.16.1094",
         "previous": null,
         "trend": null
       },
       {
         "name": "РКОД МЗ РТ ИМ. ПРОФ. М.З.СИГАЛА г.Казань",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "oid": "1.2.643.5.1.13.13.12.2.16.1063",
         "previous": null,
         "trend": null
       },
       {
         "name": "РКПД г.Казань",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "oid": "1.2.643.5.1.13.13.12.2.16.1049",
         "previous": null,
         "trend": null
       },
       {
         "name": "РЫБНО-СЛОБОДСКАЯ ЦРБ",
-        "fact": 2,
-        "count": 2,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.1133",
         "previous": null,
         "trend": null
       },
       {
         "name": "САБИНСКАЯ ЦРБ",
-        "fact": 1,
-        "count": 1,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1126",
         "previous": null,
         "trend": null
       },
       {
         "name": "САРМАНОВСКАЯ ЦРБ",
-        "fact": 6,
-        "count": 6,
+        "fact": 43,
+        "count": 43,
         "oid": "1.2.643.5.1.13.13.12.2.16.1169",
         "previous": null,
         "trend": null
       },
       {
         "name": "ТЕТЮШСКАЯ ЦРБ",
-        "fact": 8,
-        "count": 8,
+        "fact": 36,
+        "count": 36,
         "oid": "1.2.643.5.1.13.13.12.2.16.1130",
         "previous": null,
         "trend": null
       },
       {
         "name": "ТУКАЕВСКАЯ ЦРБ",
-        "fact": 4,
-        "count": 4,
+        "fact": 17,
+        "count": 17,
         "oid": "1.2.643.5.1.13.13.12.2.16.1140",
         "previous": null,
         "trend": null
       },
       {
         "name": "ТЮЛЯЧИНСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.1039",
         "previous": null,
         "trend": null
       },
       {
         "name": "УРУССИНСКАЯ ЦРБ",
-        "fact": 2,
-        "count": 2,
+        "fact": 9,
+        "count": 9,
         "oid": "1.2.643.5.1.13.13.12.2.16.1097",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЦГКБ № 18 ИМ. ПРОФ. К.Ш. ЗЫЯТДИНОВА г.Казань",
-        "fact": 15,
-        "count": 15,
+        "fact": 31,
+        "count": 31,
         "oid": "1.2.643.5.1.13.13.12.2.16.1151",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЧЕРЕМШАНСКАЯ ЦРБ",
-        "fact": 1,
-        "count": 1,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1162",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЧИСТОПОЛЬСКАЯ ЦРБ",
-        "fact": 2,
-        "count": 2,
+        "fact": 11,
+        "count": 11,
         "oid": "1.2.643.5.1.13.13.12.2.16.1038",
         "previous": null,
         "trend": null
       },
       {
         "name": "ООО \"КДЦ Авиастроительного района\"",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "sourceStatus": "external_source",
         "previous": null,
         "trend": null,
@@ -702,8 +702,8 @@
       },
       {
         "name": "ООО \"КДЦ на Четаева\"",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "sourceStatus": "external_source",
         "previous": null,
         "trend": null,
@@ -711,8 +711,8 @@
       },
       {
         "name": "ООО \"Красноключинский центр семейной медицины\"",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "sourceStatus": "external_source",
         "previous": null,
         "trend": null,
@@ -720,8 +720,8 @@
       },
       {
         "name": "ООО \"ММЦ Профмедицина-НК\"",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "sourceStatus": "external_source",
         "previous": null,
         "trend": null,
@@ -729,8 +729,8 @@
       },
       {
         "name": "ООО \"Ситидок-Эксперт Казань\"",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "sourceStatus": "external_source",
         "previous": null,
         "trend": null,
@@ -738,8 +738,8 @@
       },
       {
         "name": "ООО МО СПАСЕНИЕ",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "sourceStatus": "external_source",
         "previous": null,
         "trend": null,
@@ -747,8 +747,8 @@
       },
       {
         "name": "Филиал  РКПД г.Зеленодольск",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "oid": "1.2.643.5.1.13.13.12.2.16.9258",
         "previous": null,
         "trend": null
@@ -756,8 +756,8 @@
       {
         "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №7\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1115",
-        "fact": null,
-        "count": null,
+        "fact": 12,
+        "count": 12,
         "previous": null,
         "trend": null,
         "sourceStatus": "no_source_row",
@@ -786,8 +786,8 @@
       {
         "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1066",
-        "fact": null,
-        "count": null,
+        "fact": 24,
+        "count": 24,
         "previous": null,
         "trend": null,
         "sourceStatus": "no_source_row",
@@ -798,7 +798,7 @@
     "previousPeriod": null,
     "periodKind": "operational",
     "comparisonReset": true,
-    "source": "ТМК_МАХ с 40 СЭМД_01.12.-03.12. (Выгрузка из ГИС 04.12.).xlsx"
+    "source": "ТМК_МАХ - v2 - 941018f2-7424-496d-a926-b66e481f916c.xlsx"
   },
   "shortInput": {
     "name": "Количество случаев краткого ввода — всего",
@@ -3837,11 +3837,11 @@
     "name": "Количество ЛВН, закрытых после ТМК посредством МАХ",
     "plan": 9000,
     "unit": "",
-    "date": "03.12.2026",
-    "period": "01.12–03.12.2026",
+    "date": "04.12.2026",
+    "period": "01.12–04.12.2026",
     "mode": "count",
     "direction": "higher",
-    "note": "ГИС ЭЗ РТ, СЭМД 40: только декабрьский факт; первый срез, динамика не рассчитывается.",
+    "note": "Отчёт МАХ по новой логике, 01.12–04.12.2026: закрытые после ТМК ЭЛН по дате проведения ТМК. Первый декабрьский срез, сравнение с ноябрём не выполняется.",
     "rows": [
       {
         "name": "АГРЫЗСКАЯ ЦРБ",
@@ -3853,40 +3853,40 @@
       },
       {
         "name": "АЗНАКАЕВСКАЯ ЦРБ",
-        "fact": 7,
-        "count": 7,
+        "fact": 18,
+        "count": 18,
         "oid": "1.2.643.5.1.13.13.12.2.16.1084",
         "previous": null,
         "trend": null
       },
       {
         "name": "АКСУБАЕВСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1156",
         "previous": null,
         "trend": null
       },
       {
         "name": "АКТАНЫШСКАЯ ЦРБ",
-        "fact": 1,
-        "count": 1,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1092",
         "previous": null,
         "trend": null
       },
       {
         "name": "АЛЕКСЕЕВСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1087",
         "previous": null,
         "trend": null
       },
       {
         "name": "АЛЬМЕТЬЕВСКАЯ РМБ",
-        "fact": 1,
-        "count": 1,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.44921",
         "previous": null,
         "trend": null
@@ -3901,16 +3901,16 @@
       },
       {
         "name": "АПАСТОВСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1152",
         "previous": null,
         "trend": null
       },
       {
         "name": "АРСКАЯ ЦРБ",
-        "fact": 2,
-        "count": 2,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1164",
         "previous": null,
         "trend": null
@@ -3925,8 +3925,8 @@
       },
       {
         "name": "БАВЛИНСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1129",
         "previous": null,
         "trend": null
@@ -3949,48 +3949,48 @@
       },
       {
         "name": "БУГУЛЬМИНСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1042",
         "previous": null,
         "trend": null
       },
       {
         "name": "БУИНСКАЯ ЦРБ",
-        "fact": 2,
-        "count": 2,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1120",
         "previous": null,
         "trend": null
       },
       {
         "name": "ВЕРХНЕУСЛОНСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1052",
         "previous": null,
         "trend": null
       },
       {
         "name": "ВЫСОКОГОРСКАЯ ЦРБ",
-        "fact": 3,
-        "count": 3,
+        "fact": 11,
+        "count": 11,
         "oid": "1.2.643.5.1.13.13.12.2.16.1050",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГП №7 г.Казань",
-        "fact": 1,
-        "count": 1,
+        "fact": 12,
+        "count": 12,
         "oid": "1.2.643.5.1.13.13.12.2.16.1113",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГКБ № 12 г.Казань",
-        "fact": 5,
-        "count": 5,
+        "fact": 25,
+        "count": 25,
         "oid": "1.2.643.5.1.13.13.12.2.16.28030",
         "previous": null,
         "trend": null
@@ -4005,16 +4005,16 @@
       },
       {
         "name": "ГКБ№7 ИМ. М.Н.САДЫКОВА г.Казань",
-        "fact": 10,
-        "count": 10,
+        "fact": 31,
+        "count": 31,
         "oid": "1.2.643.5.1.13.13.12.2.16.1163",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГБ № 11 г.Казань",
-        "fact": 1,
-        "count": 1,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1070",
         "previous": null,
         "trend": null
@@ -4029,8 +4029,8 @@
       },
       {
         "name": "ГБ №5 г.Наб. Челны",
-        "fact": 5,
-        "count": 5,
+        "fact": 11,
+        "count": 11,
         "oid": "1.2.643.5.1.13.13.12.2.16.1112",
         "previous": null,
         "trend": null
@@ -4045,48 +4045,48 @@
       },
       {
         "name": "ДГП № 6 г.Казань",
-        "fact": 0,
-        "count": 0,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1090",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГП № 10 г.Казань",
-        "fact": 1,
-        "count": 1,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1074",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГП №18 г.Казань",
-        "fact": 4,
-        "count": 4,
+        "fact": 12,
+        "count": 12,
         "oid": "1.2.643.5.1.13.13.12.2.16.1080",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГП № 20 г.Казань",
-        "fact": 1,
-        "count": 1,
+        "fact": 11,
+        "count": 11,
         "oid": "1.2.643.5.1.13.13.12.2.16.1178",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГП № 21 г.Казань",
-        "fact": 1,
-        "count": 1,
+        "fact": 23,
+        "count": 23,
         "oid": "1.2.643.5.1.13.13.12.2.16.1179",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГП №3 г.Наб.Челны",
-        "fact": 1,
-        "count": 1,
+        "fact": 7,
+        "count": 7,
         "oid": "1.2.643.5.1.13.13.12.2.16.1208",
         "previous": null,
         "trend": null
@@ -4101,16 +4101,16 @@
       },
       {
         "name": "ГП №6 г.Наб.Челны",
-        "fact": 1,
-        "count": 1,
+        "fact": 11,
+        "count": 11,
         "oid": "1.2.643.5.1.13.13.12.2.16.1051",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №7\"",
-        "fact": 1,
-        "count": 1,
+        "fact": null,
+        "count": null,
         "previous": null,
         "trend": null,
         "sourceStatus": "external_source",
@@ -4118,16 +4118,16 @@
       },
       {
         "name": "ГП № 7 г. Казань",
-        "fact": 2,
-        "count": 2,
+        "fact": 9,
+        "count": 9,
         "oid": "1.2.643.5.1.13.13.12.2.16.1153",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГП № 8 г.Казань",
-        "fact": 3,
-        "count": 3,
+        "fact": 10,
+        "count": 10,
         "oid": "1.2.643.5.1.13.13.12.2.16.1082",
         "previous": null,
         "trend": null
@@ -4142,16 +4142,16 @@
       },
       {
         "name": "ГВВ г.Наб.Челны",
-        "fact": 4,
-        "count": 4,
+        "fact": 8,
+        "count": 8,
         "oid": "1.2.643.5.1.13.13.12.2.16.1085",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГКБ № 7 г.Казань",
-        "fact": 7,
-        "count": 7,
+        "fact": 18,
+        "count": 18,
         "oid": "1.2.643.5.1.13.13.12.2.16.1123",
         "previous": null,
         "trend": null
@@ -4166,8 +4166,8 @@
       },
       {
         "name": "ДГП № 10 г.Казань",
-        "fact": 0,
-        "count": 0,
+        "fact": 4,
+        "count": 4,
         "oid": "1.2.643.5.1.13.13.12.2.16.1199",
         "previous": null,
         "trend": null
@@ -4182,16 +4182,16 @@
       },
       {
         "name": "ДГП №2 г.Наб.Челны",
-        "fact": 3,
-        "count": 3,
+        "fact": 11,
+        "count": 11,
         "oid": "1.2.643.5.1.13.13.12.2.16.1045",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДГП №3 г.Наб.Челны",
-        "fact": 0,
-        "count": 0,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1067",
         "previous": null,
         "trend": null
@@ -4214,16 +4214,16 @@
       },
       {
         "name": "ДГП №5 г.Наб.Челны",
-        "fact": 0,
-        "count": 0,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1089",
         "previous": null,
         "trend": null
       },
       {
         "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
-        "fact": 1,
-        "count": 1,
+        "fact": null,
+        "count": null,
         "previous": null,
         "trend": null,
         "sourceStatus": "external_source",
@@ -4239,40 +4239,40 @@
       },
       {
         "name": "ДРКБ МЗ РТ",
-        "fact": 3,
-        "count": 3,
+        "fact": 12,
+        "count": 12,
         "oid": "1.2.643.5.1.13.13.12.2.16.1155",
         "previous": null,
         "trend": null
       },
       {
         "name": "ДРОЖЖАНОВСКАЯ ЦРБ",
-        "fact": 2,
-        "count": 2,
+        "fact": 9,
+        "count": 9,
         "oid": "1.2.643.5.1.13.13.12.2.16.1105",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЕЛАБУЖСКАЯ ЦРБ",
-        "fact": 3,
-        "count": 3,
+        "fact": 12,
+        "count": 12,
         "oid": "1.2.643.5.1.13.13.12.2.16.1093",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЗАИНСКАЯ ЦРБ",
-        "fact": 5,
-        "count": 5,
+        "fact": 13,
+        "count": 13,
         "oid": "1.2.643.5.1.13.13.12.2.16.1072",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЗЕЛЕНОДОЛЬСКАЯ ЦРБ",
-        "fact": 5,
-        "count": 5,
+        "fact": 6,
+        "count": 6,
         "oid": "1.2.643.5.1.13.13.12.2.16.1139",
         "previous": null,
         "trend": null
@@ -4287,8 +4287,8 @@
       },
       {
         "name": "КАМСКО-ПОЛЯНСКАЯ РБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1165",
         "previous": null,
         "trend": null
@@ -4303,72 +4303,72 @@
       },
       {
         "name": "КДМЦ г.Наб.Челны",
-        "fact": 0,
-        "count": 0,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1065",
         "previous": null,
         "trend": null
       },
       {
         "name": "КМУ г.Казань",
-        "fact": 0,
-        "count": 0,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1125",
         "previous": null,
         "trend": null
       },
       {
         "name": "КБ №2 г.Казань",
-        "fact": 6,
-        "count": 6,
+        "fact": 8,
+        "count": 8,
         "oid": "1.2.643.5.1.13.13.12.2.16.1185",
         "previous": null,
         "trend": null
       },
       {
         "name": "КУКМОРСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1144",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЛАИШЕВСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 7,
+        "count": 7,
         "oid": "1.2.643.5.1.13.13.12.2.16.1149",
         "previous": null,
         "trend": null
       },
       {
         "name": "ЛЕНИНОГОРСКАЯ ЦРБ",
-        "fact": 3,
-        "count": 3,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.1073",
         "previous": null,
         "trend": null
       },
       {
         "name": "МАМАДЫШСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1104",
         "previous": null,
         "trend": null
       },
       {
         "name": "МЕНДЕЛЕЕВСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1058",
         "previous": null,
         "trend": null
       },
       {
         "name": "МЕНЗЕЛИНСКАЯ ЦРБ",
-        "fact": 6,
-        "count": 6,
+        "fact": 9,
+        "count": 9,
         "oid": "1.2.643.5.1.13.13.12.2.16.1101",
         "previous": null,
         "trend": null
@@ -4383,8 +4383,8 @@
       },
       {
         "name": "НДРБ С ПЦ г.Нижнекамск",
-        "fact": 2,
-        "count": 2,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1171",
         "previous": null,
         "trend": null
@@ -4399,16 +4399,16 @@
       },
       {
         "name": "НУРЛАТСКАЯ ЦРБ",
-        "fact": 0,
-        "count": 0,
+        "fact": 4,
+        "count": 4,
         "oid": "1.2.643.5.1.13.13.12.2.16.1138",
         "previous": null,
         "trend": null
       },
       {
         "name": "НЦРМБ г.Нижнекамск",
-        "fact": 12,
-        "count": 12,
+        "fact": 41,
+        "count": 41,
         "oid": "1.2.643.5.1.13.13.12.2.16.1192",
         "previous": null,
         "trend": null
@@ -4423,32 +4423,32 @@
       },
       {
         "name": "РКБ МЗ РТ",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "oid": "1.2.643.5.1.13.13.12.2.16.1094",
         "previous": null,
         "trend": null
       },
       {
         "name": "РКОД МЗ РТ ИМ. ПРОФ. М.З.СИГАЛА г.Казань",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "oid": "1.2.643.5.1.13.13.12.2.16.1063",
         "previous": null,
         "trend": null
       },
       {
         "name": "РКПД г.Казань",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "oid": "1.2.643.5.1.13.13.12.2.16.1049",
         "previous": null,
         "trend": null
       },
       {
         "name": "РЫБНО-СЛОБОДСКАЯ ЦРБ",
-        "fact": 2,
-        "count": 2,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1133",
         "previous": null,
         "trend": null
@@ -4463,8 +4463,8 @@
       },
       {
         "name": "САРМАНОВСКАЯ ЦРБ",
-        "fact": 1,
-        "count": 1,
+        "fact": 4,
+        "count": 4,
         "oid": "1.2.643.5.1.13.13.12.2.16.1169",
         "previous": null,
         "trend": null
@@ -4479,8 +4479,8 @@
       },
       {
         "name": "ТУКАЕВСКАЯ ЦРБ",
-        "fact": 2,
-        "count": 2,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.1140",
         "previous": null,
         "trend": null
@@ -4503,8 +4503,8 @@
       },
       {
         "name": "ЦГКБ № 18 ИМ. ПРОФ. К.Ш. ЗЫЯТДИНОВА г.Казань",
-        "fact": 10,
-        "count": 10,
+        "fact": 17,
+        "count": 17,
         "oid": "1.2.643.5.1.13.13.12.2.16.1151",
         "previous": null,
         "trend": null
@@ -4527,8 +4527,8 @@
       },
       {
         "name": "ООО \"КДЦ Авиастроительного района\"",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "sourceStatus": "external_source",
         "previous": null,
         "trend": null,
@@ -4536,8 +4536,8 @@
       },
       {
         "name": "ООО \"КДЦ на Четаева\"",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "sourceStatus": "external_source",
         "previous": null,
         "trend": null,
@@ -4545,8 +4545,8 @@
       },
       {
         "name": "ООО \"Красноключинский центр семейной медицины\"",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "sourceStatus": "external_source",
         "previous": null,
         "trend": null,
@@ -4554,8 +4554,8 @@
       },
       {
         "name": "ООО \"ММЦ Профмедицина-НК\"",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "sourceStatus": "external_source",
         "previous": null,
         "trend": null,
@@ -4563,8 +4563,8 @@
       },
       {
         "name": "ООО \"Ситидок-Эксперт Казань\"",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "sourceStatus": "external_source",
         "previous": null,
         "trend": null,
@@ -4572,8 +4572,8 @@
       },
       {
         "name": "ООО МО СПАСЕНИЕ",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "sourceStatus": "external_source",
         "previous": null,
         "trend": null,
@@ -4581,8 +4581,8 @@
       },
       {
         "name": "Филиал  РКПД г.Зеленодольск",
-        "fact": 0,
-        "count": 0,
+        "fact": null,
+        "count": null,
         "oid": "1.2.643.5.1.13.13.12.2.16.9258",
         "previous": null,
         "trend": null
@@ -4590,8 +4590,8 @@
       {
         "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №7\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1115",
-        "fact": null,
-        "count": null,
+        "fact": 2,
+        "count": 2,
         "previous": null,
         "trend": null,
         "sourceStatus": "no_source_row",
@@ -4620,8 +4620,8 @@
       {
         "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1066",
-        "fact": null,
-        "count": null,
+        "fact": 7,
+        "count": 7,
         "previous": null,
         "trend": null,
         "sourceStatus": "no_source_row",
@@ -4632,7 +4632,7 @@
     "previousPeriod": null,
     "periodKind": "operational",
     "comparisonReset": true,
-    "source": "ТМК_МАХ с 40 СЭМД_01.12.-03.12. (Выгрузка из ГИС 04.12.).xlsx"
+    "source": "ТМК_МАХ - v2 - 941018f2-7424-496d-a926-b66e481f916c.xlsx"
   },
   "shortInputAmb": {
     "name": "Количество случаев краткого ввода — амбулаторно",

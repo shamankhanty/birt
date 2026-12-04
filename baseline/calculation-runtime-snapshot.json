@@ -220,13 +220,13 @@
       "source": "page-baseline"
     },
     "elnMaxCount": {
-      "fact": 148,
+      "fact": 455,
       "plan": 9000,
-      "date": "03.12.2026",
+      "date": "04.12.2026",
       "previous": 0,
-      "trend": 148,
-      "quantity": 148,
-      "numerator": 148,
+      "trend": 455,
+      "quantity": 455,
+      "numerator": 455,
       "denominator": null,
       "method": "count_rows",
       "source": "mo-data"
@@ -376,13 +376,13 @@
       "source": "page-baseline"
     },
     "tmkMaxCount": {
-      "fact": 445,
+      "fact": 1743,
       "plan": 16000,
-      "date": "03.12.2026",
+      "date": "04.12.2026",
       "previous": 0,
-      "trend": 445,
-      "quantity": 445,
-      "numerator": 445,
+      "trend": 1743,
+      "quantity": 1743,
+      "numerator": 1743,
       "denominator": null,
       "method": "count_rows",
       "source": "mo-data"
