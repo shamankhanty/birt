@@ -170,7 +170,7 @@
       "source": "app/mo-data.json"
     },
     "tmkMaxCount": {
-      "plan": 10000,
+      "plan": 16000,
       "direction": "higher",
       "source": "app/operational-mo.json"
     },
@@ -190,7 +190,7 @@
       "source": "app/operational-mo.json"
     },
     "elnMaxCount": {
-      "plan": 10000,
+      "plan": 9000,
       "direction": "higher",
       "source": "app/operational-mo.json"
     },
@@ -544,10 +544,10 @@
       ]
     },
     "elnMaxCount": {
-      "plan": 10000,
-      "planPeriod": null,
+      "plan": 9000,
+      "planPeriod": "декабрь 2026",
       "direction": "higher",
-      "periodKind": "cumulative",
+      "periodKind": "operational",
       "ratingPolicy": "conditional",
       "ratingActive": false,
       "ratingBlock": "readiness",
@@ -680,10 +680,10 @@
       ]
     },
     "tmkMaxCount": {
-      "plan": 10000,
-      "planPeriod": null,
+      "plan": 16000,
+      "planPeriod": "декабрь 2026",
       "direction": "higher",
-      "periodKind": "cumulative",
+      "periodKind": "operational",
       "ratingPolicy": "conditional",
       "ratingActive": false,
       "ratingBlock": "readiness",

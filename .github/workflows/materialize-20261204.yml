@@ -1,0 +1,37 @@
+name: Materialize reviewed 04 December aggregate JSON
+on:
+  push:
+    branches: ['update/2026-12-04-operational']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and materialize aggregate files
+        run: |
+          python3 - <<'PY'
+          import json,base64,gzip,hashlib
+          from pathlib import Path
+          expected={
+            'app/error-cumulative.json':'d881beb91dc55e6089d31c771665a67d043bbbdab822b0f73d4868c177560b2b',
+            'app/operational-history.json':'10adcda1295a5062546a347d81aba7461fd3756e882465ce3ed6f289ae2aca12',
+            'app/physician-weekly-snapshot.json':'c2a12e5acd7a09390092c851d94239027902f8f329aea41c78336c522503dcb9'
+          }
+          records=json.loads(Path('release-transfer-20261204.json').read_text())
+          assert len(records)==len(expected) and {r['path'] for r in records}==set(expected)
+          for r in records:
+            b=gzip.decompress(base64.b64decode(r['gzip'],validate=True))
+            assert hashlib.sha256(b).hexdigest()==expected[r['path']]==r['sha256']
+            json.loads(b)
+            Path(r['path']).write_bytes(b)
+          PY
+      - name: Commit only verified aggregate data and remove temporary transport
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/error-cumulative.json app/operational-history.json app/physician-weekly-snapshot.json
+          git rm release-transfer-20261204.json .github/workflows/materialize-20261204.yml
+          git commit -m "Materialize SHA-verified aggregate operational data"
+          git push origin HEAD:refs/heads/update/2026-12-04-operational

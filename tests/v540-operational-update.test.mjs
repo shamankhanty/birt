@@ -15,9 +15,9 @@ test('v5.4.0 header separates operational cut from full-month rating', () => {
 test('MAX compares the current export with the previous export without calling it a week', () => {
   for (const id of ['tmkMaxCount','elnMaxCount']) {
     assert.match(op[id].date, /^\d{2}\.\d{2}\.2026$/u);
-    assert.match(op[id].period, /^01\.01–\d{2}\.\d{2}\.2026$/u);
-    assert.match(op[id].previousDate, /^\d{2}\.\d{2}\.2026$/u);
-    assert.match(op[id].previousPeriod, /^01\.01[–-]\d{2}\.\d{2}\.2026$/u);
+    assert.match(op[id].period, /^01\.12–\d{2}\.12\.2026$/u);
+    assert.equal(op[id].previousDate, null);
+    assert.equal(op[id].previousPeriod, null);
   }
   assert.ok(page.includes('Оперативно — текущая выгрузка к срезу от 5 дней назад'));
   assert.ok(page.includes('Предыдущая выгрузка'));

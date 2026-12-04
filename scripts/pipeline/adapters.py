@@ -733,9 +733,9 @@ def parse_certificates(path: Path, end: date | None = None, metric: str | None =
     return out
 
 
-def adapt_certificates(app: Path, source: Path, end: date, metric: str, family: str) -> AdapterResult:
+def adapt_certificates(app: Path, source: Path, end: date, metric: str, family: str, *, accepted_report_period=False) -> AdapterResult:
     mo,details,monthly=(load(app,x) for x in ["mo-data.json","mo-details.json","monthly-mo.json"])
-    raw = parse_certificates(source, end, metric)
+    raw = parse_certificates(source, None if accepted_report_period else end, metric)
     if metric == "death":
         # The source identifies the Kazan branch explicitly.  Do not let the
         # similarly named Naberezhnye Chelny organization inherit its cases.
@@ -798,7 +798,7 @@ def adapt_certificates(app: Path, source: Path, end: date, metric: str, family: 
         previous_month_date = date.fromordinal(previous_month_end)
         comparator = next((cut for cut in comparable if cut.get("date") == date_ru(previous_month_date)), None)
         monthly[metric] = monthly_payload(previous_resolved(comparator, metric) if comparator else {}, cur, end)
-    mo[metric]["note"] = "ГИС ЭЗ РТ; включены только записи по явно указанной дате события до конца отчётного периода включительно. Уникальные номера свидетельств, статус «Зарегистрирован». Дата формирования файла не заменяет период."
+    mo[metric]["note"] = ("ГИС ЭЗ РТ; весь согласованный отчёт за 01.01–" + date_ru(end) + ". Уникальные номера свидетельств, статус «Зарегистрирован». Дата выдачи не подменяет дату события или среза.") if accepted_report_period else "ГИС ЭЗ РТ; включены только записи по явно указанной дате события до конца отчётного периода включительно. Уникальные номера свидетельств, статус «Зарегистрирован». Дата формирования файла не заменяет период."
     for name,data in [("mo-data.json",mo),("mo-details.json",details),("monthly-mo.json",monthly)]:save(app,name,data)
     return AdapterResult("core_monthly",[family],"PASS",["mo-data.json","mo-details.json","monthly-mo.json"],[source.name],{"rows":len(rows),"numerator":num,"denominator":total,"fact":num/total*100 if total else None},[],[])
 
@@ -815,13 +815,15 @@ def parse_max(path: Path, col: int) -> list[dict]:
     return out
 
 
-def adapt_max(app: Path, source: Path, end: date, only_metric=None) -> AdapterResult:
+def adapt_max(app: Path, source: Path, end: date, only_metric=None, *, december_only=False) -> AdapterResult:
     operational,monthly=(load(app,x) for x in ["operational-mo.json","monthly-mo.json"]); facts={}
     for metric,col in [("tmkMaxCount",3),("elnMaxCount",4)]:
         if only_metric and metric!=only_metric: continue
         base=operational.get(metric,{})
-        cur=source_rows(parse_max(source,col),metric); prev=previous_resolved(base,metric); rows=[]
-        if base.get('date') and end > parse_ru_date(base['date']):
+        cur=source_rows(parse_max(source,col),metric)
+        reset=december_only and not str(base.get('period','')).startswith('01.12')
+        prev=previous_resolved(base,metric) if not reset else {}; rows=[]
+        if not reset and base.get('date') and end > parse_ru_date(base['date']):
             assert_cumulative_not_decreased(metric, list(prev.values()), cur)
         same_cut=base.get("date")==date_ru(end)
         for x in cur:
@@ -831,10 +833,15 @@ def adapt_max(app: Path, source: Path, end: date, only_metric=None) -> AdapterRe
             # Approved MAX source convention: this label is the contextual
             # Spassk row, not a second line in addition to РКБ МЗ РТ.
             final_rows = [row for row in final_rows if not (row.get("sourceStatus") == "no_source_row" and "ркб мз рт" in norm(row.get("name")))]
-        operational[metric]={**base,"date":date_ru(end),"period":period_cumulative(end),
-            "previousDate": base.get("previousDate") if same_cut else base.get("date"),
-            "previousPeriod": base.get("previousPeriod") if same_cut else base.get("period"),
+        operational[metric]={**base,"date":date_ru(end),"period":f"01.12–{date_ru(end)}" if december_only else period_cumulative(end),
+            "previousDate": None if reset else base.get("previousDate") if same_cut else base.get("date"),
+            "previousPeriod": None if reset else base.get("previousPeriod") if same_cut else base.get("period"),
             "rows":final_rows}
+        if december_only:
+            operational[metric]["periodKind"]="operational"
+            operational[metric]["note"]="ГИС ЭЗ РТ, СЭМД 40: только декабрьский факт. Сравнение только с предыдущей декабрьской выгрузкой."
+            if reset: operational[metric]["comparisonReset"]=True
+            else: operational[metric].pop("comparisonReset",None)
         if is_full_month(end): monthly[metric]=monthly_payload(prev,cur,end,"count")
         facts[metric]={"rows":len(rows),"total":sum(x["count"] for x in cur)}
     save(app,"operational-mo.json",operational);save(app,"monthly-mo.json",monthly)
@@ -1507,8 +1514,14 @@ def _asu_rows(path: Path):
             if proc.returncode or not converted.exists():
                 raise RuntimeError(f"Не удалось прочитать legacy .xls АСУ СМП: {proc.stderr[-500:]}")
             wb=open_workbook(converted,read_only=False,data_only=True);ws=wb.active
-            for row in ws.iter_rows(min_row=9):
-                vals=[c.value for c in row];yield vals,bool(row[0].font.bold)
+            header_seen=False
+            for row in ws.iter_rows():
+                vals=[c.value for c in row]
+                if str(vals[0] or "").strip()=="Станция СМП" and "Количество карт" in str(vals[1]):
+                    header_seen=True
+                    continue
+                if header_seen: yield vals,bool(row[0].font.bold)
+            wb.close()
         return
 
 

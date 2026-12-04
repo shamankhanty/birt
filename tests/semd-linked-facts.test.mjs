@@ -5,8 +5,8 @@ import { createSemdLinkedFacts } from '../lib/semd-linked-facts.js';
 const load = name => JSON.parse(readFileSync(new URL('../app/'+name+'.json',import.meta.url),'utf8'));
 const report=load('semd-summary'), frloz=load('frloz-types'), remd=load('test-remd-six-types'), frllo=load('frllo-october-2026'), contract=load('contract-semd-monitoring'), control=load('federal-control');
 const build=(r=report,t=remd)=>createSemdLinkedFacts(r,frloz,t,frllo,contract,control);
-test('latest SEMD snapshot: exact counts and separate status',()=>{
- const a=build();
+test('2 December historical SEMD snapshot: exact counts and separate status',()=>{
+ const a=build(load('semd-summary-2026-12-02'));
  assert.equal(a.frlozRegistered,24);
  assert.equal(a.frlozMissing,0);
  assert.match(a.patches['6'].regionalFact,/24 из 35/);
