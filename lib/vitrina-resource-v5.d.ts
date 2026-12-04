@@ -7,3 +7,7 @@ export function emptyVitrinaCounts():VitrinaCounts;
 export function countVitrinaResources(rows:{mask:number}[]):VitrinaCounts;
 export function sumVitrinaCounts(rows:VitrinaCounts[]):VitrinaCounts;
 export function vitrinaRate(n:number,d:number):number|null;
+
+export type VitrinaSort="name"|"total"|"controlled"|"yes"|"no"|"outside"|"rate"|"reportRate"|"mode"|"position"|"federal"|"specialty";
+export type VitrinaSortDirection="asc"|"desc";
+export function compareVitrinaOrganizations(a:VitrinaCounts&{name:string;code:string},b:VitrinaCounts&{name:string;code:string},key:VitrinaSort,direction:VitrinaSortDirection):number;
