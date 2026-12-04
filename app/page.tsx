@@ -6899,7 +6899,6 @@ export default function Home() {
                         {row.name}
                       </button>
                     </h3>
-                    <SemdVisibleFacts metric={`federal:${federalSet}:${row.id}`} regionalId={row.regionalId} />
                     <div className="federalPlanFacts">
                       <div>
                         <small>Факт РТ · {assessment.period}</small>
