@@ -85,3 +85,23 @@
 .v5 .v213-resource-table td:nth-child(n+4){white-space:normal;min-width:92px;line-height:1.25}
 .v5 .v5-table-explanation{font-size:12px;line-height:1.4;margin:0 0 8px}
 @media(max-width:1450px){.v5 .v213-layout{grid-template-columns:1fr}}
+
+/* Sortable organization rating; maintain sticky headings and compact table layout. */
+.v5-rating .v5-sort-header{display:flex;align-items:flex-end;justify-content:flex-end;gap:4px;width:100%;border:0;background:transparent;color:inherit;padding:0;text-align:inherit;font:inherit;cursor:pointer}
+.v5-rating th:first-child .v5-sort-header{justify-content:flex-start}
+.v5-rating .v5-sort-header:hover,.v5-rating .v5-sort-header:focus-visible{color:#145a3d;text-decoration:underline}
+.v5-rating .v5-sort-header:focus-visible{outline:2px solid #196d4d;outline-offset:2px;border-radius:2px}
+.v5-rating .v5-sort-arrow{color:#60766a;flex:none;font-size:12px}
+.v5-rating th[aria-sort]{background:#dcece3}
+.v5-rating th[aria-sort] .v5-sort-arrow{color:#145a3d;font-weight:700}
+
+/* Rating heatmap: semantic colors, not target thresholds. No color-only change to data. */
+.v5-rating-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:12px}
+.v5-rating-legend>span{border-radius:4px;padding:4px 7px;font-weight:600}
+.v5-rating-legend>small{flex:1 1 100%;color:#526a5e;line-height:1.4}
+.v5-rating td[class*="v5-tone-"]{font-weight:600}
+.v5-tone-critical{color:#8e2020;background:#f8d7d7}
+.v5-tone-low{color:#9e2929;background:#fff0ee}
+.v5-tone-partial{color:#805000;background:#fff0ce}
+.v5-tone-good{color:#14633f;background:#e1f3e7}
+.v5-tone-neutral{color:#627168;background:#f2f5f3}
