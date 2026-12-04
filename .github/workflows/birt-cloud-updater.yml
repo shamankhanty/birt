@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   update:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && (startsWith(github.event.issue.title, 'BIRT UPDATE') || startsWith(github.event.issue.title, 'BIRT PUBLISH') || startsWith(github.event.issue.title, 'BIRT ARCHIVE VERIFIED')))
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && github.event.issue.author_association == 'OWNER' && (startsWith(github.event.issue.title, 'BIRT UPDATE') || startsWith(github.event.issue.title, 'BIRT PUBLISH') || startsWith(github.event.issue.title, 'BIRT ARCHIVE VERIFIED')))
     runs-on: ubuntu-latest
     env:
       YANDEX_DISK_TOKEN: ${{ secrets.YANDEX_DISK_TOKEN }}
@@ -49,37 +49,11 @@ jobs:
         id: updater
         continue-on-error: true
         run: |
-          python scripts/local_updater_v2.py --inbox "$RUNNER_TEMP/BIRT/INBOX" --output "$RUNNER_TEMP/BIRT/REPORTS" --settle 0 --force | tee "$RUNNER_TEMP/BIRT/console.txt"
-          code=${PIPESTATUS[0]}
+          set +e
+          python scripts/local_updater_v2.py --inbox "$RUNNER_TEMP/BIRT/INBOX" --output "$RUNNER_TEMP/BIRT/REPORTS" --settle 0 --force > "$RUNNER_TEMP/BIRT/console.txt" 2>&1
+          code=$?
+          set -e
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
-
-      - name: Package result
-        if: always()
-        run: |
-          mkdir -p "$RUNNER_TEMP/BIRT/result"
-          cp -a "$RUNNER_TEMP/BIRT/REPORTS/." "$RUNNER_TEMP/BIRT/result/" || true
-          cp "$RUNNER_TEMP/BIRT/console.txt" "$RUNNER_TEMP/BIRT/result/console.txt" || true
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          from openpyxl import load_workbook
-          inbox=Path(os.environ["RUNNER_TEMP"])/"BIRT"/"INBOX"
-          out=Path(os.environ["RUNNER_TEMP"])/"BIRT"/"result"/"source-diagnostics.json"
-          result=[]
-          for p in sorted(inbox.glob("*.xlsx")):
-              if "медкниж" not in p.name.lower() and "госпитал" not in p.name.lower():
-                  continue
-              wb=load_workbook(p, read_only=True, data_only=True)
-              book={"file":p.name,"sheets":[]}
-              for ws in wb.worksheets:
-                  rows=[]
-                  for row in ws.iter_rows(min_row=1,max_row=min(ws.max_row,25),values_only=True):
-                      vals=[str(v)[:300] for v in row if v not in (None,"")]
-                      if vals: rows.append(vals)
-                  book["sheets"].append({"title":ws.title,"max_row":ws.max_row,"max_column":ws.max_column,"first_nonempty_rows":rows})
-              result.append(book)
-          out.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
-          PY
 
       - name: Promote accepted candidate to main
         id: promotion
@@ -92,7 +66,10 @@ jobs:
             exit 0
           fi
           run_dir=$(dirname "$report")
-          node scripts/promote-current-production.mjs --candidate "$run_dir"
+          if ! node scripts/promote-current-production.mjs --candidate "$run_dir" > "$RUNNER_TEMP/BIRT/promotion.log" 2>&1; then
+            echo "Candidate promotion rejected by validation gates."
+            exit 1
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add app baseline validation
@@ -131,15 +108,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-pages.yml --ref main
-
-      - name: Upload candidate and report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: birt-cloud-update-result
-          path: ${{ runner.temp }}/BIRT/result
-          if-no-files-found: error
-          retention-days: 30
 
       - name: Fail only on STOP/system failure
         if: always()
