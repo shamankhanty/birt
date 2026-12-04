@@ -42,8 +42,8 @@ test("Vitrina quality preserves source values and ties while sorting", () => {
   assert.deepEqual(sortVitrinaQualityRows(result.rows).map(row => row.id), ["a", "b"]);
 });
 
-test("I38.13 source totals reconcile at organization and specialty levels",()=>{
-  const report=JSON.parse(readFileSync("app/vitrina-resource-report.json","utf8"));
+test("Archived I38.13 v4 source totals reconcile at organization and specialty levels",()=>{
+  const report=JSON.parse(readFileSync("app/vitrina-archive-20261130-report.json","utf8"));
   assert.equal(report.version,4);
   assert.equal(report.organizations.length,137);
   assert.equal(report.organizations.reduce((n,o)=>n+o.yes,0),2164);
@@ -60,9 +60,9 @@ test("I38.13 source totals reconcile at organization and specialty levels",()=>{
     }
   }
 });
-test("Version 4 detail rows reconcile exactly with report, unique IDs and source checksum",()=>{
- const report=JSON.parse(readFileSync("app/vitrina-resource-report.json","utf8"));
- const details=JSON.parse(readFileSync("app/vitrina-resource-details.json","utf8"));
+test("Archived version 4 detail rows reconcile exactly with report, unique IDs and source checksum",()=>{
+ const report=JSON.parse(readFileSync("app/vitrina-archive-20261130-report.json","utf8"));
+ const details=JSON.parse(readFileSync("archive/vitrina/2026-11-30/details.json","utf8"));
  assert.equal(report.sha256,details.sha256);
  assert.equal(details.version,4);
  assert.equal(details.rows.length,8043);
