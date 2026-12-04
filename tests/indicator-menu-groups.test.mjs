@@ -20,10 +20,10 @@ const groups = buildIndicatorMenuGroups(control, metricIds);
 test('all 78 indicator cards are assigned exactly once to the agreed six groups', () => {
   assert.deepEqual(groups.map(group => [group.id, group.items.length]), [
     ['agreement-regular', 10],
+    ['collegium', 28],
+    ['max', 3],
     ['agreement-periodic', 12],
     ['contract', 19],
-    ['max', 3],
-    ['collegium', 28],
     ['reference', 6],
   ]);
   const items = groups.flatMap(group => group.items);
