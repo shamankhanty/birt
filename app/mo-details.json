@@ -1,44 +1,44 @@
 {
   "egpu": {
     "гкб №12 казань": {
-      "volume": 1756,
-      "registered": 1756
+      "volume": 1784,
+      "registered": 1784
     },
     "альметьевская рмб альметьевск": {
       "volume": 19,
       "registered": 19
     },
     "городская больница №2 г набережные челны набережные челны": {
-      "volume": 590,
-      "registered": 588
+      "volume": 600,
+      "registered": 598
     },
     "городская поликлиника №3 г набережные челны набережные челны": {
-      "volume": 763,
-      "registered": 763
+      "volume": 774,
+      "registered": 774
     },
     "городская больница №5 г набережные челны набережные челны": {
-      "volume": 805,
-      "registered": 805
+      "volume": 822,
+      "registered": 820
     },
     "госпиталь для ветеранов войн г н челны набережные челны": {
       "volume": 122,
-      "registered": 121
+      "registered": 122
     },
     "детская городская поликлиника №3 набережные челны": {
-      "volume": 285,
-      "registered": 285
+      "volume": 288,
+      "registered": 288
     },
     "городская поликлиника №4 им л н ганиевой набережные челны": {
-      "volume": 1049,
-      "registered": 1049
+      "volume": 1092,
+      "registered": 1091
     },
     "детская городская поликлиника №2 г набережные челны набережные челны": {
-      "volume": 162,
-      "registered": 162
+      "volume": 166,
+      "registered": 165
     },
     "детская городская поликлиника №4 им ф г ахмеровой набережные челны": {
-      "volume": 275,
-      "registered": 275
+      "volume": 277,
+      "registered": 276
     },
     "детская городская поликлиника №5 г набережные челны набережные челны": {
       "volume": 11,
@@ -49,64 +49,64 @@
       "registered": 7
     },
     "городская поликлиника №6 г набережные челны набережные челны": {
-      "volume": 1459,
-      "registered": 1459
+      "volume": 1474,
+      "registered": 1472
     },
     "городская поликлиника №7 набережные челны": {
-      "volume": 1058,
-      "registered": 1058
+      "volume": 1075,
+      "registered": 1075
     },
     "кдмц набережные челны": {
       "volume": 119,
       "registered": 119
     },
     "камско полянская рб камские поляны": {
-      "volume": 74,
+      "volume": 75,
       "registered": 74
     },
     "нцрмб нижнекамск": {
-      "volume": 1614,
-      "registered": 1614
+      "volume": 1635,
+      "registered": 1635
     },
     "ндрб с пц нижнекамск": {
-      "volume": 369,
+      "volume": 370,
       "registered": 369
     },
     "альметьевская црб альметьевск": {
-      "volume": 1908,
-      "registered": 1803
+      "volume": 1927,
+      "registered": 1817
     },
     "бугульминская црб бугульма": {
-      "volume": 332,
-      "registered": 332
+      "volume": 339,
+      "registered": 339
     },
     "елабужская црб елабуга": {
-      "volume": 852,
-      "registered": 852
+      "volume": 859,
+      "registered": 859
     },
     "зеленодольская црб зеленодольск": {
-      "volume": 891,
-      "registered": 891
+      "volume": 914,
+      "registered": 914
     },
     "лениногорская црб лениногорск": {
-      "volume": 253,
-      "registered": 253
+      "volume": 257,
+      "registered": 257
     },
     "чистопольская црб чистополь": {
-      "volume": 355,
-      "registered": 355
+      "volume": 362,
+      "registered": 360
     },
     "азнакаевская црб азнакаево": {
-      "volume": 142,
-      "registered": 142
+      "volume": 144,
+      "registered": 144
     },
     "заинская црб заинск": {
-      "volume": 70,
-      "registered": 70
+      "volume": 72,
+      "registered": 72
     },
     "агрызская црб агрыз": {
-      "volume": 48,
-      "registered": 47
+      "volume": 49,
+      "registered": 48
     },
     "аксубаевская црб аксубаево": {
       "volume": 43,
@@ -129,8 +129,8 @@
       "registered": 23
     },
     "арская црб арск": {
-      "volume": 85,
-      "registered": 85
+      "volume": 86,
+      "registered": 86
     },
     "атнинская црб большая атня": {
       "volume": 32,
@@ -141,20 +141,20 @@
       "registered": 97
     },
     "бавлинская црб бавлы": {
-      "volume": 25,
-      "registered": 25
+      "volume": 26,
+      "registered": 26
     },
     "балтасинская црб балтаси": {
-      "volume": 60,
-      "registered": 60
+      "volume": 61,
+      "registered": 61
     },
     "верхнеуслонская црб верхний услон": {
-      "volume": 95,
-      "registered": 95
+      "volume": 98,
+      "registered": 98
     },
     "высокогорская црб ж д станции высокая гора": {
-      "volume": 790,
-      "registered": 786
+      "volume": 800,
+      "registered": 795
     },
     "дрожжановская црб старое дрожжаное": {
       "volume": 20,
@@ -165,23 +165,23 @@
       "registered": 11
     },
     "камско устьинская црб камское устье": {
-      "volume": 45,
-      "registered": 45
+      "volume": 46,
+      "registered": 46
     },
     "кукморская црб кукмор": {
       "volume": 131,
       "registered": 131
     },
     "лаишевская црб лаишево": {
-      "volume": 1019,
-      "registered": 1012
+      "volume": 1036,
+      "registered": 1023
     },
     "мамадышская црб мамадыш": {
       "volume": 217,
       "registered": 217
     },
     "менделеевская црб менделеевск": {
-      "volume": 84,
+      "volume": 86,
       "registered": 84
     },
     "мензелинская црб мензелинск": {
@@ -197,15 +197,15 @@
       "registered": 19
     },
     "нурлатская црб нурлат": {
-      "volume": 264,
-      "registered": 264
+      "volume": 266,
+      "registered": 266
     },
     "пестречинская црб пестрецы": {
-      "volume": 949,
-      "registered": 949
+      "volume": 973,
+      "registered": 973
     },
     "рыбно слободская црб рыбная слобода": {
-      "volume": 35,
+      "volume": 36,
       "registered": 35
     },
     "сабинская црб богатые сабы": {
@@ -221,154 +221,182 @@
       "registered": 32
     },
     "тукаевская црб совхоза татарстан": {
-      "volume": 195,
-      "registered": 195
+      "volume": 196,
+      "registered": 196
     },
     "черемшанская црб черемшан": {
       "volume": 12,
       "registered": 12
     },
     "тюлячинская црб тюлячи": {
-      "volume": 67,
-      "registered": 67
+      "volume": 72,
+      "registered": 72
     },
     "уруссинская црб уруссу": {
       "volume": 48,
       "registered": 48
     },
     "городская больница №11 г казани казань": {
-      "volume": 1259,
-      "registered": 1259
+      "volume": 1273,
+      "registered": 1266
     },
     "детская городская клиническая больница №7 г казани казань": {
-      "volume": 237,
-      "registered": 237
+      "volume": 244,
+      "registered": 242
     },
     "клиника латыпова р м казань": {
       "volume": 15,
       "registered": 0
     },
     "городская поликлиника №7 г казани казань": {
-      "volume": 63,
-      "registered": 63
+      "volume": 66,
+      "registered": 64
     },
     "детская городская поликлиника №2 г казани казань": {
-      "volume": 435,
-      "registered": 435
+      "volume": 440,
+      "registered": 440
     },
     "клиническая больница №2 г казани казань": {
       "volume": 283,
       "registered": 283
     },
     "детская городская поликлиника №4 г казани казань": {
-      "volume": 380,
-      "registered": 380
+      "volume": 389,
+      "registered": 389
     },
     "госпиталь для ветеранов войн г казани казань": {
       "volume": 10,
       "registered": 10
     },
     "гкб №16 г казани казань": {
-      "volume": 1967,
-      "registered": 1967
+      "volume": 2001,
+      "registered": 1998
     },
     "городская детская больница №1 имени м ш уразаевой г казани казань": {
-      "volume": 156,
-      "registered": 156
+      "volume": 161,
+      "registered": 160
     },
     "гкб №7 им м н садыкова казань": {
-      "volume": 4186,
-      "registered": 4186
+      "volume": 4227,
+      "registered": 4227
     },
     "городская поликлиника №10 г казани казань": {
-      "volume": 2737,
-      "registered": 2737
+      "volume": 2787,
+      "registered": 2787
     },
     "гдп №7 казань": {
-      "volume": 305,
-      "registered": 305
+      "volume": 309,
+      "registered": 308
     },
     "детская городская поликлиника №9 г казани казань": {
-      "volume": 210,
-      "registered": 210
+      "volume": 215,
+      "registered": 215
     },
     "дркб мз рт казань": {
-      "volume": 653,
-      "registered": 652
+      "volume": 661,
+      "registered": 661
     },
     "цгкб №18 им проф к ш зыятдинова казань": {
-      "volume": 3128,
-      "registered": 3128
+      "volume": 3212,
+      "registered": 3200
     },
     "городская поликлиника №18 г казани казань": {
-      "volume": 2778,
-      "registered": 2778
+      "volume": 2830,
+      "registered": 2830
     },
     "городская поликлиника №20 г казани казань": {
-      "volume": 2832,
-      "registered": 2832
+      "volume": 2865,
+      "registered": 2855
     },
     "городская поликлиника №21 г казани казань": {
-      "volume": 5084,
-      "registered": 5084
+      "volume": 5193,
+      "registered": 5186
     },
     "детская городская поликлиника №10 г казани казань": {
-      "volume": 412,
-      "registered": 412
+      "volume": 415,
+      "registered": 415
     },
     "детская городская поликлиника №11 казань": {
-      "volume": 1110,
-      "registered": 1110
+      "volume": 1121,
+      "registered": 1121
     },
     "городская детская поликлиника №6 г казани казань": {
-      "volume": 608,
-      "registered": 608
+      "volume": 623,
+      "registered": 623
     },
     "городская поликлиника №8 г казани казань": {
-      "volume": 2119,
-      "registered": 2119
+      "volume": 2149,
+      "registered": 2140
     }
   },
   "birth": {
-    "азнакаевская црб": {
-      "volume": 124,
-      "registered": 124
-    },
-    "чистопольская црб": {
-      "volume": 335,
-      "registered": 332
-    },
-    "базарно матакская црб": {
+    "дрожжановская црб": {
       "volume": 1,
       "registered": 1
     },
-    "бугульминская црб": {
-      "volume": 478,
-      "registered": 478
+    "зеленодольская црб": {
+      "volume": 555,
+      "registered": 554
     },
-    "актанышская црб": {
-      "volume": 47,
-      "registered": 47
+    "дгп №11 г казань": {
+      "volume": 1,
+      "registered": 1
+    },
+    "дгп №10 г казань": {
+      "volume": 1,
+      "registered": 1
+    },
+    "елабужская црб": {
+      "volume": 78,
+      "registered": 78
+    },
+    "заинская црб": {
+      "volume": 8,
+      "registered": 8
+    },
+    "кдмц г наб челны": {
+      "volume": 4351,
+      "registered": 4342
+    },
+    "детская городская поликлиника №6": {
+      "volume": 1,
+      "registered": 1
+    },
+    "ава казань": {
+      "volume": 670,
+      "registered": 661
+    },
+    "кму г казань": {
+      "volume": 1489,
+      "registered": 1487
+    },
+    "дгп №4 г казань": {
+      "volume": 1,
+      "registered": 1
     },
     "дгп №2 г наб челны": {
       "volume": 2,
       "registered": 2
     },
-    "бавлинская црб": {
-      "volume": 2,
-      "registered": 2
-    },
-    "гкб№7 им м н садыкова г казань": {
-      "volume": 9146,
-      "registered": 9134
-    },
     "дркб мз рт": {
       "volume": 1,
       "registered": 1
     },
-    "кукморская црб": {
-      "volume": 102,
-      "registered": 102
+    "азнакаевская црб": {
+      "volume": 126,
+      "registered": 126
+    },
+    "бавлинская црб": {
+      "volume": 2,
+      "registered": 2
+    },
+    "рыбно слободская црб": {
+      "volume": 1,
+      "registered": 0
+    },
+    "чистопольская црб": {
+      "volume": 337,
+      "registered": 337
     },
     "уруссинская црб": {
       "volume": 3,
@@ -378,275 +406,255 @@
       "volume": 1,
       "registered": 1
     },
-    "зеленодольская црб": {
-      "volume": 552,
-      "registered": 552
-    },
-    "буинская црб": {
-      "volume": 35,
-      "registered": 35
-    },
-    "мамадышская црб": {
-      "volume": 2,
-      "registered": 2
-    },
-    "пестречинская црб": {
+    "базарно матакская црб": {
       "volume": 1,
       "registered": 1
     },
-    "арская црб": {
-      "volume": 37,
-      "registered": 37
-    },
-    "ава казань": {
-      "volume": 665,
-      "registered": 656
-    },
-    "кфу": {
-      "volume": 1298,
-      "registered": 1296
-    },
-    "ркб мз рт": {
-      "volume": 6849,
-      "registered": 6845
-    },
-    "елабужская црб": {
-      "volume": 78,
-      "registered": 78
-    },
-    "нурлатская црб": {
-      "volume": 77,
-      "registered": 77
-    },
-    "сабинская црб": {
-      "volume": 36,
-      "registered": 36
-    },
-    "дгп №4 г казань": {
-      "volume": 1,
-      "registered": 1
-    },
-    "городская детская больница №1 имени м ш уразаевой г казани": {
-      "volume": 1,
-      "registered": 1
-    },
-    "заинская црб": {
-      "volume": 8,
-      "registered": 8
-    },
-    "лениногорская црб": {
-      "volume": 2,
-      "registered": 2
+    "ндрб с пц г нижнекамск": {
+      "volume": 1676,
+      "registered": 1676
     },
     "сармановская црб": {
       "volume": 24,
       "registered": 24
     },
-    "черемшанская црб": {
-      "volume": 1,
-      "registered": 1
-    },
-    "алексеевская црб": {
-      "volume": 1,
-      "registered": 1
-    },
-    "детская городская поликлиника №6": {
-      "volume": 1,
-      "registered": 1
-    },
-    "дгп №10 г казань": {
-      "volume": 1,
-      "registered": 1
-    },
-    "атнинская црб": {
-      "volume": 1,
-      "registered": 1
-    },
     "адрб с пц": {
       "volume": 1,
       "registered": 1
     },
-    "ндрб с пц г нижнекамск": {
-      "volume": 1669,
-      "registered": 1669
-    },
-    "кму г казань": {
-      "volume": 1482,
-      "registered": 1482
+    "кфу": {
+      "volume": 1311,
+      "registered": 1304
     },
     "альметьевская рмб": {
-      "volume": 1999,
-      "registered": 1996
+      "volume": 2018,
+      "registered": 2012
+    },
+    "актанышская црб": {
+      "volume": 47,
+      "registered": 47
     },
     "неизвестная мо": {
       "volume": 1,
       "registered": 0
     },
+    "гкб№7 им м н садыкова г казань": {
+      "volume": 9196,
+      "registered": 9179
+    },
+    "бугульминская црб": {
+      "volume": 484,
+      "registered": 483
+    },
+    "кукморская црб": {
+      "volume": 102,
+      "registered": 102
+    },
+    "буинская црб": {
+      "volume": 35,
+      "registered": 35
+    },
+    "арская црб": {
+      "volume": 37,
+      "registered": 37
+    },
+    "пестречинская црб": {
+      "volume": 1,
+      "registered": 1
+    },
+    "черемшанская црб": {
+      "volume": 1,
+      "registered": 1
+    },
+    "ркб мз рт": {
+      "volume": 6917,
+      "registered": 6908
+    },
+    "мамадышская црб": {
+      "volume": 2,
+      "registered": 2
+    },
+    "нурлатская црб": {
+      "volume": 78,
+      "registered": 78
+    },
+    "сабинская црб": {
+      "volume": 36,
+      "registered": 36
+    },
+    "атнинская црб": {
+      "volume": 1,
+      "registered": 1
+    },
+    "лениногорская црб": {
+      "volume": 2,
+      "registered": 2
+    },
+    "алексеевская црб": {
+      "volume": 1,
+      "registered": 1
+    },
     "дгп №7 г казань": {
       "volume": 2,
       "registered": 2
     },
-    "дрожжановская црб": {
+    "городская детская больница №1 имени м ш уразаевой г казани": {
       "volume": 1,
       "registered": 1
-    },
-    "дгп №11 г казань": {
-      "volume": 1,
-      "registered": 1
-    },
-    "кдмц г наб челны": {
-      "volume": 4328,
-      "registered": 4320
     }
   },
   "death": {
     "кфу": {
-      "volume": 497,
-      "registered": 497
+      "volume": 502,
+      "registered": 502
     },
     "гкб№7 им м н садыкова г казань": {
-      "volume": 2058,
-      "registered": 2055
-    },
-    "нцрмб г нижнекамск": {
-      "volume": 1020,
-      "registered": 1013
+      "volume": 2078,
+      "registered": 2068
     },
     "бугульминская црб": {
-      "volume": 770,
-      "registered": 766
+      "volume": 772,
+      "registered": 769
+    },
+    "альметьевская црб": {
+      "volume": 1196,
+      "registered": 1195
+    },
+    "нурлатская црб": {
+      "volume": 312,
+      "registered": 312
     },
     "кукморская црб": {
-      "volume": 297,
-      "registered": 296
+      "volume": 301,
+      "registered": 300
+    },
+    "нцрмб г нижнекамск": {
+      "volume": 1028,
+      "registered": 1013
     },
     "тукаевская црб": {
       "volume": 31,
       "registered": 30
     },
-    "нурлатская црб": {
-      "volume": 309,
-      "registered": 309
-    },
-    "альметьевская црб": {
-      "volume": 1186,
-      "registered": 1184
-    },
     "верхнеуслонская црб": {
       "volume": 130,
       "registered": 129
+    },
+    "кб №2 г казань": {
+      "volume": 285,
+      "registered": 280
     },
     "альметьевская рмб": {
       "volume": 29,
       "registered": 29
     },
     "буинская црб": {
-      "volume": 408,
-      "registered": 403
+      "volume": 414,
+      "registered": 408
     },
     "агрызская црб": {
-      "volume": 199,
+      "volume": 200,
       "registered": 193
-    },
-    "кдц на четаева": {
-      "volume": 17,
-      "registered": 17
-    },
-    "гп №21 г казань": {
-      "volume": 215,
-      "registered": 215
-    },
-    "рыбно слободская црб": {
-      "volume": 286,
-      "registered": 282
-    },
-    "высокогорская црб": {
-      "volume": 181,
-      "registered": 179
-    },
-    "лениногорская црб": {
-      "volume": 648,
-      "registered": 648
-    },
-    "зеленодольская црб": {
-      "volume": 1369,
-      "registered": 1368
     },
     "нмчу детский хоспис": {
       "volume": 98,
       "registered": 86
     },
+    "рыбно слободская црб": {
+      "volume": 292,
+      "registered": 288
+    },
+    "гп №21 г казань": {
+      "volume": 217,
+      "registered": 216
+    },
     "гкб №12 г казань": {
-      "volume": 1553,
-      "registered": 1549
+      "volume": 1571,
+      "registered": 1570
+    },
+    "кдц на четаева": {
+      "volume": 17,
+      "registered": 17
+    },
+    "зеленодольская црб": {
+      "volume": 1378,
+      "registered": 1375
+    },
+    "высокогорская црб": {
+      "volume": 183,
+      "registered": 179
+    },
+    "лениногорская црб": {
+      "volume": 652,
+      "registered": 651
     },
     "республиканское бюро судебно медицинской экспертизы": {
-      "volume": 13452,
-      "registered": 13345
+      "volume": 13544,
+      "registered": 13483
     },
     "гп №7 г казань": {
       "volume": 172,
       "registered": 172
     },
     "чистопольская црб": {
-      "volume": 880,
-      "registered": 879
-    },
-    "мамадышская црб": {
-      "volume": 275,
-      "registered": 272
-    },
-    "мензелинская црб": {
-      "volume": 321,
-      "registered": 320
+      "volume": 884,
+      "registered": 883
     },
     "заинская црб": {
-      "volume": 428,
-      "registered": 424
+      "volume": 436,
+      "registered": 430
+    },
+    "мамадышская црб": {
+      "volume": 279,
+      "registered": 274
     },
     "кдц авиастроительного района": {
       "volume": 55,
       "registered": 53
     },
+    "мензелинская црб": {
+      "volume": 323,
+      "registered": 323
+    },
     "кб ржд медицина г казани": {
-      "volume": 45,
+      "volume": 47,
       "registered": 30
     },
-    "гб №11 г казань": {
-      "volume": 139,
-      "registered": 134
-    },
     "лаишевская црб": {
-      "volume": 226,
-      "registered": 214
+      "volume": 227,
+      "registered": 225
+    },
+    "гб №11 г казань": {
+      "volume": 141,
+      "registered": 134
     },
     "гб №5 г наб челны": {
       "volume": 43,
       "registered": 43
     },
     "атнинская црб": {
-      "volume": 128,
-      "registered": 127
+      "volume": 129,
+      "registered": 128
     },
     "ркб мз рт": {
-      "volume": 771,
-      "registered": 765
+      "volume": 780,
+      "registered": 775
     },
     "мано казанский хоспис наташа": {
       "volume": 191,
       "registered": 180
     },
+    "цгкб №18 им проф к ш зыятдинова г казань": {
+      "volume": 202,
+      "registered": 202
+    },
     "арская црб": {
-      "volume": 488,
+      "volume": 494,
       "registered": 485
     },
     "камско устьинская црб": {
-      "volume": 107,
-      "registered": 105
-    },
-    "цгкб №18 им проф к ш зыятдинова г казань": {
-      "volume": 200,
-      "registered": 200
+      "volume": 108,
+      "registered": 106
     },
     "тетюшская црб": {
       "volume": 137,
@@ -658,7 +666,7 @@
     },
     "ркод мз рт им проф м з сигала г казань": {
       "volume": 263,
-      "registered": 262
+      "registered": 263
     },
     "гб №2 г наб челны": {
       "volume": 17,
@@ -669,28 +677,28 @@
       "registered": 22
     },
     "гп №18 г казань": {
-      "volume": 217,
-      "registered": 217
-    },
-    "гп №20 г казань": {
-      "volume": 261,
-      "registered": 260
+      "volume": 220,
+      "registered": 220
     },
     "мо спасение": {
-      "volume": 55,
-      "registered": 55
+      "volume": 56,
+      "registered": 56
+    },
+    "гп №20 г казань": {
+      "volume": 262,
+      "registered": 260
     },
     "тюлячинская црб": {
       "volume": 88,
       "registered": 87
     },
     "дрожжановская црб": {
-      "volume": 134,
-      "registered": 132
+      "volume": 135,
+      "registered": 133
     },
     "актанышская црб": {
-      "volume": 210,
-      "registered": 210
+      "volume": 211,
+      "registered": 211
     },
     "базарно матакская црб": {
       "volume": 161,
@@ -701,92 +709,88 @@
       "registered": 68
     },
     "азнакаевская црб": {
-      "volume": 415,
-      "registered": 415
+      "volume": 416,
+      "registered": 416
     },
     "алексеевская црб": {
-      "volume": 174,
+      "volume": 177,
       "registered": 170
     },
-    "кб №2 г казань": {
-      "volume": 284,
-      "registered": 280
-    },
     "мкдц г казань": {
-      "volume": 204,
+      "volume": 206,
       "registered": 203
     },
     "муслюмовская црб": {
       "volume": 122,
-      "registered": 120
+      "registered": 121
     },
     "рт бсмп им р с акчурина г наб челны": {
-      "volume": 2241,
-      "registered": 2217
+      "volume": 2258,
+      "registered": 2243
     },
     "уруссинская црб": {
-      "volume": 18,
-      "registered": 18
+      "volume": 19,
+      "registered": 19
     },
     "гкб №16 г казань": {
       "volume": 176,
       "registered": 176
     },
     "апастовская црб": {
-      "volume": 138,
-      "registered": 138
+      "volume": 140,
+      "registered": 140
     },
     "черемшанская црб": {
-      "volume": 146,
+      "volume": 147,
       "registered": 146
     },
     "гп №8 г казань": {
-      "volume": 205,
-      "registered": 203
+      "volume": 208,
+      "registered": 204
     },
     "аксубаевская црб": {
-      "volume": 215,
-      "registered": 207
+      "volume": 217,
+      "registered": 216
     },
     "гп №4 им л н ганиевой г наб челны": {
       "volume": 40,
       "registered": 40
     },
     "новошешминская црб": {
-      "volume": 69,
-      "registered": 69
+      "volume": 70,
+      "registered": 70
     },
     "бавлинская црб": {
-      "volume": 298,
-      "registered": 297
+      "volume": 301,
+      "registered": 299
     },
     "дгп №2 г казань": {
       "volume": 1,
       "registered": 1
     },
     "сабинская црб": {
-      "volume": 164,
-      "registered": 163
+      "volume": 167,
+      "registered": 166
     },
     "елабужская црб": {
-      "volume": 638,
-      "registered": 638
+      "volume": 646,
+      "registered": 644
     },
     "ммц профмедицина нк": {
       "volume": 2,
       "registered": 1
     },
     "балтасинская црб": {
-      "volume": 216,
-      "registered": 215
+      "volume": 217,
+      "registered": 217
     },
     "сармановская црб": {
-      "volume": 292,
-      "registered": 288
+      "volume": 294,
+      "registered": 290
     },
     "пестречинская црб": {
-      "volume": 171,
-      "registered": 166
+      "volume": 172,
+      "registered": 167
     },
     "гп №3 г наб челны": {
       "volume": 45,
@@ -797,8 +801,8 @@
       "registered": 42
     },
     "гп №10 г казань": {
-      "volume": 274,
-      "registered": 272
+      "volume": 276,
+      "registered": 273
     },
     "дгп №4 г казань": {
       "volume": 1,
@@ -851,527 +855,527 @@
   },
   "semd228": {
     "агрызская црб": {
-      "volume": 18731,
-      "registered": 17803
+      "volume": 18912,
+      "registered": 17804
     },
     "азнакаевская црб": {
-      "volume": 41284,
-      "registered": 40351
+      "volume": 42114,
+      "registered": 40570
     },
     "аксубаевская црб": {
-      "volume": 16722,
-      "registered": 15469
+      "volume": 16757,
+      "registered": 15541
     },
     "актанышская црб": {
-      "volume": 20114,
-      "registered": 19977
+      "volume": 20278,
+      "registered": 20043
     },
     "алексеевская црб": {
-      "volume": 14900,
+      "volume": 15072,
       "registered": 14318
     },
     "альметьевская рмб": {
-      "volume": 15104,
-      "registered": 13686
+      "volume": 15303,
+      "registered": 13728
     },
     "альметьевская црб": {
-      "volume": 124824,
-      "registered": 110705
+      "volume": 126595,
+      "registered": 112409
     },
     "апастовская црб": {
-      "volume": 10972,
-      "registered": 10610
+      "volume": 11138,
+      "registered": 10792
     },
     "арская црб": {
-      "volume": 33870,
-      "registered": 30577
+      "volume": 34445,
+      "registered": 30651
     },
     "атнинская црб": {
-      "volume": 10692,
-      "registered": 9825
+      "volume": 10786,
+      "registered": 9824
     },
     "бавлинская црб": {
-      "volume": 20362,
-      "registered": 20061
+      "volume": 20532,
+      "registered": 20095
     },
     "базарно матакская црб": {
-      "volume": 9444,
-      "registered": 9011
+      "volume": 9508,
+      "registered": 9016
     },
     "балтасинская црб": {
-      "volume": 24740,
-      "registered": 23971
+      "volume": 24941,
+      "registered": 24092
     },
     "бугульминская црб": {
-      "volume": 48740,
-      "registered": 47406
+      "volume": 49233,
+      "registered": 47543
     },
     "буинская црб": {
-      "volume": 21882,
-      "registered": 18037
+      "volume": 22126,
+      "registered": 18126
     },
     "верхнеуслонская црб": {
-      "volume": 8950,
-      "registered": 8145
+      "volume": 9023,
+      "registered": 8210
     },
     "высокогорская црб": {
-      "volume": 34208,
-      "registered": 30592
+      "volume": 34557,
+      "registered": 30720
     },
     "гдп №7": {
-      "volume": 26142,
-      "registered": 21624
+      "volume": 26328,
+      "registered": 21739
     },
     "гкб №12": {
-      "volume": 33415,
-      "registered": 30902
+      "volume": 33908,
+      "registered": 31115
     },
     "гкб №16 г казани": {
-      "volume": 36607,
-      "registered": 35437
+      "volume": 36976,
+      "registered": 35827
     },
     "гкб №7 им м н садыкова": {
-      "volume": 75968,
-      "registered": 72010
+      "volume": 76600,
+      "registered": 72323
     },
     "городская больница №11 г казани": {
-      "volume": 23522,
-      "registered": 19802
+      "volume": 23750,
+      "registered": 19819
     },
     "городская больница №2 г набережные челны": {
-      "volume": 10939,
-      "registered": 10242
+      "volume": 10984,
+      "registered": 10357
     },
     "городская больница №5 г набережные челны": {
-      "volume": 57245,
-      "registered": 53973
+      "volume": 57667,
+      "registered": 54536
     },
     "городская детская больница №1 имени м ш уразаевой г казани": {
-      "volume": 17244,
-      "registered": 15310
+      "volume": 17497,
+      "registered": 15411
     },
     "городская детская поликлиника №6 г казани": {
-      "volume": 50673,
-      "registered": 48118
+      "volume": 51286,
+      "registered": 48168
     },
     "городская поликлиника №10 г казани": {
-      "volume": 62000,
-      "registered": 55941
+      "volume": 62453,
+      "registered": 56155
     },
     "городская поликлиника №18 г казани": {
-      "volume": 49420,
-      "registered": 44908
+      "volume": 49908,
+      "registered": 45103
     },
     "городская поликлиника №20 г казани": {
-      "volume": 55431,
-      "registered": 49765
+      "volume": 55931,
+      "registered": 50118
     },
     "городская поликлиника №21 г казани": {
-      "volume": 67674,
-      "registered": 60103
+      "volume": 68477,
+      "registered": 60113
     },
     "городская поликлиника №3 г набережные челны": {
-      "volume": 42462,
-      "registered": 36871
+      "volume": 42933,
+      "registered": 36875
     },
     "городская поликлиника №4 им л н ганиевой": {
-      "volume": 26844,
-      "registered": 24394
+      "volume": 27062,
+      "registered": 24628
     },
     "городская поликлиника №6 г набережные челны": {
-      "volume": 35819,
-      "registered": 31076
+      "volume": 36171,
+      "registered": 31095
     },
     "городская поликлиника №7": {
-      "volume": 43713,
-      "registered": 39194
+      "volume": 43923,
+      "registered": 39253
     },
     "городская поликлиника №7 г казани": {
-      "volume": 23532,
-      "registered": 22634
+      "volume": 23738,
+      "registered": 22666
     },
     "городская поликлиника №8 г казани": {
-      "volume": 33146,
-      "registered": 27956
+      "volume": 33374,
+      "registered": 28118
     },
     "госпиталь для ветеранов войн г казани": {
-      "volume": 12592,
-      "registered": 11786
+      "volume": 12719,
+      "registered": 11809
     },
     "госпиталь для ветеранов войн г н челны": {
-      "volume": 14814,
-      "registered": 14316
+      "volume": 14936,
+      "registered": 14349
     },
     "детская городская клиническая больница №7 г казани": {
-      "volume": 31655,
-      "registered": 29483
+      "volume": 31762,
+      "registered": 29588
     },
     "детская городская поликлиника №11": {
-      "volume": 27541,
-      "registered": 22558
+      "volume": 28085,
+      "registered": 22704
     },
     "детская городская поликлиника №10 г казани": {
-      "volume": 32402,
-      "registered": 27118
+      "volume": 33065,
+      "registered": 27116
     },
     "детская городская поликлиника №2 г казани": {
-      "volume": 21004,
-      "registered": 20469
+      "volume": 21177,
+      "registered": 20470
     },
     "детская городская поликлиника №2 г набережные челны": {
-      "volume": 23013,
-      "registered": 21717
+      "volume": 23075,
+      "registered": 21917
     },
     "детская городская поликлиника №3": {
-      "volume": 21483,
-      "registered": 20733
+      "volume": 21670,
+      "registered": 20804
     },
     "детская городская поликлиника №4 им ф г ахмеровой": {
-      "volume": 27467,
-      "registered": 26135
+      "volume": 27731,
+      "registered": 26219
     },
     "детская городская поликлиника №4 г казани": {
-      "volume": 31459,
-      "registered": 30562
+      "volume": 31953,
+      "registered": 30847
     },
     "детская городская поликлиника №5 г набережные челны": {
-      "volume": 22954,
-      "registered": 22016
+      "volume": 23208,
+      "registered": 22277
     },
     "детская городская поликлиника №6": {
-      "volume": 18045,
-      "registered": 16863
+      "volume": 18188,
+      "registered": 16868
     },
     "детская городская поликлиника №9 г казани": {
-      "volume": 19958,
-      "registered": 18377
+      "volume": 20297,
+      "registered": 18434
     },
     "дркб мз рт": {
-      "volume": 38776,
-      "registered": 37688
+      "volume": 39192,
+      "registered": 37780
     },
     "дрожжановская црб": {
-      "volume": 11563,
-      "registered": 10566
+      "volume": 11706,
+      "registered": 10617
     },
     "елабужская црб": {
-      "volume": 63952,
-      "registered": 62872
+      "volume": 64427,
+      "registered": 63101
     },
     "заинская црб": {
-      "volume": 26438,
-      "registered": 26066
+      "volume": 26667,
+      "registered": 26143
     },
     "зеленодольская црб": {
-      "volume": 101520,
-      "registered": 98377
+      "volume": 102704,
+      "registered": 98615
     },
     "кайбицкая црб": {
-      "volume": 7323,
-      "registered": 7103
+      "volume": 7425,
+      "registered": 7122
     },
     "камско полянская рб": {
-      "volume": 15562,
-      "registered": 13740
+      "volume": 15687,
+      "registered": 13865
     },
     "камско устьинская црб": {
-      "volume": 10719,
-      "registered": 10435
+      "volume": 10770,
+      "registered": 10434
     },
     "кдмц": {
-      "volume": 22628,
-      "registered": 21339
+      "volume": 22816,
+      "registered": 21571
     },
     "клиника медицинского университета г казани": {
-      "volume": 17927,
-      "registered": 16530
+      "volume": 18072,
+      "registered": 16535
     },
     "клиническая больница №2 г казани": {
-      "volume": 32634,
-      "registered": 29436
+      "volume": 33036,
+      "registered": 29654
     },
     "кукморская црб": {
-      "volume": 30636,
-      "registered": 29650
+      "volume": 30979,
+      "registered": 29772
     },
     "лаишевская црб": {
-      "volume": 33432,
-      "registered": 29608
+      "volume": 33818,
+      "registered": 29613
     },
     "лениногорская црб": {
-      "volume": 48902,
-      "registered": 48051
+      "volume": 49425,
+      "registered": 48278
     },
     "мамадышская црб": {
-      "volume": 25514,
-      "registered": 24648
+      "volume": 25876,
+      "registered": 24788
     },
     "менделеевская црб": {
-      "volume": 19245,
-      "registered": 17903
+      "volume": 19353,
+      "registered": 17937
     },
     "мензелинская црб": {
-      "volume": 19022,
-      "registered": 18065
+      "volume": 19254,
+      "registered": 18078
     },
     "муслюмовская црб": {
-      "volume": 12283,
-      "registered": 11034
+      "volume": 12391,
+      "registered": 11068
     },
     "ндрб с пц": {
-      "volume": 55963,
-      "registered": 54322
+      "volume": 56374,
+      "registered": 54416
     },
     "новошешминская црб": {
-      "volume": 8234,
-      "registered": 7494
+      "volume": 8338,
+      "registered": 7501
     },
     "нурлатская црб": {
-      "volume": 36296,
-      "registered": 36142
+      "volume": 36713,
+      "registered": 36282
     },
     "нцрмб": {
-      "volume": 96381,
-      "registered": 93925
+      "volume": 97046,
+      "registered": 94514
     },
     "пестречинская црб": {
-      "volume": 34890,
-      "registered": 29136
+      "volume": 35324,
+      "registered": 29274
     },
     "спасская црб": {
-      "volume": 9398,
-      "registered": 7679
+      "volume": 9549,
+      "registered": 7683
     },
     "рыбно слободская црб": {
-      "volume": 14420,
-      "registered": 13701
+      "volume": 14555,
+      "registered": 13755
     },
     "сабинская црб": {
-      "volume": 21423,
-      "registered": 20338
+      "volume": 21613,
+      "registered": 20375
     },
     "сармановская црб": {
-      "volume": 21654,
-      "registered": 20575
+      "volume": 21861,
+      "registered": 20607
     },
     "тетюшская црб": {
-      "volume": 11104,
-      "registered": 10579
+      "volume": 11219,
+      "registered": 10658
     },
     "тукаевская црб": {
-      "volume": 24951,
-      "registered": 24167
+      "volume": 25183,
+      "registered": 24221
     },
     "тюлячинская црб": {
-      "volume": 8010,
-      "registered": 7677
+      "volume": 8101,
+      "registered": 7735
     },
     "уруссинская црб": {
-      "volume": 15453,
-      "registered": 14879
+      "volume": 15582,
+      "registered": 15006
     },
     "цгкб №18 им проф к ш зыятдинова": {
-      "volume": 39961,
-      "registered": 36818
+      "volume": 40626,
+      "registered": 37113
     },
     "черемшанская црб": {
-      "volume": 11157,
-      "registered": 10445
+      "volume": 11322,
+      "registered": 10470
     },
     "чистопольская црб": {
-      "volume": 44927,
-      "registered": 42097
+      "volume": 45554,
+      "registered": 42287
     },
     "кдц авиастроительного района": {
-      "volume": 18580,
-      "registered": 2627
+      "volume": 18602,
+      "registered": 2629
     },
     "кдц аракчино": {
-      "volume": 1000,
+      "volume": 1008,
       "registered": 0
     },
     "кдц на четаева": {
-      "volume": 6360,
-      "registered": 3512
+      "volume": 6438,
+      "registered": 3514
     },
     "красноключинский центр семейной медицины": {
-      "volume": 1715,
-      "registered": 169
+      "volume": 1723,
+      "registered": 385
     },
     "ммц профмедицина нк": {
-      "volume": 8175,
-      "registered": 5168
+      "volume": 8277,
+      "registered": 5173
     },
     "ситидок эксперт казань": {
-      "volume": 13342,
+      "volume": 13513,
       "registered": 405
     },
     "ассоциация клиник медицина будущего": {
-      "volume": 5683,
+      "volume": 5686,
       "registered": 0
     },
     "мо спасение": {
-      "volume": 12654,
-      "registered": 12001
+      "volume": 12783,
+      "registered": 12052
     },
     "казанский приволжский федеральный университет": {
-      "volume": 22878,
-      "registered": 20553
+      "volume": 23256,
+      "registered": 20610
     },
     "кб ржд медицина г казани": {
-      "volume": 15589,
-      "registered": 11918
+      "volume": 15750,
+      "registered": 11931
     }
   },
   "hospital": {
     "агрызская црб": {
-      "volume": 5926,
+      "volume": 5980,
       "registered": 4956,
       "inpatient": 4956,
       "maternity": 0
     },
     "азнакаевская црб": {
-      "volume": 11145,
-      "registered": 10768,
-      "inpatient": 10651,
-      "maternity": 117
+      "volume": 11249,
+      "registered": 10875,
+      "inpatient": 10757,
+      "maternity": 118
     },
     "аксубаевская црб": {
-      "volume": 4930,
-      "registered": 4714,
-      "inpatient": 4714,
+      "volume": 4972,
+      "registered": 4775,
+      "inpatient": 4775,
       "maternity": 0
     },
     "актанышская црб": {
-      "volume": 4573,
-      "registered": 4581,
-      "inpatient": 4535,
-      "maternity": 46
+      "volume": 4606,
+      "registered": 4597,
+      "inpatient": 4550,
+      "maternity": 47
     },
     "алексеевская црб": {
-      "volume": 4514,
+      "volume": 4528,
       "registered": 4208,
       "inpatient": 4208,
       "maternity": 0
     },
     "альметьевская рмб": {
-      "volume": 17925,
-      "registered": 17656,
-      "inpatient": 16026,
-      "maternity": 1630
+      "volume": 18109,
+      "registered": 17760,
+      "inpatient": 16120,
+      "maternity": 1640
     },
     "альметьевская црб": {
-      "volume": 23210,
-      "registered": 20964,
-      "inpatient": 20964,
+      "volume": 23414,
+      "registered": 21202,
+      "inpatient": 21202,
       "maternity": 0
     },
     "апастовская црб": {
-      "volume": 3246,
-      "registered": 3170,
-      "inpatient": 3170,
+      "volume": 3276,
+      "registered": 3179,
+      "inpatient": 3179,
       "maternity": 0
     },
     "арская црб": {
-      "volume": 8519,
-      "registered": 8197,
-      "inpatient": 8162,
+      "volume": 8617,
+      "registered": 8233,
+      "inpatient": 8198,
       "maternity": 35
     },
     "атнинская црб": {
-      "volume": 3551,
+      "volume": 3583,
       "registered": 3267,
       "inpatient": 3267,
       "maternity": 0
     },
     "бавлинская црб": {
-      "volume": 6427,
-      "registered": 6266,
-      "inpatient": 6264,
+      "volume": 6486,
+      "registered": 6301,
+      "inpatient": 6299,
       "maternity": 2
     },
     "базарно матакская црб": {
-      "volume": 4496,
-      "registered": 4267,
-      "inpatient": 4267,
+      "volume": 4534,
+      "registered": 4321,
+      "inpatient": 4321,
       "maternity": 0
     },
     "балтасинская црб": {
-      "volume": 4355,
-      "registered": 4161,
-      "inpatient": 4161,
+      "volume": 4399,
+      "registered": 4184,
+      "inpatient": 4184,
       "maternity": 0
     },
     "бугульминская црб": {
-      "volume": 21391,
-      "registered": 21531,
-      "inpatient": 21148,
-      "maternity": 383
+      "volume": 21587,
+      "registered": 21559,
+      "inpatient": 21174,
+      "maternity": 385
     },
     "буинская црб": {
-      "volume": 7813,
-      "registered": 6567,
-      "inpatient": 6537,
+      "volume": 7885,
+      "registered": 6568,
+      "inpatient": 6538,
       "maternity": 30
     },
     "верхнеуслонская црб": {
-      "volume": 3562,
-      "registered": 3473,
-      "inpatient": 3473,
+      "volume": 3588,
+      "registered": 3492,
+      "inpatient": 3492,
       "maternity": 0
     },
     "высокогорская црб": {
-      "volume": 4611,
-      "registered": 4229,
-      "inpatient": 4229,
+      "volume": 4658,
+      "registered": 4270,
+      "inpatient": 4270,
       "maternity": 0
     },
     "гдп №7": {
-      "volume": 1299,
-      "registered": 1040,
-      "inpatient": 1040,
+      "volume": 1310,
+      "registered": 1064,
+      "inpatient": 1064,
       "maternity": 0
     },
     "гкб №12": {
-      "volume": 10792,
-      "registered": 10380,
-      "inpatient": 10380,
+      "volume": 10899,
+      "registered": 10463,
+      "inpatient": 10463,
       "maternity": 0
     },
     "гкб №16 г казани": {
-      "volume": 14765,
-      "registered": 14174,
-      "inpatient": 14174,
+      "volume": 14895,
+      "registered": 14405,
+      "inpatient": 14405,
       "maternity": 0
     },
     "гкб №7 им м н садыкова": {
-      "volume": 62894,
-      "registered": 61889,
-      "inpatient": 53969,
-      "maternity": 7920
+      "volume": 63492,
+      "registered": 62169,
+      "inpatient": 54216,
+      "maternity": 7953
     },
     "городская больница №11 г казани": {
-      "volume": 7217,
-      "registered": 5921,
-      "inpatient": 5921,
+      "volume": 7286,
+      "registered": 5939,
+      "inpatient": 5939,
       "maternity": 0
     },
     "городская больница №2 г набережные челны": {
-      "volume": 11732,
-      "registered": 11052,
-      "inpatient": 11052,
+      "volume": 11823,
+      "registered": 11068,
+      "inpatient": 11068,
       "maternity": 0
     },
     "городская больница №5 г набережные челны": {
-      "volume": 27792,
-      "registered": 26283,
-      "inpatient": 26283,
+      "volume": 28005,
+      "registered": 26375,
+      "inpatient": 26375,
       "maternity": 0
     },
     "городская детская больница №1 имени м ш уразаевой г казани": {
-      "volume": 5285,
-      "registered": 5005,
-      "inpatient": 5005,
+      "volume": 5350,
+      "registered": 5032,
+      "inpatient": 5032,
       "maternity": 0
     },
     "городская детская поликлиника №6 г казани": {
@@ -1381,87 +1385,87 @@
       "maternity": 0
     },
     "городская поликлиника №10 г казани": {
-      "volume": 1570,
-      "registered": 822,
-      "inpatient": 822,
+      "volume": 1586,
+      "registered": 826,
+      "inpatient": 826,
       "maternity": 0
     },
     "городская поликлиника №18 г казани": {
-      "volume": 1354,
-      "registered": 1326,
-      "inpatient": 1326,
+      "volume": 1371,
+      "registered": 1331,
+      "inpatient": 1331,
       "maternity": 0
     },
     "городская поликлиника №20 г казани": {
-      "volume": 2363,
-      "registered": 1874,
-      "inpatient": 1874,
+      "volume": 2375,
+      "registered": 1879,
+      "inpatient": 1879,
       "maternity": 0
     },
     "городская поликлиника №21 г казани": {
-      "volume": 2381,
-      "registered": 2103,
-      "inpatient": 2103,
+      "volume": 2411,
+      "registered": 2104,
+      "inpatient": 2104,
       "maternity": 0
     },
     "городская поликлиника №3 г набережные челны": {
-      "volume": 2219,
+      "volume": 2252,
       "registered": 2204,
       "inpatient": 2204,
       "maternity": 0
     },
     "городская поликлиника №4 им л н ганиевой": {
-      "volume": 1653,
-      "registered": 1408,
-      "inpatient": 1408,
+      "volume": 1678,
+      "registered": 1416,
+      "inpatient": 1416,
       "maternity": 0
     },
     "городская поликлиника №6 г набережные челны": {
-      "volume": 1904,
-      "registered": 1830,
-      "inpatient": 1830,
+      "volume": 1938,
+      "registered": 1834,
+      "inpatient": 1834,
       "maternity": 0
     },
     "городская поликлиника №7": {
-      "volume": 799,
+      "volume": 800,
       "registered": 745,
       "inpatient": 745,
       "maternity": 0
     },
     "городская поликлиника №7 г казани": {
-      "volume": 1621,
-      "registered": 1562,
-      "inpatient": 1562,
+      "volume": 1659,
+      "registered": 1563,
+      "inpatient": 1563,
       "maternity": 0
     },
     "городская поликлиника №8 г казани": {
-      "volume": 2718,
-      "registered": 2015,
-      "inpatient": 2015,
+      "volume": 2738,
+      "registered": 2031,
+      "inpatient": 2031,
       "maternity": 0
     },
     "госпиталь для ветеранов войн г казани": {
-      "volume": 9768,
-      "registered": 8166,
-      "inpatient": 8166,
+      "volume": 9869,
+      "registered": 8184,
+      "inpatient": 8184,
       "maternity": 0
     },
     "госпиталь для ветеранов войн г н челны": {
-      "volume": 6512,
-      "registered": 6211,
-      "inpatient": 6211,
+      "volume": 6568,
+      "registered": 6292,
+      "inpatient": 6292,
       "maternity": 0
     },
     "детская городская больница №8 г казани": {
-      "volume": 4607,
-      "registered": 4473,
-      "inpatient": 4473,
+      "volume": 4671,
+      "registered": 4510,
+      "inpatient": 4510,
       "maternity": 0
     },
     "детская городская клиническая больница №7 г казани": {
-      "volume": 5417,
-      "registered": 5064,
-      "inpatient": 5064,
+      "volume": 5469,
+      "registered": 5141,
+      "inpatient": 5141,
       "maternity": 0
     },
     "детская городская поликлиника №2 г казани": {
@@ -1471,81 +1475,81 @@
       "maternity": 0
     },
     "детская городская поликлиника №2 г набережные челны": {
-      "volume": 971,
-      "registered": 953,
-      "inpatient": 953,
+      "volume": 991,
+      "registered": 956,
+      "inpatient": 956,
       "maternity": 0
     },
     "детская городская поликлиника №3": {
-      "volume": 1383,
-      "registered": 1351,
-      "inpatient": 1351,
+      "volume": 1388,
+      "registered": 1356,
+      "inpatient": 1356,
       "maternity": 0
     },
     "детская городская поликлиника №4 им ф г ахмеровой": {
-      "volume": 527,
+      "volume": 532,
       "registered": 525,
       "inpatient": 525,
       "maternity": 0
     },
     "детская городская поликлиника №4 г казани": {
-      "volume": 555,
+      "volume": 560,
       "registered": 546,
       "inpatient": 546,
       "maternity": 0
     },
     "детская городская поликлиника №5 г набережные челны": {
-      "volume": 411,
-      "registered": 403,
-      "inpatient": 403,
+      "volume": 413,
+      "registered": 405,
+      "inpatient": 405,
       "maternity": 0
     },
     "детская городская поликлиника №6": {
-      "volume": 486,
+      "volume": 491,
       "registered": 481,
       "inpatient": 481,
       "maternity": 0
     },
     "детская городская поликлиника №9 г казани": {
       "volume": 354,
-      "registered": 347,
-      "inpatient": 347,
+      "registered": 348,
+      "inpatient": 348,
       "maternity": 0
     },
     "дркб мз рт": {
-      "volume": 40528,
-      "registered": 39420,
-      "inpatient": 39420,
+      "volume": 40942,
+      "registered": 39452,
+      "inpatient": 39452,
       "maternity": 0
     },
     "дрожжановская црб": {
-      "volume": 3664,
-      "registered": 3378,
-      "inpatient": 3378,
+      "volume": 3701,
+      "registered": 3399,
+      "inpatient": 3399,
       "maternity": 0
     },
     "дцмр": {
-      "volume": 1543,
-      "registered": 1076,
-      "inpatient": 1076,
+      "volume": 1567,
+      "registered": 1081,
+      "inpatient": 1081,
       "maternity": 0
     },
     "елабужская црб": {
-      "volume": 17837,
-      "registered": 17730,
-      "inpatient": 17712,
+      "volume": 18015,
+      "registered": 17820,
+      "inpatient": 17802,
       "maternity": 18
     },
     "заинская црб": {
-      "volume": 10576,
-      "registered": 10392,
-      "inpatient": 10391,
+      "volume": 10674,
+      "registered": 10498,
+      "inpatient": 10497,
       "maternity": 1
     },
     "зеленодольская црб": {
-      "volume": 31003,
-      "registered": 29713,
-      "inpatient": 29195,
+      "volume": 31251,
+      "registered": 29908,
+      "inpatient": 29390,
       "maternity": 518
     },
     "казанский эндокринологический диспансер": {
@@ -1555,247 +1559,247 @@
       "maternity": 0
     },
     "кайбицкая црб": {
-      "volume": 3838,
-      "registered": 3714,
-      "inpatient": 3714,
+      "volume": 3856,
+      "registered": 3734,
+      "inpatient": 3734,
       "maternity": 0
     },
     "камско полянская рб": {
-      "volume": 5171,
-      "registered": 4727,
-      "inpatient": 4727,
+      "volume": 5235,
+      "registered": 4766,
+      "inpatient": 4766,
       "maternity": 0
     },
     "камско устьинская црб": {
-      "volume": 4039,
-      "registered": 3922,
-      "inpatient": 3922,
+      "volume": 4061,
+      "registered": 3924,
+      "inpatient": 3924,
       "maternity": 0
     },
     "кдмц": {
-      "volume": 24057,
-      "registered": 25196,
-      "inpatient": 21520,
-      "maternity": 3676
+      "volume": 24276,
+      "registered": 25335,
+      "inpatient": 21644,
+      "maternity": 3691
     },
     "клиника медицинского университета г казани": {
-      "volume": 14286,
-      "registered": 12812,
-      "inpatient": 11481,
+      "volume": 14407,
+      "registered": 12822,
+      "inpatient": 11491,
       "maternity": 1331
     },
     "клиническая больница №2 г казани": {
-      "volume": 6410,
-      "registered": 5927,
-      "inpatient": 5927,
+      "volume": 6462,
+      "registered": 5988,
+      "inpatient": 5988,
       "maternity": 0
     },
     "кукморская црб": {
-      "volume": 8216,
-      "registered": 8158,
-      "inpatient": 8064,
+      "volume": 8291,
+      "registered": 8183,
+      "inpatient": 8089,
       "maternity": 94
     },
     "лаишевская црб": {
-      "volume": 5210,
+      "volume": 5250,
       "registered": 4762,
       "inpatient": 4762,
       "maternity": 0
     },
     "лениногорская црб": {
-      "volume": 15098,
-      "registered": 14878,
-      "inpatient": 14878,
+      "volume": 15244,
+      "registered": 14956,
+      "inpatient": 14956,
       "maternity": 0
     },
     "мамадышская црб": {
-      "volume": 8875,
-      "registered": 8470,
-      "inpatient": 8470,
+      "volume": 8958,
+      "registered": 8523,
+      "inpatient": 8523,
       "maternity": 0
     },
     "менделеевская црб": {
-      "volume": 5093,
-      "registered": 3989,
-      "inpatient": 3989,
+      "volume": 5159,
+      "registered": 4021,
+      "inpatient": 4021,
       "maternity": 0
     },
     "мензелинская црб": {
-      "volume": 3842,
-      "registered": 3693,
-      "inpatient": 3693,
+      "volume": 3873,
+      "registered": 3699,
+      "inpatient": 3699,
       "maternity": 0
     },
     "муслюмовская црб": {
-      "volume": 4113,
-      "registered": 2871,
-      "inpatient": 2871,
+      "volume": 4145,
+      "registered": 2927,
+      "inpatient": 2927,
       "maternity": 0
     },
     "набережно челнинская иб": {
-      "volume": 11898,
-      "registered": 10613,
-      "inpatient": 10613,
+      "volume": 12129,
+      "registered": 10722,
+      "inpatient": 10722,
       "maternity": 0
     },
     "ндрб с пц": {
-      "volume": 12037,
-      "registered": 12693,
-      "inpatient": 11111,
-      "maternity": 1582
+      "volume": 12145,
+      "registered": 12743,
+      "inpatient": 11159,
+      "maternity": 1584
     },
     "новошешминская црб": {
-      "volume": 3476,
-      "registered": 2839,
-      "inpatient": 2839,
+      "volume": 3499,
+      "registered": 2848,
+      "inpatient": 2848,
       "maternity": 0
     },
     "нурлатская црб": {
-      "volume": 7894,
-      "registered": 7675,
-      "inpatient": 7619,
+      "volume": 7909,
+      "registered": 7702,
+      "inpatient": 7646,
       "maternity": 56
     },
     "нцрмб": {
-      "volume": 27808,
-      "registered": 27499,
-      "inpatient": 27499,
+      "volume": 27999,
+      "registered": 27628,
+      "inpatient": 27628,
       "maternity": 0
     },
     "пестречинская црб": {
-      "volume": 4531,
-      "registered": 4236,
-      "inpatient": 4236,
+      "volume": 4574,
+      "registered": 4248,
+      "inpatient": 4248,
       "maternity": 0
     },
     "республиканский клинический наркологический диспансер мз рт": {
-      "volume": 4981,
-      "registered": 4943,
-      "inpatient": 4943,
+      "volume": 5047,
+      "registered": 4973,
+      "inpatient": 4973,
       "maternity": 0
     },
     "ркб мз рт": {
-      "volume": 4017,
-      "registered": 2539,
-      "inpatient": 2539,
+      "volume": 4046,
+      "registered": 2544,
+      "inpatient": 2544,
       "maternity": 0
     },
     "ркиб им проф а ф агафонова": {
-      "volume": 22031,
-      "registered": 21288,
-      "inpatient": 21288,
+      "volume": 22279,
+      "registered": 21399,
+      "inpatient": 21399,
       "maternity": 0
     },
     "ркоб мз рт им проф е в адамюка": {
-      "volume": 13502,
-      "registered": 13198,
-      "inpatient": 13198,
+      "volume": 13596,
+      "registered": 13211,
+      "inpatient": 13211,
       "maternity": 0
     },
     "ркод мз рт им проф м з сигала": {
-      "volume": 80884,
-      "registered": 78299,
-      "inpatient": 78299,
+      "volume": 81819,
+      "registered": 78770,
+      "inpatient": 78770,
       "maternity": 0
     },
     "ркпд": {
-      "volume": 993,
-      "registered": 987,
-      "inpatient": 987,
+      "volume": 1005,
+      "registered": 990,
+      "inpatient": 990,
       "maternity": 0
     },
     "ркпд детский туберкулезный санаторий": {
-      "volume": 317,
+      "volume": 318,
       "registered": 317,
       "inpatient": 317,
       "maternity": 0
     },
     "рыбно слободская црб": {
-      "volume": 4509,
-      "registered": 4191,
-      "inpatient": 4191,
+      "volume": 4554,
+      "registered": 4214,
+      "inpatient": 4214,
       "maternity": 0
     },
     "сабинская црб": {
-      "volume": 6331,
-      "registered": 6247,
-      "inpatient": 6214,
+      "volume": 6395,
+      "registered": 6265,
+      "inpatient": 6232,
       "maternity": 33
     },
     "сармановская црб": {
-      "volume": 6260,
-      "registered": 5849,
-      "inpatient": 5823,
+      "volume": 6334,
+      "registered": 5863,
+      "inpatient": 5837,
       "maternity": 26
     },
     "тетюшская црб": {
-      "volume": 4765,
-      "registered": 4641,
-      "inpatient": 4641,
+      "volume": 4803,
+      "registered": 4688,
+      "inpatient": 4688,
       "maternity": 0
     },
     "тукаевская црб": {
-      "volume": 3868,
-      "registered": 3746,
-      "inpatient": 3746,
+      "volume": 3910,
+      "registered": 3749,
+      "inpatient": 3749,
       "maternity": 0
     },
     "тюлячинская црб": {
-      "volume": 2744,
-      "registered": 2574,
-      "inpatient": 2574,
+      "volume": 2779,
+      "registered": 2598,
+      "inpatient": 2598,
       "maternity": 0
     },
     "уруссинская црб": {
-      "volume": 3890,
-      "registered": 3367,
-      "inpatient": 3366,
+      "volume": 3908,
+      "registered": 3383,
+      "inpatient": 3382,
       "maternity": 1
     },
     "цгкб №18 им проф к ш зыятдинова": {
-      "volume": 14384,
-      "registered": 13385,
-      "inpatient": 13385,
+      "volume": 14516,
+      "registered": 13431,
+      "inpatient": 13431,
       "maternity": 0
     },
     "черемшанская црб": {
-      "volume": 3077,
-      "registered": 2242,
-      "inpatient": 2242,
+      "volume": 3107,
+      "registered": 2243,
+      "inpatient": 2243,
       "maternity": 0
     },
     "чистопольская црб": {
-      "volume": 17429,
-      "registered": 16769,
-      "inpatient": 16536,
-      "maternity": 233
+      "volume": 17571,
+      "registered": 16802,
+      "inpatient": 16567,
+      "maternity": 235
     },
     "бсмп им р с акчурина": {
-      "volume": 21336,
-      "registered": 20493,
-      "inpatient": 20493,
+      "volume": 21547,
+      "registered": 20584,
+      "inpatient": 20584,
       "maternity": 0
     },
     "центр реабилитации слуха": {
       "volume": 272,
-      "registered": 245,
-      "inpatient": 245,
+      "registered": 251,
+      "inpatient": 251,
       "maternity": 0
     },
     "кгма филиал фгаоу дпо рманпо мз рф": {
-      "volume": 401,
+      "volume": 405,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
     },
     "мано казанский хоспис наташа": {
-      "volume": 48,
+      "volume": 49,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
     },
     "нмчу детский хоспис": {
-      "volume": 116,
+      "volume": 117,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
@@ -1843,7 +1847,7 @@
       "maternity": 0
     },
     "ммц профмедицина нк": {
-      "volume": 579,
+      "volume": 585,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
@@ -1861,7 +1865,7 @@
       "maternity": 0
     },
     "ситидок эксперт казань": {
-      "volume": 696,
+      "volume": 697,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
@@ -1873,31 +1877,31 @@
       "maternity": 0
     },
     "центр микрохирургии глаза прозрение отделение в г елабуге": {
-      "volume": 783,
+      "volume": 785,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
     },
     "центр репродуктивной медицины аист": {
-      "volume": 281,
+      "volume": 282,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
     },
     "клиника лазерной хирургии": {
-      "volume": 95,
+      "volume": 100,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
     },
     "отель клиника": {
-      "volume": 438,
+      "volume": 440,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
     },
     "юнимед": {
-      "volume": 105,
+      "volume": 107,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
@@ -1915,39 +1919,39 @@
       "maternity": 0
     },
     "ркпб им акад в м бехтерева мз рт": {
-      "volume": 14192,
-      "registered": 13520,
-      "inpatient": 13520,
+      "volume": 14345,
+      "registered": 13603,
+      "inpatient": 13603,
       "maternity": 0
     },
     "казанский приволжский федеральный университет": {
-      "volume": 20230,
-      "registered": 20802,
-      "inpatient": 19588,
-      "maternity": 1214
+      "volume": 20387,
+      "registered": 20858,
+      "inpatient": 19640,
+      "maternity": 1218
     },
     "филиал гауз ркнд мз рт анд": {
       "volume": 1424,
-      "registered": 1363,
-      "inpatient": 1363,
+      "registered": 1370,
+      "inpatient": 1370,
       "maternity": 0
     },
     "филиал гауз ркнд мз рт ннд": {
-      "volume": 1135,
-      "registered": 1125,
-      "inpatient": 1125,
+      "volume": 1148,
+      "registered": 1135,
+      "inpatient": 1135,
       "maternity": 0
     },
     "филиал гауз ркнд мз рт нчнд": {
-      "volume": 1760,
-      "registered": 1728,
-      "inpatient": 1728,
+      "volume": 1772,
+      "registered": 1733,
+      "inpatient": 1733,
       "maternity": 0
     },
     "филиал гауз ркпд альметьевский птд": {
-      "volume": 955,
-      "registered": 855,
-      "inpatient": 855,
+      "volume": 969,
+      "registered": 863,
+      "inpatient": 863,
       "maternity": 0
     },
     "филиал гауз ркпд бугульминский птд": {
@@ -1963,25 +1967,25 @@
       "maternity": 0
     },
     "филиал гауз ркпд лениногорский птд": {
-      "volume": 107,
+      "volume": 111,
       "registered": 98,
       "inpatient": 98,
       "maternity": 0
     },
     "филиал гауз ркпд набережночелнинский птд": {
-      "volume": 239,
+      "volume": 243,
       "registered": 228,
       "inpatient": 228,
       "maternity": 0
     },
     "филиал гауз ркпд нижнекамский птд": {
-      "volume": 134,
-      "registered": 133,
-      "inpatient": 133,
+      "volume": 136,
+      "registered": 134,
+      "inpatient": 134,
       "maternity": 0
     },
     "кб ржд медицина г казани": {
-      "volume": 4496,
+      "volume": 4569,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
@@ -1989,650 +1993,634 @@
   },
   "smp": {
     "агрызская црб": {
-      "volume": 7369,
-      "registered": 7098
+      "volume": 7476,
+      "registered": 7194
     },
     "азнакаевская црб": {
-      "volume": 13653,
-      "registered": 13087
+      "volume": 13839,
+      "registered": 13420
     },
     "аксубаевская црб": {
-      "volume": 4669,
-      "registered": 4447
+      "volume": 4739,
+      "registered": 4435
     },
     "актанышская црб": {
-      "volume": 5075,
-      "registered": 4946
+      "volume": 5123,
+      "registered": 4985
     },
     "алексеевская црб": {
-      "volume": 3599,
-      "registered": 3379
+      "volume": 3659,
+      "registered": 3417
     },
     "альметьевская црб": {
-      "volume": 49948,
-      "registered": 46309
+      "volume": 50667,
+      "registered": 46252
     },
     "апастовская црб": {
-      "volume": 1813,
-      "registered": 1655
+      "volume": 1842,
+      "registered": 1654
     },
     "арская црб": {
-      "volume": 9143,
-      "registered": 8655
+      "volume": 9264,
+      "registered": 8849
     },
     "атнинская црб": {
-      "volume": 2424,
-      "registered": 2291
+      "volume": 2454,
+      "registered": 2293
     },
     "бавлинская црб": {
-      "volume": 8270,
-      "registered": 8000
+      "volume": 8405,
+      "registered": 8126
     },
     "базарно матакская црб алькеевский р н": {
-      "volume": 2224,
-      "registered": 2076
+      "volume": 2253,
+      "registered": 2091
     },
     "балтасинская црб": {
-      "volume": 5085,
-      "registered": 4863
+      "volume": 5163,
+      "registered": 4905
     },
     "бугульминская црб": {
-      "volume": 25994,
-      "registered": 25042
+      "volume": 26301,
+      "registered": 25371
     },
     "буинская црб": {
-      "volume": 6972,
-      "registered": 6649
+      "volume": 7185,
+      "registered": 6779
     },
     "верхнеуслонская црб": {
-      "volume": 5483,
-      "registered": 3366
+      "volume": 5538,
+      "registered": 3372
     },
     "высокогорская црб": {
-      "volume": 8965,
-      "registered": 8675
+      "volume": 9126,
+      "registered": 8750
     },
     "дрожжановская црб": {
-      "volume": 2755,
-      "registered": 2510
+      "volume": 2793,
+      "registered": 2509
     },
     "елабужская црб": {
-      "volume": 21669,
-      "registered": 21141
+      "volume": 21952,
+      "registered": 21433
     },
     "заинская црб": {
-      "volume": 11131,
-      "registered": 10958
+      "volume": 11263,
+      "registered": 11114
     },
     "зеленодольская црб": {
-      "volume": 42541,
-      "registered": 40526
+      "volume": 43175,
+      "registered": 40398
     },
     "кайбицкая црб": {
-      "volume": 2043,
-      "registered": 1866
+      "volume": 2072,
+      "registered": 1893
     },
     "камско устьинская црб": {
-      "volume": 2134,
-      "registered": 2074
+      "volume": 2162,
+      "registered": 2073
     },
     "кукморская црб": {
-      "volume": 6890,
-      "registered": 6677
+      "volume": 7008,
+      "registered": 6835
     },
     "лениногорская црб ссмп": {
-      "volume": 18413,
-      "registered": 17570
+      "volume": 18682,
+      "registered": 18071
     },
     "мамадышская црб": {
-      "volume": 7065,
-      "registered": 6593
+      "volume": 7175,
+      "registered": 6696
     },
     "менделеевская црб": {
-      "volume": 5159,
-      "registered": 4793
+      "volume": 5225,
+      "registered": 4804
     },
     "мензелинская црб": {
-      "volume": 4477,
-      "registered": 4161
+      "volume": 4548,
+      "registered": 4248
     },
     "муслюмовская црб": {
-      "volume": 3291,
-      "registered": 3148
+      "volume": 3333,
+      "registered": 3218
     },
     "нижнекамская црмб": {
-      "volume": 50683,
-      "registered": 47782
+      "volume": 51465,
+      "registered": 48359
     },
     "новошешминская црб": {
-      "volume": 2651,
-      "registered": 2542
+      "volume": 2672,
+      "registered": 2567
     },
     "нурлатская црб": {
-      "volume": 11672,
-      "registered": 11413
+      "volume": 11834,
+      "registered": 11698
     },
     "пестречинская црб": {
-      "volume": 9974,
-      "registered": 8287
+      "volume": 10178,
+      "registered": 8428
     },
     "ркб мз рт спасская црб": {
-      "volume": 3769,
-      "registered": 3433
+      "volume": 3807,
+      "registered": 3552
     },
     "рыбно слободская црб": {
-      "volume": 6714,
-      "registered": 5792
+      "volume": 6803,
+      "registered": 5764
     },
     "сабинская црб": {
-      "volume": 4541,
-      "registered": 4355
+      "volume": 4657,
+      "registered": 4421
     },
     "сармановская црб": {
-      "volume": 6096,
-      "registered": 5999
+      "volume": 6172,
+      "registered": 6064
     },
     "ссмп г казань": {
-      "volume": 337812,
-      "registered": 318947
+      "volume": 343070,
+      "registered": 323080
     },
     "ссмп набережные челны": {
-      "volume": 124839,
-      "registered": 121025
+      "volume": 126633,
+      "registered": 122732
     },
     "тетюшская црб": {
-      "volume": 3964,
-      "registered": 3808
+      "volume": 4015,
+      "registered": 3855
     },
     "тюлячинская црб": {
-      "volume": 1492,
-      "registered": 1409
+      "volume": 1514,
+      "registered": 1468
     },
     "уруссинская црб ютазинского муниципального района рт": {
-      "volume": 4524,
-      "registered": 4437
+      "volume": 4576,
+      "registered": 4417
     },
     "черемшанская црб": {
-      "volume": 1994,
-      "registered": 1821
+      "volume": 2028,
+      "registered": 1785
     },
     "чистопольская црб": {
-      "volume": 19067,
-      "registered": 17964
+      "volume": 19311,
+      "registered": 18390
     }
   },
   "ambulatoryCase": {
     "агрызская црб": {
-      "volume": 152597,
-      "registered": 140661
-    },
-    "адрб с пц": {
-      "volume": 117787,
-      "registered": 112651
+      "volume": 152135,
+      "registered": 140322
     },
     "азнакаевская црб": {
-      "volume": 283062,
-      "registered": 271324
+      "volume": 284671,
+      "registered": 272634
     },
     "аксубаевская црб": {
-      "volume": 138334,
-      "registered": 128296
+      "volume": 137839,
+      "registered": 127903
     },
     "актанышская црб": {
-      "volume": 148364,
-      "registered": 146112
+      "volume": 148799,
+      "registered": 146527
     },
     "алексеевская црб": {
-      "volume": 90803,
-      "registered": 81495
-    },
-    "альметьевская поликлиника №3": {
-      "volume": 94632,
-      "registered": 89118
+      "volume": 90863,
+      "registered": 81479
     },
     "альметьевская рмб": {
-      "volume": 100366,
-      "registered": 89114
-    },
-    "альметьевская сп": {
-      "volume": 64825,
-      "registered": 53767
+      "volume": 100963,
+      "registered": 91244
     },
     "альметьевская црб": {
-      "volume": 344405,
-      "registered": 314273
+      "volume": 622305,
+      "registered": 571005
     },
     "апастовская црб": {
-      "volume": 101222,
-      "registered": 99142
+      "volume": 101330,
+      "registered": 99227
     },
     "арская црб": {
-      "volume": 140372,
-      "registered": 132025
+      "volume": 139871,
+      "registered": 131787
     },
     "атнинская црб": {
-      "volume": 81495,
-      "registered": 73200
-    },
-    "ацоз и мп": {
-      "volume": 3644,
-      "registered": 2656
+      "volume": 81899,
+      "registered": 73195
     },
     "бавлинская црб": {
-      "volume": 146236,
-      "registered": 141517
+      "volume": 146680,
+      "registered": 141630
     },
     "базарно матакская црб": {
-      "volume": 94760,
-      "registered": 84648
+      "volume": 94916,
+      "registered": 84677
     },
     "балтасинская црб": {
-      "volume": 138235,
-      "registered": 134185
+      "volume": 138311,
+      "registered": 134667
     },
     "бугульминская црб": {
-      "volume": 301289,
-      "registered": 295521
+      "volume": 301590,
+      "registered": 295649
     },
     "буинская црб": {
-      "volume": 176255,
-      "registered": 169142
+      "volume": 176310,
+      "registered": 169518
     },
     "верхнеуслонская црб": {
-      "volume": 66010,
-      "registered": 63292
+      "volume": 66169,
+      "registered": 63376
     },
     "высокогорская црб": {
-      "volume": 186335,
-      "registered": 172143
+      "volume": 187600,
+      "registered": 172880
     },
     "гдп №7": {
-      "volume": 217019,
-      "registered": 205306
+      "volume": 217018,
+      "registered": 205554
     },
     "гкб №12": {
-      "volume": 180095,
-      "registered": 158168
+      "volume": 179964,
+      "registered": 158188
     },
     "гкб №16 г казани": {
-      "volume": 226258,
-      "registered": 219307
+      "volume": 228147,
+      "registered": 221642
     },
     "гкб №7 им м н садыкова": {
-      "volume": 428901,
-      "registered": 411842
+      "volume": 430642,
+      "registered": 413143
     },
     "городская больница №11 г казани": {
-      "volume": 111431,
-      "registered": 87552
+      "volume": 113417,
+      "registered": 88758
     },
     "городская больница №2 г набережные челны": {
-      "volume": 83107,
-      "registered": 76706
+      "volume": 83124,
+      "registered": 76718
     },
     "городская больница №5 г набережные челны": {
-      "volume": 201948,
-      "registered": 190651
+      "volume": 202785,
+      "registered": 191419
     },
     "городская детская больница №1 имени м ш уразаевой г казани": {
-      "volume": 139014,
-      "registered": 136520
+      "volume": 139018,
+      "registered": 136885
     },
     "городская детская поликлиника №6 г казани": {
-      "volume": 82232,
-      "registered": 78538
+      "volume": 82250,
+      "registered": 78658
     },
     "городская поликлиника №10 г казани": {
-      "volume": 275002,
-      "registered": 266762
+      "volume": 276434,
+      "registered": 267815
     },
     "городская поликлиника №18 г казани": {
-      "volume": 226873,
-      "registered": 197638
+      "volume": 226731,
+      "registered": 197388
     },
     "городская поликлиника №20 г казани": {
-      "volume": 279692,
-      "registered": 250730
+      "volume": 280825,
+      "registered": 251445
     },
     "городская поликлиника №21 г казани": {
-      "volume": 187984,
-      "registered": 178582
+      "volume": 188254,
+      "registered": 180203
     },
     "городская поликлиника №3 г набережные челны": {
-      "volume": 161420,
-      "registered": 142121
+      "volume": 161466,
+      "registered": 142111
     },
     "городская поликлиника №4 им л н ганиевой": {
-      "volume": 127418,
-      "registered": 113531
+      "volume": 127346,
+      "registered": 113506
     },
     "городская поликлиника №6 г набережные челны": {
-      "volume": 190106,
-      "registered": 161932
+      "volume": 190801,
+      "registered": 162276
     },
     "городская поликлиника №7": {
-      "volume": 184621,
-      "registered": 162377
+      "volume": 184231,
+      "registered": 162621
     },
     "городская поликлиника №7 г казани": {
-      "volume": 110010,
-      "registered": 107559
+      "volume": 110494,
+      "registered": 107864
     },
     "городская поликлиника №8 г казани": {
-      "volume": 183745,
-      "registered": 167238
+      "volume": 184796,
+      "registered": 167908
     },
     "госпиталь для ветеранов войн г казани": {
-      "volume": 119866,
-      "registered": 105183
+      "volume": 120739,
+      "registered": 105221
     },
     "госпиталь для ветеранов войн г н челны": {
-      "volume": 81581,
-      "registered": 80133
+      "volume": 81730,
+      "registered": 80382
     },
     "детская городская больница №8 г казани": {
       "volume": 171,
       "registered": 171
     },
     "детская городская клиническая больница №7 г казани": {
-      "volume": 128009,
-      "registered": 119277
+      "volume": 127653,
+      "registered": 118715
     },
     "детская городская поликлиника №11": {
-      "volume": 145052,
-      "registered": 142714
+      "volume": 145054,
+      "registered": 142713
     },
     "детская городская поликлиника №10 г казани": {
-      "volume": 162575,
-      "registered": 149076
+      "volume": 163353,
+      "registered": 149332
     },
     "детская городская поликлиника №2 г казани": {
-      "volume": 116664,
-      "registered": 114397
+      "volume": 116744,
+      "registered": 114306
     },
     "детская городская поликлиника №2 г набережные челны": {
-      "volume": 138998,
-      "registered": 136378
+      "volume": 138993,
+      "registered": 136585
     },
     "детская городская поликлиника №3": {
       "volume": 125068,
-      "registered": 111307
+      "registered": 111329
     },
     "детская городская поликлиника №4 им ф г ахмеровой": {
-      "volume": 163431,
-      "registered": 150984
+      "volume": 163628,
+      "registered": 151114
     },
     "детская городская поликлиника №4 г казани": {
-      "volume": 167049,
-      "registered": 166553
+      "volume": 166973,
+      "registered": 166502
     },
     "детская городская поликлиника №5 г набережные челны": {
-      "volume": 143577,
+      "volume": 143575,
       "registered": 138650
     },
     "детская городская поликлиника №6": {
-      "volume": 99500,
-      "registered": 93220
+      "volume": 99494,
+      "registered": 93215
     },
     "детская городская поликлиника №9 г казани": {
-      "volume": 129064,
-      "registered": 125119
+      "volume": 131283,
+      "registered": 126549
     },
     "детская стоматологическая поликлиника №1 г казань": {
-      "volume": 25190,
-      "registered": 24956
+      "volume": 25383,
+      "registered": 25091
     },
     "детская стоматологическая поликлиника №1 г наб челны": {
-      "volume": 118812,
-      "registered": 117548
+      "volume": 118810,
+      "registered": 117552
     },
     "детская стоматологическая поликлиника №6": {
       "volume": 38615,
-      "registered": 37974
+      "registered": 37977
     },
     "дркб мз рт": {
-      "volume": 268406,
-      "registered": 256768
+      "volume": 268775,
+      "registered": 257022
     },
     "дрожжановская црб": {
-      "volume": 98781,
-      "registered": 87111
+      "volume": 99114,
+      "registered": 87182
     },
     "елабужская црб": {
-      "volume": 364912,
-      "registered": 360831
+      "volume": 366295,
+      "registered": 361842
     },
     "заинская црб": {
-      "volume": 191606,
-      "registered": 187953
+      "volume": 190103,
+      "registered": 186692
     },
     "зеленодольская црб": {
-      "volume": 645371,
-      "registered": 621153
+      "volume": 647616,
+      "registered": 622337
     },
     "казанский эндокринологический диспансер": {
       "volume": 24476,
-      "registered": 21547
+      "registered": 21584
     },
     "кайбицкая црб": {
-      "volume": 86150,
-      "registered": 84698
+      "volume": 86300,
+      "registered": 84844
     },
     "камско полянская рб": {
-      "volume": 105570,
-      "registered": 103109
+      "volume": 105933,
+      "registered": 103412
     },
     "камско устьинская црб": {
-      "volume": 81368,
-      "registered": 80195
+      "volume": 81558,
+      "registered": 80278
     },
     "кдмц": {
-      "volume": 141161,
-      "registered": 138140
+      "volume": 141179,
+      "registered": 138335
     },
     "клиника медицинского университета г казани": {
-      "volume": 96218,
-      "registered": 83023
+      "volume": 96708,
+      "registered": 83064
     },
     "клиническая больница №2 г казани": {
-      "volume": 211997,
-      "registered": 204438
+      "volume": 211521,
+      "registered": 203424
     },
     "кукморская црб": {
-      "volume": 237319,
-      "registered": 234752
+      "volume": 237052,
+      "registered": 234665
     },
     "лаишевская црб": {
-      "volume": 221185,
-      "registered": 193091
+      "volume": 221267,
+      "registered": 193063
     },
     "лениногорская црб": {
-      "volume": 277736,
-      "registered": 267803
+      "volume": 278192,
+      "registered": 267890
     },
     "мамадышская црб": {
-      "volume": 198674,
-      "registered": 189086
+      "volume": 198667,
+      "registered": 189576
     },
     "межрегиональный клинико диагностический центр": {
       "volume": 62,
       "registered": 18
     },
     "менделеевская црб": {
-      "volume": 141262,
-      "registered": 135009
+      "volume": 141253,
+      "registered": 135078
     },
     "мензелинская црб": {
-      "volume": 133376,
-      "registered": 127979
+      "volume": 133610,
+      "registered": 128270
     },
     "муслюмовская црб": {
-      "volume": 81960,
-      "registered": 79045
+      "volume": 81932,
+      "registered": 79209
     },
     "набережно челнинская иб": {
       "volume": 242,
       "registered": 238
     },
     "ндрб с пц": {
-      "volume": 295182,
-      "registered": 292779
+      "volume": 300359,
+      "registered": 297210
     },
     "новошешминская црб": {
-      "volume": 73852,
-      "registered": 65076
+      "volume": 74417,
+      "registered": 65311
     },
     "нурлатская црб": {
-      "volume": 205281,
-      "registered": 204158
+      "volume": 205730,
+      "registered": 204565
     },
     "нцрмб": {
-      "volume": 410339,
-      "registered": 396967
+      "volume": 410295,
+      "registered": 398485
     },
     "пестречинская црб": {
-      "volume": 216687,
-      "registered": 205664
+      "volume": 217029,
+      "registered": 205943
     },
     "республиканский клинический наркологический диспансер мз рт": {
-      "volume": 61422,
-      "registered": 54974
+      "volume": 61438,
+      "registered": 55020
     },
     "ркб мз рт": {
-      "volume": 110832,
-      "registered": 100892
+      "volume": 111122,
+      "registered": 101003
     },
     "ркиб им проф а ф агафонова": {
-      "volume": 12655,
-      "registered": 12305
+      "volume": 12688,
+      "registered": 12335
     },
     "ркоб мз рт им проф е в адамюка": {
-      "volume": 62244,
+      "volume": 62238,
       "registered": 59348
     },
     "ркод мз рт им проф м з сигала": {
-      "volume": 239920,
-      "registered": 229369
+      "volume": 239909,
+      "registered": 229470
     },
     "ркпд": {
-      "volume": 52056,
-      "registered": 50915
+      "volume": 52064,
+      "registered": 50928
     },
     "рсп мз рт": {
       "volume": 57436,
-      "registered": 56638
+      "registered": 56640
     },
     "рцоз и мп": {
-      "volume": 7046,
-      "registered": 3721
+      "volume": 7143,
+      "registered": 3865
     },
     "рыбно слободская црб": {
-      "volume": 152196,
-      "registered": 147599
+      "volume": 151696,
+      "registered": 147356
     },
     "сабинская црб": {
-      "volume": 129197,
-      "registered": 126380
+      "volume": 129478,
+      "registered": 126510
     },
     "сармановская црб": {
-      "volume": 153069,
-      "registered": 148397
+      "volume": 153593,
+      "registered": 148804
     },
     "стоматологическая поликлиника №1 г наб челны": {
-      "volume": 23421,
-      "registered": 22526
+      "volume": 23422,
+      "registered": 22535
     },
     "стоматологическая поликлиника №2 г наб челны": {
-      "volume": 64334,
+      "volume": 64332,
       "registered": 59662
     },
     "стоматологическая поликлиника №3 г наб челны": {
-      "volume": 62279,
-      "registered": 60511
+      "volume": 62276,
+      "registered": 60519
     },
     "тетюшская црб": {
-      "volume": 115137,
-      "registered": 112576
+      "volume": 115289,
+      "registered": 112678
     },
     "тукаевская црб": {
-      "volume": 184733,
-      "registered": 175692
+      "volume": 184696,
+      "registered": 175911
     },
     "тюлячинская црб": {
-      "volume": 80059,
-      "registered": 77787
+      "volume": 80354,
+      "registered": 77781
     },
     "уруссинская црб": {
-      "volume": 98167,
-      "registered": 94893
+      "volume": 98160,
+      "registered": 94889
     },
     "цгкб №18 им проф к ш зыятдинова": {
-      "volume": 233399,
-      "registered": 212268
+      "volume": 233921,
+      "registered": 212514
     },
     "черемшанская црб": {
-      "volume": 79602,
-      "registered": 75854
+      "volume": 79871,
+      "registered": 76292
     },
     "чистопольская црб": {
-      "volume": 269158,
-      "registered": 261492
+      "volume": 271090,
+      "registered": 262713
     },
     "бсмп им р с акчурина": {
-      "volume": 1184,
-      "registered": 1172
+      "volume": 1186,
+      "registered": 1173
     },
     "центр реабилитации слуха": {
       "volume": 12739,
-      "registered": 11957
+      "registered": 11964
     },
     "кдц авиастроительного района": {
-      "volume": 78825,
-      "registered": 6993
+      "volume": 79007,
+      "registered": 7013
     },
     "красноключинский центр семейной медицины": {
       "volume": 3526,
-      "registered": 890
+      "registered": 901
     },
     "ммц профмедицина нк": {
-      "volume": 26363,
-      "registered": 6491
+      "volume": 26619,
+      "registered": 6499
     },
     "поликлиника профилактической медицины": {
       "volume": 192,
       "registered": 50
     },
     "ситидок эксперт казань": {
-      "volume": 47210,
+      "volume": 47371,
       "registered": 1481
     },
     "мо спасение": {
-      "volume": 43542,
-      "registered": 31215
+      "volume": 43733,
+      "registered": 31284
     },
     "ркпб им акад в м бехтерева мз рт": {
-      "volume": 208454,
-      "registered": 206217
+      "volume": 208588,
+      "registered": 206304
     },
     "казанский приволжский федеральный университет": {
-      "volume": 148469,
-      "registered": 142290
+      "volume": 150098,
+      "registered": 143407
     },
     "филиал гауз ркнд мз рт анд": {
       "volume": 18248,
-      "registered": 15654
+      "registered": 15747
     },
     "филиал гауз ркнд мз рт ннд": {
-      "volume": 22341,
-      "registered": 22083
+      "volume": 22342,
+      "registered": 22229
     },
     "филиал гауз ркнд мз рт нчнд": {
-      "volume": 25637,
-      "registered": 24847
+      "volume": 25639,
+      "registered": 24848
     },
     "филиал гауз ркпд альметьевский птд": {
-      "volume": 9608,
-      "registered": 9024
+      "volume": 9609,
+      "registered": 9029
     },
     "филиал гауз ркпд бугульминский птд": {
       "volume": 3787,
@@ -2644,15 +2632,15 @@
     },
     "филиал гауз ркпд набережночелнинский птд": {
       "volume": 18077,
-      "registered": 17579
+      "registered": 17588
     },
     "филиал гауз ркпд нижнекамский птд": {
-      "volume": 10308,
-      "registered": 10207
+      "volume": 10307,
+      "registered": 10206
     },
     "кб ржд медицина г казани": {
-      "volume": 59268,
-      "registered": 51829
+      "volume": 59453,
+      "registered": 52059
     }
   },
   "tvspStationary": {
@@ -2913,8 +2901,8 @@
       "registered": 22
     },
     "ркпб им акад в м бехтерева": {
-      "volume": 56,
-      "registered": 55
+      "volume": 55,
+      "registered": 54
     },
     "ркпд": {
       "volume": 7,
@@ -2945,8 +2933,8 @@
       "registered": 4
     },
     "уруссинская црб": {
-      "volume": 5,
-      "registered": 5
+      "volume": 2,
+      "registered": 2
     },
     "цгкб №18 им проф к ш зыятдинова": {
       "volume": 15,
@@ -3131,12 +3119,12 @@
       "registered": 20
     },
     "городская поликлиника №20": {
-      "volume": 29,
+      "volume": 31,
       "registered": 29
     },
     "городская поликлиника №21": {
-      "volume": 26,
-      "registered": 26
+      "volume": 27,
+      "registered": 27
     },
     "городская поликлиника №7": {
       "volume": 5,
@@ -3183,8 +3171,8 @@
       "registered": 16
     },
     "детская городская поликлиника №10": {
-      "volume": 13,
-      "registered": 11
+      "volume": 14,
+      "registered": 12
     },
     "детская городская поликлиника №11": {
       "volume": 10,
@@ -3247,8 +3235,8 @@
       "registered": 2
     },
     "камско устьинская црб": {
-      "volume": 2,
-      "registered": 2
+      "volume": 3,
+      "registered": 3
     },
     "кдмц": {
       "volume": 7,
@@ -3299,8 +3287,8 @@
       "registered": 12
     },
     "нцрмб": {
-      "volume": 16,
-      "registered": 16
+      "volume": 19,
+      "registered": 19
     },
     "пестречинская црб": {
       "volume": 10,
@@ -3652,6 +3640,10 @@
       "volume": 1,
       "registered": 1
     },
+    "нцрмб": {
+      "volume": 4,
+      "registered": 4
+    },
     "ркб мз рт": {
       "volume": 6,
       "registered": 6
@@ -3871,8 +3863,8 @@
       "registered": 1
     },
     "городская поликлиника №20": {
-      "volume": 3,
-      "registered": 2
+      "volume": 4,
+      "registered": 3
     },
     "городская поликлиника №21": {
       "volume": 2,
@@ -4007,8 +3999,8 @@
       "registered": 2
     },
     "кукморская црб": {
-      "volume": 1,
-      "registered": 1
+      "volume": 2,
+      "registered": 2
     },
     "кэд": {
       "volume": 1,
@@ -4127,8 +4119,8 @@
       "registered": 1
     },
     "чистопольская црб": {
-      "volume": 6,
-      "registered": 6
+      "volume": 7,
+      "registered": 7
     },
     "ндрб с пц": {
       "volume": 5,
@@ -4351,44 +4343,44 @@
   },
   "egpu2days": {
     "гкб №12 казань": {
-      "volume": 1756,
-      "registered": 1746
+      "volume": 1784,
+      "registered": 1774
     },
     "альметьевская рмб альметьевск": {
       "volume": 19,
       "registered": 6
     },
     "городская больница №2 г набережные челны набережные челны": {
-      "volume": 590,
-      "registered": 534
+      "volume": 600,
+      "registered": 538
     },
     "городская поликлиника №3 г набережные челны набережные челны": {
-      "volume": 763,
-      "registered": 654
+      "volume": 774,
+      "registered": 665
     },
     "городская больница №5 г набережные челны набережные челны": {
-      "volume": 805,
-      "registered": 547
+      "volume": 822,
+      "registered": 564
     },
     "госпиталь для ветеранов войн г н челны набережные челны": {
       "volume": 122,
       "registered": 49
     },
     "детская городская поликлиника №3 набережные челны": {
-      "volume": 285,
-      "registered": 258
+      "volume": 288,
+      "registered": 261
     },
     "городская поликлиника №4 им л н ганиевой набережные челны": {
-      "volume": 1049,
-      "registered": 1020
+      "volume": 1092,
+      "registered": 1063
     },
     "детская городская поликлиника №2 г набережные челны набережные челны": {
-      "volume": 162,
-      "registered": 160
+      "volume": 166,
+      "registered": 164
     },
     "детская городская поликлиника №4 им ф г ахмеровой набережные челны": {
-      "volume": 275,
-      "registered": 258
+      "volume": 277,
+      "registered": 260
     },
     "детская городская поликлиника №5 г набережные челны набережные челны": {
       "volume": 11,
@@ -4399,64 +4391,64 @@
       "registered": 3
     },
     "городская поликлиника №6 г набережные челны набережные челны": {
-      "volume": 1459,
-      "registered": 1313
+      "volume": 1474,
+      "registered": 1328
     },
     "городская поликлиника №7 набережные челны": {
-      "volume": 1058,
-      "registered": 1033
+      "volume": 1075,
+      "registered": 1050
     },
     "кдмц набережные челны": {
       "volume": 119,
       "registered": 60
     },
     "камско полянская рб камские поляны": {
-      "volume": 74,
-      "registered": 21
+      "volume": 75,
+      "registered": 22
     },
     "нцрмб нижнекамск": {
-      "volume": 1614,
-      "registered": 1566
+      "volume": 1635,
+      "registered": 1587
     },
     "ндрб с пц нижнекамск": {
-      "volume": 369,
+      "volume": 370,
       "registered": 276
     },
     "альметьевская црб альметьевск": {
-      "volume": 1908,
-      "registered": 1156
+      "volume": 1927,
+      "registered": 1161
     },
     "бугульминская црб бугульма": {
-      "volume": 332,
-      "registered": 302
+      "volume": 339,
+      "registered": 309
     },
     "елабужская црб елабуга": {
-      "volume": 852,
-      "registered": 793
+      "volume": 859,
+      "registered": 800
     },
     "зеленодольская црб зеленодольск": {
-      "volume": 891,
-      "registered": 853
+      "volume": 914,
+      "registered": 876
     },
     "лениногорская црб лениногорск": {
-      "volume": 253,
-      "registered": 218
+      "volume": 257,
+      "registered": 222
     },
     "чистопольская црб чистополь": {
-      "volume": 355,
-      "registered": 242
+      "volume": 362,
+      "registered": 249
     },
     "азнакаевская црб азнакаево": {
-      "volume": 142,
-      "registered": 126
+      "volume": 144,
+      "registered": 128
     },
     "заинская црб заинск": {
-      "volume": 70,
-      "registered": 58
+      "volume": 72,
+      "registered": 60
     },
     "агрызская црб агрыз": {
-      "volume": 48,
-      "registered": 6
+      "volume": 49,
+      "registered": 7
     },
     "аксубаевская црб аксубаево": {
       "volume": 43,
@@ -4479,8 +4471,8 @@
       "registered": 12
     },
     "арская црб арск": {
-      "volume": 85,
-      "registered": 33
+      "volume": 86,
+      "registered": 34
     },
     "атнинская црб большая атня": {
       "volume": 32,
@@ -4488,23 +4480,23 @@
     },
     "буинская црб буинск": {
       "volume": 98,
-      "registered": 77
+      "registered": 76
     },
     "бавлинская црб бавлы": {
-      "volume": 25,
-      "registered": 8
+      "volume": 26,
+      "registered": 9
     },
     "балтасинская црб балтаси": {
-      "volume": 60,
-      "registered": 33
+      "volume": 61,
+      "registered": 34
     },
     "верхнеуслонская црб верхний услон": {
-      "volume": 95,
-      "registered": 85
+      "volume": 98,
+      "registered": 88
     },
     "высокогорская црб ж д станции высокая гора": {
-      "volume": 790,
-      "registered": 427
+      "volume": 800,
+      "registered": 434
     },
     "дрожжановская црб старое дрожжаное": {
       "volume": 20,
@@ -4515,24 +4507,24 @@
       "registered": 1
     },
     "камско устьинская црб камское устье": {
-      "volume": 45,
-      "registered": 41
+      "volume": 46,
+      "registered": 42
     },
     "кукморская црб кукмор": {
       "volume": 131,
       "registered": 91
     },
     "лаишевская црб лаишево": {
-      "volume": 1019,
-      "registered": 711
+      "volume": 1036,
+      "registered": 724
     },
     "мамадышская црб мамадыш": {
       "volume": 217,
       "registered": 161
     },
     "менделеевская црб менделеевск": {
-      "volume": 84,
-      "registered": 34
+      "volume": 86,
+      "registered": 36
     },
     "мензелинская црб мензелинск": {
       "volume": 34,
@@ -4547,20 +4539,20 @@
       "registered": 10
     },
     "нурлатская црб нурлат": {
-      "volume": 264,
-      "registered": 242
+      "volume": 266,
+      "registered": 244
     },
     "пестречинская црб пестрецы": {
-      "volume": 949,
-      "registered": 497
+      "volume": 973,
+      "registered": 521
     },
     "рыбно слободская црб рыбная слобода": {
-      "volume": 35,
-      "registered": 12
+      "volume": 36,
+      "registered": 13
     },
     "сабинская црб богатые сабы": {
       "volume": 100,
-      "registered": 61
+      "registered": 60
     },
     "сармановская црб сарманово": {
       "volume": 63,
@@ -4571,112 +4563,112 @@
       "registered": 13
     },
     "тукаевская црб совхоза татарстан": {
-      "volume": 195,
-      "registered": 192
+      "volume": 196,
+      "registered": 193
     },
     "черемшанская црб черемшан": {
       "volume": 12,
       "registered": 8
     },
     "тюлячинская црб тюлячи": {
-      "volume": 67,
-      "registered": 52
+      "volume": 72,
+      "registered": 57
     },
     "уруссинская црб уруссу": {
       "volume": 48,
       "registered": 36
     },
     "городская больница №11 г казани казань": {
-      "volume": 1259,
-      "registered": 771
+      "volume": 1273,
+      "registered": 785
     },
     "детская городская клиническая больница №7 г казани казань": {
-      "volume": 237,
-      "registered": 60
+      "volume": 244,
+      "registered": 67
     },
     "клиника латыпова р м казань": {
       "volume": 15,
       "registered": 0
     },
     "городская поликлиника №7 г казани казань": {
-      "volume": 63,
-      "registered": 24
+      "volume": 66,
+      "registered": 27
     },
     "детская городская поликлиника №2 г казани казань": {
-      "volume": 435,
-      "registered": 406
+      "volume": 440,
+      "registered": 411
     },
     "клиническая больница №2 г казани казань": {
       "volume": 283,
       "registered": 16
     },
     "детская городская поликлиника №4 г казани казань": {
-      "volume": 380,
-      "registered": 352
+      "volume": 389,
+      "registered": 361
     },
     "госпиталь для ветеранов войн г казани казань": {
       "volume": 10,
       "registered": 0
     },
     "гкб №16 г казани казань": {
-      "volume": 1967,
-      "registered": 1933
+      "volume": 2001,
+      "registered": 1967
     },
     "городская детская больница №1 имени м ш уразаевой г казани казань": {
-      "volume": 156,
-      "registered": 133
+      "volume": 161,
+      "registered": 138
     },
     "гкб №7 им м н садыкова казань": {
-      "volume": 4186,
-      "registered": 4132
+      "volume": 4227,
+      "registered": 4173
     },
     "городская поликлиника №10 г казани казань": {
-      "volume": 2737,
-      "registered": 2669
+      "volume": 2787,
+      "registered": 2719
     },
     "гдп №7 казань": {
-      "volume": 305,
-      "registered": 295
+      "volume": 309,
+      "registered": 299
     },
     "детская городская поликлиника №9 г казани казань": {
-      "volume": 210,
-      "registered": 176
+      "volume": 215,
+      "registered": 181
     },
     "дркб мз рт казань": {
-      "volume": 653,
-      "registered": 609
+      "volume": 661,
+      "registered": 617
     },
     "цгкб №18 им проф к ш зыятдинова казань": {
-      "volume": 3128,
-      "registered": 2824
+      "volume": 3212,
+      "registered": 2908
     },
     "городская поликлиника №18 г казани казань": {
-      "volume": 2778,
-      "registered": 2581
+      "volume": 2830,
+      "registered": 2633
     },
     "городская поликлиника №20 г казани казань": {
-      "volume": 2832,
-      "registered": 2584
+      "volume": 2865,
+      "registered": 2617
     },
     "городская поликлиника №21 г казани казань": {
-      "volume": 5084,
-      "registered": 4832
+      "volume": 5193,
+      "registered": 4941
     },
     "детская городская поликлиника №10 г казани казань": {
-      "volume": 412,
-      "registered": 323
+      "volume": 415,
+      "registered": 326
     },
     "детская городская поликлиника №11 казань": {
-      "volume": 1110,
-      "registered": 1018
+      "volume": 1121,
+      "registered": 1029
     },
     "городская детская поликлиника №6 г казани казань": {
-      "volume": 608,
-      "registered": 373
+      "volume": 623,
+      "registered": 388
     },
     "городская поликлиника №8 г казани казань": {
-      "volume": 2119,
-      "registered": 1669
+      "volume": 2149,
+      "registered": 1699
     }
   }
 }

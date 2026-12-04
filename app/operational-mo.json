@@ -1,820 +1,811 @@
 {
   "tmkMaxCount": {
     "name": "Количество проведённых ТМК посредством МАХ",
-    "plan": 10000,
+    "plan": 16000,
     "unit": "",
-    "date": "22.11.2026",
-    "period": "01.01–22.11.2026",
+    "date": "03.12.2026",
+    "period": "01.12–03.12.2026",
     "mode": "count",
     "direction": "higher",
-    "note": "ГИС ЭЗ РТ: накопительный факт ТМК посредством МАХ за 01.01–19.11.2026. Сумма уникальных 95 МО; неизвестная МО с 1 ТМК исключена; 4 исторических строки без источника помечены «нет данных».",
+    "note": "ГИС ЭЗ РТ, СЭМД 40: только декабрьский факт; первый срез, динамика не рассчитывается.",
     "rows": [
       {
         "name": "АГРЫЗСКАЯ ЦРБ",
-        "fact": 552,
-        "count": 552,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1088",
-        "previous": 552,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АЗНАКАЕВСКАЯ ЦРБ",
-        "fact": 3615,
-        "count": 3615,
+        "fact": 8,
+        "count": 8,
         "oid": "1.2.643.5.1.13.13.12.2.16.1084",
-        "previous": 3581,
-        "trend": 34
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АКСУБАЕВСКАЯ ЦРБ",
-        "fact": 242,
-        "count": 242,
+        "fact": 17,
+        "count": 17,
         "oid": "1.2.643.5.1.13.13.12.2.16.1156",
-        "previous": 227,
-        "trend": 15
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АКТАНЫШСКАЯ ЦРБ",
-        "fact": 908,
-        "count": 908,
+        "fact": 10,
+        "count": 10,
         "oid": "1.2.643.5.1.13.13.12.2.16.1092",
-        "previous": 889,
-        "trend": 19
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АЛЕКСЕЕВСКАЯ ЦРБ",
-        "fact": 292,
-        "count": 292,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1087",
-        "previous": 262,
-        "trend": 30
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АЛЬМЕТЬЕВСКАЯ РМБ",
-        "fact": 979,
-        "count": 979,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.44921",
-        "previous": 970,
-        "trend": 9
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АЛЬМЕТЬЕВСКАЯ ЦРБ",
-        "fact": 6344,
-        "count": 6344,
+        "fact": 15,
+        "count": 15,
         "oid": "1.2.643.5.1.13.13.12.2.16.1108",
-        "previous": 6258,
-        "trend": 86
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АПАСТОВСКАЯ ЦРБ",
-        "fact": 392,
-        "count": 392,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.1152",
-        "previous": 365,
-        "trend": 27
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АРСКАЯ ЦРБ",
-        "fact": 394,
-        "count": 394,
+        "fact": 8,
+        "count": 8,
         "oid": "1.2.643.5.1.13.13.12.2.16.1164",
-        "previous": 389,
-        "trend": 5
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АТНИНСКАЯ ЦРБ",
-        "fact": 240,
-        "count": 240,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1078",
-        "previous": 232,
-        "trend": 8
+        "previous": null,
+        "trend": null
       },
       {
         "name": "БАВЛИНСКАЯ ЦРБ",
-        "fact": 163,
-        "count": 163,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.1129",
-        "previous": 159,
-        "trend": 4
+        "previous": null,
+        "trend": null
       },
       {
         "name": "БАЗАРНО-МАТАКСКАЯ ЦРБ",
-        "fact": 75,
-        "count": 75,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1161",
-        "previous": 66,
-        "trend": 9
+        "previous": null,
+        "trend": null
       },
       {
         "name": "БАЛТАСИНСКАЯ ЦРБ",
-        "fact": 286,
-        "count": 286,
+        "fact": 9,
+        "count": 9,
         "oid": "1.2.643.5.1.13.13.12.2.16.1081",
-        "previous": 282,
-        "trend": 4
+        "previous": null,
+        "trend": null
       },
       {
         "name": "БУГУЛЬМИНСКАЯ ЦРБ",
-        "fact": 649,
-        "count": 649,
+        "fact": 7,
+        "count": 7,
         "oid": "1.2.643.5.1.13.13.12.2.16.1042",
-        "previous": 649,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "БУИНСКАЯ ЦРБ",
-        "fact": 326,
-        "count": 326,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.1120",
-        "previous": 323,
-        "trend": 3
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ВЕРХНЕУСЛОНСКАЯ ЦРБ",
-        "fact": 154,
-        "count": 154,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1052",
-        "previous": 152,
-        "trend": 2
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ВЫСОКОГОРСКАЯ ЦРБ",
-        "fact": 866,
-        "count": 866,
+        "fact": 12,
+        "count": 12,
         "oid": "1.2.643.5.1.13.13.12.2.16.1050",
-        "previous": 857,
-        "trend": 9
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ДГП №7 г.Казань",
-        "fact": 697,
-        "count": 697,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1113",
-        "previous": 677,
-        "trend": 20
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГКБ № 12 г.Казань",
-        "fact": 2386,
-        "count": 2386,
+        "fact": 6,
+        "count": 6,
         "oid": "1.2.643.5.1.13.13.12.2.16.28030",
-        "previous": 2362,
-        "trend": 24
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГКБ №16 г.Казань",
-        "fact": 841,
-        "count": 841,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1136",
-        "previous": 830,
-        "trend": 11
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГКБ№7 ИМ. М.Н.САДЫКОВА г.Казань",
-        "fact": 4095,
-        "count": 4095,
+        "fact": 34,
+        "count": 34,
         "oid": "1.2.643.5.1.13.13.12.2.16.1163",
-        "previous": 4062,
-        "trend": 33
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГБ № 11 г.Казань",
-        "fact": 605,
-        "count": 605,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1070",
-        "previous": 598,
-        "trend": 7
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГБ №2 г.Наб.Челны",
-        "fact": 241,
-        "count": 241,
+        "fact": 14,
+        "count": 14,
         "oid": "1.2.643.5.1.13.13.12.2.16.1116",
-        "previous": 238,
-        "trend": 3
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГБ №5 г.Наб. Челны",
-        "fact": 802,
-        "count": 802,
+        "fact": 33,
+        "count": 33,
         "oid": "1.2.643.5.1.13.13.12.2.16.1112",
-        "previous": 690,
-        "trend": 112
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГАУЗ \"Городская детская больница №1 имени М.Ш.Уразаевой\" г. Казани",
-        "fact": 902,
-        "count": 902,
-        "previous": 903,
-        "trend": -1
+        "fact": 0,
+        "count": 0,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1148",
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ДГП № 6 г.Казань",
-        "fact": 1073,
-        "count": 1073,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1090",
-        "previous": 1059,
-        "trend": 14
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП № 10 г.Казань",
-        "fact": 1149,
-        "count": 1149,
+        "fact": 6,
+        "count": 6,
         "oid": "1.2.643.5.1.13.13.12.2.16.1074",
-        "previous": 1113,
-        "trend": 36
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП №18 г.Казань",
-        "fact": 1508,
-        "count": 1508,
+        "fact": 7,
+        "count": 7,
         "oid": "1.2.643.5.1.13.13.12.2.16.1080",
-        "previous": 1498,
-        "trend": 10
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП № 20 г.Казань",
-        "fact": 297,
-        "count": 297,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1178",
-        "previous": 292,
-        "trend": 5
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП № 21 г.Казань",
-        "fact": 944,
-        "count": 944,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1179",
-        "previous": 936,
-        "trend": 8
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП №3 г.Наб.Челны",
-        "fact": 251,
-        "count": 251,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1208",
-        "previous": 207,
-        "trend": 44
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП №4 ИМ.Л.Н.ГАНИЕВОЙ г.Наб.Челны",
-        "fact": 374,
-        "count": 374,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1147",
-        "previous": 361,
-        "trend": 13
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП №6 г.Наб.Челны",
-        "fact": 779,
-        "count": 779,
+        "fact": 4,
+        "count": 4,
         "oid": "1.2.643.5.1.13.13.12.2.16.1051",
-        "previous": 756,
-        "trend": 23
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №7\"",
-        "fact": 604,
-        "count": 604,
+        "fact": 3,
+        "count": 3,
         "previous": null,
-        "trend": null
+        "trend": null,
+        "sourceStatus": "external_source",
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "ГП № 7 г. Казань",
-        "fact": 1077,
-        "count": 1077,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1153",
-        "previous": 1049,
-        "trend": 28
-      },
-      {
-        "name": "ГП № 8 г.Казань",
-        "fact": 1032,
-        "count": 1032,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1082",
-        "previous": 1019,
-        "trend": 13
-      },
-      {
-        "name": "ГВВ г.Казань",
-        "fact": 384,
-        "count": 384,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1135",
-        "previous": 383,
-        "trend": 1
-      },
-      {
-        "name": "ГВВ г.Наб.Челны",
-        "fact": 887,
-        "count": 887,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1085",
-        "previous": 876,
-        "trend": 11
-      },
-      {
-        "name": "ДГКБ № 7 г.Казань",
-        "fact": 4007,
-        "count": 4007,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1123",
-        "previous": 3957,
-        "trend": 50
-      },
-      {
-        "name": "ДГП № 11 г.Казань",
-        "fact": 332,
-        "count": 332,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1200",
-        "previous": 315,
-        "trend": 17
-      },
-      {
-        "name": "ДГП № 10 г.Казань",
-        "fact": 1354,
-        "count": 1354,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1199",
-        "previous": 1328,
-        "trend": 26
-      },
-      {
-        "name": "ДГП № 2 г.Казань",
-        "fact": 334,
-        "count": 334,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1182",
-        "previous": 324,
-        "trend": 10
-      },
-      {
-        "name": "ДГП №2 г.Наб.Челны",
-        "fact": 733,
-        "count": 733,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1045",
-        "previous": 696,
-        "trend": 37
-      },
-      {
-        "name": "ДГП №3 г.Наб.Челны",
-        "fact": 248,
-        "count": 248,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1067",
-        "previous": 238,
-        "trend": 10
-      },
-      {
-        "name": "ДГП №4 ИМ. Ф.Г. АХМЕРОВОЙ г.Наб.Челны",
-        "fact": 565,
-        "count": 565,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1127",
-        "previous": 543,
-        "trend": 22
-      },
-      {
-        "name": "ДГП № 4 г.Казань",
-        "fact": 1476,
-        "count": 1476,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1122",
-        "previous": 1453,
-        "trend": 23
-      },
-      {
-        "name": "ДГП №5 г.Наб.Челны",
-        "fact": 431,
-        "count": 431,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1089",
-        "previous": 417,
-        "trend": 14
-      },
-      {
-        "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
-        "fact": 315,
-        "count": 315,
         "previous": null,
         "trend": null
       },
       {
+        "name": "ГП № 8 г.Казань",
+        "fact": 3,
+        "count": 3,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1082",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ГВВ г.Казань",
+        "fact": 2,
+        "count": 2,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1135",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ГВВ г.Наб.Челны",
+        "fact": 4,
+        "count": 4,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1085",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГКБ № 7 г.Казань",
+        "fact": 9,
+        "count": 9,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1123",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП № 11 г.Казань",
+        "fact": 1,
+        "count": 1,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1200",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП № 10 г.Казань",
+        "fact": 0,
+        "count": 0,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1199",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП № 2 г.Казань",
+        "fact": 3,
+        "count": 3,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1182",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП №2 г.Наб.Челны",
+        "fact": 4,
+        "count": 4,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1045",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП №3 г.Наб.Челны",
+        "fact": 0,
+        "count": 0,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1067",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП №4 ИМ. Ф.Г. АХМЕРОВОЙ г.Наб.Челны",
+        "fact": 1,
+        "count": 1,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1127",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП № 4 г.Казань",
+        "fact": 6,
+        "count": 6,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1122",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП №5 г.Наб.Челны",
+        "fact": 6,
+        "count": 6,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1089",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
+        "fact": 5,
+        "count": 5,
+        "previous": null,
+        "trend": null,
+        "sourceStatus": "external_source",
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
+      },
+      {
         "name": "ДГП № 9 г.Казань",
-        "fact": 1078,
-        "count": 1078,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1193",
-        "previous": 1067,
-        "trend": 11
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ДРКБ МЗ РТ",
-        "fact": 3028,
-        "count": 3028,
+        "fact": 9,
+        "count": 9,
         "oid": "1.2.643.5.1.13.13.12.2.16.1155",
-        "previous": 2990,
-        "trend": 38
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ДРОЖЖАНОВСКАЯ ЦРБ",
-        "fact": 403,
-        "count": 403,
+        "fact": 8,
+        "count": 8,
         "oid": "1.2.643.5.1.13.13.12.2.16.1105",
-        "previous": 403,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЕЛАБУЖСКАЯ ЦРБ",
-        "fact": 4096,
-        "count": 4096,
+        "fact": 10,
+        "count": 10,
         "oid": "1.2.643.5.1.13.13.12.2.16.1093",
-        "previous": 3995,
-        "trend": 101
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЗАИНСКАЯ ЦРБ",
-        "fact": 2270,
-        "count": 2270,
+        "fact": 7,
+        "count": 7,
         "oid": "1.2.643.5.1.13.13.12.2.16.1072",
-        "previous": 2239,
-        "trend": 31
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЗЕЛЕНОДОЛЬСКАЯ ЦРБ",
-        "fact": 2050,
-        "count": 2050,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.1139",
-        "previous": 2037,
-        "trend": 13
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КАЙБИЦКАЯ ЦРБ",
-        "fact": 460,
-        "count": 460,
+        "fact": 7,
+        "count": 7,
         "oid": "1.2.643.5.1.13.13.12.2.16.1131",
-        "previous": 456,
-        "trend": 4
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КАМСКО-ПОЛЯНСКАЯ РБ",
-        "fact": 28,
-        "count": 28,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1165",
-        "previous": 28,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КАМСКО-УСТЬИНСКАЯ ЦРБ",
-        "fact": 555,
-        "count": 555,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.1044",
-        "previous": 510,
-        "trend": 45
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КДМЦ г.Наб.Челны",
-        "fact": 1017,
-        "count": 1017,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1065",
-        "previous": 1010,
-        "trend": 7
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КМУ г.Казань",
-        "fact": 1362,
-        "count": 1362,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1125",
-        "previous": 1318,
-        "trend": 44
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КБ №2 г.Казань",
-        "fact": 2370,
-        "count": 2370,
+        "fact": 22,
+        "count": 22,
         "oid": "1.2.643.5.1.13.13.12.2.16.1185",
-        "previous": 2338,
-        "trend": 32
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КУКМОРСКАЯ ЦРБ",
-        "fact": 240,
-        "count": 240,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1144",
-        "previous": 238,
-        "trend": 2
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЛАИШЕВСКАЯ ЦРБ",
-        "fact": 384,
-        "count": 384,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1149",
-        "previous": 380,
-        "trend": 4
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЛЕНИНОГОРСКАЯ ЦРБ",
-        "fact": 250,
-        "count": 250,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1073",
-        "previous": 230,
-        "trend": 20
+        "previous": null,
+        "trend": null
       },
       {
         "name": "МАМАДЫШСКАЯ ЦРБ",
-        "fact": 457,
-        "count": 457,
+        "fact": 4,
+        "count": 4,
         "oid": "1.2.643.5.1.13.13.12.2.16.1104",
-        "previous": 448,
-        "trend": 9
+        "previous": null,
+        "trend": null
       },
       {
         "name": "МЕНДЕЛЕЕВСКАЯ ЦРБ",
-        "fact": 488,
-        "count": 488,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1058",
-        "previous": 465,
-        "trend": 23
+        "previous": null,
+        "trend": null
       },
       {
         "name": "МЕНЗЕЛИНСКАЯ ЦРБ",
-        "fact": 721,
-        "count": 721,
+        "fact": 7,
+        "count": 7,
         "oid": "1.2.643.5.1.13.13.12.2.16.1101",
-        "previous": 707,
-        "trend": 14
+        "previous": null,
+        "trend": null
       },
       {
         "name": "МУСЛЮМОВСКАЯ ЦРБ",
-        "fact": 155,
-        "count": 155,
+        "fact": 7,
+        "count": 7,
         "oid": "1.2.643.5.1.13.13.12.2.16.1055",
-        "previous": 154,
-        "trend": 1
+        "previous": null,
+        "trend": null
       },
       {
         "name": "НДРБ С ПЦ г.Нижнекамск",
-        "fact": 2721,
-        "count": 2721,
+        "fact": 18,
+        "count": 18,
         "oid": "1.2.643.5.1.13.13.12.2.16.1171",
-        "previous": 2669,
-        "trend": 52
+        "previous": null,
+        "trend": null
       },
       {
         "name": "НОВОШЕШМИНСКАЯ ЦРБ",
-        "fact": 249,
-        "count": 249,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1059",
-        "previous": 245,
-        "trend": 4
+        "previous": null,
+        "trend": null
       },
       {
         "name": "НУРЛАТСКАЯ ЦРБ",
-        "fact": 498,
-        "count": 498,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1138",
-        "previous": 494,
-        "trend": 4
+        "previous": null,
+        "trend": null
       },
       {
         "name": "НЦРМБ г.Нижнекамск",
-        "fact": 2047,
-        "count": 2047,
+        "fact": 12,
+        "count": 12,
         "oid": "1.2.643.5.1.13.13.12.2.16.1192",
-        "previous": 2005,
-        "trend": 42
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ПЕСТРЕЧИНСКАЯ ЦРБ",
-        "fact": 466,
-        "count": 466,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1109",
-        "previous": 459,
-        "trend": 7
+        "previous": null,
+        "trend": null
       },
       {
         "name": "РКБ МЗ РТ",
-        "fact": 1402,
-        "count": 1402,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1094",
-        "previous": 1390,
-        "trend": 12
+        "previous": null,
+        "trend": null
       },
       {
         "name": "РКОД МЗ РТ ИМ. ПРОФ. М.З.СИГАЛА г.Казань",
         "fact": 0,
         "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1063",
-        "previous": 0,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "РКПД г.Казань",
         "fact": 0,
         "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1049",
-        "previous": 0,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "РЫБНО-СЛОБОДСКАЯ ЦРБ",
-        "fact": 774,
-        "count": 774,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1133",
-        "previous": 698,
-        "trend": 76
+        "previous": null,
+        "trend": null
       },
       {
         "name": "САБИНСКАЯ ЦРБ",
-        "fact": 247,
-        "count": 247,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1126",
-        "previous": 246,
-        "trend": 1
+        "previous": null,
+        "trend": null
       },
       {
         "name": "САРМАНОВСКАЯ ЦРБ",
-        "fact": 1809,
-        "count": 1809,
+        "fact": 6,
+        "count": 6,
         "oid": "1.2.643.5.1.13.13.12.2.16.1169",
-        "previous": 1794,
-        "trend": 15
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ТЕТЮШСКАЯ ЦРБ",
-        "fact": 484,
-        "count": 484,
+        "fact": 8,
+        "count": 8,
         "oid": "1.2.643.5.1.13.13.12.2.16.1130",
-        "previous": 470,
-        "trend": 14
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ТУКАЕВСКАЯ ЦРБ",
-        "fact": 859,
-        "count": 859,
+        "fact": 4,
+        "count": 4,
         "oid": "1.2.643.5.1.13.13.12.2.16.1140",
-        "previous": 844,
-        "trend": 15
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ТЮЛЯЧИНСКАЯ ЦРБ",
-        "fact": 763,
-        "count": 763,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1039",
-        "previous": 755,
-        "trend": 8
+        "previous": null,
+        "trend": null
       },
       {
         "name": "УРУССИНСКАЯ ЦРБ",
-        "fact": 375,
-        "count": 375,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1097",
-        "previous": 360,
-        "trend": 15
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЦГКБ № 18 ИМ. ПРОФ. К.Ш. ЗЫЯТДИНОВА г.Казань",
-        "fact": 2998,
-        "count": 2998,
+        "fact": 15,
+        "count": 15,
         "oid": "1.2.643.5.1.13.13.12.2.16.1151",
-        "previous": 2954,
-        "trend": 44
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЧЕРЕМШАНСКАЯ ЦРБ",
-        "fact": 165,
-        "count": 165,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1162",
-        "previous": 165,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЧИСТОПОЛЬСКАЯ ЦРБ",
-        "fact": 927,
-        "count": 927,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1038",
-        "previous": 911,
-        "trend": 16
-      },
-      {
-        "name": "Неизвестная МО",
-        "fact": 1,
-        "count": 1,
-        "previous": 1,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ООО \"КДЦ Авиастроительного района\"",
-        "fact": 3,
-        "count": 3,
+        "fact": 0,
+        "count": 0,
         "sourceStatus": "external_source",
-        "previous": 3,
-        "trend": 0
+        "previous": null,
+        "trend": null,
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "ООО \"КДЦ на Четаева\"",
-        "fact": 144,
-        "count": 144,
+        "fact": 0,
+        "count": 0,
         "sourceStatus": "external_source",
-        "previous": 144,
-        "trend": 0
+        "previous": null,
+        "trend": null,
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "ООО \"Красноключинский центр семейной медицины\"",
-        "fact": 97,
-        "count": 97,
+        "fact": 0,
+        "count": 0,
         "sourceStatus": "external_source",
-        "previous": 97,
-        "trend": 0
+        "previous": null,
+        "trend": null,
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "ООО \"ММЦ Профмедицина-НК\"",
-        "fact": 164,
-        "count": 164,
+        "fact": 0,
+        "count": 0,
         "sourceStatus": "external_source",
-        "previous": 164,
-        "trend": 0
+        "previous": null,
+        "trend": null,
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "ООО \"Ситидок-Эксперт Казань\"",
-        "fact": 11,
-        "count": 11,
+        "fact": 0,
+        "count": 0,
         "sourceStatus": "external_source",
-        "previous": 11,
-        "trend": 0
+        "previous": null,
+        "trend": null,
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "ООО МО СПАСЕНИЕ",
-        "fact": 9,
-        "count": 9,
+        "fact": 0,
+        "count": 0,
         "sourceStatus": "external_source",
-        "previous": 9,
-        "trend": 0
-      },
-      {
-        "name": "ФГАОУВО КФУ",
-        "fact": 1,
-        "count": 1,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1231",
-        "previous": 1,
-        "trend": 0
+        "previous": null,
+        "trend": null,
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "Филиал  РКПД г.Зеленодольск",
         "fact": 0,
         "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.9258",
-        "previous": 0,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
-        "name": "ЧУЗ \"КБ \"РЖД-Медицина\" г. Казани\"",
-        "fact": 0,
-        "count": 0,
-        "sourceStatus": "external_source",
-        "previous": 0,
-        "trend": 0
-      },
-      {
-        "name": "АДРБ С ПЦ",
-        "oid": "1.2.643.5.1.13.13.12.2.16.1146",
+        "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №7\"",
+        "oid": "1.2.643.5.1.13.13.12.2.16.1115",
         "fact": null,
         "count": null,
         "previous": null,
         "trend": null,
         "sourceStatus": "no_source_row",
-        "sourceWarning": "Нет строки в актуальной выгрузке; значение не заменено нулём."
+        "sourceWarning": "Нет сопоставимой строки источника за декабрь."
       },
       {
-        "name": "АЛЬМЕТЬЕВСКАЯ ГП № 3",
+        "name": "ГАУЗ \"АЛЬМЕТЬЕВСКАЯ ГП № 3\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1107",
         "fact": null,
         "count": null,
         "previous": null,
         "trend": null,
         "sourceStatus": "no_source_row",
-        "sourceWarning": "Нет строки в актуальной выгрузке; значение не заменено нулём."
+        "sourceWarning": "Нет сопоставимой строки источника за декабрь."
       },
       {
-        "name": "ГАУЗ \"Городская детская больница №1 им. М.Ш.Уразаевой\"  г. Казани",
-        "oid": null,
+        "name": "ГАУЗ \"АДРБ С ПЦ\"",
+        "oid": "1.2.643.5.1.13.13.12.2.16.1146",
         "fact": null,
         "count": null,
         "previous": null,
         "trend": null,
         "sourceStatus": "no_source_row",
-        "sourceWarning": "Нет строки в актуальной выгрузке; значение не заменено нулём."
+        "sourceWarning": "Нет сопоставимой строки источника за декабрь."
       },
       {
-        "name": "ДГБ № 1 г.Казань",
-        "oid": "1.2.643.5.1.13.13.12.2.16.1148",
+        "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
+        "oid": "1.2.643.5.1.13.13.12.2.16.1066",
         "fact": null,
         "count": null,
         "previous": null,
         "trend": null,
         "sourceStatus": "no_source_row",
-        "sourceWarning": "Нет строки в актуальной выгрузке; значение не заменено нулём."
+        "sourceWarning": "Нет сопоставимой строки источника за декабрь."
       }
     ],
-    "previousDate": "19.11.2026",
-    "previousPeriod": "01.01–19.11.2026"
+    "previousDate": null,
+    "previousPeriod": null,
+    "periodKind": "operational",
+    "comparisonReset": true,
+    "source": "ТМК_МАХ с 40 СЭМД_01.12.-03.12. (Выгрузка из ГИС 04.12.).xlsx"
   },
   "shortInput": {
     "name": "Количество случаев краткого ввода — всего",
     "plan": 0,
     "unit": "",
-    "date": "28.11.2026",
-    "period": "01.01–28.11.2026",
+    "date": "02.12.2026",
+    "period": "01.01–02.12.2026",
     "rows": [
       {
         "name": "АО \"АВА-КАЗАНЬ\"",
@@ -843,10 +834,10 @@
       {
         "name": "ГАУЗ \"Агрызская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1088",
-        "fact": 12713,
-        "count": 12713,
-        "previous": 12572,
-        "trend": 141
+        "fact": 13035,
+        "count": 13035,
+        "previous": 12713,
+        "trend": 322
       },
       {
         "name": "ГАУЗ \"Азнакаевская ЦРБ\"",
@@ -867,50 +858,50 @@
       {
         "name": "ГАУЗ \"Актанышская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1092",
-        "fact": 1182,
-        "count": 1182,
-        "previous": 1178,
-        "trend": 4
+        "fact": 1192,
+        "count": 1192,
+        "previous": 1182,
+        "trend": 10
       },
       {
         "name": "ГАУЗ \"Алексеевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1087",
-        "fact": 685,
-        "count": 685,
+        "fact": 690,
+        "count": 690,
         "previous": 685,
-        "trend": 0
+        "trend": 5
       },
       {
         "name": "ГАУЗ \"Альметьевская РМБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.44921",
-        "fact": 16346,
-        "count": 16346,
-        "previous": 16119,
-        "trend": 227
+        "fact": 16822,
+        "count": 16822,
+        "previous": 16346,
+        "trend": 476
       },
       {
         "name": "ГАУЗ \"Альметьевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1108",
-        "fact": 15393,
-        "count": 15393,
-        "previous": 15092,
-        "trend": 301
+        "fact": 16023,
+        "count": 16023,
+        "previous": 15393,
+        "trend": 630
       },
       {
         "name": "ГАУЗ \"Апастовская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1152",
-        "fact": 3885,
-        "count": 3885,
-        "previous": 3808,
-        "trend": 77
+        "fact": 3969,
+        "count": 3969,
+        "previous": 3885,
+        "trend": 84
       },
       {
         "name": "ГАУЗ \"Арская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1164",
-        "fact": 26784,
-        "count": 26784,
-        "previous": 26336,
-        "trend": 448
+        "fact": 27526,
+        "count": 27526,
+        "previous": 26784,
+        "trend": 742
       },
       {
         "name": "ГАУЗ \"Атнинская ЦРБ\"",
@@ -923,18 +914,18 @@
       {
         "name": "ГАУЗ \"Бавлинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1129",
-        "fact": 14914,
-        "count": 14914,
-        "previous": 14749,
-        "trend": 165
+        "fact": 15244,
+        "count": 15244,
+        "previous": 14914,
+        "trend": 330
       },
       {
         "name": "ГАУЗ \"Базарно-Матакская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1161",
-        "fact": 3294,
-        "count": 3294,
-        "previous": 3290,
-        "trend": 4
+        "fact": 3309,
+        "count": 3309,
+        "previous": 3294,
+        "trend": 15
       },
       {
         "name": "ГАУЗ \"Балтасинская ЦРБ\"",
@@ -947,26 +938,26 @@
       {
         "name": "ГАУЗ \"Бугульминская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1042",
-        "fact": 4474,
-        "count": 4474,
-        "previous": 4471,
-        "trend": 3
+        "fact": 4479,
+        "count": 4479,
+        "previous": 4474,
+        "trend": 5
       },
       {
         "name": "ГАУЗ \"Буинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1120",
-        "fact": 6701,
-        "count": 6701,
-        "previous": 6668,
-        "trend": 33
+        "fact": 6843,
+        "count": 6843,
+        "previous": 6701,
+        "trend": 142
       },
       {
         "name": "ГАУЗ \"Верхнеуслонская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1052",
-        "fact": 2433,
-        "count": 2433,
+        "fact": 2440,
+        "count": 2440,
         "previous": 2433,
-        "trend": 0
+        "trend": 7
       },
       {
         "name": "ГАУЗ \"Врачебно-физкультурный диспансер\"",
@@ -979,50 +970,50 @@
       {
         "name": "ГАУЗ \"Высокогорская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1050",
-        "fact": 977,
-        "count": 977,
-        "previous": 960,
-        "trend": 17
+        "fact": 984,
+        "count": 984,
+        "previous": 977,
+        "trend": 7
       },
       {
         "name": "ГАУЗ \"ГДП №7\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1113",
-        "fact": 4446,
-        "count": 4446,
-        "previous": 4184,
-        "trend": 262
+        "fact": 5098,
+        "count": 5098,
+        "previous": 4446,
+        "trend": 652
       },
       {
         "name": "ГАУЗ \"ГКБ №12\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.28030",
-        "fact": 8185,
-        "count": 8185,
-        "previous": 8097,
-        "trend": 88
+        "fact": 8287,
+        "count": 8287,
+        "previous": 8185,
+        "trend": 102
       },
       {
         "name": "ГАУЗ \"ГКБ №16\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1136",
-        "fact": 64230,
-        "count": 64230,
-        "previous": 63684,
-        "trend": 546
+        "fact": 65333,
+        "count": 65333,
+        "previous": 64230,
+        "trend": 1103
       },
       {
         "name": "ГАУЗ \"ГКБ №7 им. М.Н. Садыкова\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1163",
-        "fact": 13289,
-        "count": 13289,
-        "previous": 13114,
-        "trend": 175
+        "fact": 13657,
+        "count": 13657,
+        "previous": 13289,
+        "trend": 368
       },
       {
         "name": "ГАУЗ \"Городская больница №11\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1070",
-        "fact": 14949,
-        "count": 14949,
-        "previous": 14867,
-        "trend": 82
+        "fact": 15144,
+        "count": 15144,
+        "previous": 14949,
+        "trend": 195
       },
       {
         "name": "ГАУЗ \"Городская больница №2\" г. Набережные Челны",
@@ -1035,123 +1026,124 @@
       {
         "name": "ГАУЗ \"Городская больница №5\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1112",
-        "fact": 544,
-        "count": 544,
+        "fact": 632,
+        "count": 632,
         "previous": 544,
-        "trend": 0
+        "trend": 88
       },
       {
         "name": "ГАУЗ \"Городская детская больница №1 имени М.Ш.Уразаевой\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1148",
-        "fact": 202,
-        "count": 202,
-        "previous": 212,
-        "trend": -10,
+        "fact": 163,
+        "count": 163,
+        "previous": 202,
+        "trend": -39,
         "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
       },
       {
         "name": "ГАУЗ \"Городская детская поликлиника №6\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1090",
-        "fact": 3,
-        "count": 3,
+        "fact": 4,
+        "count": 4,
         "previous": 3,
-        "trend": 0
+        "trend": 1
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №10\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1074",
-        "fact": 8049,
-        "count": 8049,
-        "previous": 8006,
-        "trend": 43
+        "fact": 8041,
+        "count": 8041,
+        "previous": 8049,
+        "trend": -8,
+        "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №18\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1080",
-        "fact": 60097,
-        "count": 60097,
-        "previous": 59622,
-        "trend": 475
+        "fact": 60982,
+        "count": 60982,
+        "previous": 60097,
+        "trend": 885
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №20\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1178",
-        "fact": 48419,
-        "count": 48419,
-        "previous": 48349,
-        "trend": 70
+        "fact": 48670,
+        "count": 48670,
+        "previous": 48419,
+        "trend": 251
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №21\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1179",
-        "fact": 30848,
-        "count": 30848,
-        "previous": 30477,
-        "trend": 371
+        "fact": 31130,
+        "count": 31130,
+        "previous": 30848,
+        "trend": 282
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №3\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1208",
-        "fact": 69746,
-        "count": 69746,
-        "previous": 68828,
-        "trend": 918
+        "fact": 70591,
+        "count": 70591,
+        "previous": 69746,
+        "trend": 845
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №4 им. Л.Н. Ганиевой\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1147",
-        "fact": 1006,
-        "count": 1006,
-        "previous": 997,
-        "trend": 9
+        "fact": 1038,
+        "count": 1038,
+        "previous": 1006,
+        "trend": 32
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №6\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1051",
-        "fact": 13166,
-        "count": 13166,
-        "previous": 13066,
-        "trend": 100
+        "fact": 13405,
+        "count": 13405,
+        "previous": 13166,
+        "trend": 239
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №7\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1115",
-        "fact": 40465,
-        "count": 40465,
-        "previous": 40348,
-        "trend": 117
+        "fact": 40590,
+        "count": 40590,
+        "previous": 40465,
+        "trend": 125
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №7\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1153",
-        "fact": 1921,
-        "count": 1921,
-        "previous": 1920,
-        "trend": 1
+        "fact": 2077,
+        "count": 2077,
+        "previous": 1921,
+        "trend": 156
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №8\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1082",
-        "fact": 45274,
-        "count": 45274,
-        "previous": 44702,
-        "trend": 572
+        "fact": 46284,
+        "count": 46284,
+        "previous": 45274,
+        "trend": 1010
       },
       {
         "name": "ГАУЗ \"Госпиталь для Ветеранов Войн\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1135",
-        "fact": 12891,
-        "count": 12891,
-        "previous": 12649,
-        "trend": 242
+        "fact": 13136,
+        "count": 13136,
+        "previous": 12891,
+        "trend": 245
       },
       {
         "name": "ГАУЗ \"Госпиталь для ветеранов войн\" г. Н. Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1085",
-        "fact": 16306,
-        "count": 16306,
-        "previous": 16211,
-        "trend": 95
+        "fact": 16488,
+        "count": 16488,
+        "previous": 16306,
+        "trend": 182
       },
       {
         "name": "ГАУЗ \"Детская городская больница №8\" г. Казани",
@@ -1196,26 +1188,26 @@
       {
         "name": "ГАУЗ \"Детская городская поликлиника №2\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1045",
-        "fact": 586,
-        "count": 586,
+        "fact": 587,
+        "count": 587,
         "previous": 586,
-        "trend": 0
+        "trend": 1
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №3\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1067",
-        "fact": 6835,
-        "count": 6835,
-        "previous": 6794,
-        "trend": 41
+        "fact": 6929,
+        "count": 6929,
+        "previous": 6835,
+        "trend": 94
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №4 им. Ф.Г. Ахмеровой\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1127",
-        "fact": 26864,
-        "count": 26864,
-        "previous": 26704,
-        "trend": 160
+        "fact": 27188,
+        "count": 27188,
+        "previous": 26864,
+        "trend": 324
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №4\" г. Казани",
@@ -1236,18 +1228,19 @@
       {
         "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1066",
-        "fact": 42,
-        "count": 42,
-        "previous": 37,
+        "fact": 47,
+        "count": 47,
+        "previous": 42,
         "trend": 5
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №9\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1193",
-        "fact": 324,
-        "count": 324,
+        "fact": 323,
+        "count": 323,
         "previous": 324,
-        "trend": 0
+        "trend": -1,
+        "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
       },
       {
         "name": "ГАУЗ \"Детская стоматологическая поликлиника №1\" г. Казань",
@@ -1300,26 +1293,26 @@
       {
         "name": "ГАУЗ \"Елабужская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1093",
-        "fact": 46054,
-        "count": 46054,
-        "previous": 45710,
-        "trend": 344
+        "fact": 46751,
+        "count": 46751,
+        "previous": 46054,
+        "trend": 697
       },
       {
         "name": "ГАУЗ \"Заинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1072",
-        "fact": 1885,
-        "count": 1885,
-        "previous": 1872,
+        "fact": 1898,
+        "count": 1898,
+        "previous": 1885,
         "trend": 13
       },
       {
         "name": "ГАУЗ \"Зеленодольская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1139",
-        "fact": 23255,
-        "count": 23255,
-        "previous": 22901,
-        "trend": 354
+        "fact": 24043,
+        "count": 24043,
+        "previous": 23255,
+        "trend": 788
       },
       {
         "name": "ГАУЗ \"Казанский эндокринологический диспансер\"",
@@ -1340,10 +1333,10 @@
       {
         "name": "ГАУЗ \"Камско-Полянская РБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1165",
-        "fact": 118,
-        "count": 118,
+        "fact": 120,
+        "count": 120,
         "previous": 118,
-        "trend": 0
+        "trend": 2
       },
       {
         "name": "ГАУЗ \"Камско-Устьинская ЦРБ\"",
@@ -1364,18 +1357,18 @@
       {
         "name": "ГАУЗ \"Клиника медицинского университета\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1125",
-        "fact": 26352,
-        "count": 26352,
-        "previous": 25988,
-        "trend": 364
+        "fact": 26905,
+        "count": 26905,
+        "previous": 26352,
+        "trend": 553
       },
       {
         "name": "ГАУЗ \"Клиническая больница №2\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1185",
-        "fact": 52466,
-        "count": 52466,
-        "previous": 51943,
-        "trend": 523
+        "fact": 53683,
+        "count": 53683,
+        "previous": 52466,
+        "trend": 1217
       },
       {
         "name": "ГАУЗ \"Кукморская ЦРБ\"",
@@ -1388,10 +1381,10 @@
       {
         "name": "ГАУЗ \"Лаишевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1149",
-        "fact": 18525,
-        "count": 18525,
-        "previous": 18424,
-        "trend": 101
+        "fact": 18977,
+        "count": 18977,
+        "previous": 18525,
+        "trend": 452
       },
       {
         "name": "ГАУЗ \"Лениногорская ЦРБ\"",
@@ -1404,10 +1397,10 @@
       {
         "name": "ГАУЗ \"МАМАДЫШСКАЯ ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1104",
-        "fact": 1707,
-        "count": 1707,
-        "previous": 1706,
-        "trend": 1
+        "fact": 1725,
+        "count": 1725,
+        "previous": 1707,
+        "trend": 18
       },
       {
         "name": "ГАУЗ \"Межрегиональный клинико-диагностический центр\"",
@@ -1420,26 +1413,26 @@
       {
         "name": "ГАУЗ \"МЕНДЕЛЕЕВСКАЯ ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1058",
-        "fact": 1222,
-        "count": 1222,
-        "previous": 1204,
-        "trend": 18
+        "fact": 1226,
+        "count": 1226,
+        "previous": 1222,
+        "trend": 4
       },
       {
         "name": "ГАУЗ \"Мензелинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1101",
-        "fact": 1086,
-        "count": 1086,
-        "previous": 1082,
-        "trend": 4
+        "fact": 1091,
+        "count": 1091,
+        "previous": 1086,
+        "trend": 5
       },
       {
         "name": "ГАУЗ \"Муслюмовская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1055",
-        "fact": 2929,
-        "count": 2929,
-        "previous": 2922,
-        "trend": 7
+        "fact": 2939,
+        "count": 2939,
+        "previous": 2929,
+        "trend": 10
       },
       {
         "name": "ГАУЗ \"НАБЕРЕЖНО-ЧЕЛНИНСКАЯ ИБ\"",
@@ -1452,18 +1445,18 @@
       {
         "name": "ГАУЗ \"НДРБ с ПЦ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1171",
-        "fact": 2214,
-        "count": 2214,
-        "previous": 2159,
-        "trend": 55
+        "fact": 2366,
+        "count": 2366,
+        "previous": 2214,
+        "trend": 152
       },
       {
         "name": "ГАУЗ \"Новошешминская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1059",
-        "fact": 138,
-        "count": 138,
-        "previous": 128,
-        "trend": 10
+        "fact": 141,
+        "count": 141,
+        "previous": 138,
+        "trend": 3
       },
       {
         "name": "ГАУЗ \"Нурлатская ЦРБ\"",
@@ -1476,10 +1469,10 @@
       {
         "name": "ГАУЗ \"НЦРМБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1192",
-        "fact": 47,
-        "count": 47,
+        "fact": 48,
+        "count": 48,
         "previous": 47,
-        "trend": 0
+        "trend": 1
       },
       {
         "name": "ГАУЗ \"Пестречинская ЦРБ\"",
@@ -1492,10 +1485,11 @@
       {
         "name": "ГАУЗ \"Республиканский клинический наркологический диспансер МЗ РТ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1168",
-        "fact": 6584,
-        "count": 6584,
-        "previous": 6581,
-        "trend": 3
+        "fact": 6581,
+        "count": 6581,
+        "previous": 6584,
+        "trend": -3,
+        "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
       },
       {
         "name": "ГАУЗ \"Республиканский центр крови МЗ РТ\"",
@@ -1508,10 +1502,10 @@
       {
         "name": "ГАУЗ \"РКБ МЗ РТ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1094",
-        "fact": 2039,
-        "count": 2039,
-        "previous": 2029,
-        "trend": 10
+        "fact": 2051,
+        "count": 2051,
+        "previous": 2039,
+        "trend": 12
       },
       {
         "name": "ГАУЗ \"РКИБ им. проф. А.Ф. Агафонова\"",
@@ -1588,26 +1582,26 @@
       {
         "name": "ГАУЗ \"Рыбно-Слободская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1133",
-        "fact": 943,
-        "count": 943,
+        "fact": 950,
+        "count": 950,
         "previous": 943,
-        "trend": 0
+        "trend": 7
       },
       {
         "name": "ГАУЗ \"САБИНСКАЯ ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1126",
-        "fact": 49,
-        "count": 49,
-        "previous": 45,
-        "trend": 4
+        "fact": 51,
+        "count": 51,
+        "previous": 49,
+        "trend": 2
       },
       {
         "name": "ГАУЗ \"Сармановская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1169",
-        "fact": 7691,
-        "count": 7691,
-        "previous": 7621,
-        "trend": 70
+        "fact": 7776,
+        "count": 7776,
+        "previous": 7691,
+        "trend": 85
       },
       {
         "name": "ГАУЗ \"Стоматологическая поликлиника №1\" г.Наб.Челны",
@@ -1638,16 +1632,16 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1130",
         "fact": 804,
         "count": 804,
-        "previous": 795,
-        "trend": 9
+        "previous": 804,
+        "trend": 0
       },
       {
         "name": "ГАУЗ \"Тукаевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1140",
-        "fact": 4754,
-        "count": 4754,
-        "previous": 4721,
-        "trend": 33
+        "fact": 4781,
+        "count": 4781,
+        "previous": 4754,
+        "trend": 27
       },
       {
         "name": "ГАУЗ \"Тюлячинская ЦРБ\"",
@@ -1662,24 +1656,24 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1097",
         "fact": 769,
         "count": 769,
-        "previous": 765,
-        "trend": 4
+        "previous": 769,
+        "trend": 0
       },
       {
         "name": "ГАУЗ \"ЦГКБ №18 им. проф. К.Ш. Зыятдинова\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1151",
-        "fact": 427,
-        "count": 427,
-        "previous": 424,
-        "trend": 3
+        "fact": 431,
+        "count": 431,
+        "previous": 427,
+        "trend": 4
       },
       {
         "name": "ГАУЗ \"Черемшанская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1162",
-        "fact": 1459,
-        "count": 1459,
-        "previous": 1422,
-        "trend": 37
+        "fact": 1460,
+        "count": 1460,
+        "previous": 1459,
+        "trend": 1
       },
       {
         "name": "ГАУЗ \"Чистопольская ЦРБ\"",
@@ -1733,10 +1727,10 @@
       {
         "name": "МАНО «Казанский хоспис «Наташа»",
         "oid": "1.2.643.5.1.13.13.12.2.16.112487",
-        "fact": 243,
-        "count": 243,
-        "previous": 238,
-        "trend": 5
+        "fact": 245,
+        "count": 245,
+        "previous": 243,
+        "trend": 2
       },
       {
         "name": "Нефросовет ОП г.Набережные Челны",
@@ -1749,10 +1743,10 @@
       {
         "name": "НМЧУ \"ДЕТСКИЙ ХОСПИС\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.30686",
-        "fact": 214,
-        "count": 214,
-        "previous": 213,
-        "trend": 1,
+        "fact": 218,
+        "count": 218,
+        "previous": 214,
+        "trend": 4,
         "sourceStatus": "external_source"
       },
       {
@@ -1761,15 +1755,16 @@
         "fact": 0,
         "count": 0,
         "previous": 0,
-        "trend": 0
+        "trend": 0,
+        "sourceStatus": "external_source"
       },
       {
         "name": "ООО \"ДИОН МЕДИКАЛ ГРУПП МЦ \"Millenium Clinic\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.62692",
-        "fact": 810,
-        "count": 810,
-        "previous": 798,
-        "trend": 12,
+        "fact": 818,
+        "count": 818,
+        "previous": 810,
+        "trend": 8,
         "sourceStatus": "external_source"
       },
       {
@@ -1784,28 +1779,28 @@
       {
         "name": "ООО \"КДЦ Авиастроительного района\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1188",
-        "fact": 24694,
-        "count": 24694,
-        "previous": 24244,
-        "trend": 450,
+        "fact": 25124,
+        "count": 25124,
+        "previous": 24694,
+        "trend": 430,
         "sourceStatus": "external_source"
       },
       {
         "name": "ООО \"КДЦ Аракчино\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.10323",
-        "fact": 1317,
-        "count": 1317,
-        "previous": 1311,
-        "trend": 6,
+        "fact": 1327,
+        "count": 1327,
+        "previous": 1317,
+        "trend": 10,
         "sourceStatus": "external_source"
       },
       {
         "name": "ООО \"КДЦ на Четаева\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1228",
-        "fact": 10610,
-        "count": 10610,
-        "previous": 10461,
-        "trend": 149,
+        "fact": 10861,
+        "count": 10861,
+        "previous": 10610,
+        "trend": 251,
         "sourceStatus": "external_source"
       },
       {
@@ -1865,10 +1860,10 @@
       {
         "name": "ООО \"Межрайонный центр глазной хирургии\"",
         "oid": "",
-        "fact": 679,
-        "count": 679,
+        "fact": 691,
+        "count": 691,
         "previous": 679,
-        "trend": 0,
+        "trend": 12,
         "sourceStatus": "external_source"
       },
       {
@@ -1883,10 +1878,10 @@
       {
         "name": "ООО \"МЦГХ Хузангаево\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.20953",
-        "fact": 1336,
-        "count": 1336,
-        "previous": 1322,
-        "trend": 14,
+        "fact": 1344,
+        "count": 1344,
+        "previous": 1336,
+        "trend": 8,
         "sourceStatus": "external_source"
       },
       {
@@ -1910,19 +1905,19 @@
       {
         "name": "ООО \"Прозрение\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.14339",
-        "fact": 2226,
-        "count": 2226,
-        "previous": 2211,
-        "trend": 15,
+        "fact": 2257,
+        "count": 2257,
+        "previous": 2226,
+        "trend": 31,
         "sourceStatus": "external_source"
       },
       {
         "name": "ООО \"Ситидок-Эксперт Казань\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.12459",
-        "fact": 362,
-        "count": 362,
-        "previous": 344,
-        "trend": 18,
+        "fact": 476,
+        "count": 476,
+        "previous": 362,
+        "trend": 114,
         "sourceStatus": "external_source"
       },
       {
@@ -1946,10 +1941,10 @@
       {
         "name": "ООО \"Центр микрохирургии глаза \"Прозрение\" Отделение в г. Елабуге",
         "oid": "1.2.643.5.1.13.13.12.2.16.15115",
-        "fact": 1961,
-        "count": 1961,
-        "previous": 1947,
-        "trend": 14,
+        "fact": 1995,
+        "count": 1995,
+        "previous": 1961,
+        "trend": 34,
         "sourceStatus": "external_source"
       },
       {
@@ -1964,10 +1959,10 @@
       {
         "name": "ООО \"Центр репродуктивной медицины \"Аист\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.21823",
-        "fact": 276,
-        "count": 276,
-        "previous": 268,
-        "trend": 8,
+        "fact": 282,
+        "count": 282,
+        "previous": 276,
+        "trend": 6,
         "sourceStatus": "external_source"
       },
       {
@@ -1982,19 +1977,19 @@
       {
         "name": "ООО «Отель-Клиника»",
         "oid": "1.2.643.5.1.13.13.12.2.16.22116",
-        "fact": 989,
-        "count": 989,
+        "fact": 1026,
+        "count": 1026,
         "previous": 989,
-        "trend": 0,
+        "trend": 37,
         "sourceStatus": "external_source"
       },
       {
         "name": "ООО «ЮНИМЕД»",
         "oid": "1.2.643.5.1.13.13.12.2.16.21977",
-        "fact": 86,
-        "count": 86,
+        "fact": 107,
+        "count": 107,
         "previous": 86,
-        "trend": 0,
+        "trend": 21,
         "sourceStatus": "external_source"
       },
       {
@@ -2002,8 +1997,8 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1229",
         "fact": 5894,
         "count": 5894,
-        "previous": 5880,
-        "trend": 14,
+        "previous": 5894,
+        "trend": 0,
         "sourceStatus": "external_source"
       },
       {
@@ -2045,26 +2040,26 @@
       {
         "name": "ПАО «Татнефть» им. В.Д. Шашина",
         "oid": "1.2.643.5.1.13.13.12.2.16.21788",
-        "fact": 218,
-        "count": 218,
+        "fact": 220,
+        "count": 220,
         "previous": 218,
-        "trend": 0
+        "trend": 2
       },
       {
         "name": "РКПБ им. акад. В.М. Бехтерева МЗ РТ",
         "oid": "1.2.643.5.1.13.13.12.2.16.1056",
-        "fact": 23158,
-        "count": 23158,
-        "previous": 23118,
-        "trend": 40
+        "fact": 23274,
+        "count": 23274,
+        "previous": 23158,
+        "trend": 116
       },
       {
         "name": "ФГАОУВО Казанский (Приволжский) федеральный университет",
         "oid": "1.2.643.5.1.13.13.12.2.16.1231",
-        "fact": 1783,
-        "count": 1783,
-        "previous": 1775,
-        "trend": 8
+        "fact": 1830,
+        "count": 1830,
+        "previous": 1783,
+        "trend": 47
       },
       {
         "name": "ФГБОУ ВО Казанский ГМУ Минздрава России",
@@ -2078,10 +2073,10 @@
       {
         "name": "Филиал ГАУЗ \"РКНД МЗ РТ\" - АНД",
         "oid": "1.2.643.5.1.13.13.12.2.16.9665",
-        "fact": 8514,
-        "count": 8514,
+        "fact": 8600,
+        "count": 8600,
         "previous": 8514,
-        "trend": 0
+        "trend": 86
       },
       {
         "name": "Филиал ГАУЗ \"РКНД МЗ РТ\" - ННД",
@@ -2116,7 +2111,7 @@
         "trend": 0
       },
       {
-        "name": "Филиал ГАУЗ \"РКПД\" - \"Зеленодольский ПТД\"",
+        "name": "Филиал ГАУЗ \"РКПД\" - \"Зеленодольский противотуберкулезный диспансер\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.9258",
         "fact": 0,
         "count": 0,
@@ -2175,250 +2170,250 @@
       {
         "name": "ЧУЗ \"КБ \"РЖД-Медицина\" г. Казани\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1197",
-        "fact": 465,
-        "count": 465,
+        "fact": 489,
+        "count": 489,
         "previous": 465,
-        "trend": 0,
+        "trend": 24,
         "sourceStatus": "external_source"
       }
     ],
     "mode": "count",
     "direction": "lower",
     "note": "Справочный накопительный показатель без норматива: не влияет на рейтинг и приоритет заслушивания. Уменьшение накопительного значения отмечается как риск качества источника.",
-    "previousDate": "25.11.2026",
-    "previousPeriod": "01.01–25.11.2026"
+    "previousDate": "28.11.2026",
+    "previousPeriod": "01.01–28.11.2026"
   },
   "hospitalCount": {
     "name": "Количество госпитализаций",
     "plan": null,
     "unit": "",
-    "date": "30.11.2026",
-    "period": "01.01–30.11.2026",
+    "date": "03.12.2026",
+    "period": "01.01–03.12.2026",
     "mode": "count",
     "rows": [
       {
         "name": "ГАУЗ \"Агрызская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1088",
-        "fact": 5926,
-        "count": 5926,
-        "previous": 5825,
-        "trend": 101,
+        "fact": 5980,
+        "count": 5980,
+        "previous": 5926,
+        "trend": 54,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Азнакаевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1084",
-        "fact": 11145,
-        "count": 11145,
-        "previous": 10972,
-        "trend": 173,
+        "fact": 11249,
+        "count": 11249,
+        "previous": 11145,
+        "trend": 104,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Аксубаевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1156",
-        "fact": 4930,
-        "count": 4930,
-        "previous": 4851,
-        "trend": 79,
+        "fact": 4972,
+        "count": 4972,
+        "previous": 4930,
+        "trend": 42,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Актанышская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1092",
-        "fact": 4573,
-        "count": 4573,
-        "previous": 4514,
-        "trend": 59,
+        "fact": 4606,
+        "count": 4606,
+        "previous": 4573,
+        "trend": 33,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Алексеевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1087",
-        "fact": 4514,
-        "count": 4514,
-        "previous": 4416,
-        "trend": 98,
+        "fact": 4528,
+        "count": 4528,
+        "previous": 4514,
+        "trend": 14,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Альметьевская РМБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.44921",
-        "fact": 17925,
-        "count": 17925,
-        "previous": 17758,
-        "trend": 167,
+        "fact": 18109,
+        "count": 18109,
+        "previous": 17925,
+        "trend": 184,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Альметьевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1108",
-        "fact": 23210,
-        "count": 23210,
-        "previous": 23159,
-        "trend": 51,
+        "fact": 23414,
+        "count": 23414,
+        "previous": 23210,
+        "trend": 204,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Апастовская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1152",
-        "fact": 3246,
-        "count": 3246,
-        "previous": 3218,
-        "trend": 28,
+        "fact": 3276,
+        "count": 3276,
+        "previous": 3246,
+        "trend": 30,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Арская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1164",
-        "fact": 8519,
-        "count": 8519,
-        "previous": 8435,
-        "trend": 84,
+        "fact": 8617,
+        "count": 8617,
+        "previous": 8519,
+        "trend": 98,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Атнинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1078",
-        "fact": 3551,
-        "count": 3551,
-        "previous": 3514,
-        "trend": 37,
+        "fact": 3583,
+        "count": 3583,
+        "previous": 3551,
+        "trend": 32,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Бавлинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1129",
-        "fact": 6427,
-        "count": 6427,
-        "previous": 6358,
-        "trend": 69,
+        "fact": 6486,
+        "count": 6486,
+        "previous": 6427,
+        "trend": 59,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Базарно-Матакская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1161",
-        "fact": 4496,
-        "count": 4496,
-        "previous": 4429,
-        "trend": 67,
+        "fact": 4534,
+        "count": 4534,
+        "previous": 4496,
+        "trend": 38,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Балтасинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1081",
-        "fact": 4355,
-        "count": 4355,
-        "previous": 4299,
-        "trend": 56,
+        "fact": 4399,
+        "count": 4399,
+        "previous": 4355,
+        "trend": 44,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Бугульминская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1042",
-        "fact": 21391,
-        "count": 21391,
-        "previous": 21107,
-        "trend": 284,
+        "fact": 21587,
+        "count": 21587,
+        "previous": 21391,
+        "trend": 196,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Буинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1120",
-        "fact": 7813,
-        "count": 7813,
-        "previous": 7774,
-        "trend": 39,
+        "fact": 7885,
+        "count": 7885,
+        "previous": 7813,
+        "trend": 72,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Верхнеуслонская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1052",
-        "fact": 3562,
-        "count": 3562,
-        "previous": 3514,
-        "trend": 48,
+        "fact": 3588,
+        "count": 3588,
+        "previous": 3562,
+        "trend": 26,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Высокогорская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1050",
-        "fact": 4611,
-        "count": 4611,
-        "previous": 4545,
-        "trend": 66,
+        "fact": 4658,
+        "count": 4658,
+        "previous": 4611,
+        "trend": 47,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"ГДП №7\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1113",
-        "fact": 1299,
-        "count": 1299,
-        "previous": 1278,
-        "trend": 21,
+        "fact": 1310,
+        "count": 1310,
+        "previous": 1299,
+        "trend": 11,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"ГКБ №12\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.28030",
-        "fact": 10792,
-        "count": 10792,
-        "previous": 10650,
-        "trend": 142,
+        "fact": 10899,
+        "count": 10899,
+        "previous": 10792,
+        "trend": 107,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"ГКБ №16\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1136",
-        "fact": 14765,
-        "count": 14765,
-        "previous": 14594,
-        "trend": 171,
+        "fact": 14895,
+        "count": 14895,
+        "previous": 14765,
+        "trend": 130,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"ГКБ №7 им. М.Н. Садыкова\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1163",
-        "fact": 62894,
-        "count": 62894,
-        "previous": 62282,
-        "trend": 612,
+        "fact": 63492,
+        "count": 63492,
+        "previous": 62894,
+        "trend": 598,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская больница №11\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1070",
-        "fact": 7217,
-        "count": 7217,
-        "previous": 7118,
-        "trend": 99,
+        "fact": 7286,
+        "count": 7286,
+        "previous": 7217,
+        "trend": 69,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская больница №2\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1116",
-        "fact": 11732,
-        "count": 11732,
-        "previous": 11572,
-        "trend": 160,
+        "fact": 11823,
+        "count": 11823,
+        "previous": 11732,
+        "trend": 91,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская больница №5\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1112",
-        "fact": 27792,
-        "count": 27792,
-        "previous": 27533,
-        "trend": 259,
+        "fact": 28005,
+        "count": 28005,
+        "previous": 27792,
+        "trend": 213,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская детская больница №1 имени М.Ш.Уразаевой\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1148",
-        "fact": 5285,
-        "count": 5285,
-        "previous": 5242,
-        "trend": 43,
+        "fact": 5350,
+        "count": 5350,
+        "previous": 5285,
+        "trend": 65,
         "sourceRows": 1
       },
       {
@@ -2433,127 +2428,127 @@
       {
         "name": "ГАУЗ \"Городская поликлиника №10\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1074",
-        "fact": 1570,
-        "count": 1570,
-        "previous": 1557,
-        "trend": 13,
+        "fact": 1586,
+        "count": 1586,
+        "previous": 1570,
+        "trend": 16,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №18\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1080",
-        "fact": 1354,
-        "count": 1354,
-        "previous": 1326,
-        "trend": 28,
+        "fact": 1371,
+        "count": 1371,
+        "previous": 1354,
+        "trend": 17,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №20\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1178",
-        "fact": 2363,
-        "count": 2363,
-        "previous": 2335,
-        "trend": 28,
+        "fact": 2375,
+        "count": 2375,
+        "previous": 2363,
+        "trend": 12,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №21\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1179",
-        "fact": 2381,
-        "count": 2381,
-        "previous": 2347,
-        "trend": 34,
+        "fact": 2411,
+        "count": 2411,
+        "previous": 2381,
+        "trend": 30,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №3\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1208",
-        "fact": 2219,
-        "count": 2219,
-        "previous": 2210,
-        "trend": 9,
+        "fact": 2252,
+        "count": 2252,
+        "previous": 2219,
+        "trend": 33,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №4 им. Л.Н. Ганиевой\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1147",
-        "fact": 1653,
-        "count": 1653,
-        "previous": 1585,
-        "trend": 68,
+        "fact": 1678,
+        "count": 1678,
+        "previous": 1653,
+        "trend": 25,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №6\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1051",
-        "fact": 1904,
-        "count": 1904,
-        "previous": 1901,
-        "trend": 3,
+        "fact": 1938,
+        "count": 1938,
+        "previous": 1904,
+        "trend": 34,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №7\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1115",
-        "fact": 799,
-        "count": 799,
-        "previous": 776,
-        "trend": 23,
+        "fact": 800,
+        "count": 800,
+        "previous": 799,
+        "trend": 1,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №7\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1153",
-        "fact": 1621,
-        "count": 1621,
-        "previous": 1610,
-        "trend": 11,
+        "fact": 1659,
+        "count": 1659,
+        "previous": 1621,
+        "trend": 38,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №8\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1082",
-        "fact": 2718,
-        "count": 2718,
-        "previous": 2656,
-        "trend": 62,
+        "fact": 2738,
+        "count": 2738,
+        "previous": 2718,
+        "trend": 20,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Госпиталь для Ветеранов Войн\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1135",
-        "fact": 9768,
-        "count": 9768,
-        "previous": 9672,
-        "trend": 96,
+        "fact": 9869,
+        "count": 9869,
+        "previous": 9768,
+        "trend": 101,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Госпиталь для ветеранов войн\" г. Н. Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1085",
-        "fact": 6512,
-        "count": 6512,
-        "previous": 6438,
-        "trend": 74,
+        "fact": 6568,
+        "count": 6568,
+        "previous": 6512,
+        "trend": 56,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Детская городская больница №8\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1202",
-        "fact": 4607,
-        "count": 4607,
-        "previous": 4549,
-        "trend": 58,
+        "fact": 4671,
+        "count": 4671,
+        "previous": 4607,
+        "trend": 64,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Детская городская клиническая больница №7\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1123",
-        "fact": 5417,
-        "count": 5417,
-        "previous": 5347,
-        "trend": 70,
+        "fact": 5469,
+        "count": 5469,
+        "previous": 5417,
+        "trend": 52,
         "sourceRows": 1
       },
       {
@@ -2561,62 +2556,62 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1182",
         "fact": 344,
         "count": 344,
-        "previous": 326,
-        "trend": 18,
+        "previous": 344,
+        "trend": 0,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №2\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1045",
-        "fact": 971,
-        "count": 971,
-        "previous": 956,
-        "trend": 15,
+        "fact": 991,
+        "count": 991,
+        "previous": 971,
+        "trend": 20,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №3\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1067",
-        "fact": 1383,
-        "count": 1383,
-        "previous": 1340,
-        "trend": 43,
+        "fact": 1388,
+        "count": 1388,
+        "previous": 1383,
+        "trend": 5,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №4 им. Ф.Г. Ахмеровой\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1127",
-        "fact": 527,
-        "count": 527,
-        "previous": 520,
-        "trend": 7,
+        "fact": 532,
+        "count": 532,
+        "previous": 527,
+        "trend": 5,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №4\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1122",
-        "fact": 555,
-        "count": 555,
-        "previous": 546,
-        "trend": 9,
+        "fact": 560,
+        "count": 560,
+        "previous": 555,
+        "trend": 5,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №5\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1089",
-        "fact": 411,
-        "count": 411,
-        "previous": 408,
-        "trend": 3,
+        "fact": 413,
+        "count": 413,
+        "previous": 411,
+        "trend": 2,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1066",
-        "fact": 486,
-        "count": 486,
-        "previous": 480,
-        "trend": 6,
+        "fact": 491,
+        "count": 491,
+        "previous": 486,
+        "trend": 5,
         "sourceRows": 1
       },
       {
@@ -2624,62 +2619,62 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1193",
         "fact": 354,
         "count": 354,
-        "previous": 344,
-        "trend": 10,
+        "previous": 354,
+        "trend": 0,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"ДРКБ МЗ РТ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1155",
-        "fact": 40528,
-        "count": 40528,
-        "previous": 40018,
-        "trend": 510,
+        "fact": 40942,
+        "count": 40942,
+        "previous": 40528,
+        "trend": 414,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Дрожжановская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1105",
-        "fact": 3664,
-        "count": 3664,
-        "previous": 3613,
-        "trend": 51,
+        "fact": 3701,
+        "count": 3701,
+        "previous": 3664,
+        "trend": 37,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"ДЦМР\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1099",
-        "fact": 1543,
-        "count": 1543,
-        "previous": 1515,
-        "trend": 28,
+        "fact": 1567,
+        "count": 1567,
+        "previous": 1543,
+        "trend": 24,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Елабужская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1093",
-        "fact": 17837,
-        "count": 17837,
-        "previous": 17655,
-        "trend": 182,
+        "fact": 18015,
+        "count": 18015,
+        "previous": 17837,
+        "trend": 178,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Заинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1072",
-        "fact": 10576,
-        "count": 10576,
-        "previous": 10449,
-        "trend": 127,
+        "fact": 10674,
+        "count": 10674,
+        "previous": 10576,
+        "trend": 98,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Зеленодольская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1139",
-        "fact": 31003,
-        "count": 31003,
-        "previous": 30753,
-        "trend": 250,
+        "fact": 31251,
+        "count": 31251,
+        "previous": 31003,
+        "trend": 248,
         "sourceRows": 1
       },
       {
@@ -2687,345 +2682,341 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1154",
         "fact": 794,
         "count": 794,
-        "previous": 795,
-        "trend": -1,
+        "previous": 794,
+        "trend": 0,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Кайбицкая ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1131",
-        "fact": 3838,
-        "count": 3838,
-        "previous": 3768,
-        "trend": 70,
+        "fact": 3856,
+        "count": 3856,
+        "previous": 3838,
+        "trend": 18,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Камско-Полянская РБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1165",
-        "fact": 5171,
-        "count": 5171,
-        "previous": 5115,
-        "trend": 56,
+        "fact": 5235,
+        "count": 5235,
+        "previous": 5171,
+        "trend": 64,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Камско-Устьинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1044",
-        "fact": 4039,
-        "count": 4039,
-        "previous": 3992,
-        "trend": 47,
+        "fact": 4061,
+        "count": 4061,
+        "previous": 4039,
+        "trend": 22,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"КДМЦ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1065",
-        "fact": 24057,
-        "count": 24057,
-        "previous": 23818,
-        "trend": 239,
+        "fact": 24276,
+        "count": 24276,
+        "previous": 24057,
+        "trend": 219,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Клиника медицинского университета\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1125",
-        "fact": 14286,
-        "count": 14286,
-        "previous": 14112,
-        "trend": 174,
+        "fact": 14407,
+        "count": 14407,
+        "previous": 14286,
+        "trend": 121,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Клиническая больница №2\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1185",
-        "fact": 6410,
-        "count": 6410,
-        "previous": 6283,
-        "trend": 127,
+        "fact": 6462,
+        "count": 6462,
+        "previous": 6410,
+        "trend": 52,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Кукморская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1144",
-        "fact": 8216,
-        "count": 8216,
-        "previous": 8188,
-        "trend": 28,
+        "fact": 8291,
+        "count": 8291,
+        "previous": 8216,
+        "trend": 75,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Лаишевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1149",
-        "fact": 5210,
-        "count": 5210,
-        "previous": 5134,
-        "trend": 76,
+        "fact": 5250,
+        "count": 5250,
+        "previous": 5210,
+        "trend": 40,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Лениногорская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1073",
-        "fact": 15098,
-        "count": 15098,
-        "previous": 14864,
-        "trend": 234,
+        "fact": 15244,
+        "count": 15244,
+        "previous": 15098,
+        "trend": 146,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"МАМАДЫШСКАЯ ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1104",
-        "fact": 8875,
-        "count": 8875,
-        "previous": 8797,
-        "trend": 78,
+        "fact": 8958,
+        "count": 8958,
+        "previous": 8875,
+        "trend": 83,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"МЕНДЕЛЕЕВСКАЯ ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1058",
-        "fact": 5093,
-        "count": 5093,
-        "previous": 5037,
-        "trend": 56,
+        "fact": 5159,
+        "count": 5159,
+        "previous": 5093,
+        "trend": 66,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Мензелинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1101",
-        "fact": 3842,
-        "count": 3842,
-        "previous": 3768,
-        "trend": 74,
+        "fact": 3873,
+        "count": 3873,
+        "previous": 3842,
+        "trend": 31,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Муслюмовская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1055",
-        "fact": 4113,
-        "count": 4113,
-        "previous": 4030,
-        "trend": 83,
+        "fact": 4145,
+        "count": 4145,
+        "previous": 4113,
+        "trend": 32,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"НАБЕРЕЖНО-ЧЕЛНИНСКАЯ ИБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1064",
-        "fact": 11898,
-        "count": 11898,
-        "previous": 12285,
-        "trend": -387,
-        "sourceRows": 1,
-        "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
+        "fact": 12129,
+        "count": 12129,
+        "previous": 11898,
+        "trend": 231,
+        "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"НДРБ с ПЦ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1171",
-        "fact": 12037,
-        "count": 12037,
-        "previous": 11892,
-        "trend": 145,
+        "fact": 12145,
+        "count": 12145,
+        "previous": 12037,
+        "trend": 108,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Новошешминская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1059",
-        "fact": 3476,
-        "count": 3476,
-        "previous": 3429,
-        "trend": 47,
+        "fact": 3499,
+        "count": 3499,
+        "previous": 3476,
+        "trend": 23,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Нурлатская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1138",
-        "fact": 7894,
-        "count": 7894,
-        "previous": 7783,
-        "trend": 111,
+        "fact": 7909,
+        "count": 7909,
+        "previous": 7894,
+        "trend": 15,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"НЦРМБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1192",
-        "fact": 27808,
-        "count": 27808,
-        "previous": 27947,
-        "trend": -139,
-        "sourceRows": 1,
-        "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
+        "fact": 27999,
+        "count": 27999,
+        "previous": 27808,
+        "trend": 191,
+        "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Пестречинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1109",
-        "fact": 4531,
-        "count": 4531,
-        "previous": 4493,
-        "trend": 38,
+        "fact": 4574,
+        "count": 4574,
+        "previous": 4531,
+        "trend": 43,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Республиканский клинический наркологический диспансер МЗ РТ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1168",
-        "fact": 4981,
-        "count": 4981,
-        "previous": 4931,
-        "trend": 50,
+        "fact": 5047,
+        "count": 5047,
+        "previous": 4981,
+        "trend": 66,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"РКБ МЗ РТ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1094",
-        "fact": 4017,
-        "count": 4017,
-        "previous": 3947,
-        "trend": 70,
+        "fact": 4046,
+        "count": 4046,
+        "previous": 4017,
+        "trend": 29,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"РКИБ им. проф. А.Ф. Агафонова\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1041",
-        "fact": 22031,
-        "count": 22031,
-        "previous": 22801,
-        "trend": -770,
-        "sourceRows": 1,
-        "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
+        "fact": 22279,
+        "count": 22279,
+        "previous": 22031,
+        "trend": 248,
+        "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"РКОБ МЗ РТ им. проф. Е.В. Адамюка\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1046",
-        "fact": 13502,
-        "count": 13502,
-        "previous": 13452,
-        "trend": 50,
+        "fact": 13596,
+        "count": 13596,
+        "previous": 13502,
+        "trend": 94,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"РКОД МЗ РТ им. проф. М.З. Сигала\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1063",
-        "fact": 80884,
-        "count": 80884,
-        "previous": 80283,
-        "trend": 601,
+        "fact": 81819,
+        "count": 81819,
+        "previous": 80884,
+        "trend": 935,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"РКПД\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1049",
-        "fact": 993,
-        "count": 993,
-        "previous": 982,
-        "trend": 11,
+        "fact": 1005,
+        "count": 1005,
+        "previous": 993,
+        "trend": 12,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"РКПД\" Детский туберкулезный санаторий",
         "oid": "1.2.643.5.1.13.13.12.2.16.9261",
-        "fact": 317,
-        "count": 317,
-        "previous": 314,
-        "trend": 3,
+        "fact": 318,
+        "count": 318,
+        "previous": 317,
+        "trend": 1,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Рыбно-Слободская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1133",
-        "fact": 4509,
-        "count": 4509,
-        "previous": 4513,
-        "trend": -4,
-        "sourceRows": 1,
-        "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
+        "fact": 4554,
+        "count": 4554,
+        "previous": 4509,
+        "trend": 45,
+        "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"САБИНСКАЯ ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1126",
-        "fact": 6331,
-        "count": 6331,
-        "previous": 6223,
-        "trend": 108,
+        "fact": 6395,
+        "count": 6395,
+        "previous": 6331,
+        "trend": 64,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Сармановская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1169",
-        "fact": 6260,
-        "count": 6260,
-        "previous": 6197,
-        "trend": 63,
+        "fact": 6334,
+        "count": 6334,
+        "previous": 6260,
+        "trend": 74,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Тетюшская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1130",
-        "fact": 4765,
-        "count": 4765,
-        "previous": 4701,
-        "trend": 64,
+        "fact": 4803,
+        "count": 4803,
+        "previous": 4765,
+        "trend": 38,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Тукаевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1140",
-        "fact": 3868,
-        "count": 3868,
-        "previous": 3823,
-        "trend": 45,
+        "fact": 3910,
+        "count": 3910,
+        "previous": 3868,
+        "trend": 42,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Тюлячинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1039",
-        "fact": 2744,
-        "count": 2744,
-        "previous": 2708,
-        "trend": 36,
+        "fact": 2779,
+        "count": 2779,
+        "previous": 2744,
+        "trend": 35,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"УРУССИНСКАЯ ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1097",
-        "fact": 3890,
-        "count": 3890,
-        "previous": 3848,
-        "trend": 42,
+        "fact": 3908,
+        "count": 3908,
+        "previous": 3890,
+        "trend": 18,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"ЦГКБ №18 им. проф. К.Ш. Зыятдинова\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1151",
-        "fact": 14384,
-        "count": 14384,
-        "previous": 14221,
-        "trend": 163,
+        "fact": 14516,
+        "count": 14516,
+        "previous": 14384,
+        "trend": 132,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Черемшанская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1162",
-        "fact": 3077,
-        "count": 3077,
-        "previous": 3042,
-        "trend": 35,
+        "fact": 3107,
+        "count": 3107,
+        "previous": 3077,
+        "trend": 30,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ \"Чистопольская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1038",
-        "fact": 17429,
-        "count": 17429,
-        "previous": 17191,
-        "trend": 238,
+        "fact": 17571,
+        "count": 17571,
+        "previous": 17429,
+        "trend": 142,
         "sourceRows": 1
       },
       {
         "name": "ГАУЗ РТ \"БСМП им. Р.С. Акчурина\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1040",
-        "fact": 21336,
-        "count": 21336,
-        "previous": 21114,
-        "trend": 222,
+        "fact": 21547,
+        "count": 21547,
+        "previous": 21336,
+        "trend": 211,
         "sourceRows": 1
       },
       {
@@ -3033,35 +3024,35 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1061",
         "fact": 272,
         "count": 272,
-        "previous": 267,
-        "trend": 5,
+        "previous": 272,
+        "trend": 0,
         "sourceRows": 1
       },
       {
         "name": "КГМА - Филиал ФГАОУ ДПО РМАНПО МЗ РФ",
         "oid": "1.2.643.5.1.13.13.12.4.16.1135",
-        "fact": 401,
-        "count": 401,
-        "previous": 400,
-        "trend": 1,
+        "fact": 405,
+        "count": 405,
+        "previous": 401,
+        "trend": 4,
         "sourceRows": 1
       },
       {
         "name": "МАНО «Казанский хоспис «Наташа»",
         "oid": "1.2.643.5.1.13.13.12.2.16.112487",
-        "fact": 48,
-        "count": 48,
-        "previous": 47,
+        "fact": 49,
+        "count": 49,
+        "previous": 48,
         "trend": 1,
         "sourceRows": 1
       },
       {
         "name": "НМЧУ \"ДЕТСКИЙ ХОСПИС\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.30686",
-        "fact": 116,
-        "count": 116,
-        "previous": 113,
-        "trend": 3,
+        "fact": 117,
+        "count": 117,
+        "previous": 116,
+        "trend": 1,
         "sourceRows": 1
       },
       {
@@ -3069,8 +3060,8 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.62692",
         "fact": 104,
         "count": 104,
-        "previous": 103,
-        "trend": 1,
+        "previous": 104,
+        "trend": 0,
         "sourceRows": 1
       },
       {
@@ -3078,8 +3069,8 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1188",
         "fact": 827,
         "count": 827,
-        "previous": 755,
-        "trend": 72,
+        "previous": 827,
+        "trend": 0,
         "sourceRows": 1
       },
       {
@@ -3087,8 +3078,8 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1228",
         "fact": 248,
         "count": 248,
-        "previous": 236,
-        "trend": 12,
+        "previous": 248,
+        "trend": 0,
         "sourceRows": 1
       },
       {
@@ -3130,10 +3121,10 @@
       {
         "name": "ООО \"ММЦ Профмедицина-НК\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1224",
-        "fact": 579,
-        "count": 579,
-        "previous": 572,
-        "trend": 7,
+        "fact": 585,
+        "count": 585,
+        "previous": 579,
+        "trend": 6,
         "sourceRows": 1
       },
       {
@@ -3150,17 +3141,17 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.14339",
         "fact": 1131,
         "count": 1131,
-        "previous": 1112,
-        "trend": 19,
+        "previous": 1131,
+        "trend": 0,
         "sourceRows": 1
       },
       {
         "name": "ООО \"Ситидок-Эксперт Казань\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.12459",
-        "fact": 696,
-        "count": 696,
+        "fact": 697,
+        "count": 697,
         "previous": 696,
-        "trend": 0,
+        "trend": 1,
         "sourceRows": 1
       },
       {
@@ -3175,46 +3166,46 @@
       {
         "name": "ООО \"Центр микрохирургии глаза \"Прозрение\" Отделение в г. Елабуге",
         "oid": "1.2.643.5.1.13.13.12.2.16.15115",
-        "fact": 783,
-        "count": 783,
-        "previous": 754,
-        "trend": 29,
+        "fact": 785,
+        "count": 785,
+        "previous": 783,
+        "trend": 2,
         "sourceRows": 2
       },
       {
         "name": "ООО \"Центр репродуктивной медицины \"Аист\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.21823",
-        "fact": 281,
-        "count": 281,
-        "previous": 273,
-        "trend": 8,
+        "fact": 282,
+        "count": 282,
+        "previous": 281,
+        "trend": 1,
         "sourceRows": 1
       },
       {
         "name": "ООО «Клиника лазерной хирургии»",
         "oid": "1.2.643.5.1.13.13.12.2.2.20318",
-        "fact": 95,
-        "count": 95,
+        "fact": 100,
+        "count": 100,
         "previous": 95,
-        "trend": 0,
+        "trend": 5,
         "sourceRows": 1
       },
       {
         "name": "ООО «Отель-Клиника» ",
         "oid": "1.2.643.5.1.13.13.12.2.16.22116",
-        "fact": 438,
-        "count": 438,
-        "previous": 435,
-        "trend": 3,
+        "fact": 440,
+        "count": 440,
+        "previous": 438,
+        "trend": 2,
         "sourceRows": 1
       },
       {
         "name": "ООО «ЮНИМЕД»",
         "oid": "1.2.643.5.1.13.13.12.2.16.21977",
-        "fact": 105,
-        "count": 105,
-        "previous": 86,
-        "trend": 19,
+        "fact": 107,
+        "count": 107,
+        "previous": 105,
+        "trend": 2,
         "sourceRows": 1
       },
       {
@@ -3222,8 +3213,8 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1190",
         "fact": 718,
         "count": 718,
-        "previous": 709,
-        "trend": 9,
+        "previous": 718,
+        "trend": 0,
         "sourceRows": 1
       },
       {
@@ -3231,26 +3222,26 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.21788",
         "fact": 219,
         "count": 219,
-        "previous": 217,
-        "trend": 2,
+        "previous": 219,
+        "trend": 0,
         "sourceRows": 1
       },
       {
         "name": "РКПБ им. акад. В.М. Бехтерева МЗ РТ",
         "oid": "1.2.643.5.1.13.13.12.2.16.1056",
-        "fact": 14192,
-        "count": 14192,
-        "previous": 14056,
-        "trend": 136,
+        "fact": 14345,
+        "count": 14345,
+        "previous": 14192,
+        "trend": 153,
         "sourceRows": 1
       },
       {
         "name": "ФГАОУВО Казанский (Приволжский) федеральный университет",
         "oid": "1.2.643.5.1.13.13.12.2.16.1231",
-        "fact": 20230,
-        "count": 20230,
-        "previous": 20046,
-        "trend": 184,
+        "fact": 20387,
+        "count": 20387,
+        "previous": 20230,
+        "trend": 157,
         "sourceRows": 1
       },
       {
@@ -3258,35 +3249,35 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.9665",
         "fact": 1424,
         "count": 1424,
-        "previous": 1380,
-        "trend": 44,
+        "previous": 1424,
+        "trend": 0,
         "sourceRows": 1
       },
       {
         "name": "Филиал ГАУЗ \"РКНД МЗ РТ\" - ННД",
         "oid": "1.2.643.5.1.13.13.12.2.16.9622",
-        "fact": 1135,
-        "count": 1135,
-        "previous": 1127,
-        "trend": 8,
+        "fact": 1148,
+        "count": 1148,
+        "previous": 1135,
+        "trend": 13,
         "sourceRows": 1
       },
       {
         "name": "Филиал ГАУЗ \"РКНД МЗ РТ\" - НЧНД",
         "oid": "1.2.643.5.1.13.13.12.2.16.9641",
-        "fact": 1760,
-        "count": 1760,
-        "previous": 1739,
-        "trend": 21,
+        "fact": 1772,
+        "count": 1772,
+        "previous": 1760,
+        "trend": 12,
         "sourceRows": 1
       },
       {
         "name": "Филиал ГАУЗ \"РКПД\" - \"Альметьевский ПТД\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.9255",
-        "fact": 955,
-        "count": 955,
-        "previous": 949,
-        "trend": 6,
+        "fact": 969,
+        "count": 969,
+        "previous": 955,
+        "trend": 14,
         "sourceRows": 1
       },
       {
@@ -3310,36 +3301,36 @@
       {
         "name": "Филиал ГАУЗ \"РКПД\" - \"Лениногорский ПТД\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.9259",
-        "fact": 107,
-        "count": 107,
-        "previous": 106,
-        "trend": 1,
+        "fact": 111,
+        "count": 111,
+        "previous": 107,
+        "trend": 4,
         "sourceRows": 1
       },
       {
         "name": "Филиал ГАУЗ \"РКПД\" - \"Набережночелнинский ПТД\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.9667",
-        "fact": 239,
-        "count": 239,
-        "previous": 238,
-        "trend": 1,
+        "fact": 243,
+        "count": 243,
+        "previous": 239,
+        "trend": 4,
         "sourceRows": 1
       },
       {
         "name": "Филиал ГАУЗ \"РКПД\" - \"Нижнекамский ПТД\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.9257",
-        "fact": 134,
-        "count": 134,
-        "previous": 133,
-        "trend": 1,
+        "fact": 136,
+        "count": 136,
+        "previous": 134,
+        "trend": 2,
         "sourceRows": 1
       },
       {
         "name": "ЧУЗ \"КБ \"РЖД-Медицина\" г. Казани\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1197",
-        "fact": 4496,
-        "count": 4496,
-        "previous": 4423,
+        "fact": 4569,
+        "count": 4569,
+        "previous": 4496,
         "trend": 73,
         "sourceRows": 1
       },
@@ -3364,64 +3355,64 @@
         "sourceWarning": "Нет строки в актуальной выгрузке; значение не заменено нулём."
       }
     ],
-    "previousDate": "27.11.2026",
-    "previousPeriod": "01.01–27.11.2026",
-    "source": "Отчет по госпитализациям_v2 01.01.2026 - 30.11.2026.xlsx",
-    "total": 881887,
+    "previousDate": "30.11.2026",
+    "previousPeriod": "01.01–30.11.2026",
+    "source": "Отчет по госпитализациям_v2 - 01.01.-03.12.(Выгрузка из ГИС 04.12.).xlsx",
+    "total": 890241,
     "note": "Количество завершённых случаев стационарной помощи: столбец D отчёта по госпитализациям. Столбцы E и F содержат СЭМД и в количество случаев не суммируются."
   },
   "fapSemdCount": {
     "name": "Количество зарегистрированных СЭМД по ФАП и ФП",
     "plan": null,
     "unit": "",
-    "date": "28.11.2026",
-    "period": "01.01–28.11.2026",
+    "date": "02.12.2026",
+    "period": "01.01–02.12.2026",
     "mode": "count",
     "note": "Предварительный источник: резкое снижение по Зеленодольской ЦРБ может быть сбоем отчёта. Нулевые подразделения требуют сверки OID и статуса, не являются доказанным нарушением МО.",
     "rows": [
       {
         "name": "ГАУЗ \"Агрызская ЦРБ\"",
-        "fact": 95770,
-        "count": 95770,
-        "previous": 94669,
-        "trend": 1101,
+        "fact": 96229,
+        "count": 96229,
+        "previous": 95770,
+        "trend": 459,
         "units": 33,
         "zeroUnits": 7,
         "sourceWarning": "7 ФАП/ФП с нулевым результатом из 33"
       },
       {
         "name": "ГАУЗ \"Азнакаевская ЦРБ\"",
-        "fact": 141263,
-        "count": 141263,
-        "previous": 140592,
-        "trend": 671,
+        "fact": 142170,
+        "count": 142170,
+        "previous": 141263,
+        "trend": 907,
         "units": 47,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Аксубаевская ЦРБ\"",
-        "fact": 111344,
-        "count": 111344,
-        "previous": 109604,
-        "trend": 1740,
+        "fact": 113532,
+        "count": 113532,
+        "previous": 111344,
+        "trend": 2188,
         "units": 41,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Актанышская ЦРБ\"",
-        "fact": 95803,
-        "count": 95803,
-        "previous": 94999,
-        "trend": 804,
+        "fact": 97592,
+        "count": 97592,
+        "previous": 95803,
+        "trend": 1789,
         "units": 55,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Алексеевская ЦРБ\"",
-        "fact": 62993,
-        "count": 62993,
-        "previous": 62745,
-        "trend": 248,
+        "fact": 63310,
+        "count": 63310,
+        "previous": 62993,
+        "trend": 317,
         "units": 43,
         "zeroUnits": 0
       },
@@ -3437,112 +3428,112 @@
       },
       {
         "name": "ГАУЗ \"Альметьевская ЦРБ\"",
-        "fact": 169544,
-        "count": 169544,
-        "previous": 167834,
-        "trend": 1710,
+        "fact": 171636,
+        "count": 171636,
+        "previous": 169544,
+        "trend": 2092,
         "units": 51,
         "zeroUnits": 2,
         "sourceWarning": "2 ФАП/ФП с нулевым результатом из 51"
       },
       {
         "name": "ГАУЗ \"Апастовская ЦРБ\"",
-        "fact": 125000,
-        "count": 125000,
-        "previous": 123507,
-        "trend": 1493,
+        "fact": 127478,
+        "count": 127478,
+        "previous": 125000,
+        "trend": 2478,
         "units": 56,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Арская ЦРБ\"",
-        "fact": 75485,
-        "count": 75485,
-        "previous": 74523,
-        "trend": 962,
+        "fact": 76021,
+        "count": 76021,
+        "previous": 75485,
+        "trend": 536,
         "units": 54,
         "zeroUnits": 1,
         "sourceWarning": "1 ФАП/ФП с нулевым результатом из 54"
       },
       {
         "name": "ГАУЗ \"Атнинская ЦРБ\"",
-        "fact": 45950,
-        "count": 45950,
-        "previous": 45833,
-        "trend": 117,
+        "fact": 46017,
+        "count": 46017,
+        "previous": 45950,
+        "trend": 67,
         "units": 26,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Бавлинская ЦРБ\"",
-        "fact": 71238,
-        "count": 71238,
-        "previous": 70890,
-        "trend": 348,
+        "fact": 72684,
+        "count": 72684,
+        "previous": 71238,
+        "trend": 1446,
         "units": 25,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Базарно-Матакская ЦРБ\"",
-        "fact": 53535,
-        "count": 53535,
-        "previous": 52758,
-        "trend": 777,
+        "fact": 54964,
+        "count": 54964,
+        "previous": 53535,
+        "trend": 1429,
         "units": 40,
-        "zeroUnits": 3,
-        "sourceWarning": "3 ФАП/ФП с нулевым результатом из 40"
+        "zeroUnits": 1,
+        "sourceWarning": "1 ФАП/ФП с нулевым результатом из 40"
       },
       {
         "name": "ГАУЗ \"Балтасинская ЦРБ\"",
-        "fact": 109016,
-        "count": 109016,
-        "previous": 108295,
-        "trend": 721,
+        "fact": 110563,
+        "count": 110563,
+        "previous": 109016,
+        "trend": 1547,
         "units": 49,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Бугульминская ЦРБ\"",
-        "fact": 124244,
-        "count": 124244,
-        "previous": 123228,
-        "trend": 1016,
+        "fact": 125482,
+        "count": 125482,
+        "previous": 124244,
+        "trend": 1238,
         "units": 32,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Буинская ЦРБ\"",
-        "fact": 164303,
-        "count": 164303,
-        "previous": 162782,
-        "trend": 1521,
+        "fact": 165701,
+        "count": 165701,
+        "previous": 164303,
+        "trend": 1398,
         "units": 65,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Верхнеуслонская ЦРБ\"",
-        "fact": 54529,
-        "count": 54529,
-        "previous": 54060,
-        "trend": 469,
+        "fact": 55657,
+        "count": 55657,
+        "previous": 54529,
+        "trend": 1128,
         "units": 25,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Высокогорская ЦРБ\"",
-        "fact": 122177,
-        "count": 122177,
-        "previous": 121736,
-        "trend": 441,
+        "fact": 125170,
+        "count": 125170,
+        "previous": 122177,
+        "trend": 2993,
         "units": 44,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Городская больница №2\" г. Набережные Челны",
-        "fact": 10466,
-        "count": 10466,
-        "previous": 10456,
-        "trend": 10,
+        "fact": 10560,
+        "count": 10560,
+        "previous": 10466,
+        "trend": 94,
         "units": 1,
         "zeroUnits": 0
       },
@@ -3557,19 +3548,19 @@
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №7\"",
-        "fact": 1188,
-        "count": 1188,
-        "previous": 1100,
-        "trend": 88,
+        "fact": 1284,
+        "count": 1284,
+        "previous": 1188,
+        "trend": 96,
         "units": 1,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №8\" г. Казани",
-        "fact": 2106,
-        "count": 2106,
-        "previous": 2075,
-        "trend": 31,
+        "fact": 2110,
+        "count": 2110,
+        "previous": 2106,
+        "trend": 4,
         "units": 3,
         "zeroUnits": 0
       },
@@ -3585,1079 +3576,1070 @@
       },
       {
         "name": "ГАУЗ \"Дрожжановская ЦРБ\"",
-        "fact": 108928,
-        "count": 108928,
-        "previous": 108198,
-        "trend": 730,
+        "fact": 109888,
+        "count": 109888,
+        "previous": 108928,
+        "trend": 960,
         "units": 38,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Елабужская ЦРБ\"",
-        "fact": 72781,
-        "count": 72781,
-        "previous": 72004,
-        "trend": 777,
+        "fact": 73626,
+        "count": 73626,
+        "previous": 72781,
+        "trend": 845,
         "units": 21,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Заинская ЦРБ\"",
-        "fact": 85172,
-        "count": 85172,
-        "previous": 84066,
-        "trend": 1106,
+        "fact": 86563,
+        "count": 86563,
+        "previous": 85172,
+        "trend": 1391,
         "units": 46,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Зеленодольская ЦРБ\"",
-        "fact": 101741,
-        "count": 101741,
-        "previous": 100603,
-        "trend": 1138,
+        "fact": 103334,
+        "count": 103334,
+        "previous": 101741,
+        "trend": 1593,
         "units": 41,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Кайбицкая ЦРБ\"",
-        "fact": 88037,
-        "count": 88037,
-        "previous": 87261,
-        "trend": 776,
+        "fact": 89116,
+        "count": 89116,
+        "previous": 88037,
+        "trend": 1079,
         "units": 30,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Камско-Полянская РБ\"",
-        "fact": 89681,
-        "count": 89681,
-        "previous": 88630,
-        "trend": 1051,
+        "fact": 90596,
+        "count": 90596,
+        "previous": 89681,
+        "trend": 915,
         "units": 22,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Камско-Устьинская ЦРБ\"",
-        "fact": 58542,
-        "count": 58542,
-        "previous": 58306,
-        "trend": 236,
+        "fact": 59663,
+        "count": 59663,
+        "previous": 58542,
+        "trend": 1121,
         "units": 29,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Кукморская ЦРБ\"",
-        "fact": 207193,
-        "count": 207193,
-        "previous": 204453,
-        "trend": 2740,
+        "fact": 211265,
+        "count": 211265,
+        "previous": 207193,
+        "trend": 4072,
         "units": 56,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Лаишевская ЦРБ\"",
-        "fact": 124506,
-        "count": 124506,
+        "fact": 126613,
+        "count": 126613,
         "previous": 124506,
-        "trend": 0,
+        "trend": 2107,
         "units": 33,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Лениногорская ЦРБ\"",
-        "fact": 90733,
-        "count": 90733,
-        "previous": 89563,
-        "trend": 1170,
+        "fact": 92187,
+        "count": 92187,
+        "previous": 90733,
+        "trend": 1454,
         "units": 28,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"МАМАДЫШСКАЯ ЦРБ\"",
-        "fact": 128764,
-        "count": 128764,
-        "previous": 124933,
-        "trend": 3831,
+        "fact": 131700,
+        "count": 131700,
+        "previous": 128764,
+        "trend": 2936,
         "units": 55,
         "zeroUnits": 1,
         "sourceWarning": "1 ФАП/ФП с нулевым результатом из 55"
       },
       {
         "name": "ГАУЗ \"МЕНДЕЛЕЕВСКАЯ ЦРБ\"",
-        "fact": 39815,
-        "count": 39815,
-        "previous": 39035,
-        "trend": 780,
+        "fact": 40559,
+        "count": 40559,
+        "previous": 39815,
+        "trend": 744,
         "units": 24,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Мензелинская ЦРБ\"",
-        "fact": 65016,
-        "count": 65016,
-        "previous": 64828,
-        "trend": 188,
+        "fact": 65231,
+        "count": 65231,
+        "previous": 65016,
+        "trend": 215,
         "units": 39,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Муслюмовская ЦРБ\"",
-        "fact": 78747,
-        "count": 78747,
-        "previous": 77920,
-        "trend": 827,
+        "fact": 79810,
+        "count": 79810,
+        "previous": 78747,
+        "trend": 1063,
         "units": 37,
         "zeroUnits": 3,
         "sourceWarning": "3 ФАП/ФП с нулевым результатом из 37"
       },
       {
         "name": "ГАУЗ \"Новошешминская ЦРБ\"",
-        "fact": 49596,
-        "count": 49596,
-        "previous": 49292,
-        "trend": 304,
+        "fact": 50452,
+        "count": 50452,
+        "previous": 49596,
+        "trend": 856,
         "units": 23,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Нурлатская ЦРБ\"",
-        "fact": 146877,
-        "count": 146877,
-        "previous": 146030,
-        "trend": 847,
+        "fact": 149466,
+        "count": 149466,
+        "previous": 146877,
+        "trend": 2589,
         "units": 50,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"НЦРМБ\"",
-        "fact": 4390,
-        "count": 4390,
-        "previous": 4361,
-        "trend": 29,
+        "fact": 4444,
+        "count": 4444,
+        "previous": 4390,
+        "trend": 54,
         "units": 2,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Пестречинская ЦРБ\"",
-        "fact": 81896,
-        "count": 81896,
-        "previous": 81452,
-        "trend": 444,
+        "fact": 85216,
+        "count": 85216,
+        "previous": 81896,
+        "trend": 3320,
         "units": 25,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"РКБ МЗ РТ\"",
-        "fact": 89824,
-        "count": 89824,
-        "previous": 89359,
-        "trend": 465,
+        "fact": 90656,
+        "count": 90656,
+        "previous": 89824,
+        "trend": 832,
         "units": 32,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Рыбно-Слободская ЦРБ\"",
-        "fact": 148788,
-        "count": 148788,
-        "previous": 147250,
-        "trend": 1538,
+        "fact": 150867,
+        "count": 150867,
+        "previous": 148788,
+        "trend": 2079,
         "units": 45,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"САБИНСКАЯ ЦРБ\"",
-        "fact": 68555,
-        "count": 68555,
-        "previous": 67982,
-        "trend": 573,
+        "fact": 69749,
+        "count": 69749,
+        "previous": 68555,
+        "trend": 1194,
         "units": 41,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Сармановская ЦРБ\"",
-        "fact": 93877,
-        "count": 93877,
-        "previous": 92970,
-        "trend": 907,
+        "fact": 94881,
+        "count": 94881,
+        "previous": 93877,
+        "trend": 1004,
         "units": 41,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Тетюшская ЦРБ\"",
-        "fact": 76471,
-        "count": 76471,
-        "previous": 75902,
-        "trend": 569,
+        "fact": 78003,
+        "count": 78003,
+        "previous": 76471,
+        "trend": 1532,
         "units": 44,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Тукаевская ЦРБ\"",
-        "fact": 170112,
-        "count": 170112,
-        "previous": 167901,
-        "trend": 2211,
+        "fact": 173924,
+        "count": 173924,
+        "previous": 170112,
+        "trend": 3812,
         "units": 57,
         "zeroUnits": 1,
         "sourceWarning": "1 ФАП/ФП с нулевым результатом из 57"
       },
       {
         "name": "ГАУЗ \"Тюлячинская ЦРБ\"",
-        "fact": 46788,
-        "count": 46788,
-        "previous": 45975,
-        "trend": 813,
+        "fact": 47588,
+        "count": 47588,
+        "previous": 46788,
+        "trend": 800,
         "units": 29,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"УРУССИНСКАЯ ЦРБ\"",
-        "fact": 39668,
-        "count": 39668,
-        "previous": 39245,
-        "trend": 423,
+        "fact": 40018,
+        "count": 40018,
+        "previous": 39668,
+        "trend": 350,
         "units": 19,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Черемшанская ЦРБ\"",
-        "fact": 54742,
-        "count": 54742,
-        "previous": 53880,
-        "trend": 862,
+        "fact": 55761,
+        "count": 55761,
+        "previous": 54742,
+        "trend": 1019,
         "units": 33,
         "zeroUnits": 0
       },
       {
         "name": "ГАУЗ \"Чистопольская ЦРБ\"",
-        "fact": 68399,
-        "count": 68399,
-        "previous": 67324,
-        "trend": 1075,
+        "fact": 70364,
+        "count": 70364,
+        "previous": 68399,
+        "trend": 1965,
         "units": 35,
         "zeroUnits": 0
       }
     ],
-    "previousDate": "25.11.2026",
-    "previousPeriod": "01.01–25.11.2026"
+    "previousDate": "28.11.2026",
+    "previousPeriod": "01.01–28.11.2026"
   },
   "elnMaxCount": {
     "name": "Количество ЛВН, закрытых после ТМК посредством МАХ",
-    "plan": 10000,
+    "plan": 9000,
     "unit": "",
-    "date": "22.11.2026",
-    "period": "01.01–22.11.2026",
+    "date": "03.12.2026",
+    "period": "01.12–03.12.2026",
     "mode": "count",
     "direction": "higher",
-    "note": "ГИС ЭЗ РТ: накопительный факт ЛВН посредством МАХ за 01.01–19.11.2026. Сумма уникальных 95 МО; неизвестная МО с 1 ТМК исключена; 4 исторических строки без источника помечены «нет данных».",
+    "note": "ГИС ЭЗ РТ, СЭМД 40: только декабрьский факт; первый срез, динамика не рассчитывается.",
     "rows": [
       {
         "name": "АГРЫЗСКАЯ ЦРБ",
-        "fact": 330,
-        "count": 330,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1088",
-        "previous": 333,
-        "trend": -3
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АЗНАКАЕВСКАЯ ЦРБ",
-        "fact": 1868,
-        "count": 1868,
+        "fact": 7,
+        "count": 7,
         "oid": "1.2.643.5.1.13.13.12.2.16.1084",
-        "previous": 1861,
-        "trend": 7
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АКСУБАЕВСКАЯ ЦРБ",
-        "fact": 306,
-        "count": 306,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1156",
-        "previous": 296,
-        "trend": 10
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АКТАНЫШСКАЯ ЦРБ",
-        "fact": 1101,
-        "count": 1101,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1092",
-        "previous": 1088,
-        "trend": 13
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АЛЕКСЕЕВСКАЯ ЦРБ",
-        "fact": 92,
-        "count": 92,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1087",
-        "previous": 89,
-        "trend": 3
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АЛЬМЕТЬЕВСКАЯ РМБ",
-        "fact": 97,
-        "count": 97,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.44921",
-        "previous": 97,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АЛЬМЕТЬЕВСКАЯ ЦРБ",
-        "fact": 2152,
-        "count": 2152,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1108",
-        "previous": 2150,
-        "trend": 2
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АПАСТОВСКАЯ ЦРБ",
-        "fact": 27,
-        "count": 27,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1152",
-        "previous": 27,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АРСКАЯ ЦРБ",
-        "fact": 268,
-        "count": 268,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1164",
-        "previous": 264,
-        "trend": 4
+        "previous": null,
+        "trend": null
       },
       {
         "name": "АТНИНСКАЯ ЦРБ",
-        "fact": 55,
-        "count": 55,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1078",
-        "previous": 53,
-        "trend": 2
+        "previous": null,
+        "trend": null
       },
       {
         "name": "БАВЛИНСКАЯ ЦРБ",
-        "fact": 460,
-        "count": 460,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1129",
-        "previous": 450,
-        "trend": 10
+        "previous": null,
+        "trend": null
       },
       {
         "name": "БАЗАРНО-МАТАКСКАЯ ЦРБ",
-        "fact": 106,
-        "count": 106,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1161",
-        "previous": 103,
-        "trend": 3
+        "previous": null,
+        "trend": null
       },
       {
         "name": "БАЛТАСИНСКАЯ ЦРБ",
-        "fact": 62,
-        "count": 62,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1081",
-        "previous": 60,
-        "trend": 2
+        "previous": null,
+        "trend": null
       },
       {
         "name": "БУГУЛЬМИНСКАЯ ЦРБ",
-        "fact": 118,
-        "count": 118,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1042",
-        "previous": 118,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "БУИНСКАЯ ЦРБ",
-        "fact": 156,
-        "count": 156,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1120",
-        "previous": 154,
-        "trend": 2
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ВЕРХНЕУСЛОНСКАЯ ЦРБ",
-        "fact": 122,
-        "count": 122,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1052",
-        "previous": 121,
-        "trend": 1
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ВЫСОКОГОРСКАЯ ЦРБ",
-        "fact": 193,
-        "count": 193,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1050",
-        "previous": 194,
-        "trend": -1
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ДГП №7 г.Казань",
-        "fact": 678,
-        "count": 678,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1113",
-        "previous": 614,
-        "trend": 64
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГКБ № 12 г.Казань",
-        "fact": 1978,
-        "count": 1978,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.28030",
-        "previous": 1977,
-        "trend": 1
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГКБ №16 г.Казань",
-        "fact": 1066,
-        "count": 1066,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1136",
-        "previous": 1056,
-        "trend": 10
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГКБ№7 ИМ. М.Н.САДЫКОВА г.Казань",
-        "fact": 4067,
-        "count": 4067,
+        "fact": 10,
+        "count": 10,
         "oid": "1.2.643.5.1.13.13.12.2.16.1163",
-        "previous": 4028,
-        "trend": 39
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГБ № 11 г.Казань",
-        "fact": 540,
-        "count": 540,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1070",
-        "previous": 535,
-        "trend": 5
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГБ №2 г.Наб.Челны",
-        "fact": 36,
-        "count": 36,
+        "fact": 9,
+        "count": 9,
         "oid": "1.2.643.5.1.13.13.12.2.16.1116",
-        "previous": 37,
-        "trend": -1
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГБ №5 г.Наб. Челны",
-        "fact": 774,
-        "count": 774,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.1112",
-        "previous": 746,
-        "trend": 28
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГАУЗ \"Городская детская больница №1 имени М.Ш.Уразаевой\" г. Казани",
-        "fact": 585,
-        "count": 585,
-        "previous": 572,
-        "trend": 13
+        "fact": 0,
+        "count": 0,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1148",
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ДГП № 6 г.Казань",
-        "fact": 1930,
-        "count": 1930,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1090",
-        "previous": 1884,
-        "trend": 46
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП № 10 г.Казань",
-        "fact": 2132,
-        "count": 2132,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1074",
-        "previous": 2105,
-        "trend": 27
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП №18 г.Казань",
-        "fact": 1337,
-        "count": 1337,
+        "fact": 4,
+        "count": 4,
         "oid": "1.2.643.5.1.13.13.12.2.16.1080",
-        "previous": 1349,
-        "trend": -12
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП № 20 г.Казань",
-        "fact": 2010,
-        "count": 2010,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1178",
-        "previous": 1983,
-        "trend": 27
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП № 21 г.Казань",
-        "fact": 1066,
-        "count": 1066,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1179",
-        "previous": 1024,
-        "trend": 42
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП №3 г.Наб.Челны",
-        "fact": 170,
-        "count": 170,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1208",
-        "previous": 160,
-        "trend": 10
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП №4 ИМ.Л.Н.ГАНИЕВОЙ г.Наб.Челны",
-        "fact": 218,
-        "count": 218,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1147",
-        "previous": 217,
-        "trend": 1
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГП №6 г.Наб.Челны",
-        "fact": 584,
-        "count": 584,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1051",
-        "previous": 568,
-        "trend": 16
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №7\"",
-        "fact": 490,
-        "count": 490,
+        "fact": 1,
+        "count": 1,
         "previous": null,
-        "trend": null
+        "trend": null,
+        "sourceStatus": "external_source",
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "ГП № 7 г. Казань",
-        "fact": 594,
-        "count": 594,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1153",
-        "previous": 598,
-        "trend": -4
-      },
-      {
-        "name": "ГП № 8 г.Казань",
-        "fact": 1092,
-        "count": 1092,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1082",
-        "previous": 1076,
-        "trend": 16
-      },
-      {
-        "name": "ГВВ г.Казань",
-        "fact": 1105,
-        "count": 1105,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1135",
-        "previous": 1098,
-        "trend": 7
-      },
-      {
-        "name": "ГВВ г.Наб.Челны",
-        "fact": 668,
-        "count": 668,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1085",
-        "previous": 663,
-        "trend": 5
-      },
-      {
-        "name": "ДГКБ № 7 г.Казань",
-        "fact": 3363,
-        "count": 3363,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1123",
-        "previous": 3306,
-        "trend": 57
-      },
-      {
-        "name": "ДГП № 11 г.Казань",
-        "fact": 530,
-        "count": 530,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1200",
-        "previous": 515,
-        "trend": 15
-      },
-      {
-        "name": "ДГП № 10 г.Казань",
-        "fact": 845,
-        "count": 845,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1199",
-        "previous": 822,
-        "trend": 23
-      },
-      {
-        "name": "ДГП № 2 г.Казань",
-        "fact": 630,
-        "count": 630,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1182",
-        "previous": 616,
-        "trend": 14
-      },
-      {
-        "name": "ДГП №2 г.Наб.Челны",
-        "fact": 513,
-        "count": 513,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1045",
-        "previous": 493,
-        "trend": 20
-      },
-      {
-        "name": "ДГП №3 г.Наб.Челны",
-        "fact": 241,
-        "count": 241,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1067",
-        "previous": 222,
-        "trend": 19
-      },
-      {
-        "name": "ДГП №4 ИМ. Ф.Г. АХМЕРОВОЙ г.Наб.Челны",
-        "fact": 548,
-        "count": 548,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1127",
-        "previous": 536,
-        "trend": 12
-      },
-      {
-        "name": "ДГП № 4 г.Казань",
-        "fact": 985,
-        "count": 985,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1122",
-        "previous": 982,
-        "trend": 3
-      },
-      {
-        "name": "ДГП №5 г.Наб.Челны",
-        "fact": 382,
-        "count": 382,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1089",
-        "previous": 366,
-        "trend": 16
-      },
-      {
-        "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
-        "fact": 176,
-        "count": 176,
         "previous": null,
         "trend": null
       },
       {
+        "name": "ГП № 8 г.Казань",
+        "fact": 3,
+        "count": 3,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1082",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ГВВ г.Казань",
+        "fact": 0,
+        "count": 0,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1135",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ГВВ г.Наб.Челны",
+        "fact": 4,
+        "count": 4,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1085",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГКБ № 7 г.Казань",
+        "fact": 7,
+        "count": 7,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1123",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП № 11 г.Казань",
+        "fact": 1,
+        "count": 1,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1200",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП № 10 г.Казань",
+        "fact": 0,
+        "count": 0,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1199",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП № 2 г.Казань",
+        "fact": 0,
+        "count": 0,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1182",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП №2 г.Наб.Челны",
+        "fact": 3,
+        "count": 3,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1045",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП №3 г.Наб.Челны",
+        "fact": 0,
+        "count": 0,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1067",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП №4 ИМ. Ф.Г. АХМЕРОВОЙ г.Наб.Челны",
+        "fact": 1,
+        "count": 1,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1127",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП № 4 г.Казань",
+        "fact": 0,
+        "count": 0,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1122",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ДГП №5 г.Наб.Челны",
+        "fact": 0,
+        "count": 0,
+        "oid": "1.2.643.5.1.13.13.12.2.16.1089",
+        "previous": null,
+        "trend": null
+      },
+      {
+        "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
+        "fact": 1,
+        "count": 1,
+        "previous": null,
+        "trend": null,
+        "sourceStatus": "external_source",
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
+      },
+      {
         "name": "ДГП № 9 г.Казань",
-        "fact": 612,
-        "count": 612,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1193",
-        "previous": 605,
-        "trend": 7
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ДРКБ МЗ РТ",
-        "fact": 1258,
-        "count": 1258,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1155",
-        "previous": 1236,
-        "trend": 22
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ДРОЖЖАНОВСКАЯ ЦРБ",
-        "fact": 130,
-        "count": 130,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1105",
-        "previous": 130,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЕЛАБУЖСКАЯ ЦРБ",
-        "fact": 4626,
-        "count": 4626,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1093",
-        "previous": 4515,
-        "trend": 111
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЗАИНСКАЯ ЦРБ",
-        "fact": 1586,
-        "count": 1586,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.1072",
-        "previous": 1564,
-        "trend": 22
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЗЕЛЕНОДОЛЬСКАЯ ЦРБ",
-        "fact": 1299,
-        "count": 1299,
+        "fact": 5,
+        "count": 5,
         "oid": "1.2.643.5.1.13.13.12.2.16.1139",
-        "previous": 1304,
-        "trend": -5
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КАЙБИЦКАЯ ЦРБ",
-        "fact": 307,
-        "count": 307,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1131",
-        "previous": 307,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КАМСКО-ПОЛЯНСКАЯ РБ",
-        "fact": 9,
-        "count": 9,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1165",
-        "previous": 9,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КАМСКО-УСТЬИНСКАЯ ЦРБ",
-        "fact": 129,
-        "count": 129,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1044",
-        "previous": 108,
-        "trend": 21
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КДМЦ г.Наб.Челны",
-        "fact": 224,
-        "count": 224,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1065",
-        "previous": 214,
-        "trend": 10
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КМУ г.Казань",
-        "fact": 950,
-        "count": 950,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1125",
-        "previous": 933,
-        "trend": 17
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КБ №2 г.Казань",
-        "fact": 867,
-        "count": 867,
+        "fact": 6,
+        "count": 6,
         "oid": "1.2.643.5.1.13.13.12.2.16.1185",
-        "previous": 912,
-        "trend": -45
+        "previous": null,
+        "trend": null
       },
       {
         "name": "КУКМОРСКАЯ ЦРБ",
-        "fact": 119,
-        "count": 119,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1144",
-        "previous": 118,
-        "trend": 1
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЛАИШЕВСКАЯ ЦРБ",
-        "fact": 191,
-        "count": 191,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1149",
-        "previous": 186,
-        "trend": 5
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЛЕНИНОГОРСКАЯ ЦРБ",
-        "fact": 93,
-        "count": 93,
+        "fact": 3,
+        "count": 3,
         "oid": "1.2.643.5.1.13.13.12.2.16.1073",
-        "previous": 84,
-        "trend": 9
+        "previous": null,
+        "trend": null
       },
       {
         "name": "МАМАДЫШСКАЯ ЦРБ",
-        "fact": 408,
-        "count": 408,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1104",
-        "previous": 401,
-        "trend": 7
+        "previous": null,
+        "trend": null
       },
       {
         "name": "МЕНДЕЛЕЕВСКАЯ ЦРБ",
-        "fact": 352,
-        "count": 352,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1058",
-        "previous": 339,
-        "trend": 13
+        "previous": null,
+        "trend": null
       },
       {
         "name": "МЕНЗЕЛИНСКАЯ ЦРБ",
-        "fact": 222,
-        "count": 222,
+        "fact": 6,
+        "count": 6,
         "oid": "1.2.643.5.1.13.13.12.2.16.1101",
-        "previous": 207,
-        "trend": 15
+        "previous": null,
+        "trend": null
       },
       {
         "name": "МУСЛЮМОВСКАЯ ЦРБ",
-        "fact": 242,
-        "count": 242,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1055",
-        "previous": 239,
-        "trend": 3
+        "previous": null,
+        "trend": null
       },
       {
         "name": "НДРБ С ПЦ г.Нижнекамск",
-        "fact": 529,
-        "count": 529,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1171",
-        "previous": 513,
-        "trend": 16
+        "previous": null,
+        "trend": null
       },
       {
         "name": "НОВОШЕШМИНСКАЯ ЦРБ",
-        "fact": 185,
-        "count": 185,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1059",
-        "previous": 183,
-        "trend": 2
+        "previous": null,
+        "trend": null
       },
       {
         "name": "НУРЛАТСКАЯ ЦРБ",
-        "fact": 202,
-        "count": 202,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1138",
-        "previous": 204,
-        "trend": -2
+        "previous": null,
+        "trend": null
       },
       {
         "name": "НЦРМБ г.Нижнекамск",
-        "fact": 2049,
-        "count": 2049,
+        "fact": 12,
+        "count": 12,
         "oid": "1.2.643.5.1.13.13.12.2.16.1192",
-        "previous": 1992,
-        "trend": 57
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ПЕСТРЕЧИНСКАЯ ЦРБ",
-        "fact": 1517,
-        "count": 1517,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1109",
-        "previous": 1501,
-        "trend": 16
+        "previous": null,
+        "trend": null
       },
       {
         "name": "РКБ МЗ РТ",
-        "fact": 38,
-        "count": 38,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1094",
-        "previous": 38,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "РКОД МЗ РТ ИМ. ПРОФ. М.З.СИГАЛА г.Казань",
         "fact": 0,
         "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1063",
-        "previous": 0,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "РКПД г.Казань",
         "fact": 0,
         "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1049",
-        "previous": 0,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "РЫБНО-СЛОБОДСКАЯ ЦРБ",
-        "fact": 37,
-        "count": 37,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1133",
-        "previous": 37,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "САБИНСКАЯ ЦРБ",
-        "fact": 159,
-        "count": 159,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1126",
-        "previous": 159,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "САРМАНОВСКАЯ ЦРБ",
-        "fact": 727,
-        "count": 727,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1169",
-        "previous": 720,
-        "trend": 7
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ТЕТЮШСКАЯ ЦРБ",
-        "fact": 30,
-        "count": 30,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1130",
-        "previous": 30,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ТУКАЕВСКАЯ ЦРБ",
-        "fact": 603,
-        "count": 603,
+        "fact": 2,
+        "count": 2,
         "oid": "1.2.643.5.1.13.13.12.2.16.1140",
-        "previous": 592,
-        "trend": 11
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ТЮЛЯЧИНСКАЯ ЦРБ",
-        "fact": 139,
-        "count": 139,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1039",
-        "previous": 141,
-        "trend": -2
+        "previous": null,
+        "trend": null
       },
       {
         "name": "УРУССИНСКАЯ ЦРБ",
-        "fact": 253,
-        "count": 253,
+        "fact": 1,
+        "count": 1,
         "oid": "1.2.643.5.1.13.13.12.2.16.1097",
-        "previous": 250,
-        "trend": 3
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЦГКБ № 18 ИМ. ПРОФ. К.Ш. ЗЫЯТДИНОВА г.Казань",
-        "fact": 1814,
-        "count": 1814,
+        "fact": 10,
+        "count": 10,
         "oid": "1.2.643.5.1.13.13.12.2.16.1151",
-        "previous": 1802,
-        "trend": 12
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЧЕРЕМШАНСКАЯ ЦРБ",
-        "fact": 112,
-        "count": 112,
+        "fact": 0,
+        "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.1162",
-        "previous": 112,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ЧИСТОПОЛЬСКАЯ ЦРБ",
-        "fact": 840,
-        "count": 840,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1038",
-        "previous": 819,
-        "trend": 21
-      },
-      {
-        "name": "Неизвестная МО",
         "fact": 0,
         "count": 0,
-        "previous": 0,
-        "trend": 0
+        "oid": "1.2.643.5.1.13.13.12.2.16.1038",
+        "previous": null,
+        "trend": null
       },
       {
         "name": "ООО \"КДЦ Авиастроительного района\"",
-        "fact": 172,
-        "count": 172,
+        "fact": 0,
+        "count": 0,
         "sourceStatus": "external_source",
-        "previous": 173,
-        "trend": -1
+        "previous": null,
+        "trend": null,
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "ООО \"КДЦ на Четаева\"",
-        "fact": 167,
-        "count": 167,
+        "fact": 0,
+        "count": 0,
         "sourceStatus": "external_source",
-        "previous": 167,
-        "trend": 0
+        "previous": null,
+        "trend": null,
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "ООО \"Красноключинский центр семейной медицины\"",
-        "fact": 50,
-        "count": 50,
+        "fact": 0,
+        "count": 0,
         "sourceStatus": "external_source",
-        "previous": 50,
-        "trend": 0
+        "previous": null,
+        "trend": null,
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "ООО \"ММЦ Профмедицина-НК\"",
-        "fact": 107,
-        "count": 107,
+        "fact": 0,
+        "count": 0,
         "sourceStatus": "external_source",
-        "previous": 114,
-        "trend": -7
+        "previous": null,
+        "trend": null,
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "ООО \"Ситидок-Эксперт Казань\"",
-        "fact": 1,
-        "count": 1,
+        "fact": 0,
+        "count": 0,
         "sourceStatus": "external_source",
-        "previous": 1,
-        "trend": 0
+        "previous": null,
+        "trend": null,
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "ООО МО СПАСЕНИЕ",
-        "fact": 16,
-        "count": 16,
-        "sourceStatus": "external_source",
-        "previous": 16,
-        "trend": 0
-      },
-      {
-        "name": "ФГАОУВО КФУ",
         "fact": 0,
         "count": 0,
-        "oid": "1.2.643.5.1.13.13.12.2.16.1231",
-        "previous": 0,
-        "trend": 0
+        "sourceStatus": "external_source",
+        "previous": null,
+        "trend": null,
+        "sourceWarning": "Нет подтверждённого OID; учтено только в итоговой сумме источника."
       },
       {
         "name": "Филиал  РКПД г.Зеленодольск",
         "fact": 0,
         "count": 0,
         "oid": "1.2.643.5.1.13.13.12.2.16.9258",
-        "previous": 0,
-        "trend": 0
+        "previous": null,
+        "trend": null
       },
       {
-        "name": "ЧУЗ \"КБ \"РЖД-Медицина\" г. Казани\"",
-        "fact": 0,
-        "count": 0,
-        "sourceStatus": "external_source",
-        "previous": 0,
-        "trend": 0
-      },
-      {
-        "name": "АДРБ С ПЦ",
-        "oid": "1.2.643.5.1.13.13.12.2.16.1146",
+        "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №7\"",
+        "oid": "1.2.643.5.1.13.13.12.2.16.1115",
         "fact": null,
         "count": null,
         "previous": null,
         "trend": null,
         "sourceStatus": "no_source_row",
-        "sourceWarning": "Нет строки в актуальной выгрузке; значение не заменено нулём."
+        "sourceWarning": "Нет сопоставимой строки источника за декабрь."
       },
       {
-        "name": "АЛЬМЕТЬЕВСКАЯ ГП № 3",
+        "name": "ГАУЗ \"АЛЬМЕТЬЕВСКАЯ ГП № 3\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1107",
         "fact": null,
         "count": null,
         "previous": null,
         "trend": null,
         "sourceStatus": "no_source_row",
-        "sourceWarning": "Нет строки в актуальной выгрузке; значение не заменено нулём."
+        "sourceWarning": "Нет сопоставимой строки источника за декабрь."
       },
       {
-        "name": "ГАУЗ \"Городская детская больница №1 им. М.Ш.Уразаевой\"  г. Казани",
-        "oid": null,
+        "name": "ГАУЗ \"АДРБ С ПЦ\"",
+        "oid": "1.2.643.5.1.13.13.12.2.16.1146",
         "fact": null,
         "count": null,
         "previous": null,
         "trend": null,
         "sourceStatus": "no_source_row",
-        "sourceWarning": "Нет строки в актуальной выгрузке; значение не заменено нулём."
+        "sourceWarning": "Нет сопоставимой строки источника за декабрь."
       },
       {
-        "name": "ДГБ № 1 г.Казань",
-        "oid": "1.2.643.5.1.13.13.12.2.16.1148",
+        "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
+        "oid": "1.2.643.5.1.13.13.12.2.16.1066",
         "fact": null,
         "count": null,
         "previous": null,
         "trend": null,
         "sourceStatus": "no_source_row",
-        "sourceWarning": "Нет строки в актуальной выгрузке; значение не заменено нулём."
+        "sourceWarning": "Нет сопоставимой строки источника за декабрь."
       }
     ],
-    "previousDate": "19.11.2026",
-    "previousPeriod": "01.01–19.11.2026"
+    "previousDate": null,
+    "previousPeriod": null,
+    "periodKind": "operational",
+    "comparisonReset": true,
+    "source": "ТМК_МАХ с 40 СЭМД_01.12.-03.12. (Выгрузка из ГИС 04.12.).xlsx"
   },
   "shortInputAmb": {
     "name": "Количество случаев краткого ввода — амбулаторно",
     "plan": 0,
     "unit": "",
-    "date": "28.11.2026",
-    "period": "01.01–28.11.2026",
+    "date": "02.12.2026",
+    "period": "01.01–02.12.2026",
     "rows": [
       {
         "name": "АО \"АВА-КАЗАНЬ\"",
@@ -4686,10 +4668,10 @@
       {
         "name": "ГАУЗ \"Агрызская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1088",
-        "fact": 12713,
-        "count": 12713,
-        "previous": 12572,
-        "trend": 141
+        "fact": 13035,
+        "count": 13035,
+        "previous": 12713,
+        "trend": 322
       },
       {
         "name": "ГАУЗ \"Азнакаевская ЦРБ\"",
@@ -4710,50 +4692,50 @@
       {
         "name": "ГАУЗ \"Актанышская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1092",
-        "fact": 1182,
-        "count": 1182,
-        "previous": 1178,
-        "trend": 4
+        "fact": 1192,
+        "count": 1192,
+        "previous": 1182,
+        "trend": 10
       },
       {
         "name": "ГАУЗ \"Алексеевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1087",
-        "fact": 684,
-        "count": 684,
+        "fact": 689,
+        "count": 689,
         "previous": 684,
-        "trend": 0
+        "trend": 5
       },
       {
         "name": "ГАУЗ \"Альметьевская РМБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.44921",
-        "fact": 16346,
-        "count": 16346,
-        "previous": 16119,
-        "trend": 227
+        "fact": 16822,
+        "count": 16822,
+        "previous": 16346,
+        "trend": 476
       },
       {
         "name": "ГАУЗ \"Альметьевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1108",
-        "fact": 14959,
-        "count": 14959,
-        "previous": 14658,
-        "trend": 301
+        "fact": 15583,
+        "count": 15583,
+        "previous": 14959,
+        "trend": 624
       },
       {
         "name": "ГАУЗ \"Апастовская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1152",
-        "fact": 3885,
-        "count": 3885,
-        "previous": 3808,
-        "trend": 77
+        "fact": 3969,
+        "count": 3969,
+        "previous": 3885,
+        "trend": 84
       },
       {
         "name": "ГАУЗ \"Арская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1164",
-        "fact": 26784,
-        "count": 26784,
-        "previous": 26336,
-        "trend": 448
+        "fact": 27526,
+        "count": 27526,
+        "previous": 26784,
+        "trend": 742
       },
       {
         "name": "ГАУЗ \"Атнинская ЦРБ\"",
@@ -4766,18 +4748,18 @@
       {
         "name": "ГАУЗ \"Бавлинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1129",
-        "fact": 14914,
-        "count": 14914,
-        "previous": 14749,
-        "trend": 165
+        "fact": 15244,
+        "count": 15244,
+        "previous": 14914,
+        "trend": 330
       },
       {
         "name": "ГАУЗ \"Базарно-Матакская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1161",
-        "fact": 3294,
-        "count": 3294,
-        "previous": 3290,
-        "trend": 4
+        "fact": 3309,
+        "count": 3309,
+        "previous": 3294,
+        "trend": 15
       },
       {
         "name": "ГАУЗ \"Балтасинская ЦРБ\"",
@@ -4790,26 +4772,26 @@
       {
         "name": "ГАУЗ \"Бугульминская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1042",
-        "fact": 4474,
-        "count": 4474,
-        "previous": 4471,
-        "trend": 3
+        "fact": 4479,
+        "count": 4479,
+        "previous": 4474,
+        "trend": 5
       },
       {
         "name": "ГАУЗ \"Буинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1120",
-        "fact": 6701,
-        "count": 6701,
-        "previous": 6668,
-        "trend": 33
+        "fact": 6843,
+        "count": 6843,
+        "previous": 6701,
+        "trend": 142
       },
       {
         "name": "ГАУЗ \"Верхнеуслонская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1052",
-        "fact": 2433,
-        "count": 2433,
+        "fact": 2440,
+        "count": 2440,
         "previous": 2433,
-        "trend": 0
+        "trend": 7
       },
       {
         "name": "ГАУЗ \"Врачебно-физкультурный диспансер\"",
@@ -4822,50 +4804,50 @@
       {
         "name": "ГАУЗ \"Высокогорская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1050",
-        "fact": 977,
-        "count": 977,
-        "previous": 960,
-        "trend": 17
+        "fact": 984,
+        "count": 984,
+        "previous": 977,
+        "trend": 7
       },
       {
         "name": "ГАУЗ \"ГДП №7\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1113",
-        "fact": 4446,
-        "count": 4446,
-        "previous": 4184,
-        "trend": 262
+        "fact": 5098,
+        "count": 5098,
+        "previous": 4446,
+        "trend": 652
       },
       {
         "name": "ГАУЗ \"ГКБ №12\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.28030",
-        "fact": 8185,
-        "count": 8185,
-        "previous": 8097,
-        "trend": 88
+        "fact": 8287,
+        "count": 8287,
+        "previous": 8185,
+        "trend": 102
       },
       {
         "name": "ГАУЗ \"ГКБ №16\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1136",
-        "fact": 64230,
-        "count": 64230,
-        "previous": 63684,
-        "trend": 546
+        "fact": 65333,
+        "count": 65333,
+        "previous": 64230,
+        "trend": 1103
       },
       {
         "name": "ГАУЗ \"ГКБ №7 им. М.Н. Садыкова\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1163",
-        "fact": 13289,
-        "count": 13289,
-        "previous": 13114,
-        "trend": 175
+        "fact": 13657,
+        "count": 13657,
+        "previous": 13289,
+        "trend": 368
       },
       {
         "name": "ГАУЗ \"Городская больница №11\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1070",
-        "fact": 14949,
-        "count": 14949,
-        "previous": 14867,
-        "trend": 82
+        "fact": 15144,
+        "count": 15144,
+        "previous": 14949,
+        "trend": 195
       },
       {
         "name": "ГАУЗ \"Городская больница №2\" г. Набережные Челны",
@@ -4878,123 +4860,124 @@
       {
         "name": "ГАУЗ \"Городская больница №5\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1112",
-        "fact": 544,
-        "count": 544,
+        "fact": 632,
+        "count": 632,
         "previous": 544,
-        "trend": 0
+        "trend": 88
       },
       {
         "name": "ГАУЗ \"Городская детская больница №1 имени М.Ш.Уразаевой\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1148",
-        "fact": 202,
-        "count": 202,
-        "previous": 212,
-        "trend": -10,
+        "fact": 163,
+        "count": 163,
+        "previous": 202,
+        "trend": -39,
         "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
       },
       {
         "name": "ГАУЗ \"Городская детская поликлиника №6\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1090",
-        "fact": 3,
-        "count": 3,
+        "fact": 4,
+        "count": 4,
         "previous": 3,
-        "trend": 0
+        "trend": 1
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №10\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1074",
-        "fact": 7306,
-        "count": 7306,
-        "previous": 7263,
-        "trend": 43
+        "fact": 7298,
+        "count": 7298,
+        "previous": 7306,
+        "trend": -8,
+        "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №18\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1080",
-        "fact": 60097,
-        "count": 60097,
-        "previous": 59622,
-        "trend": 475
+        "fact": 60982,
+        "count": 60982,
+        "previous": 60097,
+        "trend": 885
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №20\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1178",
-        "fact": 48117,
-        "count": 48117,
-        "previous": 48047,
-        "trend": 70
+        "fact": 48368,
+        "count": 48368,
+        "previous": 48117,
+        "trend": 251
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №21\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1179",
-        "fact": 30720,
-        "count": 30720,
-        "previous": 30349,
-        "trend": 371
+        "fact": 31096,
+        "count": 31096,
+        "previous": 30720,
+        "trend": 376
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №3\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1208",
-        "fact": 69746,
-        "count": 69746,
-        "previous": 68828,
-        "trend": 918
+        "fact": 70591,
+        "count": 70591,
+        "previous": 69746,
+        "trend": 845
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №4 им. Л.Н. Ганиевой\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1147",
-        "fact": 1006,
-        "count": 1006,
-        "previous": 997,
-        "trend": 9
+        "fact": 1038,
+        "count": 1038,
+        "previous": 1006,
+        "trend": 32
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №6\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1051",
-        "fact": 13166,
-        "count": 13166,
-        "previous": 13066,
-        "trend": 100
+        "fact": 13405,
+        "count": 13405,
+        "previous": 13166,
+        "trend": 239
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №7\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1115",
-        "fact": 40429,
-        "count": 40429,
-        "previous": 40312,
-        "trend": 117
+        "fact": 40554,
+        "count": 40554,
+        "previous": 40429,
+        "trend": 125
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №7\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1153",
-        "fact": 1888,
-        "count": 1888,
-        "previous": 1887,
-        "trend": 1
+        "fact": 2044,
+        "count": 2044,
+        "previous": 1888,
+        "trend": 156
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №8\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1082",
-        "fact": 45079,
-        "count": 45079,
-        "previous": 44512,
-        "trend": 567
+        "fact": 46084,
+        "count": 46084,
+        "previous": 45079,
+        "trend": 1005
       },
       {
         "name": "ГАУЗ \"Госпиталь для Ветеранов Войн\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1135",
-        "fact": 12891,
-        "count": 12891,
-        "previous": 12649,
-        "trend": 242
+        "fact": 13136,
+        "count": 13136,
+        "previous": 12891,
+        "trend": 245
       },
       {
         "name": "ГАУЗ \"Госпиталь для ветеранов войн\" г. Н. Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1085",
-        "fact": 16306,
-        "count": 16306,
-        "previous": 16211,
-        "trend": 95
+        "fact": 16488,
+        "count": 16488,
+        "previous": 16306,
+        "trend": 182
       },
       {
         "name": "ГАУЗ \"Детская городская больница №8\" г. Казани",
@@ -5039,26 +5022,26 @@
       {
         "name": "ГАУЗ \"Детская городская поликлиника №2\" г. Набережные Челны",
         "oid": "1.2.643.5.1.13.13.12.2.16.1045",
-        "fact": 586,
-        "count": 586,
+        "fact": 587,
+        "count": 587,
         "previous": 586,
-        "trend": 0
+        "trend": 1
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №3\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1067",
-        "fact": 6808,
-        "count": 6808,
-        "previous": 6767,
-        "trend": 41
+        "fact": 6902,
+        "count": 6902,
+        "previous": 6808,
+        "trend": 94
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №4 им. Ф.Г. Ахмеровой\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1127",
-        "fact": 26864,
-        "count": 26864,
-        "previous": 26704,
-        "trend": 160
+        "fact": 27188,
+        "count": 27188,
+        "previous": 26864,
+        "trend": 324
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №4\" г. Казани",
@@ -5079,18 +5062,19 @@
       {
         "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1066",
-        "fact": 42,
-        "count": 42,
-        "previous": 37,
+        "fact": 47,
+        "count": 47,
+        "previous": 42,
         "trend": 5
       },
       {
         "name": "ГАУЗ \"Детская городская поликлиника №9\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1193",
-        "fact": 324,
-        "count": 324,
+        "fact": 323,
+        "count": 323,
         "previous": 324,
-        "trend": 0
+        "trend": -1,
+        "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
       },
       {
         "name": "ГАУЗ \"Детская стоматологическая поликлиника №1\" г. Казань",
@@ -5143,26 +5127,26 @@
       {
         "name": "ГАУЗ \"Елабужская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1093",
-        "fact": 46054,
-        "count": 46054,
-        "previous": 45710,
-        "trend": 344
+        "fact": 46751,
+        "count": 46751,
+        "previous": 46054,
+        "trend": 697
       },
       {
         "name": "ГАУЗ \"Заинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1072",
-        "fact": 1885,
-        "count": 1885,
-        "previous": 1872,
+        "fact": 1898,
+        "count": 1898,
+        "previous": 1885,
         "trend": 13
       },
       {
         "name": "ГАУЗ \"Зеленодольская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1139",
-        "fact": 23255,
-        "count": 23255,
-        "previous": 22901,
-        "trend": 354
+        "fact": 24043,
+        "count": 24043,
+        "previous": 23255,
+        "trend": 788
       },
       {
         "name": "ГАУЗ \"Казанский эндокринологический диспансер\"",
@@ -5183,10 +5167,10 @@
       {
         "name": "ГАУЗ \"Камско-Полянская РБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1165",
-        "fact": 118,
-        "count": 118,
+        "fact": 120,
+        "count": 120,
         "previous": 118,
-        "trend": 0
+        "trend": 2
       },
       {
         "name": "ГАУЗ \"Камско-Устьинская ЦРБ\"",
@@ -5207,18 +5191,18 @@
       {
         "name": "ГАУЗ \"Клиника медицинского университета\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1125",
-        "fact": 26352,
-        "count": 26352,
-        "previous": 25988,
-        "trend": 364
+        "fact": 26905,
+        "count": 26905,
+        "previous": 26352,
+        "trend": 553
       },
       {
         "name": "ГАУЗ \"Клиническая больница №2\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1185",
-        "fact": 52394,
-        "count": 52394,
-        "previous": 51884,
-        "trend": 510
+        "fact": 53613,
+        "count": 53613,
+        "previous": 52394,
+        "trend": 1219
       },
       {
         "name": "ГАУЗ \"Кукморская ЦРБ\"",
@@ -5231,10 +5215,10 @@
       {
         "name": "ГАУЗ \"Лаишевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1149",
-        "fact": 18525,
-        "count": 18525,
-        "previous": 18424,
-        "trend": 101
+        "fact": 18977,
+        "count": 18977,
+        "previous": 18525,
+        "trend": 452
       },
       {
         "name": "ГАУЗ \"Лениногорская ЦРБ\"",
@@ -5247,10 +5231,10 @@
       {
         "name": "ГАУЗ \"МАМАДЫШСКАЯ ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1104",
-        "fact": 1706,
-        "count": 1706,
-        "previous": 1705,
-        "trend": 1
+        "fact": 1724,
+        "count": 1724,
+        "previous": 1706,
+        "trend": 18
       },
       {
         "name": "ГАУЗ \"Межрегиональный клинико-диагностический центр\"",
@@ -5263,26 +5247,26 @@
       {
         "name": "ГАУЗ \"МЕНДЕЛЕЕВСКАЯ ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1058",
-        "fact": 1222,
-        "count": 1222,
-        "previous": 1204,
-        "trend": 18
+        "fact": 1226,
+        "count": 1226,
+        "previous": 1222,
+        "trend": 4
       },
       {
         "name": "ГАУЗ \"Мензелинская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1101",
-        "fact": 1086,
-        "count": 1086,
-        "previous": 1082,
-        "trend": 4
+        "fact": 1091,
+        "count": 1091,
+        "previous": 1086,
+        "trend": 5
       },
       {
         "name": "ГАУЗ \"Муслюмовская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1055",
-        "fact": 2929,
-        "count": 2929,
-        "previous": 2922,
-        "trend": 7
+        "fact": 2939,
+        "count": 2939,
+        "previous": 2929,
+        "trend": 10
       },
       {
         "name": "ГАУЗ \"НАБЕРЕЖНО-ЧЕЛНИНСКАЯ ИБ\"",
@@ -5295,18 +5279,18 @@
       {
         "name": "ГАУЗ \"НДРБ с ПЦ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1171",
-        "fact": 2214,
-        "count": 2214,
-        "previous": 2159,
-        "trend": 55
+        "fact": 2366,
+        "count": 2366,
+        "previous": 2214,
+        "trend": 152
       },
       {
         "name": "ГАУЗ \"Новошешминская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1059",
-        "fact": 138,
-        "count": 138,
-        "previous": 128,
-        "trend": 10
+        "fact": 141,
+        "count": 141,
+        "previous": 138,
+        "trend": 3
       },
       {
         "name": "ГАУЗ \"Нурлатская ЦРБ\"",
@@ -5319,10 +5303,10 @@
       {
         "name": "ГАУЗ \"НЦРМБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1192",
-        "fact": 47,
-        "count": 47,
+        "fact": 48,
+        "count": 48,
         "previous": 47,
-        "trend": 0
+        "trend": 1
       },
       {
         "name": "ГАУЗ \"Пестречинская ЦРБ\"",
@@ -5335,10 +5319,11 @@
       {
         "name": "ГАУЗ \"Республиканский клинический наркологический диспансер МЗ РТ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1168",
-        "fact": 6584,
-        "count": 6584,
-        "previous": 6581,
-        "trend": 3
+        "fact": 6581,
+        "count": 6581,
+        "previous": 6584,
+        "trend": -3,
+        "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
       },
       {
         "name": "ГАУЗ \"Республиканский центр крови МЗ РТ\"",
@@ -5351,10 +5336,10 @@
       {
         "name": "ГАУЗ \"РКБ МЗ РТ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1094",
-        "fact": 1462,
-        "count": 1462,
+        "fact": 1470,
+        "count": 1470,
         "previous": 1462,
-        "trend": 0
+        "trend": 8
       },
       {
         "name": "ГАУЗ \"РКИБ им. проф. А.Ф. Агафонова\"",
@@ -5431,26 +5416,26 @@
       {
         "name": "ГАУЗ \"Рыбно-Слободская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1133",
-        "fact": 943,
-        "count": 943,
+        "fact": 950,
+        "count": 950,
         "previous": 943,
-        "trend": 0
+        "trend": 7
       },
       {
         "name": "ГАУЗ \"САБИНСКАЯ ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1126",
-        "fact": 49,
-        "count": 49,
-        "previous": 45,
-        "trend": 4
+        "fact": 51,
+        "count": 51,
+        "previous": 49,
+        "trend": 2
       },
       {
         "name": "ГАУЗ \"Сармановская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1169",
-        "fact": 7691,
-        "count": 7691,
-        "previous": 7621,
-        "trend": 70
+        "fact": 7776,
+        "count": 7776,
+        "previous": 7691,
+        "trend": 85
       },
       {
         "name": "ГАУЗ \"Стоматологическая поликлиника №1\" г.Наб.Челны",
@@ -5481,16 +5466,16 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1130",
         "fact": 804,
         "count": 804,
-        "previous": 795,
-        "trend": 9
+        "previous": 804,
+        "trend": 0
       },
       {
         "name": "ГАУЗ \"Тукаевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1140",
-        "fact": 4754,
-        "count": 4754,
-        "previous": 4721,
-        "trend": 33
+        "fact": 4781,
+        "count": 4781,
+        "previous": 4754,
+        "trend": 27
       },
       {
         "name": "ГАУЗ \"Тюлячинская ЦРБ\"",
@@ -5505,24 +5490,24 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1097",
         "fact": 769,
         "count": 769,
-        "previous": 765,
-        "trend": 4
+        "previous": 769,
+        "trend": 0
       },
       {
         "name": "ГАУЗ \"ЦГКБ №18 им. проф. К.Ш. Зыятдинова\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1151",
-        "fact": 427,
-        "count": 427,
-        "previous": 424,
-        "trend": 3
+        "fact": 431,
+        "count": 431,
+        "previous": 427,
+        "trend": 4
       },
       {
         "name": "ГАУЗ \"Черемшанская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1162",
-        "fact": 1020,
-        "count": 1020,
+        "fact": 1021,
+        "count": 1021,
         "previous": 1020,
-        "trend": 0
+        "trend": 1
       },
       {
         "name": "ГАУЗ \"Чистопольская ЦРБ\"",
@@ -5604,15 +5589,16 @@
         "fact": 0,
         "count": 0,
         "previous": 0,
-        "trend": 0
+        "trend": 0,
+        "sourceStatus": "external_source"
       },
       {
         "name": "ООО \"ДИОН МЕДИКАЛ ГРУПП МЦ \"Millenium Clinic\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.62692",
-        "fact": 704,
-        "count": 704,
-        "previous": 693,
-        "trend": 11,
+        "fact": 712,
+        "count": 712,
+        "previous": 704,
+        "trend": 8,
         "sourceStatus": "external_source"
       },
       {
@@ -5627,28 +5613,28 @@
       {
         "name": "ООО \"КДЦ Авиастроительного района\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1188",
-        "fact": 23861,
-        "count": 23861,
-        "previous": 23479,
-        "trend": 382,
+        "fact": 24286,
+        "count": 24286,
+        "previous": 23861,
+        "trend": 425,
         "sourceStatus": "external_source"
       },
       {
         "name": "ООО \"КДЦ Аракчино\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.10323",
-        "fact": 1317,
-        "count": 1317,
-        "previous": 1311,
-        "trend": 6,
+        "fact": 1327,
+        "count": 1327,
+        "previous": 1317,
+        "trend": 10,
         "sourceStatus": "external_source"
       },
       {
         "name": "ООО \"КДЦ на Четаева\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1228",
-        "fact": 10360,
-        "count": 10360,
-        "previous": 10223,
-        "trend": 137,
+        "fact": 10611,
+        "count": 10611,
+        "previous": 10360,
+        "trend": 251,
         "sourceStatus": "external_source"
       },
       {
@@ -5726,10 +5712,10 @@
       {
         "name": "ООО \"МЦГХ Хузангаево\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.20953",
-        "fact": 866,
-        "count": 866,
-        "previous": 862,
-        "trend": 4,
+        "fact": 874,
+        "count": 874,
+        "previous": 866,
+        "trend": 8,
         "sourceStatus": "external_source"
       },
       {
@@ -5753,19 +5739,19 @@
       {
         "name": "ООО \"Прозрение\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.14339",
-        "fact": 1113,
-        "count": 1113,
-        "previous": 1106,
-        "trend": 7,
+        "fact": 1125,
+        "count": 1125,
+        "previous": 1113,
+        "trend": 12,
         "sourceStatus": "external_source"
       },
       {
         "name": "ООО \"Ситидок-Эксперт Казань\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.12459",
-        "fact": 362,
-        "count": 362,
-        "previous": 344,
-        "trend": 18,
+        "fact": 476,
+        "count": 476,
+        "previous": 362,
+        "trend": 114,
         "sourceStatus": "external_source"
       },
       {
@@ -5789,9 +5775,9 @@
       {
         "name": "ООО \"Центр микрохирургии глаза \"Прозрение\" Отделение в г. Елабуге",
         "oid": "1.2.643.5.1.13.13.12.2.16.15115",
-        "fact": 1203,
-        "count": 1203,
-        "previous": 1196,
+        "fact": 1210,
+        "count": 1210,
+        "previous": 1203,
         "trend": 7,
         "sourceStatus": "external_source"
       },
@@ -5825,10 +5811,10 @@
       {
         "name": "ООО «Отель-Клиника»",
         "oid": "1.2.643.5.1.13.13.12.2.16.22116",
-        "fact": 553,
-        "count": 553,
+        "fact": 585,
+        "count": 585,
         "previous": 553,
-        "trend": 0,
+        "trend": 32,
         "sourceStatus": "external_source"
       },
       {
@@ -5845,8 +5831,8 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1229",
         "fact": 5894,
         "count": 5894,
-        "previous": 5880,
-        "trend": 14,
+        "previous": 5894,
+        "trend": 0,
         "sourceStatus": "external_source"
       },
       {
@@ -5896,18 +5882,18 @@
       {
         "name": "РКПБ им. акад. В.М. Бехтерева МЗ РТ",
         "oid": "1.2.643.5.1.13.13.12.2.16.1056",
-        "fact": 23158,
-        "count": 23158,
-        "previous": 23118,
-        "trend": 40
+        "fact": 23274,
+        "count": 23274,
+        "previous": 23158,
+        "trend": 116
       },
       {
         "name": "ФГАОУВО Казанский (Приволжский) федеральный университет",
         "oid": "1.2.643.5.1.13.13.12.2.16.1231",
-        "fact": 1783,
-        "count": 1783,
-        "previous": 1775,
-        "trend": 8
+        "fact": 1830,
+        "count": 1830,
+        "previous": 1783,
+        "trend": 47
       },
       {
         "name": "ФГБОУ ВО Казанский ГМУ Минздрава России",
@@ -5921,10 +5907,10 @@
       {
         "name": "Филиал ГАУЗ \"РКНД МЗ РТ\" - АНД",
         "oid": "1.2.643.5.1.13.13.12.2.16.9665",
-        "fact": 8514,
-        "count": 8514,
+        "fact": 8600,
+        "count": 8600,
         "previous": 8514,
-        "trend": 0
+        "trend": 86
       },
       {
         "name": "Филиал ГАУЗ \"РКНД МЗ РТ\" - ННД",
@@ -5959,7 +5945,7 @@
         "trend": 0
       },
       {
-        "name": "Филиал ГАУЗ \"РКПД\" - \"Зеленодольский ПТД\"",
+        "name": "Филиал ГАУЗ \"РКПД\" - \"Зеленодольский противотуберкулезный диспансер\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.9258",
         "fact": 0,
         "count": 0,
@@ -6028,15 +6014,15 @@
     "mode": "count",
     "direction": "lower",
     "note": "Справочный накопительный показатель без норматива: не влияет на рейтинг и приоритет заслушивания. Уменьшение накопительного значения отмечается как риск качества источника.",
-    "previousDate": "25.11.2026",
-    "previousPeriod": "01.01–25.11.2026"
+    "previousDate": "28.11.2026",
+    "previousPeriod": "01.01–28.11.2026"
   },
   "shortInputHosp": {
     "name": "Количество случаев краткого ввода — стационар",
     "plan": 0,
     "unit": "",
-    "date": "28.11.2026",
-    "period": "01.01–28.11.2026",
+    "date": "02.12.2026",
+    "period": "01.01–02.12.2026",
     "rows": [
       {
         "name": "АО \"АВА-КАЗАНЬ\"",
@@ -6113,10 +6099,10 @@
       {
         "name": "ГАУЗ \"Альметьевская ЦРБ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1108",
-        "fact": 434,
-        "count": 434,
+        "fact": 440,
+        "count": 440,
         "previous": 434,
-        "trend": 0
+        "trend": 6
       },
       {
         "name": "ГАУЗ \"Апастовская ЦРБ\"",
@@ -6305,10 +6291,11 @@
       {
         "name": "ГАУЗ \"Городская поликлиника №21\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1179",
-        "fact": 128,
-        "count": 128,
+        "fact": 34,
+        "count": 34,
         "previous": 128,
-        "trend": 0
+        "trend": -94,
+        "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
       },
       {
         "name": "ГАУЗ \"Городская поликлиника №3\" г. Набережные Челны",
@@ -6353,9 +6340,9 @@
       {
         "name": "ГАУЗ \"Городская поликлиника №8\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1082",
-        "fact": 195,
-        "count": 195,
-        "previous": 190,
+        "fact": 200,
+        "count": 200,
+        "previous": 195,
         "trend": 5
       },
       {
@@ -6593,10 +6580,11 @@
       {
         "name": "ГАУЗ \"Клиническая больница №2\" г. Казани",
         "oid": "1.2.643.5.1.13.13.12.2.16.1185",
-        "fact": 72,
-        "count": 72,
-        "previous": 59,
-        "trend": 13
+        "fact": 70,
+        "count": 70,
+        "previous": 72,
+        "trend": -2,
+        "sourceWarning": "Накопительное значение уменьшилось; корректировка источника требует уточнения."
       },
       {
         "name": "ГАУЗ \"Кукморская ЦРБ\"",
@@ -6729,10 +6717,10 @@
       {
         "name": "ГАУЗ \"РКБ МЗ РТ\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1094",
-        "fact": 577,
-        "count": 577,
-        "previous": 567,
-        "trend": 10
+        "fact": 581,
+        "count": 581,
+        "previous": 577,
+        "trend": 4
       },
       {
         "name": "ГАУЗ \"РКИБ им. проф. А.Ф. Агафонова\"",
@@ -6899,8 +6887,8 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1162",
         "fact": 439,
         "count": 439,
-        "previous": 402,
-        "trend": 37
+        "previous": 439,
+        "trend": 0
       },
       {
         "name": "ГАУЗ \"Чистопольская ЦРБ\"",
@@ -6954,10 +6942,10 @@
       {
         "name": "МАНО «Казанский хоспис «Наташа»",
         "oid": "1.2.643.5.1.13.13.12.2.16.112487",
-        "fact": 243,
-        "count": 243,
-        "previous": 238,
-        "trend": 5
+        "fact": 245,
+        "count": 245,
+        "previous": 243,
+        "trend": 2
       },
       {
         "name": "Нефросовет ОП г.Набережные Челны",
@@ -6970,10 +6958,10 @@
       {
         "name": "НМЧУ \"ДЕТСКИЙ ХОСПИС\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.30686",
-        "fact": 214,
-        "count": 214,
-        "previous": 213,
-        "trend": 1,
+        "fact": 218,
+        "count": 218,
+        "previous": 214,
+        "trend": 4,
         "sourceStatus": "external_source"
       },
       {
@@ -6982,15 +6970,16 @@
         "fact": 0,
         "count": 0,
         "previous": 0,
-        "trend": 0
+        "trend": 0,
+        "sourceStatus": "external_source"
       },
       {
         "name": "ООО \"ДИОН МЕДИКАЛ ГРУПП МЦ \"Millenium Clinic\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.62692",
         "fact": 106,
         "count": 106,
-        "previous": 105,
-        "trend": 1,
+        "previous": 106,
+        "trend": 0,
         "sourceStatus": "external_source"
       },
       {
@@ -7005,10 +6994,10 @@
       {
         "name": "ООО \"КДЦ Авиастроительного района\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1188",
-        "fact": 833,
-        "count": 833,
-        "previous": 765,
-        "trend": 68,
+        "fact": 838,
+        "count": 838,
+        "previous": 833,
+        "trend": 5,
         "sourceStatus": "external_source"
       },
       {
@@ -7025,8 +7014,8 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.1228",
         "fact": 250,
         "count": 250,
-        "previous": 238,
-        "trend": 12,
+        "previous": 250,
+        "trend": 0,
         "sourceStatus": "external_source"
       },
       {
@@ -7086,10 +7075,10 @@
       {
         "name": "ООО \"Межрайонный центр глазной хирургии\"",
         "oid": "",
-        "fact": 429,
-        "count": 429,
+        "fact": 441,
+        "count": 441,
         "previous": 429,
-        "trend": 0,
+        "trend": 12,
         "sourceStatus": "external_source"
       },
       {
@@ -7106,8 +7095,8 @@
         "oid": "1.2.643.5.1.13.13.12.2.16.20953",
         "fact": 470,
         "count": 470,
-        "previous": 460,
-        "trend": 10,
+        "previous": 470,
+        "trend": 0,
         "sourceStatus": "external_source"
       },
       {
@@ -7131,10 +7120,10 @@
       {
         "name": "ООО \"Прозрение\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.14339",
-        "fact": 1113,
-        "count": 1113,
-        "previous": 1105,
-        "trend": 8,
+        "fact": 1132,
+        "count": 1132,
+        "previous": 1113,
+        "trend": 19,
         "sourceStatus": "external_source"
       },
       {
@@ -7167,10 +7156,10 @@
       {
         "name": "ООО \"Центр микрохирургии глаза \"Прозрение\" Отделение в г. Елабуге",
         "oid": "1.2.643.5.1.13.13.12.2.16.15115",
-        "fact": 758,
-        "count": 758,
-        "previous": 751,
-        "trend": 7,
+        "fact": 785,
+        "count": 785,
+        "previous": 758,
+        "trend": 27,
         "sourceStatus": "external_source"
       },
       {
@@ -7185,10 +7174,10 @@
       {
         "name": "ООО \"Центр репродуктивной медицины \"Аист\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.21823",
-        "fact": 276,
-        "count": 276,
-        "previous": 268,
-        "trend": 8,
+        "fact": 282,
+        "count": 282,
+        "previous": 276,
+        "trend": 6,
         "sourceStatus": "external_source"
       },
       {
@@ -7203,19 +7192,19 @@
       {
         "name": "ООО «Отель-Клиника»",
         "oid": "1.2.643.5.1.13.13.12.2.16.22116",
-        "fact": 436,
-        "count": 436,
+        "fact": 441,
+        "count": 441,
         "previous": 436,
-        "trend": 0,
+        "trend": 5,
         "sourceStatus": "external_source"
       },
       {
         "name": "ООО «ЮНИМЕД»",
         "oid": "1.2.643.5.1.13.13.12.2.16.21977",
-        "fact": 86,
-        "count": 86,
+        "fact": 107,
+        "count": 107,
         "previous": 86,
-        "trend": 0,
+        "trend": 21,
         "sourceStatus": "external_source"
       },
       {
@@ -7266,10 +7255,10 @@
       {
         "name": "ПАО «Татнефть» им. В.Д. Шашина",
         "oid": "1.2.643.5.1.13.13.12.2.16.21788",
-        "fact": 218,
-        "count": 218,
+        "fact": 220,
+        "count": 220,
         "previous": 218,
-        "trend": 0
+        "trend": 2
       },
       {
         "name": "РКПБ им. акад. В.М. Бехтерева МЗ РТ",
@@ -7337,7 +7326,7 @@
         "trend": 0
       },
       {
-        "name": "Филиал ГАУЗ \"РКПД\" - \"Зеленодольский ПТД\"",
+        "name": "Филиал ГАУЗ \"РКПД\" - \"Зеленодольский противотуберкулезный диспансер\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.9258",
         "fact": 0,
         "count": 0,
@@ -7396,17 +7385,17 @@
       {
         "name": "ЧУЗ \"КБ \"РЖД-Медицина\" г. Казани\"",
         "oid": "1.2.643.5.1.13.13.12.2.16.1197",
-        "fact": 465,
-        "count": 465,
+        "fact": 489,
+        "count": 489,
         "previous": 465,
-        "trend": 0,
+        "trend": 24,
         "sourceStatus": "external_source"
       }
     ],
     "mode": "count",
     "direction": "lower",
     "note": "Справочный накопительный показатель без норматива: не влияет на рейтинг и приоритет заслушивания. Уменьшение накопительного значения отмечается как риск качества источника.",
-    "previousDate": "25.11.2026",
-    "previousPeriod": "01.01–25.11.2026"
+    "previousDate": "28.11.2026",
+    "previousPeriod": "01.01–28.11.2026"
   }
 }

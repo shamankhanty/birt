@@ -1,0 +1,1407 @@
+{
+  "baseCommit": "8d1420ba802ec8176ff5d5c57ff362ec43f90e32",
+  "sourceArchive": "Исходники2 04.12.26.zip",
+  "sourceCount": 21,
+  "ownerRule": "Последний корректный первичный источник; сравнение с предыдущим опубликованным срезом; снижение накопительного факта — предупреждение, не автоматический блок. Исторические срезы не заменять. МАХ только декабрь.",
+  "historicalReplayStatus": "OWNER_REVIEWED_EXCEPTIONS_AND_PERIOD_RESET",
+  "historicalChecks": [
+    {
+      "metric": "egpu",
+      "status": "MATCH",
+      "checks": [
+        [
+          "mo-data.json",
+          0
+        ],
+        [
+          "mo-details.json",
+          0
+        ],
+        [
+          "mo-detail-oids.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01–30.11.2026"
+      }
+    },
+    {
+      "metric": "egpu2days",
+      "status": "MATCH",
+      "checks": [
+        [
+          "mo-data.json",
+          0
+        ],
+        [
+          "mo-details.json",
+          0
+        ],
+        [
+          "mo-detail-oids.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01–30.11.2026"
+      }
+    },
+    {
+      "metric": "hospital",
+      "status": "MATCH",
+      "checks": [
+        [
+          "mo-data.json",
+          0
+        ],
+        [
+          "mo-details.json",
+          0
+        ],
+        [
+          "mo-detail-oids.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01–30.11.2026"
+      }
+    },
+    {
+      "metric": "hospitalCount",
+      "status": "MATCH",
+      "checks": [
+        [
+          "operational-mo.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01–30.11.2026"
+      }
+    },
+    {
+      "metric": "ambulatoryCase",
+      "status": "MATCH",
+      "checks": [
+        [
+          "mo-data.json",
+          0
+        ],
+        [
+          "mo-details.json",
+          0
+        ],
+        [
+          "mo-detail-oids.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01–30.11.2026"
+      }
+    },
+    {
+      "metric": "semd228",
+      "status": "MATCH",
+      "checks": [
+        [
+          "mo-data.json",
+          0
+        ],
+        [
+          "mo-details.json",
+          0
+        ],
+        [
+          "mo-detail-oids.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01–30.11.2026"
+      }
+    },
+    {
+      "metric": "birth",
+      "status": "ERROR",
+      "error": "Свидетельства: не подтверждена колонка даты события; требуется сверка заголовка исходного отчёта",
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01–30.11.2026"
+      },
+      "ownerDisposition": "ACCEPT_REPORT_PERIOD",
+      "historicalSourceTotals": [
+        29355,
+        29397
+      ],
+      "historicalPublishedTotals": [
+        29355,
+        29397
+      ],
+      "historicalTotalCheck": "MATCH",
+      "note": "Совпали агрегированные итоги; старый адаптер требовал отсутствующую дату события. Исторический срез не заменяется."
+    },
+    {
+      "metric": "death",
+      "status": "ERROR",
+      "error": "Свидетельства: не подтверждена колонка даты события; требуется сверка заголовка исходного отчёта",
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01–30.11.2026"
+      },
+      "ownerDisposition": "ACCEPT_REPORT_PERIOD",
+      "historicalSourceTotals": [
+        37778,
+        38085
+      ],
+      "historicalPublishedTotals": [
+        37778,
+        38085
+      ],
+      "historicalTotalCheck": "MATCH",
+      "note": "Совпали агрегированные итоги; старый адаптер требовал отсутствующую дату события. Исторический срез не заменяется."
+    },
+    {
+      "metric": "tmkMaxCount",
+      "status": "NO_SOURCE",
+      "ownerDisposition": "DECEMBER_PERIOD_RESET_NO_COMPARISON"
+    },
+    {
+      "metric": "elnMaxCount",
+      "status": "NO_SOURCE",
+      "ownerDisposition": "DECEMBER_PERIOD_RESET_NO_COMPARISON"
+    },
+    {
+      "metric": "doctorsAll",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "physician-weekly-snapshot.json:datasets",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:summary",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:periods",
+          2
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.12.2026–02.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Ноябрь(Выгрузка из BI 02.12.).xlsx"
+      },
+      "ownerDisposition": "VALUES_MATCH_PERIOD_LABELS_DIFFER; historical records retained"
+    },
+    {
+      "metric": "doctorsLevel3",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "physician-weekly-snapshot.json:datasets",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:summary",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:periods",
+          2
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.12.2026–02.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Ноябрь(Выгрузка из BI 02.12.).xlsx"
+      },
+      "ownerDisposition": "VALUES_MATCH_PERIOD_LABELS_DIFFER; historical records retained"
+    },
+    {
+      "metric": "doctor500_obgyn",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "physician-weekly-snapshot.json:datasets",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:summary",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:periods",
+          2
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.12.2026–02.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Ноябрь(Выгрузка из BI 02.12.).xlsx"
+      },
+      "ownerDisposition": "VALUES_MATCH_PERIOD_LABELS_DIFFER; historical records retained"
+    },
+    {
+      "metric": "doctor500_gp",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "physician-weekly-snapshot.json:datasets",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:summary",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:periods",
+          2
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.12.2026–02.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Ноябрь(Выгрузка из BI 02.12.).xlsx"
+      },
+      "ownerDisposition": "VALUES_MATCH_PERIOD_LABELS_DIFFER; historical records retained"
+    },
+    {
+      "metric": "doctor500_cardiologist",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "physician-weekly-snapshot.json:datasets",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:summary",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:periods",
+          2
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.12.2026–02.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Ноябрь(Выгрузка из BI 02.12.).xlsx"
+      },
+      "ownerDisposition": "VALUES_MATCH_PERIOD_LABELS_DIFFER; historical records retained"
+    },
+    {
+      "metric": "doctor500_oncologist",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "physician-weekly-snapshot.json:datasets",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:summary",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:periods",
+          2
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.12.2026–02.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Ноябрь(Выгрузка из BI 02.12.).xlsx"
+      },
+      "ownerDisposition": "VALUES_MATCH_PERIOD_LABELS_DIFFER; historical records retained"
+    },
+    {
+      "metric": "doctor500_ophthalmologist",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "physician-weekly-snapshot.json:datasets",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:summary",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:periods",
+          2
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.12.2026–02.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Ноябрь(Выгрузка из BI 02.12.).xlsx"
+      },
+      "ownerDisposition": "VALUES_MATCH_PERIOD_LABELS_DIFFER; historical records retained"
+    },
+    {
+      "metric": "doctor500_pediatrician",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "physician-weekly-snapshot.json:datasets",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:summary",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:periods",
+          2
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.12.2026–02.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Ноябрь(Выгрузка из BI 02.12.).xlsx"
+      },
+      "ownerDisposition": "VALUES_MATCH_PERIOD_LABELS_DIFFER; historical records retained"
+    },
+    {
+      "metric": "doctor500_dentist",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "physician-weekly-snapshot.json:datasets",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:summary",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:periods",
+          2
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.12.2026–02.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Ноябрь(Выгрузка из BI 02.12.).xlsx"
+      },
+      "ownerDisposition": "VALUES_MATCH_PERIOD_LABELS_DIFFER; historical records retained"
+    },
+    {
+      "metric": "doctor500_therapist",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "physician-weekly-snapshot.json:datasets",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:summary",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:periods",
+          2
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.12.2026–02.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Ноябрь(Выгрузка из BI 02.12.).xlsx"
+      },
+      "ownerDisposition": "VALUES_MATCH_PERIOD_LABELS_DIFFER; historical records retained"
+    },
+    {
+      "metric": "doctor500_surgeon",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "physician-weekly-snapshot.json:datasets",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:summary",
+          0
+        ],
+        [
+          "physician-weekly-snapshot.json:periods",
+          2
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.12.2026–02.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Ноябрь(Выгрузка из BI 02.12.).xlsx"
+      },
+      "ownerDisposition": "VALUES_MATCH_PERIOD_LABELS_DIFFER; historical records retained"
+    },
+    {
+      "metric": "remdErrors",
+      "status": "MATCH",
+      "checks": [
+        [
+          "error-categories.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.11.2026–30.11.2026"
+      }
+    },
+    {
+      "metric": "remdErrorsCumulative",
+      "status": "MATCH",
+      "checks": [
+        [
+          "error-cumulative.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01.2026–30.11.2026"
+      }
+    },
+    {
+      "metric": "electronicWaybill",
+      "status": "NO_SOURCE"
+    },
+    {
+      "metric": "tvspAmbulatory",
+      "status": "MATCH",
+      "checks": [
+        [
+          "mo-data.json",
+          0
+        ],
+        [
+          "mo-details.json",
+          0
+        ],
+        [
+          "mo-detail-oids.json",
+          0
+        ],
+        [
+          "unit-data.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "январь–ноябрь 2026"
+      }
+    },
+    {
+      "metric": "tvspStationary",
+      "status": "MATCH",
+      "checks": [
+        [
+          "mo-data.json",
+          0
+        ],
+        [
+          "mo-details.json",
+          0
+        ],
+        [
+          "mo-detail-oids.json",
+          0
+        ],
+        [
+          "unit-data.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-12-02",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "январь–декабрь 2026"
+      }
+    },
+    {
+      "metric": "tvspLaboratory",
+      "status": "MATCH",
+      "checks": [
+        [
+          "mo-data.json",
+          0
+        ],
+        [
+          "mo-details.json",
+          0
+        ],
+        [
+          "mo-detail-oids.json",
+          0
+        ],
+        [
+          "unit-data.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "январь–ноябрь 2026"
+      }
+    },
+    {
+      "metric": "tvspDiagnostic",
+      "status": "MATCH",
+      "checks": [
+        [
+          "mo-data.json",
+          0
+        ],
+        [
+          "mo-details.json",
+          0
+        ],
+        [
+          "mo-detail-oids.json",
+          0
+        ],
+        [
+          "unit-data.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01–30.11.2026"
+      }
+    },
+    {
+      "metric": "smpFederal",
+      "status": "MATCH",
+      "checks": [
+        [
+          "mo-data.json",
+          0
+        ],
+        [
+          "mo-details.json",
+          0
+        ],
+        [
+          "mo-detail-oids.json",
+          0
+        ],
+        [
+          "unit-data.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01–30.11.2026"
+      }
+    },
+    {
+      "metric": "tmkRemd",
+      "status": "MATCH",
+      "checks": [
+        [
+          "organization-status.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01–30.11.2026"
+      }
+    },
+    {
+      "metric": "elmk",
+      "status": "MATCH",
+      "checks": [
+        [
+          "organization-status.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-12-02",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.01–02.12.2026"
+      }
+    },
+    {
+      "metric": "semdSummary",
+      "status": "MATCH",
+      "checks": [
+        [
+          "semd-summary.json",
+          0
+        ]
+      ],
+      "sourceDate": "2026-12-02",
+      "acceptedPeriod": {
+        "date": "02.12.2026",
+        "period": "01.01.2026–02.12.2026"
+      }
+    },
+    {
+      "metric": "shortInput",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "operational-mo.json",
+          728
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "28.11.2026",
+        "period": "01.01–28.11.2026"
+      },
+      "ownerDisposition": "ACCEPT_LATEST_SOURCE_WITH_WARNING",
+      "acceptedCurrent": {
+        "accepted": true,
+        "fact": 919722,
+        "previous": 904517,
+        "date": "2026-12-02",
+        "previousDate": "2026-11-28",
+        "approval": "ок"
+      }
+    },
+    {
+      "metric": "shortInputAmb",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "operational-mo.json",
+          702
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "28.11.2026",
+        "period": "01.01–28.11.2026"
+      },
+      "ownerDisposition": "ACCEPT_LATEST_SOURCE_WITH_WARNING",
+      "acceptedCurrent": {
+        "accepted": true,
+        "fact": 910113,
+        "previous": 894954,
+        "date": "2026-12-02",
+        "previousDate": "2026-11-28",
+        "approval": "ок"
+      }
+    },
+    {
+      "metric": "shortInputHosp",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "operational-mo.json",
+          491
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "28.11.2026",
+        "period": "01.01–28.11.2026"
+      },
+      "ownerDisposition": "ACCEPT_LATEST_SOURCE_WITH_WARNING",
+      "acceptedCurrent": {
+        "accepted": true,
+        "fact": 9609,
+        "previous": 9563,
+        "date": "2026-12-02",
+        "previousDate": "2026-11-28",
+        "intermediate": 9651,
+        "warning": "снижение на 42 относительно промежуточного среза"
+      }
+    },
+    {
+      "metric": "fapSemdCount",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "operational-mo.json",
+          143
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "28.11.2026",
+        "period": "01.01–28.11.2026"
+      },
+      "ownerDisposition": "ACCEPT_LATEST_SOURCE_WITH_WARNING",
+      "acceptedCurrent": {
+        "accepted": true,
+        "fact": 4180618,
+        "previous": 4116511,
+        "date": "2026-12-02",
+        "previousDate": "2026-11-28",
+        "approval": "ок"
+      }
+    },
+    {
+      "metric": "smp",
+      "status": "DIFFERENT",
+      "checks": [
+        [
+          "mo-data.json",
+          215
+        ],
+        [
+          "mo-details.json",
+          85
+        ]
+      ],
+      "sourceDate": "2026-11-30",
+      "acceptedPeriod": {
+        "date": "30.11.2026",
+        "period": "01.01–30.11.2026"
+      },
+      "ownerDisposition": "ACCEPT_LATEST_SOURCE_WITH_WARNING",
+      "acceptedCurrent": {
+        "accepted": true,
+        "numerator": 841765,
+        "denominator": 891157,
+        "date": "2026-12-03",
+        "approval": "принимаем"
+      }
+    }
+  ],
+  "currentIndicators": [
+    {
+      "metric": "egpu",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01–03.12.2026"
+      },
+      "facts": {
+        "egpu": {
+          "rows": 84,
+          "numerator": 51780,
+          "denominator": 51996
+        }
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "egpu2days",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01–03.12.2026"
+      },
+      "facts": {
+        "egpu2days": {
+          "rows": 84,
+          "numerator": 44962,
+          "denominator": 51996
+        }
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "hospital",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01–03.12.2026"
+      },
+      "facts": {
+        "rows": 129,
+        "matched": 127,
+        "numerator": 834600,
+        "denominator": 890241,
+        "fact": 93.74989469143749
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "hospitalCount",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01–03.12.2026"
+      },
+      "facts": {
+        "sourceRows": 128,
+        "organizations": 127,
+        "total": 890241
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "ambulatoryCase",
+      "state": "PREPARED",
+      "period": {
+        "date": "02.12.2026",
+        "period": "01.01–02.12.2026"
+      },
+      "facts": {
+        "rows": 142,
+        "sourceRows": 119,
+        "mergedOids": 0,
+        "numerator": 15281652,
+        "denominator": 16302785
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "semd228",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01–03.12.2026"
+      },
+      "facts": {
+        "organizations": 93,
+        "numerator": 2433870,
+        "denominator": 2677746,
+        "share": 90.89248942954261,
+        "excluded": 1
+      },
+      "warnings": [
+        "Внерегиональная МО исключена из расчета и сохранена в audit"
+      ],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "birth",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01–03.12.2026"
+      },
+      "facts": {
+        "rows": 46,
+        "numerator": 29541,
+        "denominator": 29604,
+        "fact": 99.78719092014593
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "death",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01–03.12.2026"
+      },
+      "facts": {
+        "rows": 89,
+        "numerator": 38104,
+        "denominator": 38380,
+        "fact": 99.28087545596665
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "doctorsAll",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.12.2026–03.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 04.12.).xlsx"
+      },
+      "facts": {
+        "doctorsAll": {
+          "numerator": 7919,
+          "denominator": 13823,
+          "fact": 57.28857700933227
+        }
+      },
+      "warnings": [
+        "Неполный текущий месяц сохранён только для оперативного контроля; рейтинг и последний полный месяц не изменены."
+      ],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "doctorsLevel3",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.12.2026–03.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 04.12.).xlsx"
+      },
+      "facts": {
+        "doctorsLevel3": {
+          "numerator": 2479,
+          "denominator": 4939,
+          "fact": 50.192346628872244
+        }
+      },
+      "warnings": [
+        "Неполный текущий месяц сохранён только для оперативного контроля; рейтинг и последний полный месяц не изменены."
+      ],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "doctor500_obgyn",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.12.2026–03.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 04.12.).xlsx"
+      },
+      "facts": {
+        "doctor500_obgyn": {
+          "numerator": 4,
+          "denominator": 424,
+          "fact": 0.9433962264150944
+        }
+      },
+      "warnings": [
+        "Неполный текущий месяц сохранён только для оперативного контроля; рейтинг и последний полный месяц не изменены."
+      ],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "doctor500_gp",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.12.2026–03.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 04.12.).xlsx"
+      },
+      "facts": {
+        "doctor500_gp": {
+          "numerator": 12,
+          "denominator": 299,
+          "fact": 4.013377926421405
+        }
+      },
+      "warnings": [
+        "Неполный текущий месяц сохранён только для оперативного контроля; рейтинг и последний полный месяц не изменены."
+      ],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "doctor500_cardiologist",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.12.2026–03.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 04.12.).xlsx"
+      },
+      "facts": {
+        "doctor500_cardiologist": {
+          "numerator": 4,
+          "denominator": 212,
+          "fact": 1.8867924528301887
+        }
+      },
+      "warnings": [
+        "Неполный текущий месяц сохранён только для оперативного контроля; рейтинг и последний полный месяц не изменены."
+      ],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "doctor500_oncologist",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.12.2026–03.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 04.12.).xlsx"
+      },
+      "facts": {
+        "doctor500_oncologist": {
+          "numerator": 1,
+          "denominator": 234,
+          "fact": 0.4273504273504274
+        }
+      },
+      "warnings": [
+        "Неполный текущий месяц сохранён только для оперативного контроля; рейтинг и последний полный месяц не изменены."
+      ],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "doctor500_ophthalmologist",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.12.2026–03.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 04.12.).xlsx"
+      },
+      "facts": {
+        "doctor500_ophthalmologist": {
+          "numerator": 0,
+          "denominator": 223,
+          "fact": 0.0
+        }
+      },
+      "warnings": [
+        "Неполный текущий месяц сохранён только для оперативного контроля; рейтинг и последний полный месяц не изменены."
+      ],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "doctor500_pediatrician",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.12.2026–03.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 04.12.).xlsx"
+      },
+      "facts": {
+        "doctor500_pediatrician": {
+          "numerator": 7,
+          "denominator": 1369,
+          "fact": 0.5113221329437546
+        }
+      },
+      "warnings": [
+        "Неполный текущий месяц сохранён только для оперативного контроля; рейтинг и последний полный месяц не изменены."
+      ],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "doctor500_dentist",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.12.2026–03.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 04.12.).xlsx"
+      },
+      "facts": {
+        "doctor500_dentist": {
+          "numerator": 1,
+          "denominator": 574,
+          "fact": 0.17421602787456447
+        }
+      },
+      "warnings": [
+        "Неполный текущий месяц сохранён только для оперативного контроля; рейтинг и последний полный месяц не изменены."
+      ],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "doctor500_therapist",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.12.2026–03.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 04.12.).xlsx"
+      },
+      "facts": {
+        "doctor500_therapist": {
+          "numerator": 23,
+          "denominator": 1459,
+          "fact": 1.5764222069910898
+        }
+      },
+      "warnings": [
+        "Неполный текущий месяц сохранён только для оперативного контроля; рейтинг и последний полный месяц не изменены."
+      ],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "doctor500_surgeon",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.12.2026–03.12.2026",
+        "source": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 04.12.).xlsx"
+      },
+      "facts": {
+        "doctor500_surgeon": {
+          "numerator": 2,
+          "denominator": 278,
+          "fact": 0.7194244604316548
+        }
+      },
+      "warnings": [
+        "Неполный текущий месяц сохранён только для оперативного контроля; рейтинг и последний полный месяц не изменены."
+      ],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "remdErrors",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.12.2026–03.12.2026"
+      },
+      "facts": {
+        "errors": 245754,
+        "categories": 24,
+        "organizations": 200,
+        "attributedErrors": 245754,
+        "unassignedErrors": 0,
+        "coveragePercent": 100.0
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "remdErrorsCumulative",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01.2026–03.12.2026"
+      },
+      "facts": {
+        "errors": 15617820,
+        "categories": 39,
+        "organizations": 353,
+        "attributedErrors": 15617820,
+        "unassignedErrors": 0,
+        "coveragePercent": 100.0
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "tvspAmbulatory",
+      "state": "PREPARED",
+      "period": {
+        "date": "04.12.2026",
+        "period": "январь–декабрь 2026"
+      },
+      "facts": {
+        "objects": 459,
+        "plan": 459,
+        "fact": 459,
+        "subunits": 858,
+        "registeredSubunits": 821
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "tvspStationary",
+      "state": "PREPARED",
+      "period": {
+        "date": "04.12.2026",
+        "period": "январь–декабрь 2026"
+      },
+      "facts": {
+        "objects": 277,
+        "plan": 277,
+        "fact": 276,
+        "subunits": 766,
+        "registeredSubunits": 694
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "tvspLaboratory",
+      "state": "PREPARED",
+      "period": {
+        "date": "04.12.2026",
+        "period": "январь–декабрь 2026"
+      },
+      "facts": {
+        "objects": 126,
+        "plan": 126,
+        "fact": 126,
+        "subunits": 141,
+        "registeredSubunits": 141
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "tvspDiagnostic",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01–03.12.2026"
+      },
+      "facts": {
+        "objects": 310,
+        "fact": 309
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "smpFederal",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01–03.12.2026"
+      },
+      "facts": {
+        "objects": 65,
+        "fact": 65
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "tmkRemd",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01–03.12.2026"
+      },
+      "facts": {
+        "planOrganizations": 39,
+        "transmitting": 39
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "elmk",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01–03.12.2026"
+      },
+      "facts": {
+        "planOrganizations": 71,
+        "transmitting": 71
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "semdSummary",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01.2026–03.12.2026"
+      },
+      "facts": {
+        "total": 95579312,
+        "registeredTypes": 101,
+        "types": 161,
+        "linkedControlRows": 5
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "shortInput",
+      "state": "PREPARED",
+      "period": {
+        "date": "02.12.2026",
+        "period": "01.01–02.12.2026"
+      },
+      "facts": {
+        "shortInput": 919722
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "shortInputAmb",
+      "state": "PREPARED",
+      "period": {
+        "date": "02.12.2026",
+        "period": "01.01–02.12.2026"
+      },
+      "facts": {
+        "shortInputAmb": 910113
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "shortInputHosp",
+      "state": "PREPARED",
+      "period": {
+        "date": "02.12.2026",
+        "period": "01.01–02.12.2026"
+      },
+      "facts": {
+        "shortInputHosp": 9609
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "fapSemdCount",
+      "state": "PREPARED",
+      "period": {
+        "date": "02.12.2026",
+        "period": "01.01–02.12.2026"
+      },
+      "facts": {
+        "organizations": 50,
+        "units": 1669,
+        "zeroUnits": 18,
+        "documents": 4180618
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "smp",
+      "state": "PREPARED",
+      "period": {
+        "date": "03.12.2026",
+        "period": "01.01–03.12.2026"
+      },
+      "facts": {
+        "organizations": 43,
+        "volume": 891157,
+        "registered": 841765
+      },
+      "warnings": [],
+      "repeatability": "PASS"
+    },
+    {
+      "metric": "tmkMaxCount",
+      "state": "PREPARED",
+      "fact": 445,
+      "period": "01.12–03.12.2026"
+    },
+    {
+      "metric": "elnMaxCount",
+      "state": "PREPARED",
+      "fact": 148,
+      "period": "01.12–03.12.2026"
+    }
+  ],
+  "unchangedWithoutSource": [
+    "electronicWaybill",
+    "visitMax"
+  ],
+  "historyPreserved": true,
+  "octoberRatingPreserved": true
+}

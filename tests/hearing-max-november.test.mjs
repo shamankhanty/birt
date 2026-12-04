@@ -20,11 +20,11 @@ test('November MAX cumulative and monthly facts are source-backed and limited to
   assert.equal(Object.values(data.organizations).some((row) => Object.values(row).includes('ГАУЗ "Городская поликлиника №7"')), false);
 });
 
-test('hearing MAX facts use approved cumulative targets and affect operational queue priority', () => {
-  assert.match(page, /id: "tmkMaxCount", name: maxHearingNovember\.metrics\.tmk/);
-  assert.match(page, /id: "elnMaxCount", name: maxHearingNovember\.metrics\.eln/);
+test('hearing MAX facts use approved December targets and affect operational queue priority', () => {
+  assert.match(page, /\["tmk", "tmkMaxCount",/);
+  assert.match(page, /\["eln", "elnMaxCount",/);
   assert.match(page, /affectsPriority: hasFact && applicable && isOperationalHearingMetric\(id\) && plan !== null/);
-  assert.match(page, /maxHearingPlan\(maxTargets, id, oid, maxHearingNovember\.date, maxHearingNovember\.period\)/);
-  assert.match(page, /previous: null/);
+  assert.match(page, /activeMaxPlanMetric\(maxDecember\.metrics\[service\], maxDecember\.date\)/);
+  assert.match(page, /previous: source.previous \?\? null/);
   assert.match(page, /octoberMonthlyRaw from "\.\/monthly-2026-10\.json"/);
 });

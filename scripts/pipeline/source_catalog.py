@@ -138,6 +138,10 @@ def classify(path:Path,cfg=None):
     for fam in cfg['families']:
         if any(re.search(p,path.name,re.I) for p in fam['patterns']): hits.append(fam)
     filename_end=infer_end(path)
+    if hits and len(hits)==1 and hits[0]['id']=='asu_smp':
+        # The source name records the reporting cut before the export timestamp.
+        reporting_name=re.split(r"\(\s*Выгрузка",path.name,flags=re.I)[0].strip()
+        filename_end=infer_end(path.with_name(reporting_name)) or filename_end
     end=filename_end; integ=integrity(path)
     structure={}
     if path.exists() and path.suffix.lower()=='.xlsx' and integ=='PASS':

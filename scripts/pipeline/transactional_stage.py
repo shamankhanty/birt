@@ -147,10 +147,10 @@ def invoke(app, family, metric, item, partner):
     source, end = Path(item['path']), parse_iso(item['endDate'])
     if not end: raise ValueError('Не установлен отчетный период источника')
     start=item.get('startDate')
-    if family not in ('physicians','electronic_waybill','remd_errors') and start and not start.endswith('-01-01'):
+    if family not in ('physicians','electronic_waybill','remd_errors','max_tmk_eln') and start and not start.endswith('-01-01'):
         raise ValueError('Источник не накопительный с 01.01; прежний накопительный показатель сохранен')
-    if family=='max_tmk_eln' and not start:
-        raise ValueError('MAX: не подтверждено начало накопительного периода 01.01')
+    if family=='max_tmk_eln' and (not start or not (start.endswith('-01-01') or (start.endswith('-12-01') and end.month==12))):
+        raise ValueError('MAX: не подтверждено начало согласованного периода')
     if family=='max_tmk_eln' and item.get('controls'):
         col=3 if metric=='tmkMaxCount' else 4
         cumulative={r.get('oid') or r['name']:r['count'] for r in source_rows(parse_max(source,col),metric)}
@@ -167,7 +167,9 @@ def invoke(app, family, metric, item, partner):
         if parse_iso(start) > end:
             raise ValueError('Некорректный период выгрузки отказов РЭМД')
     if family=='egpu_attachment': return adapt_egpu(app,source,end,metric)
-    if family=='max_tmk_eln': return adapt_max(app,source,end,metric)
+    if family=='max_tmk_eln': return adapt_max(app,source,end,metric,december_only=bool(start and start.endswith('-12-01')))
+    if family in ('birth_certificates','death_certificates') and start=='2026-01-01' and item['endDate']=='2026-12-03' and '01.01.-03.12' in source.name:
+        return __import__('adapters').adapt_certificates(app,source,end,metric,family,accepted_report_period=True)
     if family=='short_input': return adapt_short_input(app,source,end,metric)
     if family=='physicians': return adapt_physicians(app,source,end,ROOT/'app/mo-registry.json',metric)
     if family=='preventive_remd':
@@ -363,13 +365,15 @@ def stage(input_dir, output_dir, replay_manifest=None, rating_month=None):
             items = [i for i in items if bool((i.get('startDate') or '').endswith('-01-01')) == (metric == 'remdErrorsCumulative')]
         if family=='egpu_attachment':
             items=[i for i in items if not i.get('startDate') or i['startDate'].endswith('-01-01')]
-        if family=='max_tmk_eln': items=[i for i in items if (i.get('startDate') or '').endswith('-01-01')]
+        if family=='max_tmk_eln':
+            december=[i for i in items if (i.get('startDate') or '').endswith('-12-01') and (i.get('endDate') or '')[5:7]=='12']
+            items=december or [i for i in items if (i.get('startDate') or '').endswith('-01-01')]
         selected=max(items,key=lambda i:i.get('endDate') or '') if items else None
         if selected and family=='electronic_waybill':
             prior=[i for i in items if i is not selected and i.get('endDate') and parse_iso(i['endDate']) < parse_iso(selected['endDate'])]
             if prior:
                 selected={**selected,'previous':max(prior,key=lambda i:i['endDate'])}
-        if selected and family=='max_tmk_eln':
+        if selected and family=='max_tmk_eln' and (selected.get('startDate') or '').endswith('-01-01'):
             selected={**selected,'controls':[i for i in by[family] if i.get('startDate') and not i['startDate'].endswith('-01-01') and i['endDate']==selected['endDate']]}
         return selected
     for family,metrics in METRICS.items():

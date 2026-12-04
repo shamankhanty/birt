@@ -51,7 +51,6 @@ import remdRegistrationTime from "./remd-registration-time.json";
 import contractSemdRaw from "./contract-semd-monitoring.json";
 import methodologyAudit from "./methodology-audit.json";
 import operationalMoRaw from "./operational-mo.json";
-import maxHearingNovemberRaw from "./max-hearing-november-202611.json";
 import operationalHistoryRaw from "./operational-history.json";
 import errorCategoriesRaw from "./error-categories.json";
 import errorOrganizationsRaw from "./error-organizations.json";
@@ -60,7 +59,8 @@ import errorGuidanceRaw from "./error-guidance.json";
 import monthlyMoRaw from "./monthly-mo.json";
 import maxAppointmentsMunicipalRaw from "./max-appointments-municipal.json";
 import maxPeriodViewsRaw from "./max-period-views.json";
-import maxSemd40Raw from "./max-semd40-20261130.json";
+import maxSemd40Raw from "./max-semd40-current.json";
+import maxSemd40NovemberRaw from "./max-semd40-20261130.json";
 import maxAppointmentPlanRaw from "./max-appointment-plan.json";
 import unitDataRaw from "./unit-data.json";
 import unitMoSnapshotsRaw from "./unit-mo-snapshots.json";
@@ -1412,7 +1412,7 @@ const operational = [
   const id = runtimeIds[index];
   const metadata = currentOperationalRuntime[id];
   const dataset = operationalDatasets[id] as any;
-  if (id === "tmkMaxCount") return { ...card, value: maxSemd40Raw.operational.metrics.tmk.sourceTotal, period: maxSemd40Raw.operational.period, note: `СЭМД 40 · оперативная выгрузка ноября. ЛВН после ТМК: ${format(maxSemd40Raw.operational.metrics.eln.sourceTotal, 0)}. Накопительный факт на 30.11: ${format(maxHearingNovemberRaw.coverage.audit.tmk.cumulativeSourceTotal, 0)} ТМК / ${format(maxHearingNovemberRaw.coverage.audit.eln.cumulativeSourceTotal, 0)} ЛВН.`, source: maxSemd40Raw.operational.source };
+  if (id === "tmkMaxCount") return { ...card, value: maxSemd40Raw.operational.metrics.tmk.sourceTotal, period: maxSemd40Raw.operational.period, note: `СЭМД 40 · декабрь. ЛВН после ТМК: ${format(maxSemd40Raw.operational.metrics.eln.sourceTotal, 0)}. Первый декабрьский срез; сравнения с ноябрём нет.`, source: maxSemd40Raw.operational.source };
   return {
     ...card,
     value: metadata?.fact ?? metadata?.derivedFact ?? metadata?.total ?? card.value,
@@ -2505,7 +2505,7 @@ const methodologies: Methodology[] = [
     denominator: "Не применяется — абсолютный показатель.",
     source: "ГИС ЭЗ РТ / МАХ",
     cadence: "Еженедельно и за полный месяц",
-    note: "С 27.11.2026 оперативный контроль — по выгрузкам с СЭМД 40. План 193 000 на 2026 год не изменён. Сопоставимый годовой факт ожидается; прежние значения доступны в архиве.",
+    note: "С 01.12.2026 оперативный контроль только за декабрь по выгрузкам с СЭМД 40. Месячный план 16 000; годовой план сохранён отдельно. Сравнение только с предыдущим декабрьским срезом.",
   },
   {
     id: "elnMaxCount",
@@ -2516,7 +2516,7 @@ const methodologies: Methodology[] = [
     denominator: "Не применяется — абсолютный показатель.",
     source: "ГИС ЭЗ РТ / МАХ",
     cadence: "Еженедельно и за полный месяц",
-    note: "С 27.11.2026 оперативный контроль — по выгрузкам с СЭМД 40. План 99 000 на 2026 год не изменён. Сопоставимый годовой факт ожидается; прежние значения доступны в архиве.",
+    note: "С 01.12.2026 оперативный контроль только за декабрь по выгрузкам с СЭМД 40. Месячный план 9 000; годовой план сохранён отдельно. Сравнение только с предыдущим декабрьским срезом.",
   },
   {
     id: "visitMax",
@@ -3159,22 +3159,6 @@ type HearingSnapshotData = {
   >;
 };
 const hearingSnapshots = hearingSnapshotsRaw as HearingSnapshotData;
-const maxHearingNovember = maxHearingNovemberRaw as {
-  date: string;
-  period: string;
-  monthlyPeriod: string;
-  source: string;
-  monthlySource: string;
-  metrics: { tmk: string; eln: string };
-  organizations: Record<string, {
-    name: string;
-    oid: string;
-    tmk: number | null;
-    eln: number | null;
-    tmkNovember: number | null;
-    elnNovember: number | null;
-  }>;
-};
 
 type HearingBlockCode = "care" | "services" | "readiness";
 type HearingPriorityPolicy = {
@@ -3856,7 +3840,7 @@ export default function Home() {
   const [matrixMetric, setMatrixMetric] = useState(initialDeepLink.metric && metricIds.includes(initialDeepLink.metric) ? initialDeepLink.metric : "egpu");
   const maxNewMethod = !maxArchive && matrixMetric !== "visitMax";
   const maxPeriodView = maxNewMethod ? "operational" : maxPeriodViewChoice;
-  const maxControlMonth = maxNewMethod ? "2026-11" : maxControlMonthChoice;
+  const maxControlMonth = maxNewMethod ? "2026-12" : maxControlMonthChoice;
   const [metricQuery, setMetricQuery] = useState("");
   const [openMetricGroups, setOpenMetricGroups] = useState<Set<string>>(
     () => new Set(["agreement-regular"]),
@@ -4034,6 +4018,7 @@ export default function Home() {
       );
     Object.entries(moData).forEach(([id, dataset]) =>
       dataset.rows.forEach((row) => {
+        if (gdb1MaxMetricIds.has(id)) return;
         const isGdb1MaxSourceRow =
           gdb1MaxMetricIds.has(id) &&
           row.name === gdb1MaxSourceName &&
@@ -4119,49 +4104,33 @@ export default function Home() {
         });
       }),
     );
-    Object.entries(maxHearingNovember.organizations).forEach(([oid, source]) => {
-      const owner = byOrg.get(oid);
-      if (!owner) return;
-      ([
-        { id: "tmkMaxCount", name: maxHearingNovember.metrics.tmk, fact: source.tmk, monthlyFact: source.tmkNovember },
-        { id: "elnMaxCount", name: maxHearingNovember.metrics.eln, fact: source.eln, monthlyFact: source.elnNovember },
-      ] as const).forEach(({ id, name, fact, monthlyFact }) => {
-        const maxPlan = maxHearingPlan(maxTargets, id, oid, maxHearingNovember.date, maxHearingNovember.period);
-        const applicable = maxPlan?.assigned ?? true;
-        const plan = maxPlan?.plan ?? null;
+    const maxDecember = maxSemd40Raw.operational;
+    for (const [service, id, name] of [
+      ["tmk", "tmkMaxCount", "Количество ТМК посредством МАХ"],
+      ["eln", "elnMaxCount", "Количество ЛВН, закрытых после ТМК посредством МАХ"],
+    ] as const) {
+      const metric = activeMaxPlanMetric(maxDecember.metrics[service], maxDecember.date);
+      metric.rows.forEach((source) => {
+        const owner = byOrg.get(source.oid);
+        if (!owner) return;
+        const fact = source.fact;
+        const plan = source.plan;
+        const applicable = plan !== null;
         const hasFact = typeof fact === "number" && Number.isFinite(fact);
         const passed = hasFact && plan !== null ? fact >= plan : null;
-        const score = !hasFact || plan === null
-          ? null
-          : plan === 0
-            ? 100
-            : Math.min(100, (fact / Math.max(plan, 0.0001)) * 100);
-        const monthlyDetail = typeof monthlyFact === "number"
-          ? `Оперативная часть ноября: ${format(monthlyFact, 0)} ${name.toLowerCase()} · ${maxHearingNovember.monthlySource}`
-          : `За ноябрь нет сопоставимой строки источника · ${maxHearingNovember.monthlySource}`;
+        const score = !hasFact || plan === null ? null : plan === 0 ? 100 : Math.min(100, fact / plan * 100);
         owner.metrics.push({
-          id,
-          name,
-          fact: hasFact ? fact : null,
-          previous: null,
-          plan,
-          planLabel: maxPlan?.label,
-          unit: "шт.",
-          date: maxHearingNovember.date,
-          period: maxHearingNovember.period,
-          count: hasFact ? fact : null,
-          volume: null,
-          applicable,
+          id, name, fact: hasFact ? fact : null, previous: source.previous ?? null,
+          plan, planLabel: "План МО на декабрь 2026", unit: "шт.",
+          date: maxDecember.date, period: maxDecember.period, count: hasFact ? fact : null,
+          volume: null, applicable,
           affectsPriority: hasFact && applicable && isOperationalHearingMetric(id) && plan !== null,
-          passed,
-          persistent: false,
-          adverseChange: false,
-          score,
-          detail: `${monthlyDetail} · Накопительный источник: ${maxHearingNovember.source}`,
+          passed, persistent: false, adverseChange: false, score,
+          detail: `СЭМД 40 · ${maxDecember.period} · ${maxDecember.source}`,
           status: !hasFact ? (applicable ? "missing" : "reference") : plan !== null && applicable ? (passed ? "good" : "bad") : "reference",
         });
       });
-    });
+    }
     byOrg.forEach((owner) => {
       const present = new Set(owner.metrics.map((metric) => metric.id));
       Object.keys(moData).forEach((id) => {
@@ -5162,7 +5131,7 @@ export default function Home() {
     ...Array.from(new Set(liveIndicators.map((i) => i.group))),
   ];
   // Annual MAX facts have not been recalculated using SEMD40. Keep the approved plans, not an incomparable fact.
-  const summaryIndicators = liveIndicators.map((i) => ["tmkMax", "elnMax", "tmkMaxCount", "elnMaxCount"].includes(i.id) ? { ...i, fact: null, quantity: undefined, quantityLabel: undefined, trend: null, lag: null, date: "ожидается пересчёт по СЭМД 40" } : i);
+  const summaryIndicators = liveIndicators.map((i) => ["tmkMax", "elnMax"].includes(i.id) ? { ...i, fact: null, quantity: undefined, quantityLabel: undefined, trend: null, lag: null, date: "годовой факт не используется в декабрьском контроле" } : i);
   const filtered = summaryIndicators.filter(
     (i) => group === "Все направления" || i.group === group,
   );
@@ -5774,15 +5743,15 @@ export default function Home() {
   // the current calendar month. Missing source rows remain missing.
   const maxDashboardServiceKey = maxService === "tmk" ? "tmk" : "eln";
   const maxDashboardMetric = maxService === "tmk" ? "tmkMaxCount" : "elnMaxCount";
-  const maxPeriodViews = (maxArchive ? maxPeriodViewsRaw : { ...maxPeriodViewsRaw, operational: maxSemd40Raw.operational }) as any;
+  const maxPeriodViews = (maxArchive ? maxPeriodViewsRaw : { ...maxPeriodViewsRaw, month: maxSemd40Raw.month, operational: maxSemd40Raw.operational }) as any;
   // October is frozen. November reads its own direct month report, while
   // cumulative control uses a separate year-to-date source; forecast needs two month cuts.
   const maxOperationalSlice = maxControlMonth === "2026-10"
     ? maxPeriodViews.closedMonths["2026-10"].operational
-    : maxPeriodViews.operational;
+    : maxArchive ? maxSemd40NovemberRaw.operational : maxPeriodViews.operational;
   const maxDisplayedMonthLabel = maxPeriodView === "cumulative"
     ? `Ноябрь 2026 · накопительно на ${maxPeriodViews.cumulative.date}`
-    : maxControlMonth === "2026-10" ? "Октябрь 2026 · закрыт" : "Ноябрь 2026 · открыт";
+    : maxControlMonth === "2026-10" ? "Октябрь 2026 · закрыт" : maxControlMonth === "2026-12" ? "Декабрь 2026 · открыт" : "Ноябрь 2026 · открыт";
   const maxIndicatorServiceKey = matrixMetric === "visitMax" ? "visit" : matrixMetric === "tmkMaxCount" ? "tmk" : "eln";
   const maxIndicatorSlice = maxPeriodView === "operational" ? maxOperationalSlice : maxPeriodViews.cumulative;
   const maxIndicatorDate = matrixMetric === "visitMax" ? null : maxIndicatorSlice.date;
@@ -6004,7 +5973,7 @@ export default function Home() {
     const daysRemaining = sidebarOperational && slice.date ? daysRemainingInCutMonth(slice.date) : null;
     const recentPace = fact !== null && metric.previousPlannedMoFact !== null && intervalDays && intervalDays > 0 ? (fact - metric.previousPlannedMoFact) / intervalDays : null;
     const forecast = fact !== null && recentPace !== null && daysRemaining !== null ? fact + Math.max(0, recentPace) * daysRemaining : null;
-    return { achievement, fact, forecast, label: service === "visit" ? "Факт ожидается" : sidebarOperational ? (slice.date ? `Оперативно ${slice.date.slice(0, 5)}` : "Ноябрь · нет данных") : `Накопительно ${slice.date.slice(0, 5)}`, plan };
+    return { achievement, fact, forecast, label: service === "visit" ? "Факт ожидается" : sidebarOperational ? (slice.date ? `Оперативно ${slice.date.slice(0, 5)}` : "Нет декабрьских данных") : `Накопительно ${slice.date.slice(0, 5)}`, plan };
   };
   const sidebarMetricValue = (id: string) => {
     if (["visitMax", "tmkMaxCount", "elnMaxCount"].includes(id)) {
@@ -6695,7 +6664,7 @@ export default function Home() {
                 <h2>Показатели</h2>
                 <span>{filtered.length} · нарастающим итогом</span>
               </div>
-              <p className="sourceDataNote">МАХ: накопительный факт ТМК и ЛВН по СЭМД 40 ожидается; прежние значения доступны в разделе 02 → «Архив». </p>
+              <p className="sourceDataNote">МАХ: оперативный контроль только за декабрь. Годовой факт не сопоставляется с декабрьской выгрузкой; архив доступен в разделе 02. </p>
               <div className="kpiGrid">
                 {filtered.map((i) => {
                   const s = statusFor(i.fact, i.plan, Boolean(i.reverse));
@@ -7264,7 +7233,7 @@ export default function Home() {
                 <button className={ratingEdition === "v2" ? "active" : ""} onClick={() => setRatingEdition("v2")}>Сентябрь · новая методика</button>
                 <button className={ratingEdition === "v1" ? "active" : ""} onClick={() => setRatingEdition("v1")}>Сентябрь · прежняя версия</button>
               </div>
-              <p className="sourceDataNote">ТМК и ЛВН МАХ в закрытых рейтингах сентября и октября — архив прежней методики. Новые ноябрьские срезы по СЭМД 40 доступны в разделе 02 и не изменяют места закрытых месяцев.</p>
+              <p className="sourceDataNote">ТМК и ЛВН МАХ в закрытых рейтингах сентября и октября — архив прежней методики. Декабрьские срезы по СЭМД 40 доступны в разделе 02 и не изменяют места закрытых месяцев.</p>
               {ratingEdition === "october" ? <SeptemberRating october /> : ratingEdition === "v2" ? <SeptemberRating /> : <>
               <p className="prototypeNote">Архив версии 1 за сентябрь. Содержит прежние правила, включая оперативный 500+ стоматологов. Для пересчёта используйте новую методику.</p>
               <div className="pageHead ratingHead">
@@ -9525,13 +9494,13 @@ export default function Home() {
                     <button className={maxPeriodView === "operational" ? "active" : ""} onClick={() => setMaxPeriodView("operational")}>Оперативно</button>
                     <button className={maxPeriodView === "cumulative" ? "active" : ""} onClick={() => setMaxPeriodView("cumulative")}>Накопительно</button>
                   </div></>}
-                  {matrixMetric !== "visitMax" && <span>{maxArchive ? "АРХИВ · прежняя методика" : "СЭМД 40 · новая методика. Накопительный факт ожидается."}</span>}
-                  <span>{matrixMetric === "visitMax" ? `Утверждённый план · факт ожидается` : maxPeriodView === "operational" ? `${maxIndicatorSlice.period} · ${maxIndicatorSlice.date ? "подтверждено" : "ожидается первый ноябрьский отчёт"}` : `${maxIndicatorSlice.period} · последний подтверждённый накопительный срез`}</span>
+                  {matrixMetric !== "visitMax" && <span>{maxArchive ? "АРХИВ · прежняя методика" : "СЭМД 40 · только декабрь. Накопительный факт ожидается в архивном контуре."}</span>}
+                  <span>{matrixMetric === "visitMax" ? `Утверждённый план · факт ожидается` : maxPeriodView === "operational" ? `${maxIndicatorSlice.period} · ${maxIndicatorSlice.date ? "подтверждено" : "ожидается декабрьский отчёт"}` : `${maxIndicatorSlice.period} · последний подтверждённый накопительный срез`}</span>
                 </div>
               )}
               {isMaxMetric ? (
                 <p className="sourceDataNote">
-                  <b>Источник и ограничение:</b> {matrixMetric === "visitMax" ? "Приказ МЗ РТ № под-2291 от 28.09.2026; фактическая выгрузка записей по МО пока отсутствует" : maxIndicatorSlice.source ?? "Ноябрьская выгрузка пока отсутствует"}. В текущем периметре {maxIndicatorMetricData.rows.length} МО; контрольный итог фактической выгрузки — {maxIndicatorMetricData.sourceTotal === null ? "нет данных" : format(maxIndicatorMetricData.sourceTotal, 0)}. {matrixMetric !== "visitMax" && maxIndicatorSlice.date ? `Факт в плановом периметре подтверждён по ${(maxIndicatorMetricData.rows as Array<any>).filter((row) => row.fact !== null).length} из ${maxIndicatorMetricData.rows.length} МО; остальные строки — нет данных.` : ""} Отсутствие строки не заменяется нулём. {maxIndicatorMetricData.archivedCount > 0 && `Исключено реорганизованных МО: ${maxIndicatorMetricData.archivedCount}. Их план (${format(maxIndicatorMetricData.archivedPlan, 0)}) не перераспределён без утверждения; план РТ сохранён.`}
+                  <b>Источник и ограничение:</b> {matrixMetric === "visitMax" ? "Приказ МЗ РТ № под-2291 от 28.09.2026; фактическая выгрузка записей по МО пока отсутствует" : maxIndicatorSlice.source ?? "Декабрьская выгрузка пока отсутствует"}. В текущем периметре {maxIndicatorMetricData.rows.length} МО; контрольный итог фактической выгрузки — {maxIndicatorMetricData.sourceTotal === null ? "нет данных" : format(maxIndicatorMetricData.sourceTotal, 0)}. {matrixMetric !== "visitMax" && maxIndicatorSlice.date ? `Факт в плановом периметре подтверждён по ${(maxIndicatorMetricData.rows as Array<any>).filter((row) => row.fact !== null).length} из ${maxIndicatorMetricData.rows.length} МО; остальные строки — нет данных.` : ""} Отсутствие строки не заменяется нулём. {maxIndicatorMetricData.archivedCount > 0 && `Исключено реорганизованных МО: ${maxIndicatorMetricData.archivedCount}. Их план (${format(maxIndicatorMetricData.archivedPlan, 0)}) не перераспределён без утверждения; план РТ сохранён.`}
                 </p>
               ) : selectedDataset.note && matrixMetric !== "semd228" && (
                 <p className="sourceDataNote">

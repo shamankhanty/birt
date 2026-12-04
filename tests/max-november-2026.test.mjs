@@ -103,7 +103,7 @@ test('source-routing policy keeps current October closed-month measures and inco
 
 
 test('MAX cumulative section matches accepted operational MO data and preserves unresolved rows',()=>{
- const operational=read('app/operational-mo.json');
+ const operational=read('baseline/archive/pre-20261204/operational-mo.json');
  for(const [id,key] of [['tmk','tmkMaxCount'],['eln','elnMaxCount']]){
   const source=operational[key],metric=views.cumulative.metrics[id];
   assert.equal(views.cumulative.date,source.date);

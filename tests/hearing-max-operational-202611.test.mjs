@@ -28,7 +28,7 @@ test("November MAX source updates operational data and hearing priority without 
   assert.match(page, /max-semd40-20261130\.json/);
   assert.match(page, /affectsPriority: hasFact && applicable && isOperationalHearingMetric\(id\) && plan !== null/);
   assert.match(page, /previous: null/);
-  assert.match(page, /maxHearingPlan\(maxTargets, id, oid, maxHearingNovember\.date, maxHearingNovember\.period\)/);
+  assert.match(page, /activeMaxPlanMetric\(maxDecember\.metrics\[service\], maxDecember\.date\)/);
   assert.doesNotMatch(JSON.stringify(monthly.sourceAudit), /М\.Ш\.Уразаевой|Курашов/);
 
   assert.match(page, /octoberMonthlyRaw from "\.\/monthly-2026-10\.json"/);
