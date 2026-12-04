@@ -19,8 +19,8 @@ const groups = buildIndicatorMenuGroups(control, metricIds);
 
 test('all 78 indicator cards are assigned exactly once to the agreed six groups', () => {
   assert.deepEqual(groups.map(group => [group.id, group.items.length]), [
-    ['agreement-regular', 9],
-    ['agreement-periodic', 13],
+    ['agreement-regular', 10],
+    ['agreement-periodic', 12],
     ['contract', 19],
     ['max', 3],
     ['collegium', 28],
@@ -49,6 +49,10 @@ test('contract group uses the approved agreement numbers', () => {
     groups.find(group => group.id === 'contract').items.map(item => item.row.id),
     ['1', '5', '6', '7', '8', '9', '11', '12', '13', '14', '15', '21', '23', '34', '35', '37', '38', '39', '40'],
   );
+});
+
+test('FAP and FP electronic record access belongs to the main agreement indicators', () => {
+  assert.ok(groups.find(group => group.id === 'agreement-regular').items.some(item => item.sourceKey === 'agreement:36'));
 });
 
 test('collegium remains one group in source numbering order', () => {
