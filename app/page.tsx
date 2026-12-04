@@ -9861,7 +9861,7 @@ export default function Home() {
                 <>
                   {selectedUnitDataset ? (
                     <>
-                      <UnitMoOverview dataset={selectedUnitDataset} previous={unitMoSnapshots[matrixMetric]?.previous} />
+                      <UnitMoOverview key={matrixMetric} dataset={selectedUnitDataset} previous={unitMoSnapshots[matrixMetric]?.previous} />
                       {(tvspCompositionChangesRaw as Record<string, { previousDate: string; currentDate: string; organizations: Array<{ mo: string; oid: string; previousBuildings: number | null; currentBuildings: number | null; previousRegistered: number | null; currentRegistered: number | null; excludedBuildings: string[]; excludedSubunitOids: string[]; newBuildings: string[]; newSubunitOids: string[]; status: string }> }>)[matrixMetric]?.organizations.length > 0 && (
                         <details className="unitDetail">
                           <summary>Изменения состава ТВСП · МО и OID ({tvspCompositionChangesRaw[matrixMetric as keyof typeof tvspCompositionChangesRaw].organizations.length})</summary>
@@ -11298,7 +11298,7 @@ function PreventiveAuditTable({
 }
 
 function UnitMoOverview({ dataset, previous }: { dataset: UnitDataset; previous?: UnitMoSummary }) {
-  const [openMo, setOpenMo] = useState<string | null>(null);
+  const [moExpansion, setMoExpansion] = useState<Record<string, boolean>>({});
   const [query, setQuery] = useState("");
   const [sortKey, setSortKey] = useState<
     "mo" | "fact" | "share" | "problems" | "status"
@@ -11506,7 +11506,7 @@ function UnitMoOverview({ dataset, previous }: { dataset: UnitDataset; previous?
         <div>
           <p className="eyebrow">ВСЕ МЕДИЦИНСКИЕ ОРГАНИЗАЦИИ</p>
           <h2>Контроль полноты передачи</h2>
-          <p>Нажмите на МО, чтобы увидеть только её проблемные подразделения</p>
+          <p>Проблемные подразделения раскрыты по умолчанию. Нажмите на МО, чтобы свернуть или раскрыть детализацию.</p>
         </div>
         <span>{visible.length} МО</span>
       </div>
@@ -11568,7 +11568,6 @@ function UnitMoOverview({ dataset, previous }: { dataset: UnitDataset; previous?
             </tr>
           </thead>
           {visible.map((g, index) => {
-            const opened = openMo === g.key;
             const problemRows = g.rows.filter(
               (r) =>
                 !r.registered ||
@@ -11576,6 +11575,7 @@ function UnitMoOverview({ dataset, previous }: { dataset: UnitDataset; previous?
                 (r.registeredSubunits ?? r.plannedSubunits) !==
                   r.plannedSubunits,
             );
+            const opened = moExpansion[g.key] ?? (problemRows.length > 0);
             return (
               <tbody key={g.key} className="unitMoGroup">
                 <tr className="unitMoMainRow">
@@ -11585,7 +11585,8 @@ function UnitMoOverview({ dataset, previous }: { dataset: UnitDataset; previous?
                   <td>
                     <button
                       className="unitMoOpen"
-                      onClick={() => setOpenMo(opened ? null : g.key)}
+                      aria-expanded={opened}
+                      onClick={() => setMoExpansion((prev) => ({ ...prev, [g.key]: !opened }))}
                     >
                       <span>{opened ? "▾" : "▸"}</span>
                       <strong>{displayMoName(g.mo, g.oid)}</strong>
