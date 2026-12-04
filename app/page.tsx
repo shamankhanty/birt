@@ -1849,11 +1849,11 @@ const indicatorMenuGroups = buildIndicatorMenuGroups(federalControl, metricIds);
 type DashboardTab =
   | "summary" | "unified" | "federal" | "matrix" | "ranking" | "hearings"
   | "incident38" | "frmr" | "waybill" | "vitrina" | "semd" | "remdErrors"
-  | "errors" | "methods" | "history" | "gisOms" | "faq";
+  | "errors" | "methods" | "history" | "gisOms" | "faq" | "tvsp";
 
 const deepLinkTabs = new Set<DashboardTab>([
   "summary", "unified", "federal", "matrix", "ranking", "hearings", "incident38",
-  "frmr", "waybill", "vitrina", "semd", "remdErrors", "errors", "methods", "history", "gisOms", "faq",
+  "frmr", "waybill", "vitrina", "semd", "remdErrors", "errors", "methods", "history", "gisOms", "faq", "tvsp",
 ]);
 
 function readDashboardDeepLink(): {
@@ -6410,6 +6410,7 @@ export default function Home() {
               ["waybill", "Электронный путевой лист", "09"],
               ["vitrina", "Витрина", "14"],
               ["devDivider", "В разработке", ""],
+              ["tvsp", "ТВСП", "16"],
               ["history", "История обновлений", "10"],
               ["errors", "Ошибки методик", "12"],
               ["faq", "Вопросы и ответы (FAQ)", "15"],
@@ -6560,6 +6561,12 @@ export default function Home() {
                 <span>В разработке</span>
               </div>
               <button
+                className={tab === "tvsp" ? "developmentSection active" : "developmentSection"}
+                onClick={() => { setTab("tvsp"); setShowMatrixSections(false); }}
+              >
+                <span>16</span> ТВСП
+              </button>
+              <button
                 className={tab === "history" ? "developmentSection active" : "developmentSection"}
                 onClick={() => { setTab("history"); setShowMatrixSections(false); }}
               >
@@ -6585,6 +6592,7 @@ export default function Home() {
 
         <section className="content">
           {tab === "faq" && <FaqDashboard />}
+          {tab === "tvsp" && <TvspOverview />}
           {tab === "frmr" && <FrmrReconciliation key={frmrTargetOid ?? "overview"} targetOid={frmrTargetOid} />}
           {tab === "summary" && (
             <>
@@ -11294,6 +11302,154 @@ function PreventiveAuditTable({
         </table>
       </div>
     </details>
+  );
+}
+
+const tvspLabels: Record<string, string> = {
+  tvspStationary: "Выписные эпикризы",
+  tvspAmbulatory: "Амбулаторные эпикризы, талоны и консультации",
+  tvspLaboratory: "КДЛ",
+  tvspDiagnostic: "Диагностические исследования",
+  smpFederal: "Карты вызова СМП",
+};
+
+function TvspObjectList({ rows }: { rows: UnitRow[] }) {
+  return (
+    <ul className="tvspObjectList">
+      {rows.map((row) => (
+        <li key={JSON.stringify([row.moOid, row.buildingIds, row.unitOid, row.unit])}>
+          <div>
+            <strong>{row.unit}</strong>
+            <span className={`statusChip ${!row.registered ? "bad" : row.partial ? "warn" : "good"}`}>
+              {!row.registered ? "Не передаёт" : row.partial ? "Частичная передача" : "Передаёт"}
+            </span>
+          </div>
+          {row.buildingIds && <small>ID здания {row.buildingIds}</small>}
+          {row.plannedSubunits !== undefined && row.registeredSubunits !== undefined && (
+            <small>Передают СП {row.registeredSubunits} из {row.plannedSubunits}</small>
+          )}
+          {!!row.missingUnitOids?.length && (
+            <small>Недостающие OID СП · {row.missingUnitOids.join(", ")}</small>
+          )}
+          {row.unitOid && row.unitOid !== row.buildingIds && (
+            <small>OID СП · {row.unitOid}</small>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function TvspOverview() {
+  const datasets = Object.entries(unitData);
+  const [scope, setScope] = useState("public");
+  const [query, setQuery] = useState("");
+  const [direction, setDirection] = useState("");
+  const [allObjectsOpen, setAllObjectsOpen] = useState(false);
+  const organizations = new Map<string, { name: string; problems: Map<string, UnitRow[]>; total: number }>();
+  const fullDetails = new Map<string, Map<string, { name: string; rows: UnitRow[] }>>();
+  const normalizedQuery = query.trim().toLocaleLowerCase("ru");
+
+  for (const [id, dataset] of datasets) {
+    if (direction && direction !== id) continue;
+    const fullGroups = new Map<string, { name: string; rows: UnitRow[] }>();
+    fullDetails.set(id, fullGroups);
+    for (const row of dataset.rows) {
+      if (isTechnicalRow(row.mo)) continue;
+      if (scope === "public" && (isPrivateOrganization(row.mo) || excludedFromAttention(row.mo))) continue;
+      const name = displayMoName(row.mo, row.moOid);
+      if (normalizedQuery && ![name, row.mo, row.moOid].some(
+        (value) => value?.toLocaleLowerCase("ru").includes(normalizedQuery),
+      )) continue;
+      const key = row.moOid || row.mo;
+      if (allObjectsOpen) {
+        const group = fullGroups.get(key) ?? { name, rows: [] };
+        group.rows.push(row);
+        fullGroups.set(key, group);
+      }
+      if (row.registered && !row.partial) continue;
+      const organization = organizations.get(key) ?? { name, problems: new Map<string, UnitRow[]>(), total: 0 };
+      const problems = organization.problems.get(id) ?? [];
+      problems.push(row);
+      organization.problems.set(id, problems);
+      organization.total += 1;
+      organizations.set(key, organization);
+    }
+  }
+
+  const ranked = [...organizations].sort(([, a], [, b]) =>
+    b.total - a.total || a.name.localeCompare(b.name, "ru"));
+  const label = (id: string) => tvspLabels[id] ?? unitData[id].name;
+
+  return (
+    <div className="tvspOverview">
+      <div className="pageHead"><div><h1>Передача сведений ТВСП</h1></div></div>
+      <section aria-label="Региональные итоги">
+        <div className="unitStats tvspCards">
+          {datasets.map(([id, dataset]) => (
+            <article key={id} title={dataset.name}>
+              <small>{label(id)}</small>
+              <strong>{format(dataset.fact, 0)} / {format(dataset.plan, 0)}</strong>
+              <small>{dataset.date} · факт / план</small>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="unitDetail">
+        <h2>Медицинские организации с проблемами</h2>
+        <p>Один проблемный объект в одном направлении считается один раз. Включены объекты без передачи и с частичной передачей.</p>
+        <div className="toolbar unitToolbar">
+          <input aria-label="Поиск МО" placeholder="Название или OID МО" value={query} onChange={(event) => setQuery(event.target.value)} />
+          <select aria-label="Направление" value={direction} onChange={(event) => setDirection(event.target.value)}>
+            <option value="">Все направления</option>
+            {datasets.map(([id]) => <option key={id} value={id}>{label(id)}</option>)}
+          </select>
+          <select aria-label="Тип МО" value={scope} onChange={(event) => setScope(event.target.value)}>
+            <option value="public">Государственные МО</option>
+            <option value="all">Все МО, включая частные</option>
+          </select>
+        </div>
+        {ranked.length ? (
+          <div className="tvspRanked">
+            {ranked.map(([key, organization]) => (
+              <details key={key}>
+                <summary>
+                  <strong>{organization.name}</strong>
+                  <span>{organization.total} · всего проблемных</span>
+                  <span className="tvspBreakdown" aria-label="Число проблемных объектов по направлениям">
+                    {datasets.filter(([id]) => !direction || id === direction).map(([id, dataset]) => (
+                      <small key={id}>{label(id)} · {organization.problems.get(id)?.length ?? (
+                        dataset.rows.some((row) => (row.moOid || row.mo) === key) ? 0 : "—"
+                      )}</small>
+                    ))}
+                  </span>
+                </summary>
+                {[...organization.problems].map(([id, rows]) => (
+                  <section key={id}>
+                    <h3>{label(id)} · {rows.length}</h3>
+                    <TvspObjectList rows={rows} />
+                  </section>
+                ))}
+              </details>
+            ))}
+          </div>
+        ) : <p>По выбранным условиям проблемные объекты не найдены.</p>}
+      </section>
+      <details className="unitDetail" onToggle={(event) => setAllObjectsOpen(event.currentTarget.open)}>
+        <summary>Все объекты ТВСП по направлениям</summary>
+        {allObjectsOpen && [...fullDetails].map(([id, groups]) => (
+          <details className="tvspFullDirection" key={id}>
+            <summary>{label(id)} · {unitData[id].date}</summary>
+            {groups.size ? [...groups].sort(([, a], [, b]) => a.name.localeCompare(b.name, "ru")).map(([key, group]) => (
+              <details key={key}>
+                <summary>{group.name} · {group.rows.length}</summary>
+                <TvspObjectList rows={group.rows} />
+              </details>
+            )) : <p>По выбранным условиям объектов нет.</p>}
+          </details>
+        ))}
+      </details>
+    </div>
   );
 }
 
