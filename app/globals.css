@@ -985,3 +985,27 @@ body{font-size:14px}
 @media (max-width: 650px) {
   .unitMoTable .unitMoIssues article { grid-template-columns: minmax(0, 1fr) auto; }
 }
+
+/* Federal problem TVSP: keep each organization's unit and identifiers visible on phones. */
+.federalTvspTableWrap { overflow-x: visible; }
+.matrix.federalTvspTable { width: 100%; min-width: 0; table-layout: fixed; }
+.matrix.federalTvspTable th, .matrix.federalTvspTable td {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.matrix.federalTvspTable th { font-size: 13px; }
+.matrix.federalTvspTable th:first-child { width: 35%; min-width: 0; }
+.matrix.federalTvspTable td { font-size: 16px; line-height: 1.4; vertical-align: top; }
+.matrix.federalTvspTable .federalTvspMo { font-weight: 600; }
+.federalTvspUnit summary { font-size: 16px; font-weight: 600; cursor: pointer; }
+.federalTvspIdentifiers { font-size: 13px; line-height: 1.45; color: #526861; margin-top: 5px; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .matrix.federalTvspTable, .matrix.federalTvspTable tbody { display: block; width: 100%; min-width: 0; }
+  .matrix.federalTvspTable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .matrix.federalTvspTable tr { display: block; width: 100%; border-bottom: 1px solid var(--line); }
+  .matrix.federalTvspTable tr:last-child { border-bottom: 0; }
+  .matrix.federalTvspTable td { display: block; width: 100%; min-width: 0; padding: 10px 12px; border-bottom: 0; }
+  .matrix.federalTvspTable .federalTvspMo { padding-bottom: 3px; }
+  .matrix.federalTvspTable .federalTvspUnit { padding-top: 3px; }
+}

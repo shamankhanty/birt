@@ -210,10 +210,10 @@ function FederalTvspEvidence({ row }: { row: FederalControlRow }) {
       <h2 style={{fontSize: 16}}>Проблемные ТВСП{complete ? " · " + entries.length : ""}</h2>
       {complete ? <>
         <p style={{fontSize: 12}}>Федеральный перечень за {period?.[1]} 2026 года. Не является полным перечнем ТВСП.</p>
-        <div className="tableWrap"><table className="matrix"><thead><tr><th>МО</th><th>ТВСП</th></tr></thead><tbody>
-          {entries.map(entry => <tr key={entry.oid + ":" + entry.building}><td>{entry.mo}</td><td>
-            <details><summary style={{cursor: "pointer"}}>{entry.unit}</summary>
-              <div style={{fontSize: 12, overflowWrap: "anywhere"}}>Адрес: {entry.address}<br/>OID МО: {entry.oid}<br/>ID здания: {entry.building}</div>
+        <div className="tableWrap federalTvspTableWrap"><table className="matrix federalTvspTable"><thead><tr><th scope="col">МО</th><th scope="col">ТВСП</th></tr></thead><tbody>
+          {entries.map(entry => <tr key={entry.oid + ":" + entry.building}><td className="federalTvspMo">{entry.mo}</td><td className="federalTvspUnit">
+            <details open><summary>{entry.unit}</summary>
+              <div className="federalTvspIdentifiers">Адрес: {entry.address}<br/>OID МО: {entry.oid}<br/>ID здания: {entry.building}</div>
             </details>
           </td></tr>)}
         </tbody></table></div>
