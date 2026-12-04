@@ -12488,7 +12488,7 @@ function IndicatorHelp({ metric, name, guidance, methodology }: { metric: string
   return (
     <section data-testid="indicator-help" aria-label="Справка о показателе" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "8px 0 12px" }}>
       {controls.map(({ key, label }) => (
-        <button key={key} type="button" style={{ ...controlStyle, background: panel === key ? "#e8f0f8" : "transparent", fontWeight: panel === key ? 600 : 400 }} aria-expanded={panel === key} aria-controls="indicator-help-panel" onClick={(event) => { triggerRef.current = event.currentTarget; if (panel === key) close(); else setPanel(key); }}>
+        <button key={key} type="button" className="indicatorHelpControl" aria-expanded={panel === key} aria-controls="indicator-help-panel" onClick={(event) => { triggerRef.current = event.currentTarget; if (panel === key) close(); else setPanel(key); }}>
           <span aria-hidden="true" style={{ marginRight: 6 }}>{key === "purpose" ? "ⓘ" : key === "method" ? "≡" : key === "actions" ? "✓" : "?"}</span>{label}
         </button>
       ))}
