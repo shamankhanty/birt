@@ -18,7 +18,7 @@ const ids = Object.fromEntries(["state","private","unknown"].map(key =>
   [key,new Set(raw.summary.rows.filter(row => group(row) === key).map(row => row[0]))]));
 
 test("FRMR source has 111 public/state-participation and 24 private organizations, without silent classification", () => {
-  assert.equal(raw.summary.sourceCut,"26.11.2026");
+  assert.equal(raw.summary.sourceCut,"01.12.2026");
   assert.equal(raw.summary.rows.length,135);
   assert.equal(ids.state.size,111);
   assert.equal(ids.private.size,24);

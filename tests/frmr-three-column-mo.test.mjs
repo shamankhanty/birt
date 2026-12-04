@@ -24,6 +24,8 @@ test("selected role and SP immediately show relevant rows without disclosure or 
   assert.match(component, /filteredEmployees\.slice\(0,recordsShown\)/);
   assert.match(component, /record\[3\]===null \? "Нет данных" : "•••-•••-•"\+record\[3\]/);
   assert.match(component, /record\[3\] !== null && record\[3\]\.includes\(trimmedLast4\)/);
+  assert.match(component, /hasPublicIdentifiers && <input/);
+  assert.ok(source.records.rows.every(row => row[3] === null));
   assert.doesNotMatch(component, /ФИО сотрудника|полный СНИЛС|<details[^>]+>.*Сотрудники/s);
 });
 
@@ -33,7 +35,7 @@ test("separate FRMO audit retains cut, warning semantics, and avoids mixing staf
   assert.match(component, /Строк для проверки/);
   assert.match(component, /Отсутствие данных не равно нулю/);
   assert.match(component, /staffRows : auditDisplay/);
-  assert.equal(source.summary.sourceCut, "26.11.2026");
+  assert.equal(source.summary.sourceCut, "01.12.2026");
   const saby = source.summary.rows.find(row => row[0] === "1126");
   assert.ok(saby);
   assert.equal(saby[4], saby[5] + saby[6]);

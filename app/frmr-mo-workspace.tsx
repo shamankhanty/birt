@@ -153,9 +153,10 @@ export default function FrmrMoWorkspace({ selectedId, selectedName }: { selected
   const employeeRecords = selectedStaffRows.flatMap(row =>
     (row.staffRecords ?? []).map(record => ({ record, category: row.category })))
     .sort((a, b) => a.record[5] - b.record[5]);
+  const hasPublicIdentifiers = employeeRecords.some(({record}) => record[3] !== null);
   const trimmedLast4 = last4Query.replace(/\D/g, "").slice(0, 4);
   const filteredEmployees = employeeRecords.filter(({record}) =>
-    !trimmedLast4 || (record[3] !== null && record[3].includes(trimmedLast4)));
+    !hasPublicIdentifiers || !trimmedLast4 || (record[3] !== null && record[3].includes(trimmedLast4)));
 
   const auditDisplay = data.rows.filter(row => row.category === "frmo" &&
     (!onlyAuditIssues || row.flagged) &&
@@ -246,16 +247,16 @@ export default function FrmrMoWorkspace({ selectedId, selectedName }: { selected
                   className={drillIssue === value ? styles.drillSelected : ""}
                   onClick={() => { setDrillIssue(value); setRecordsShown(50); }}>{label}</button>)}
             </div>
-            <input className={styles.drillInput} type="search" inputMode="numeric" maxLength={4}
+            {hasPublicIdentifiers && <input className={styles.drillInput} type="search" inputMode="numeric" maxLength={4}
               value={last4Query} onChange={event => {setLast4Query(event.target.value.replace(/\D/g,"").slice(0,4));setRecordsShown(50);}}
-              placeholder="Последние 4 цифры СНИЛС" aria-label="Поиск по последним четырём цифрам СНИЛС"/>
+              placeholder="Последние 4 цифры СНИЛС" aria-label="Поиск по последним четырём цифрам СНИЛС"/>}
             <div className={styles.employeeScroll}>
               <table className={styles.employeeTable}>
-                <thead><tr><th>Строка</th><th>СНИЛС</th><th>Причина</th></tr></thead>
+                <thead><tr><th>Запись</th>{hasPublicIdentifiers && <th>СНИЛС</th>}<th>Причина</th></tr></thead>
                 <tbody>{filteredEmployees.slice(0,recordsShown).map(({record,category},index) =>
                   <tr key={record[5] + "-" + index}>
                     <td>№ {record[5]}</td>
-                    <td className={styles.maskedSnils}>{record[3]===null ? "Нет данных" : "•••-•••-•"+record[3]}</td>
+                    {hasPublicIdentifiers && <td className={styles.maskedSnils}>{record[3]===null ? "Нет данных" : "•••-•••-•"+record[3]}</td>}
                     <td>{category === "mo" ? "Нет должности в МО" : "Не совпадает СП"}</td>
                   </tr>)}</tbody>
               </table>
@@ -267,7 +268,7 @@ export default function FrmrMoWorkspace({ selectedId, selectedName }: { selected
           </> : <p className={styles.drillHint}>Выберите должность и подразделение. Детализация ФРМР недоступна без соответствующей записи.</p>}
         </div>
       </div>
-      <p className={styles.sourceNote}>Выберите должность и подразделение — справа сразу появятся должностные записи. СНИЛС отображается только в маскированном виде. Единица учёта — должностная запись, не уникальный человек.</p>
+      <p className={styles.sourceNote}>Выберите должность и подразделение — справа сразу появятся должностные записи. Идентификаторы сотрудников исключены из публичного среза. Номер записи — технический порядковый номер, не строка исходного Excel. Единица учёта — должностная запись, не уникальный человек.</p>
     </section> : <section className={styles.auditCard} data-testid="frmr-frmo-audit-table">
       <div className={styles.auditTools}>
         <div><h3>Сверка подразделений с ФРМО</h3><p>Признаки расхождений — повод для проверки, а не подтверждённая ошибка МО.</p></div>

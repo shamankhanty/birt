@@ -8,7 +8,7 @@ const districts = read("incident38-districts.json");
 const frmr = read("frmr-all-specialties.json");
 const prefix = "1.2.643.5.1.13.13.12.2.16.";
 
-test("И38 → раздел 06: every 26.11.2026 organization resolves to exactly one FRMR MO by OID", () => {
+test("И38 → раздел 06: every 03.12.2026 organization resolves to exactly one FRMR MO by OID", () => {
   const frmrIds = frmr.summary.rows.map(row => row[0]);
   assert.equal(new Set(frmrIds).size, frmrIds.length, "duplicates in FRMR MO registry");
   const frmrSet = new Set(frmrIds);
@@ -25,7 +25,7 @@ test("И38 → раздел 06: every 26.11.2026 organization resolves to exactl
   const saby = organizations.find(org => org.oid.endsWith(".1126"));
   assert.ok(saby);
   assert.ok(frmrSet.has("1126"));
-  assert.equal(frmr.summary.sourceCut, "26.11.2026");
+  assert.equal(frmr.summary.sourceCut, "01.12.2026");
   const reconciliation = readFileSync(new URL("../app/frmr-reconciliation.tsx", import.meta.url), "utf8");
   assert.match(reconciliation, /excludedInitialMo\.reason/);
 });
