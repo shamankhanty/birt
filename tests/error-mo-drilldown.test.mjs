@@ -25,13 +25,15 @@ test('error UI exposes category and MO drilldowns without quality-rating wording
   assert.ok(page.includes('activeErrorOrganization'));
 });
 
-test('REMD is a primary section with errors inside and methodology errors stay separate', () => {
+test('REMD is a primary section and archived methodology errors stay separate', () => {
   for (const text of [
     '["remdErrors", "РЭМД", "07"]',
     '["errors", "Ошибки регистрации"]',
-    '["errors", "Ошибки методик", "12"]',
     'МО для заслушивания',
   ]) assert.ok(page.includes(text), `missing navigation contract: ${text}`);
+  assert.ok(!page.includes('["errors", "Ошибки методик", "12"]'));
+  assert.ok(page.includes("<h1>Ошибки методик</h1>"));
+  assert.ok(page.includes('tab === "remdErrors" && remdView === "errors"'));
 });
 
 test('adapter preserves source MO and reports completeness separately from registry coverage', () => {

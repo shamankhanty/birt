@@ -6434,8 +6434,6 @@ export default function Home() {
               ["vitrina", "Витрина", "14"],
               ["devDivider", "В разработке", ""],
               ["tvsp", "ТВСП", "16"],
-              ["history", "История обновлений", "10"],
-              ["errors", "Ошибки методик", "12"],
               ["faq", "Вопросы и ответы (FAQ)", "15"],
             ].map(([id, label, number]) =>
               id === "extraDivider" || id === "devDivider" ? (
@@ -6591,18 +6589,6 @@ export default function Home() {
                 onClick={() => { setTab("tvsp"); setShowMatrixSections(false); }}
               >
                 <span>16</span> ТВСП
-              </button>
-              <button
-                className={tab === "history" ? "developmentSection active" : "developmentSection"}
-                onClick={() => { setTab("history"); setShowMatrixSections(false); }}
-              >
-                <span>10</span> История обновлений
-              </button>
-              <button
-                className={tab === "errors" ? "developmentSection active" : "developmentSection"}
-                onClick={() => { setTab("errors"); setShowMatrixSections(false); }}
-              >
-                <span>12</span> Ошибки методик <b>{calcErrors.length}</b>
               </button>
               <button className={tab === "faq" ? "developmentSection active" : "developmentSection"} onClick={() => { setTab("faq"); setShowMatrixSections(false); }}><span>15</span> Вопросы и ответы (FAQ)</button>
               <div className="sideFoot">
