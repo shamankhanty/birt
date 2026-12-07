@@ -15,8 +15,8 @@ test("December MAX source through Dec 7 reconciles both metrics against Dec 4", 
   assert.equal(source.operational.previousPeriod, "01.12–04.12.2026");
 
   for (const [id, key, total, plan, planned] of [
-    ["tmk", "tmkMaxCount", 2480, 16000, 2422],
-    ["eln", "elnMaxCount", 731, 9000, 716],
+    ["tmk", "tmkMaxCount", 2480, 16000, 2477],
+    ["eln", "elnMaxCount", 731, 9000, 729],
   ]) {
     const metric = source.operational.metrics[id];
     const current = operational[key];
@@ -25,8 +25,16 @@ test("December MAX source through Dec 7 reconciles both metrics against Dec 4", 
     assert.equal(metric.republicPlan, plan);
     assert.equal(metric.plannedMoFact, planned);
     assert.equal(metric.rows.reduce((sum, row) => sum + (row.fact ?? 0), 0), planned);
-    assert.equal(metric.rows.filter((row) => row.fact === null).length, 6);
+    assert.equal(metric.rows.filter((row) => row.fact === null).length, 3);
     assert.equal(new Set(metric.rows.map((row) => row.oid)).size, metric.rows.length);
+
+    const dgp6 = metric.rows.find((row) => row.oid.endsWith(".1066"));
+    assert.equal(dgp6.fact, id === "tmk" ? 32 : 8);
+    assert.equal(dgp6.previous, id === "tmk" ? 24 : 7);
+
+    const spassk = metric.rows.find((row) => row.oid.endsWith(".18650"));
+    assert.equal(spassk.name, "Спасская ЦРБ");
+    assert.equal(spassk.fact, id === "tmk" ? 8 : 3);
 
     assert.equal(current.date, "07.12.2026");
     assert.equal(current.period, "01.12–07.12.2026");
