@@ -73,11 +73,31 @@ test('sidebar has global search, collapsible groups, status sorting and untrunca
   }
 });
 
-test('compact menu contains only indicator names and single factual values, without duplicate group counts', () => {
+test('compact menu contains indicator names and factual values, with dual values only for physician 500+, without duplicate group counts', () => {
   const block = page.slice(page.indexOf('className="sideMetricList"'), page.indexOf('<p className="sideLabel">РАЗДЕЛЫ</p>'));
   assert.doesNotMatch(block, /<b>\{group\.items\.length\}<\/b>/u);
   assert.doesNotMatch(block, /<SemdVisibleFacts/u);
-  assert.match(block, /<span>\{item\.shortName\}<\/span>\s*<b>\{indicatorMenuValue\(item\)\}<\/b>/u);
+  assert.match(block, /<span>\{item\.shortName\}<\/span>\s*<b(?:\s[^]*?)?>\{indicatorMenuValue\(item\)\}<\/b>/u);
   assert.match(styles, /\.sidebar\.matrixWorkspace \.sideMetricGroupToggle\{/u);
   assert.match(styles, /\.sidebar\.matrixWorkspace \.sideMetricGroup\{[^}]*flex:0 0 auto/u);
+});
+
+test('physician 500+ menu keeps the monthly value and adds the current operational percentage', () => {
+  const block = page.slice(page.indexOf('const indicatorMenuValue ='), page.indexOf('const toggleMetricGroup ='));
+  assert.match(block, /const monthlyValue = sidebarMetricValue\(item.target\)/u);
+  assert.match(block, /if \(!item.target.startsWith\("doctor500_"\)\) return monthlyValue/u);
+  assert.match(block, /physicianWeeklySnapshot.summary\[item.target\]/u);
+  assert.match(block, /operational.denominator > 0/u);
+  assert.match(block, /\(operational.numerator \/ operational.denominator\) \* 100/u);
+  assert.match(block, /Number.isFinite\(operationalFact\)/u);
+  assert.match(block, /format\(operationalFact, 2\)/u);
+  assert.match(block, /return `\$\{monthlyValue === "Нет данных" \? "—" : monthlyValue\} \/ \$\{operationalValue\}`/u);
+  const items = groups.flatMap(group => group.items).filter(item => item.target.startsWith('doctor500_'));
+  assert.equal(items.length, 9);
+  const monthly = read('app/physician-metrics.json').datasets;
+  const operational = read('app/physician-weekly-snapshot.json').summary;
+  for (const item of items) {
+    assert.ok(monthly[item.target]?.summary);
+    assert.ok(operational[item.target]);
+  }
 });
