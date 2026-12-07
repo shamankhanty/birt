@@ -32,8 +32,19 @@ for (const [period, slice, regionalTotal] of [
       ((ranked[0].vehicles-ranked[0].moved)/ranked[0].vehicles*100))<1e-12);
     const regionalIdle = regionalTotal - (slice.systemSummary?.vehiclesWithMovement ?? slice.summary?.vehiclesWithMovement);
     assert.equal(rows.reduce((sum,row)=>sum+(row.vehicles-row.moved),0),regionalIdle);
-    const allPp = rows.reduce((sum,row)=>sum+waybillRegionalNonMovementImpact(row,regionalTotal),0);
-    assert.ok(Math.abs(allPp-regionalIdle/regionalTotal*100)<1e-9);
+    // Source header is retained even if a source organization reports more moving vehicles than its fleet.
+    // The impossible row is excluded from ranked contributions, not coerced to zero or clamped.
+    const invalid=rows.filter(row=>waybillUnrecordedMovement(row)===null);
+    if(period.startsWith('неделя')){
+      assert.deepEqual(invalid.map(r=>[r.name,r.vehicles,r.moved]),[['ДЦ МЗ РТ г.Казань',1,2]]);
+      assert.equal(regionalIdle,626);
+      assert.ok(!ranked.some(r=>invalid.includes(r)));
+    } else assert.equal(invalid.length,0);
+    const valid=rows.filter(row=>waybillUnrecordedMovement(row)!==null);
+    const validIdle=valid.reduce((sum,row)=>sum+waybillUnrecordedMovement(row),0);
+    assert.equal(validIdle+invalid.reduce((sum,row)=>sum+row.vehicles-row.moved,0),regionalIdle);
+    const allPp=valid.reduce((sum,row)=>sum+waybillRegionalNonMovementImpact(row,regionalTotal),0);
+    assert.ok(Math.abs(allPp-validIdle/regionalTotal*100)<1e-9);
   });
 }
 
@@ -80,4 +91,11 @@ test('ЭПЛ: UI показывает долю МО и вклад в РТ в р�
   assert.match(page,/\$\{format\(localPercent, 1\)\}% без движения/);
   assert.match(page,/\$\{format\(influence, 2\)\} п\.п\./);
   assert.match(page,/Процент МО = ТС МО без движения \/ все ТС этой МО/);
+});
+
+test('ЭПЛ: некорректные строки видны, но не попадают в рейтинг или зоны',()=>{
+ const page=fs.readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
+ assert.match(page,/row\.vehicles > 0 && waybillUnrecordedMovement\(row\) !== null/);
+ assert.match(page,/invalid: "Некорректные данные"/);
+ assert.match(page,/value="invalid"/);
 });
