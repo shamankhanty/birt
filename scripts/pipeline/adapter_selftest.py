@@ -111,7 +111,10 @@ def build_sources(d:Path):
  def shortw(ws):ws.cell(7,1,name);ws.cell(7,2,oid);ws.cell(7,4,2);ws.cell(7,5,1);ws.cell(7,6,1);ws.cell(7,7,3)
  wb_save(short,[('Краткий ввод',shortw)])
  fap=d/f'Отчет_по_ФАП_и_ФП_{end}.xlsx'
- def fapw(ws):ws.cell(5,1,name);ws.cell(5,4,12);ws.cell(6,1,name);ws.cell(6,4,0)
+ def fapw(ws):
+  ws.cell(5,1,name);ws.cell(5,4,12)
+  ws.cell(6,1,name);ws.cell(6,2,'Тестовый ФАП');ws.cell(6,3,oid+'.0.12345');ws.cell(6,4,0)
+  ws.cell(7,1,name);ws.cell(7,2,'Нет результата');ws.cell(7,3,oid+'.0.12346')
  wb_save(fap,[('Лист1',fapw)])
  asu=d/f'АСУ_ССМП_{end}.xlsx'
  wb=Workbook();ws=wb.active;ws.cell(5,1,"Станция СМП");ws.cell(5,2,"Количество карт")
@@ -155,6 +158,10 @@ def main():
     payload=json.loads((a/'error-categories.json').read_text(encoding='utf-8')); bd=payload['organizationBreakdown']
     assert payload['total']==20,payload['total'];assert bd['attributedErrors']==15,bd;assert bd['unassignedErrors']==5,bd;assert bd['coveragePercent']==75.0,bd
     assert bd['organizations'][0]['oid']==test_oid,bd['organizations'][0];assert bd['organizations'][0]['topCategories'][0]['name']=='Ошибка тест'
+   if label=='fap':
+    row=json.loads((a/'operational-mo.json').read_text(encoding='utf-8'))['fapSemdCount']['rows'][0]
+    assert row['zeroUnitDetails']==[{'name':'Тестовый ФАП','oid':test_oid+'.0.12345'}],row
+    assert row['zeroUnits']==2 and row['fact']==12,row
    if label=='waybill':
     payload=json.loads((a/'electronic-waybill-weekly.json').read_text(encoding='utf-8'))['current']
     assert payload['detail']['vehicles']==12 and payload['detail']['vehiclesWithMovement']==9

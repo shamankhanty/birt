@@ -1461,14 +1461,26 @@ def adapt_short_input(app: Path, source: Path, end: date, only_metric=None) -> A
 
 
 def adapt_fap(app: Path, source: Path, end: date) -> AdapterResult:
-    wb=open_workbook(source,read_only=True,data_only=True);ws=_sheet(wb,["Лист1"]);grouped=defaultdict(lambda:{"count":0,"units":0,"zero":0})
+    wb=open_workbook(source,read_only=True,data_only=True);ws=_sheet(wb,["Лист1"]);grouped=defaultdict(lambda:{"count":0,"units":0,"zero":0,"zero_details":[]})
     for r in ws.iter_rows(min_row=5,values_only=True):
         if len(r)<4 or not r[0] or is_total(r[0]):continue
         g=grouped[str(r[0])];v=n(r[3]);g["count"]+=v;g["units"]+=1;g["zero"]+=int(v==0)
+        # Preserve only explicit source zeroes in the detail; an empty/invalid
+        # value is not a confirmed zero. B/C contain the source unit identity.
+        try:
+            explicit_zero = r[3] is not None and str(r[3]).strip() != "" and float(r[3]) == 0
+        except (TypeError, ValueError):
+            explicit_zero = False
+        if explicit_zero:
+            identity = [str(x).strip() for x in r[1:3] if x is not None and str(x).strip()]
+            oid = next((x for x in identity if re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", x)), None)
+            unit_name = next((x for x in identity if x != oid and re.search(r"[А-Яа-яЁёA-Za-z]", x)), None)
+            g["zero_details"].append({"name":unit_name,"oid":oid})
     if not grouped: raise ValueError("ФАП/ФП: не найдено строк")
     op=load(app,"operational-mo.json");prev=previous_rows_from_dataset(op.get("fapSemdCount",{}));rows=[]
     for name,v in sorted(grouped.items(),key=lambda x:norm(x[0])):
         old=prev.get(norm(name));pv=old.get("fact") if old else None;row={"name":name,"fact":v["count"],"count":v["count"],"previous":pv,"trend":None if pv is None else v["count"]-pv,"units":v["units"],"zeroUnits":v["zero"]}
+        row["zeroUnitDetails"]=v["zero_details"]
         if v["zero"]:row["sourceWarning"]=f'{v["zero"]} ФАП/ФП с нулевым результатом из {v["units"]}'
         if "зеленодольск" in norm(name) and pv is not None and v["count"] < pv:
             row["sourceWarning"] = (f'Возможный сбой исходного отчёта: {pv:,} → {v["count"]:,} СЭМД; '

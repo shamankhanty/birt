@@ -737,6 +737,9 @@ type MoRow = {
   volume?: number | null;
   oid?: string;
   sourceWarning?: string;
+  units?: number;
+  zeroUnits?: number;
+  zeroUnitDetails?: { name: string | null; oid: string | null }[];
   attentionFact?: number;
   overdueVolume?: number;
   overdueRegistered?: number;
@@ -9403,7 +9406,7 @@ export default function Home() {
                     <article><small>План</small><strong>{selectedFederalAssessment.plan}</strong><span>{selectedFederalAssessment.deviation}</span></article>
                     <article><small>Статус исполнения</small><strong>{federalDisplayStatus(selectedFederalAssessment.zone) + (selectedFederalDetail.row.regionalRegistrationOperational ? " · оперативно" : federalPreliminaryFrloz(selectedFederalDetail.row) ? " · предварительно" : "")}</strong><span>{selectedFederalAssessment.volume ?? selectedFederalAssessment.deviation}</span>{federalInContract(selectedFederalDetail.row) && <small>В контракте · отдельный признак</small>}</article>
                   </div>
-                  {!(selectedFederalDetail.source === "collegium" && federalTvspCardIds.has(selectedFederalDetail.row.id)) && <p className="sourceDataNote"><b>Источник регионального факта:</b> {selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? moData[selectedFederalDetail.row.regionalId]?.note : selectedFederalDetail.row.sourceNote ?? "Региональный факт сохранён в перечне федерального контроля. Отдельная первичная выгрузка для этого показателя не подключена."}</p>}
+                  {!(selectedFederalDetail.source === "collegium" && federalTvspCardIds.has(selectedFederalDetail.row.id)) && <p className="sourceDataNote"><b>Источник регионального факта:</b> {selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? moData[selectedFederalDetail.row.regionalId]?.note : (selectedFederalDetail.key === "federal:agreement:36" ? selectedFederalDetail.row.sourceNote?.replace(/ Должники по регистрации СЭМД за октябрь:.*?(?= Комментарий о выполнении|$)/u, "") : selectedFederalDetail.row.sourceNote) ?? "Региональный факт сохранён в перечне федерального контроля. Отдельная первичная выгрузка для этого показателя не подключена."}</p>}
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "6" && <FrlozTypesTable />}
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "8" && <FrlloOctoberTable />}
                   <SemdLinkedReference metric={selectedFederalDetail.key} />
@@ -9413,9 +9416,20 @@ export default function Home() {
                       <h2>ФАП и ФП по медицинским организациям</h2>
                       <p>Оперативная выгрузка СЭМД: {moData.fapSemdCount.period}. Нулевые ФАП/ФП требуют проверки OID и статуса подключения. Это отдельный срез: из него нельзя рассчитать факт 99% по соглашению № 36 без сопоставимого перечня подключённых ФАП/ФП.</p>
                       <div className="tableWrap"><table className="matrix"><thead><tr><th>МО</th><th>ФАП/ФП в выгрузке</th><th>Без СЭМД</th><th>СЭМД</th></tr></thead><tbody>
-                        {[...moData.fapSemdCount.rows].sort((a, b) => (b.zeroUnits ?? 0) - (a.zeroUnits ?? 0) || a.name.localeCompare(b.name, "ru")).map((row) => <tr key={row.name}><td>{row.name}</td><td>{row.units ?? "Нет данных"}</td><td>{row.zeroUnits ?? "Нет данных"}</td><td>{row.fact === null ? "Нет данных" : format(row.fact, 0)}</td></tr>)}
+                        {[...moData.fapSemdCount.rows].sort((a, b) => (b.zeroUnits ?? 0) - (a.zeroUnits ?? 0) || a.name.localeCompare(b.name, "ru")).map((row) => <tr key={row.name}><td>{row.name}</td><td>{row.units ?? "Нет данных"}</td><td>{(row.zeroUnits ?? 0) > 0 ? <details><summary style={{cursor:"pointer"}}>{row.zeroUnits} · ФАП/ФП</summary>{row.zeroUnitDetails?.length ? <><table className="matrix"><thead><tr><th>ФАП/ФП</th><th>OID</th><th>МО</th></tr></thead><tbody>{row.zeroUnitDetails.map((unit, index) => <tr key={index}><td>{unit.name ?? "Нет наименования"}</td><td style={{overflowWrap:"anywhere"}}>{unit.oid ?? "Нет OID"}</td><td>{row.name}</td></tr>)}</tbody></table>{row.zeroUnitDetails.length !== row.zeroUnits && <p>Детализация неполная: {row.zeroUnitDetails.length} из {row.zeroUnits}.</p>}</> : <p>Нет детализации за {moData.fapSemdCount.period}. Нужен первичный отчёт по подразделениям.</p>}</details> : row.zeroUnits ?? "Нет данных"}</td><td>{row.fact === null ? "Нет данных" : format(row.fact, 0)}</td></tr>)}
                       </tbody></table></div>
                       <p>{moData.fapSemdCount.note}</p>
+                      <details><summary style={{cursor:"pointer"}}>Федеральный контроль за октябрь 2026 — 4 ФАП (исторический срез)</summary>
+                        <p>Источник: МЗ РФ, «Показатели которые не можем отследить2.xlsx». Не относится к оперативной сводке за декабрь.</p>
+                        <div className="tableWrap"><table className="matrix"><thead><tr><th>ФАП</th><th>OID ФАП</th><th>МО</th></tr></thead><tbody>
+                          {[
+                            ["Абалачинский ФАП", "1.2.643.5.1.13.13.12.2.16.1058.0.74160", "Менделеевская ЦРБ"],
+                            ["Кушкетбашский ФАП", "1.2.643.5.1.13.13.12.2.16.1081.0.87675", "Балтасинская ЦРБ"],
+                            ["Абдул-Салмановский ФАП", "1.2.643.5.1.13.13.12.2.16.1161.0.88387", "Базарно-Матакская ЦРБ"],
+                            ["Тюгульбаевский ФАП", "1.2.643.5.1.13.13.12.2.16.1161.0.88419", "Базарно-Матакская ЦРБ"],
+                          ].map(([name, oid, organization]) => <tr key={oid}><td>{name}</td><td>{oid}</td><td>{organization}</td></tr>)}
+                        </tbody></table></div>
+                      </details>
                     </div>
                   )}
                   {selectedFederalDetail.row.semdEvidence && (
