@@ -6056,7 +6056,16 @@ export default function Home() {
       const fact = calculatedIndicatorById.errors?.fact;
       return fact === null || fact === undefined ? "Нет данных" : format(fact, 0);
     }
-    return sidebarMetricValue(item.target);
+    const monthlyValue = sidebarMetricValue(item.target);
+    if (!item.target.startsWith("doctor500_")) return monthlyValue;
+    const operational = physicianWeeklySnapshot.summary[item.target];
+    const operationalFact = operational && operational.denominator > 0
+      ? (operational.numerator / operational.denominator) * 100
+      : null;
+    const operationalValue = operationalFact !== null && Number.isFinite(operationalFact)
+      ? `${format(operationalFact, 2)}%`
+      : "—";
+    return `${monthlyValue === "Нет данных" ? "—" : monthlyValue} / ${operationalValue}`;
   };
   const toggleMetricGroup = (id: string) => setOpenMetricGroups((current) => {
     const next = new Set(current);
@@ -6484,7 +6493,10 @@ export default function Home() {
                             title={item.row?.name ?? item.shortName}
                           >
                             <span>{item.shortName}</span>
-                            <b>{indicatorMenuValue(item)}</b>
+                            <b
+                              style={id.startsWith("doctor500_") ? { maxWidth: "none", whiteSpace: "nowrap", fontSize: "10.5px", fontVariantNumeric: "tabular-nums" } : undefined}
+                              title={id.startsWith("doctor500_") ? `Закрытый месяц: ${latestFullMonth.label} / оперативно на ${physicianWeeklySnapshot.periods?.[id]?.date ?? physicianWeeklySnapshot.date}` : undefined}
+                            >{indicatorMenuValue(item)}</b>
                           </button>;
                         })}
                       </div>}
