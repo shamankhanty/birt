@@ -70,7 +70,8 @@ test("latest three-day attachment cuts remain usable despite the five-day genera
   const active = filterActiveDatasetMap({egpu:historical.egpu, egpu2days:historical.egpu2days});
   for (const metric of ["egpu", "egpu2days"]) {
     const generalTrend = selectOperationalComparison(active[metric], []);
-    assert.equal(buildAttachmentMoInflow(generalTrend, historical.volume), null);
+    assert.equal(generalTrend.previousDate, "19.11.2026");
+    assert.deepEqual(buildAttachmentMoInflow(generalTrend, historical.volume), buildAttachmentMoInflow(active[metric], historical.volume));
     const incoming = buildAttachmentMoInflow(active[metric], historical.volume);
     assert.equal(incoming.count, 610);
     assert.equal(incoming.organizations, 82);

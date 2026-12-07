@@ -19,7 +19,7 @@ test('MAX compares the current export with the previous export without calling i
     assert.equal(op[id].previousDate, '04.12.2026');
     assert.equal(op[id].previousPeriod, '01.12–04.12.2026');
   }
-  assert.ok(page.includes('Оперативно — текущая выгрузка к срезу от 5 дней назад'));
+  assert.ok(page.includes('Оперативно — срез от 5 дней назад, иначе последний сопоставимый'));
   assert.ok(page.includes('Предыдущая выгрузка'));
   assert.ok(page.includes('Текущая выгрузка'));
   assert.ok(page.includes('Интервал и сопоставимость'));
