@@ -30,10 +30,12 @@ test("desktop primary menu mirrors mobile and brings methodology/FRMR out of dev
   assert.match(sidebar,/Другие разделы/);
   assert.match(sidebar,/Электронный путевой лист/);
   assert.match(sidebar,/В разработке/);
-  assert.match(sidebar,/История обновлений/);
+  assert.doesNotMatch(sidebar,/История обновлений/);
+  assert.doesNotMatch(mobile,/История обновлений/);
   assert.doesNotMatch(sidebar,/<span>11<\/span>\s*Все виды СЭМД/);
   assert.match(source, /\["semd", "Все виды СЭМД"\]/);
-  assert.match(sidebar,/Ошибки методик/);
+  assert.doesNotMatch(sidebar,/Ошибки методик/);
+  assert.doesNotMatch(mobile,/Ошибки методик/);
   assert.doesNotMatch(sidebar,/<span>12<\/span>\s*МАХ/u);
   assert.doesNotMatch(mobile,/\["max", "МАХ", "12"\]/u);
   assert.doesNotMatch(source,/tab === "max"/u);
@@ -44,4 +46,13 @@ test("month rating and methodology headings follow navigation; content remains a
   for (const tab of ["methods","frmr","remdErrors","waybill","ranking","hearings"]) {
     assert.match(source, new RegExp('tab === "'+tab+'"'), tab);
   }
+});
+
+test("legacy history and methodology audit remain accessible through existing deep links", () => {
+  const deepLinkTabs = source.slice(source.indexOf("const deepLinkTabs"), source.indexOf("function readDashboardDeepLink"));
+  assert.match(deepLinkTabs, /"history"/);
+  assert.match(deepLinkTabs, /"errors"/);
+  assert.match(source, /<h1>История обновлений<\/h1>/);
+  assert.match(source, /<h1>Ошибки методик<\/h1>/);
+  assert.match(source, /import methodologyAudit from "\.\/methodology-audit\.json"/);
 });
