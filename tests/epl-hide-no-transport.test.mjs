@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { excludeWaybillGroupsWithoutTransport } from "../lib/electronic-waybill-scope.js";
+import { excludeWaybillGroupsWithoutTransport, filterWaybillOrganizations, waybillOrganizationCategory, WAYBILL_ORGANIZATION_SCOPES } from "../lib/electronic-waybill-scope.js";
 
 const read = path => JSON.parse(fs.readFileSync(path, "utf8"));
 const october = read("app/electronic-waybill.json");
@@ -65,4 +65,31 @@ test("ЭПЛ: all view widgets use one filtered list; obsolete no-fleet selector
   assert.doesNotMatch(ui,/setWaybillStatus\("noFleet"\)/);
   assert.doesNotMatch(ui,/<option value="noFleet">/);
   assert.match(ui,/electronicWaybillWeekly\.current\.systemSummary\.vehiclesWithMovement/);
+});
+
+
+test("ЭПЛ: основной контур по умолчанию, 17 прочих учреждений по направлениям; два закрытых санатория исключены", () => {
+  const crosswalk = read("config/epl-mo-crosswalk.json");
+  const expected = crosswalk.organizations.filter(r=>r.status==="source-only" && waybillOrganizationCategory(r)!=="inactive").map(r=>r.sourceName).sort();
+  assert.deepEqual(filterWaybillOrganizations(weekly.current.rows,"other").map(r=>r.sourceName).sort(),expected);
+  for(const slice of [october,weekly.previous,weekly.current]){
+    const rows=slice.rows;
+    assert.equal(filterWaybillOrganizations(rows).length,104);
+    assert.equal(filterWaybillOrganizations(rows,"all").length,121);
+    assert.equal(filterWaybillOrganizations(rows,"other").length,17);
+    for(const [category,count] of Object.entries({education:10,childcare:1,special:3,information:2,supply:1}))
+      assert.equal(filterWaybillOrganizations(rows,category).length,count,category);
+    assert.equal(excludeWaybillGroupsWithoutTransport(filterWaybillOrganizations(rows)).length,104);
+    assert.equal(excludeWaybillGroupsWithoutTransport(filterWaybillOrganizations(rows,"all")).length,120);
+    assert.equal(rows.length,123);
+    assert.equal(rows.filter(r=>waybillOrganizationCategory(r)==="inactive").length,2);
+    assert.ok(filterWaybillOrganizations(rows,"all").every(r=>waybillOrganizationCategory(r)!=="inactive"));
+  }
+  assert.equal(waybillOrganizationCategory({name:"Спасская ЦРБ"}),"core");
+  assert.equal(WAYBILL_ORGANIZATION_SCOPES[0].value,"core");
+  assert.ok(!WAYBILL_ORGANIZATION_SCOPES.some(r=>r.value==="sanatorium"));
+  const ui=fs.readFileSync("app/page.tsx","utf8");
+  assert.match(ui,/\[waybillOrganizationScope, setWaybillOrganizationScope\] = useState\("core"\)/);
+  assert.match(ui,/filterWaybillOrganizations\([\s\S]*?waybillOrganizationScope/);
+  assert.match(ui,/value=\{waybillOrganizationScope\}/);
 });
