@@ -11,10 +11,10 @@ const validNumbers = Array.from({length:126},(_,i)=>i+1).filter(n=>![39,40,41].i
 const parseRows = src => src.raw.split(";").map(line=>line.split(",").map(Number));
 const detailTotals = src => fields.map((field,idx)=>parseRows(src).reduce((sum,r)=>sum+r[idx],0));
 
-test("monthly October and weekly November are separate observed periods", () => {
+test("monthly October and latest weekly are separate observed periods", () => {
   assert.equal(data.period,"01.10.2026–31.10.2026");
-  assert.equal(weekly.previous.period,"02.11.2026–08.11.2026");
-  assert.equal(weekly.current.period,"09.11.2026–15.11.2026");
+  assert.equal(weekly.previous.period,"23.11.2026–29.11.2026");
+  assert.equal(weekly.current.period,"30.11.2026–06.12.2026");
   const d = period => period.split("–").map(value=>{
     const [day,month,year] = value.split(".").map(Number);
     return Date.UTC(year,month-1,day);
@@ -37,23 +37,24 @@ test("regional October summary is not replaced by organizational waybill counts"
   assert.notEqual(data.summary.vehiclesWithWaybills,data.detail.waybills);
 });
 
-test("regional November summary uses exact source totals 09–15.11",()=>{
-  assert.deepEqual(weekly.current.systemSummary,{
-    organizations:126,vehicles:1673,vehiclesWithWaybills:1096,vehiclesWithMovement:965
-  });
-  assert.equal(weekly.current.detail.waybills,4963);
-  assert.equal(weekly.current.detail.driversWithWaybills,1724);
-  assert.equal(weekly.current.detail.vehiclesWithMovement,965);
-  assert.equal(weekly.current.detail.organizationsWithMovement,115);
-  assert.equal(weekly.current.detail.zeroMovementOrganizations,6);
-  assert.equal(weekly.current.detail.zeroVehicleOrganizations,2);
-  assert.ok(Math.abs(weekly.current.detail.movementShare-965/1673*100)<1e-10);
-  assert.equal(weekly.previous.systemSummary.vehiclesWithMovement,736);
-  assert.equal(weekly.previous.systemSummary.vehiclesWithWaybills,878);
-  assert.equal(weekly.previous.detail.waybills,3171);
+test("weekly regional headers and detail match both December 7 primary reports",()=>{
+  assert.deepEqual(weekly.previous.systemSummary,{organizations:123,vehicles:1643,vehiclesWithWaybills:1123,vehiclesWithMovement:995});
+  assert.deepEqual(weekly.current.systemSummary,{organizations:123,vehicles:1638,vehiclesWithWaybills:1135,vehiclesWithMovement:1012});
+  const expected=[[1643,468,1175,995,2304,353,521,5321,1821,3500,1764],[1638,468,1170,1012,2313,353,521,5314,1799,3515,1775]];
+  for(const [i,slice] of [weekly.previous,weekly.current].entries()){
+    assert.deepEqual(fields.map(f=>slice.rows.reduce((n,r)=>n+r[f],0)),expected[i]);
+    assert.equal(slice.detail.vehicles,slice.systemSummary.vehicles);
+    assert.equal(slice.detail.vehiclesWithMovement,slice.systemSummary.vehiclesWithMovement);
+    assert.equal(slice.detail.waybills,expected[i][7]);
+    assert.equal(slice.detail.driversWithWaybills,expected[i][10]);
+    assert.equal(slice.detail.organizationsWithMovement,[116,114][i]);
+    assert.equal(slice.detail.zeroMovementOrganizations,[5,7][i]);
+    assert.equal(slice.detail.zeroVehicleOrganizations,2);
+    assert.ok(Math.abs(slice.detail.movementShare-slice.systemSummary.vehiclesWithMovement/slice.systemSummary.vehicles*100)<1e-10);
+  }
 });
 
-test("123 groups and all 168 primary-source rows are preserved; missing 39–41 are not zeros",()=>{
+test("October retains 168 source rows; new weekly reports retain all 169 rows",()=>{
   for(const [slice,source] of [[data,octSource]]){
     assert.equal(source.declaredOrganizations,126);
     assert.equal(source.numberedGroups,123);
@@ -76,41 +77,58 @@ test("123 groups and all 168 primary-source rows are preserved; missing 39–41 
     assert.equal(slice.detail.vehicles,source.systemSummary.vehicles);
     assert.equal(slice.detail.vehiclesWithMovement,source.systemSummary.vehiclesWithMovement);
   }
-  assert.equal(weekly.current.rows.length,123);
-  assert.equal(weekly.current.detail.organizations,123);
-  assert.deepEqual(weekly.current.rows.map(r=>r.sourceNumber),validNumbers);
-  assert.equal(weekly.current.rows.reduce((n,r)=>n+r.components.length,0),168);
-  for(const row of weekly.current.rows) for(const field of fields)
-    assert.equal(row[field],row.components.reduce((n,c)=>n+c[field],0),`${row.sourceNumber}:${field}`);
-  assert.equal(weekly.previous.rows.length,123);
-  assert.deepEqual(weekly.missingCurrentGroups,[39,40,41]);
-  assert.match(weekly.periodCorrection,/39–41/);
+  for(const slice of [weekly.previous,weekly.current]){
+    assert.equal(slice.rows.length,123);
+    assert.equal(slice.detail.organizations,123);
+    assert.deepEqual(slice.rows.map(r=>r.sourceNumber),Array.from({length:123},(_,i)=>i+1));
+    assert.equal(slice.sourceRows,169);
+    assert.equal(slice.rows.reduce((n,r)=>n+r.components.length,0),169);
+    for(const row of slice.rows) for(const field of fields)
+      assert.equal(row[field],row.components.reduce((n,c)=>n+c[field],0),`${row.name}:${field}`);
+  }
+  assert.deepEqual(weekly.missingCurrentGroups,[]);
+  assert.match(weekly.periodCorrection,/169 строк/);
   assert.equal(data.quality.find(x=>x.field==="Состав организаций").difference,-3);
 });
 
-test("source names and all subsidiary rows retain matching attribution",()=>{
-  const before=weekly.previous.rows;
+test("source names and subsidiary membership retain attribution by organization identity",async()=>{
+  const registry=await read("app/mo-registry.json");
+  const crosswalk=await read("config/epl-mo-crosswalk.json");
+  const before=new Map(weekly.previous.rows.map(r=>[r.sourceName,r]));
+  const mapping=new Map(crosswalk.organizations.map(r=>[r.sourceName,r]));
+  assert.equal(before.size,123);
+  assert.equal(mapping.size,123);
+  assert.equal(new Set(weekly.current.rows.map(r=>r.name)).size,123);
   for(const row of weekly.current.rows){
-    const base=before.find(x=>x.sourceNumber===row.sourceNumber);
-    assert.ok(base,`no previous source group ${row.sourceNumber}`);
-    assert.equal(row.components.length,base.components.length,`changed membership in group ${row.sourceNumber}`);
-    for(let i=0;i<row.components.length;i++)
-      if(row.sourceNumber!==45)assert.equal(row.components[i].name,base.components[i].name);
+    const base=before.get(row.sourceName), item=mapping.get(row.sourceName);
+    assert.ok(base&&item,row.sourceName);
+    assert.equal(row.name,item.displayName);
+    assert.equal(base.name,row.name);
+    assert.deepEqual(row.components.map(c=>c.name),base.components.map(c=>c.name));
+    if(item.registryOid){
+      const org=registry.organizations.find(o=>o.oid===item.registryOid);
+      assert.ok(org,row.sourceName);
+      assert.equal(row.name,org.shortName);
+    }
   }
-  for(const row of [data.rows.find(x=>x.sourceNumber===45),weekly.current.rows.find(x=>x.sourceNumber===45)])
-    assert.equal(row.name,'ГАУЗ "Городская детская больница №1 имени М.Ш.Уразаевой"');
-  const kazan=weekly.current.rows.find(x=>x.sourceNumber===110);
+  assert.equal(data.rows.find(x=>x.sourceNumber===45).name,'ГАУЗ "Городская детская больница №1 имени М.Ш.Уразаевой"');
+  assert.equal(weekly.current.rows.find(x=>x.sourceName.includes("Уразаевой")).name,"ДГБ № 1 г.Казань");
+  const kazan=weekly.current.rows.find(x=>x.name==="ССМП г.Казань");
   assert.equal(kazan.vehicles,111);
-  assert.equal(kazan.moved,87);
+  assert.equal(kazan.moved,82);
   assert.equal(kazan.components.length,10);
-  assert.equal(kazan.components.reduce((sum,c)=>sum+c.moved,0),87);
+  assert.equal(kazan.components.reduce((sum,c)=>sum+c.moved,0),82);
+  assert.ok(weekly.current.rows.some(x=>x.name==="Спасская ЦРБ"));
+  assert.ok(weekly.current.rows.some(x=>x.name==="РКБ МЗ РТ"));
 });
 
-test("UI names October, flags 126/123 discrepancy and avoids an invented plan",async()=>{
+test("UI preserves October discrepancy, current comparison by name and avoids an invented plan",async()=>{
   const page=await readFile(new URL("../app/page.tsx",import.meta.url),"utf8");
   assert.match(page,/Закрытый октябрь показан отдельно/u);
   assert.match(page,/data-testid="epl-source-perimeter-warning"/u);
   assert.equal(data.plan,null);
-  assert.ok(weekly.comparisonRule.includes("02–08"));
-  assert.ok(weekly.comparisonRule.includes("09–15"));
+  assert.match(page,/previousWaybillByName\.get\(row\.name\)/);
+  assert.doesNotMatch(page,/previousWaybillByNumber/);
+  assert.ok(weekly.comparisonRule.includes("23–29"));
+  assert.ok(weekly.comparisonRule.includes("30.11–06.12"));
 });

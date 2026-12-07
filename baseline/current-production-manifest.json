@@ -6,7 +6,7 @@
   "files": {
     "app/contract-semd-monitoring.json": "0c1880605fb5f27758be179cbc39e237eccdb188f6ff0eb0b0aefb43d0e5097d",
     "app/egpu-attachment-volume-snapshots.json": "a52d5fafe5912848d21d963c542169e569cf484f36be1f2571c272f8317a21de",
-    "app/electronic-waybill-weekly.json": "133fda40d54392ea3763a47834800f032f8d3b3e48141b943cdb8af247580f14",
+    "app/electronic-waybill-weekly.json": "aa331f90c7f5a319319dce81fd40ca8c5806001202e77869dbfb2ed14c90f7ee",
     "app/electronic-waybill.json": "742d3fa047467913da6d1fbc8abe10ad14eda7001cca63a3c3248783d23bc494",
     "app/error-categories.json": "6274372c3745fd3c05087461bdcf497928a2f2417fad02fa38cd9bf8b63feec5",
     "app/error-cumulative.json": "990fd032ac3c15345a9d0cb87535314aac2bd3fbe277f64a5239a00019647fdd",

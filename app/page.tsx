@@ -4986,11 +4986,11 @@ export default function Home() {
       Math.max(1, electronicWaybillWeekly.current.systemSummary.vehicles)) * 100 -
     (electronicWaybillWeekly.previous.systemSummary.vehiclesWithWaybills /
       Math.max(1, electronicWaybillWeekly.previous.systemSummary.vehicles)) * 100;
-  const previousWaybillByNumber = useMemo(
+  const previousWaybillByName = useMemo(
     () =>
       new Map(
         electronicWaybillWeekly.previous.rows.map((row) => [
-          row.sourceNumber,
+          row.name,
           row,
         ]),
       ),
@@ -5066,12 +5066,12 @@ export default function Home() {
                 (r) =>
                   r.vehicles > 0 &&
                   r.moved === 0 &&
-                  (previousWaybillByNumber.get(r.sourceNumber)?.moved ?? 0) > 0,
+                  (previousWaybillByName.get(r.name)?.moved ?? 0) > 0,
               )
             : [],
       },
     ],
-    [waybillRows, waybillMode, previousWaybillByNumber],
+    [waybillRows, waybillMode, previousWaybillByName],
   );
   const visibleWaybillRows = useMemo(() => {
     const value = (row: WaybillRow) => {
@@ -5084,7 +5084,7 @@ export default function Home() {
           ] ?? 0
         );
       if (waybillSortKey === "weekDelta") {
-        const previous = previousWaybillByNumber.get(row.sourceNumber);
+        const previous = previousWaybillByName.get(row.name);
         return previous &&
           previous.movementShare !== null &&
           row.movementShare !== null
@@ -5119,7 +5119,7 @@ export default function Home() {
     waybillStatus,
     waybillSortKey,
     waybillSortDirection,
-    previousWaybillByNumber,
+    previousWaybillByName,
   ]);
   const setWaybillSort = (key: WaybillSortKey) => {
     if (waybillSortKey === key)
@@ -8689,7 +8689,7 @@ export default function Home() {
                         influence = waybillRegionalNonMovementImpact(row, waybillRegionalVehicles),
                         previous =
                           waybillMode === "week"
-                            ? previousWaybillByNumber.get(row.sourceNumber)
+                            ? previousWaybillByName.get(row.name)
                             : null,
                         persistent = Boolean(
                           previous && previous.moved === 0 && row.moved === 0,
@@ -8912,7 +8912,7 @@ export default function Home() {
                           : null;
                       const previous =
                         waybillMode === "week"
-                          ? previousWaybillByNumber.get(row.sourceNumber)
+                          ? previousWaybillByName.get(row.name)
                           : null;
                       const movedDelta = previous
                         ? row.moved - previous.moved

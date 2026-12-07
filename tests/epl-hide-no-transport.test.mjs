@@ -8,17 +8,18 @@ const october = read("app/electronic-waybill.json");
 const weekly = read("app/electronic-waybill-weekly.json");
 const zeroSourceNumbers = [75, 118];
 
-test("ЭПЛ: only the two confirmed no-transport groups are hidden in October and November", () => {
-  for (const slice of [october, weekly.current]) {
+test("ЭПЛ: only confirmed no-transport groups are hidden in each period", () => {
+  for (const slice of [october, weekly.previous, weekly.current]) {
     assert.equal(slice.rows.length, 123, "Accepted source remains complete");
     const zero = slice.rows.filter(r => r.vehicles === 0);
-    assert.deepEqual(zero.map(r => r.sourceNumber).sort((a,b)=>a-b), zeroSourceNumbers);
+    if(slice===october) assert.deepEqual(zero.map(r => r.sourceNumber).sort((a,b)=>a-b), zeroSourceNumbers);
+    else assert.deepEqual(zero.map(r=>r.name).sort(),["База медицинского обеспечения", 'ГАУЗ "Республиканский детский психоневрологический санаторий"'].sort());
     const visible = excludeWaybillGroupsWithoutTransport(slice.rows);
     assert.equal(visible.length, 121);
     assert.ok(visible.every(r => r.vehicles > 0));
     assert.ok(visible.some(r => r.vehicles > 0 && r.moved === 0),
       "МО с транспортом без движения остаются под контролем");
-    assert.ok(!visible.some(r => zeroSourceNumbers.includes(r.sourceNumber)));
+    assert.ok(!visible.some(r => zero.some(z=>z.name===r.name)));
     assert.ok(zero.every(r => r.moved === 0 && r.waybills === 0));
     assert.equal(visible.reduce((s,r)=>s+r.vehicles,0),slice.detail.vehicles,
       "0 ТС do not change fleet totals");
@@ -30,11 +31,11 @@ test("ЭПЛ: only the two confirmed no-transport groups are hidden in October a
 test("ЭПЛ: organization/source perimeter and regional header totals remain authoritative", () => {
   assert.equal(october.summary.organizations,126);
   assert.equal(october.summary.vehicles,1693);
-  assert.equal(weekly.current.systemSummary.organizations,126);
-  assert.equal(weekly.current.systemSummary.vehicles,1673);
+  assert.equal(weekly.current.systemSummary.organizations,123);
+  assert.equal(weekly.current.systemSummary.vehicles,1638);
   assert.equal(october.detail.organizations,123);
   assert.equal(weekly.current.detail.organizations,123);
-  assert.deepEqual(weekly.missingCurrentGroups,[39,40,41]);
+  assert.deepEqual(weekly.missingCurrentGroups,[]);
   assert.equal(october.detail.zeroVehicleOrganizations,2);
   assert.equal(weekly.current.detail.zeroVehicleOrganizations,2);
   assert.equal(weekly.previous.rows.length,123,"Previous weeks are kept for comparison");

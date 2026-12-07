@@ -13,14 +13,15 @@ const weekly = JSON.parse(fs.readFileSync(new URL('../app/electronic-waybill-wee
 const monthly = JSON.parse(fs.readFileSync(new URL('../app/electronic-waybill.json', import.meta.url),'utf8'));
 
 for (const [period, slice, regionalTotal] of [
-  ['неделя 09–15.11', weekly.current, weekly.current.systemSummary.vehicles],
+  ['неделя 30.11–06.12', weekly.current, weekly.current.systemSummary.vehicles],
   ['октябрь', monthly, monthly.summary.vehicles],
 ]) {
   test(`ЭПЛ: вклад в региональную долю и состав топ-10 — ${period}`, () => {
     const rows = excludeWaybillGroupsWithoutTransport(slice.rows);
     const ranked = rankWaybillByRegionalImpact(rows,regionalTotal);
     assert.equal(ranked.length,10);
-    assert.equal(ranked[0].sourceNumber,period.startsWith('неделя')?123:110);
+    if(period.startsWith('неделя')) assert.equal(ranked[0].name,'ССМП г.Казань');
+    else assert.equal(ranked[0].sourceNumber,110);
     assert.ok(ranked.every(row=>row.vehicles>0 && row.moved<row.vehicles));
     assert.ok(ranked.every((row,index)=>index===0 ||
       waybillUnrecordedMovement(ranked[index-1])>=waybillUnrecordedMovement(row)),
