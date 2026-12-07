@@ -6051,15 +6051,17 @@ export default function Home() {
     }))
     .filter((group) => group.items.length > 0);
   const indicatorMenuValue = (item: (typeof indicatorMenuGroups)[number]["items"][number]) => {
-    if (item.source !== "regional" && item.row) {
-      const fact = assessFederalPlan(item.row).fact;
-      return fact === "—" ? "Нет данных" : fact;
-    }
-    if (item.target === "errors") {
-      const fact = calculatedIndicatorById.errors?.fact;
-      return fact === null || fact === undefined ? "Нет данных" : format(fact, 0);
-    }
-    const monthlyValue = sidebarMetricValue(item.target);
+    const monthlyValue = (() => {
+      if (item.source !== "regional" && item.row) {
+        const fact = assessFederalPlan(item.row).fact;
+        return fact === "—" ? "Нет данных" : fact;
+      }
+      if (item.target === "errors") {
+        const fact = calculatedIndicatorById.errors?.fact;
+        return fact === null || fact === undefined ? "Нет данных" : format(fact, 0);
+      }
+      return sidebarMetricValue(item.target);
+    })();
     if (!item.target.startsWith("doctor500_")) return monthlyValue;
     const operational = physicianWeeklySnapshot.summary[item.target];
     const operationalFact = operational && operational.denominator > 0

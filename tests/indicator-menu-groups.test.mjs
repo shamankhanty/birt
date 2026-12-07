@@ -82,22 +82,33 @@ test('compact menu contains indicator names and factual values, with dual values
   assert.match(styles, /\.sidebar\.matrixWorkspace \.sideMetricGroup\{[^}]*flex:0 0 auto/u);
 });
 
-test('physician 500+ menu keeps the monthly value and adds the current operational percentage', () => {
+
+test('physician 500+ menu keeps the monthly value and adds the current operational percentage for real Collegium menu items', () => {
   const block = page.slice(page.indexOf('const indicatorMenuValue ='), page.indexOf('const toggleMetricGroup ='));
-  assert.match(block, /const monthlyValue = sidebarMetricValue\(item.target\)/u);
-  assert.match(block, /if \(!item.target.startsWith\("doctor500_"\)\) return monthlyValue/u);
-  assert.match(block, /physicianWeeklySnapshot.summary\[item.target\]/u);
-  assert.match(block, /operational.denominator > 0/u);
-  assert.match(block, /\(operational.numerator \/ operational.denominator\) \* 100/u);
-  assert.match(block, /Number.isFinite\(operationalFact\)/u);
-  assert.match(block, /format\(operationalFact, 2\)/u);
-  assert.match(block, /return `\$\{monthlyValue === "Нет данных" \? "—" : monthlyValue\} \/ \$\{operationalValue\}`/u);
-  const items = groups.flatMap(group => group.items).filter(item => item.target.startsWith('doctor500_'));
-  assert.equal(items.length, 9);
-  const monthly = read('app/physician-metrics.json').datasets;
+  const body = block.slice(block.indexOf('=> {') + 4, block.lastIndexOf('};'));
   const operational = read('app/physician-weekly-snapshot.json').summary;
-  for (const item of items) {
-    assert.ok(monthly[item.target]?.summary);
-    assert.ok(operational[item.target]);
+  const format = (n, digits) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: digits }).format(n);
+  const indicatorMenuValue = new Function(
+    'item', 'assessFederalPlan', 'sidebarMetricValue', 'calculatedIndicatorById', 'physicianWeeklySnapshot', 'format', body
+  );
+  const items = groups.flatMap(group => group.items);
+  const physicianItems = items.filter(item => item.target.startsWith('doctor500_'));
+  assert.equal(physicianItems.length, 9);
+  const getValue = (item, summary = operational) => indicatorMenuValue(
+    item, () => ({ fact: '69,08%' }), () => '17%', { errors: { fact: 42 } }, { summary }, format
+  );
+  for (const item of physicianItems) {
+    assert.equal(item.source, 'collegium');
+    assert.ok(item.row);
+    const current = operational[item.target];
+    assert.ok(current && current.denominator > 0);
+    assert.equal(getValue(item), '69,08% / ' + format(current.numerator / current.denominator * 100, 2) + '%', item.target);
+    assert.equal(getValue(item, {}), '69,08% / —', item.target);
+    assert.equal(getValue(item, { [item.target]: { numerator: 0, denominator: 0 } }), '69,08% / —');
+    assert.equal(getValue(item, { [item.target]: { numerator: 0, denominator: 10 } }), '69,08% / 0%');
+  }
+  assert.equal(getValue(physicianItems.find(item => item.target === 'doctor500_pediatrician')), '69,08% / 1,02%');
+  for (const item of items.filter(item => !item.target.startsWith('doctor500_'))) {
+    assert.equal(getValue(item), item.source !== 'regional' && item.row ? '69,08%' : item.target === 'errors' ? '42' : '17%', item.target);
   }
 });
