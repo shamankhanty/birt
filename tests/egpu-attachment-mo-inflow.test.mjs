@@ -10,17 +10,17 @@ const mo = read("app/mo-data.json");
 const volume = read("app/egpu-attachment-volume-snapshots.json");
 const details = read("app/mo-detail-oids.json");
 
-test("30 November–3 December per-MO EPGU denominators reconcile exactly to the republic totals", () => {
+test("3–6 December per-MO EPGU denominators reconcile exactly to the republic totals", () => {
   for (const metric of ["egpu", "egpu2days"]) {
     const result = buildAttachmentMoInflow(mo[metric], volume);
     assert.ok(result, metric);
     assert.equal(result.organizations, 82);
-    assert.equal(result.count, 836);
-    assert.equal(result.previousDate, "30.11.2026");
-    assert.equal(result.currentDate, "03.12.2026");
-    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.current, 0), 51996);
-    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.previous, 0), 51160);
-    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.delta, 0), 836);
+    assert.equal(result.count, 293);
+    assert.equal(result.previousDate, "03.12.2026");
+    assert.equal(result.currentDate, "06.12.2026");
+    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.current, 0), 52289);
+    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.previous, 0), 51996);
+    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.delta, 0), 293);
     for (const [oid, row] of Object.entries(result.byOid)) {
       assert.equal(row.current, details[metric][oid]?.volume, `${metric}:${oid}`);
       assert.equal(row.previous, volume.previous.byOid[oid]);
@@ -31,12 +31,12 @@ test("30 November–3 December per-MO EPGU denominators reconcile exactly to the
 test("one request stream shared by egpu and egpu2days is not double-counted", () => {
   const result = buildAttachmentMoInflow(mo.egpu, volume);
   assert.deepEqual(result, buildAttachmentMoInflow(mo.egpu2days, volume));
-  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1163"].delta, 41); // GKB 7
-  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1074"].delta, 50); // GP 10
-  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1139"].delta, 23); // Zelenodolsk
-  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1093"].delta, 7); // Elabuga
-  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1123"].delta, 7);
-  assert.equal(Object.values(result.byOid).filter(row => row.delta < 0).length, 0);
+  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1163"].delta, 21); // GKB 7
+  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1074"].delta, 19); // GP 10
+  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1139"].delta, 8); // Zelenodolsk
+  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1093"].delta, 0); // Elabuga
+  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1123"].delta, 0);
+  assert.equal(Object.values(result.byOid).filter(row => row.delta < 0).length, 1);
 });
 
 test("stale cut, lost organization, null volume or sum mismatch disables estimates", () => {

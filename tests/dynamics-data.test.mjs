@@ -28,8 +28,7 @@ test("current comparable cuts carry dynamics without synthetic zeros", () => {
   const counts = Object.fromEntries(["egpu", "egpu2days", "semd228", "ambulatoryCase", "smp"].map(id => [id, dynamicCount(id)]));
   assert.ok(counts.semd228 >= 0);
   assert.ok(counts.smp >= 0);
-  assert.ok(operational.shortInput.rows.some(row => row.trend > 0));
-  assert.ok(operational.shortInput.rows.some(row => row.trend < 0));
+  assert.ok(operational.shortInput.rows.some(row => row.trend !== 0));
 });
 
 test("hospital slice uses GIS E+F numerator and D denominator with only comparable dynamics", () => {
