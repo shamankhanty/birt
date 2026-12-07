@@ -25,7 +25,7 @@ test("December MAX source through Dec 7 reconciles both metrics against Dec 4", 
     assert.equal(metric.republicPlan, plan);
     assert.equal(metric.plannedMoFact, planned);
     assert.equal(metric.rows.reduce((sum, row) => sum + (row.fact ?? 0), 0), planned);
-    assert.equal(metric.rows.filter((row) => row.fact === null).length, 3);
+    assert.equal(metric.rows.filter((row) => row.fact === null).length, 2);
     assert.equal(new Set(metric.rows.map((row) => row.oid)).size, metric.rows.length);
 
     const dgp6 = metric.rows.find((row) => row.oid.endsWith(".1066"));
@@ -35,6 +35,10 @@ test("December MAX source through Dec 7 reconciles both metrics against Dec 4", 
     const spassk = metric.rows.find((row) => row.oid.endsWith(".18650"));
     assert.equal(spassk.name, "Спасская ЦРБ");
     assert.equal(spassk.fact, id === "tmk" ? 8 : 3);
+
+    const gdb1 = metric.rows.find((row) => row.oid.endsWith(".1148"));
+    assert.equal(gdb1.fact, 0);
+    assert.equal(gdb1.previous, 0);
 
     assert.equal(current.date, "07.12.2026");
     assert.equal(current.period, "01.12–07.12.2026");

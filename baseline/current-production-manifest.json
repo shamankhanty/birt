@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "current-production",
   "promotedFrom": "December MAX report, corrected MO reconciliation, 01.12–07.12.2026",
-  "promotedAt": "2026-12-07T07:57:28.296Z",
+  "promotedAt": "2026-12-07T08:03:11.550Z",
   "files": {
     "app/contract-semd-monitoring.json": "0c1880605fb5f27758be179cbc39e237eccdb188f6ff0eb0b0aefb43d0e5097d",
     "app/egpu-attachment-volume-snapshots.json": "3b97654512a21882ba249da0bd117bd9dc7d623eef262009c95db5cde1010b46",
@@ -79,7 +79,7 @@
     "app/vitrina-archive-20261130-report.json": "ec4d3efac4924b246664c420567ae0afceb245d5707027d2f4f1810abd56bbc7",
     "app/indicator-owners.json": "d7e9090e6bb31c74e417d40c6fb293e093d41eb1d8419ddcbf9d0f12a387a2fa",
     "app/indicator-reference.json": "3b4bcc6500cad906cdfd908503cf76e0db7c121cee8c9db59ba7d4eaff9a77d6",
-    "app/max-semd40-current.json": "15a52c5246c1348e45e5ecd8bc2b6ace926293ce87f7438fd66c585f636de7fb",
+    "app/max-semd40-current.json": "3017d9dc8ad4df8fdd4c4ed85d7b0b66198aef64dfcc2443db55194b7007c5a3",
     "app/semd-summary-2026-12-02.json": "0e44b58a3634eedae8c5a74524f6267db9b777e2a363efc334dcb67595dfccf4",
     "app/gis-oms-operational.json": "b127eddba7ee44cc181c08323de5951767ae21e8d9be45970ef431ef57e6897b",
     "app/semd-summary-2026-11.json": "acae95790ad7467d40a5979c56fba7c7f17ca3ea6e90de37ddfbc53f8907aa6c",
