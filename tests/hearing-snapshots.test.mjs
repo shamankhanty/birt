@@ -33,8 +33,9 @@ test("missing source data is neutral in hearing influence",()=>{
   assert.match(source,/regionalContribution: null/);
 });
 
-test("navigation separates working and development sections and exposes history",()=>{
-  assert.match(source,/История обновлений/);
+test("navigation separates working and development sections and preserves archived history",()=>{
+  assert.match(source,/<h1>История обновлений<\/h1>/);
+  assert.doesNotMatch(source,/<span>10<\/span>\s*История обновлений/);
   assert.match(source,/sideDevelopment/);
   assert.match(source,/Электронный путевой лист/);
   assert.match(source,/hearingChangeFilter/);
