@@ -4986,11 +4986,11 @@ export default function Home() {
       Math.max(1, electronicWaybillWeekly.current.systemSummary.vehicles)) * 100 -
     (electronicWaybillWeekly.previous.systemSummary.vehiclesWithWaybills /
       Math.max(1, electronicWaybillWeekly.previous.systemSummary.vehicles)) * 100;
-  const previousWaybillByNumber = useMemo(
+  const previousWaybillByName = useMemo(
     () =>
       new Map(
         electronicWaybillWeekly.previous.rows.map((row) => [
-          row.sourceNumber,
+          row.name,
           row,
         ]),
       ),
@@ -4999,7 +4999,9 @@ export default function Home() {
   const waybillZone = (row: WaybillRow) =>
     row.vehicles === 0
       ? "noFleet"
-      : row.moved === 0
+      : waybillUnrecordedMovement(row) === null
+        ? "invalid"
+        : row.moved === 0
         ? "noMovement"
         : (row.movementShare ?? 0) >= 80
           ? "stable"
@@ -5007,7 +5009,7 @@ export default function Home() {
             ? "partial"
             : "low";
   const waybillComparable = useMemo(
-    () => waybillRows.filter((row) => row.vehicles > 0),
+    () => waybillRows.filter((row) => row.vehicles > 0 && waybillUnrecordedMovement(row) !== null),
     [waybillRows],
   );
   const waybillLeaders = useMemo(
@@ -5045,6 +5047,10 @@ export default function Home() {
   const waybillSignals = useMemo(
     () => [
       {
+        label: "Некорректные данные: ТС с движением больше всего ТС",
+        rows: waybillRows.filter((r) => r.moved > r.vehicles),
+      },
+      {
         label: "Путевые листы есть, движения нет",
         rows: waybillRows.filter((r) => r.waybills > 0 && r.moved === 0),
       },
@@ -5066,12 +5072,12 @@ export default function Home() {
                 (r) =>
                   r.vehicles > 0 &&
                   r.moved === 0 &&
-                  (previousWaybillByNumber.get(r.sourceNumber)?.moved ?? 0) > 0,
+                  (previousWaybillByName.get(r.name)?.moved ?? 0) > 0,
               )
             : [],
       },
     ],
-    [waybillRows, waybillMode, previousWaybillByNumber],
+    [waybillRows, waybillMode, previousWaybillByName],
   );
   const visibleWaybillRows = useMemo(() => {
     const value = (row: WaybillRow) => {
@@ -5079,18 +5085,21 @@ export default function Home() {
         return cleanMoName(row.name).toLocaleLowerCase("ru");
       if (waybillSortKey === "status")
         return (
-          { stable: 4, partial: 3, low: 2, noMovement: 1, noFleet: 0 }[
+          { stable: 4, partial: 3, low: 2, noMovement: 1, noFleet: 0, invalid: -1 }[
             waybillZone(row)
           ] ?? 0
         );
       if (waybillSortKey === "weekDelta") {
-        const previous = previousWaybillByNumber.get(row.sourceNumber);
+        const previous = previousWaybillByName.get(row.name);
         return previous &&
+          waybillUnrecordedMovement(row) !== null &&
+          waybillUnrecordedMovement(previous) !== null &&
           previous.movementShare !== null &&
           row.movementShare !== null
           ? row.movementShare - previous.movementShare
           : -Infinity;
       }
+      if (waybillSortKey === "movementShare" && waybillZone(row) === "invalid") return -Infinity;
       return row[waybillSortKey] ?? -Infinity;
     };
     return waybillRows
@@ -5119,7 +5128,7 @@ export default function Home() {
     waybillStatus,
     waybillSortKey,
     waybillSortDirection,
-    previousWaybillByNumber,
+    previousWaybillByName,
   ]);
   const setWaybillSort = (key: WaybillSortKey) => {
     if (waybillSortKey === key)
@@ -8621,7 +8630,7 @@ export default function Home() {
                 <b>Контроль состава:</b> {waybillMode === "week"
                   ? electronicWaybillWeekly.periodCorrection
                   : "В октябрьском отчёте указано 126 организаций, но имеются 123 номерные группы: 39–41 отсутствуют. Их показатели не заменяются нулём."}{" "}
-                В детализации скрыты только группы с 0 ТС; исходный региональный итог не пересчитывается.
+                В детализации скрыты только группы с 0 ТС; исходный региональный итог не пересчитывается. Некорректные строки (ТС с движением больше всех ТС) сохранены в таблице, исключены из рейтингов и зон выполнения.
               </p>
               <section
                 className="waybillZones"
@@ -8691,7 +8700,7 @@ export default function Home() {
                         influence = waybillRegionalNonMovementImpact(row, waybillRegionalVehicles),
                         previous =
                           waybillMode === "week"
-                            ? previousWaybillByNumber.get(row.sourceNumber)
+                            ? previousWaybillByName.get(row.name)
                             : null,
                         persistent = Boolean(
                           previous && previous.moved === 0 && row.moved === 0,
@@ -8773,6 +8782,7 @@ export default function Home() {
                   <option value="partial">Частично · 30–79%</option>
                   <option value="low">Низко · 1–29%</option>
                   <option value="noMovement">Нет движения · 0%</option>
+                  <option value="invalid">Некорректные данные</option>
                 </select>
                 <span className="sortHint">
                   Нажмите заголовок столбца для сортировки
@@ -8914,13 +8924,14 @@ export default function Home() {
                           : null;
                       const previous =
                         waybillMode === "week"
-                          ? previousWaybillByNumber.get(row.sourceNumber)
+                          ? previousWaybillByName.get(row.name)
                           : null;
-                      const movedDelta = previous
+                      const validComparison = previous && waybillUnrecordedMovement(previous) !== null && waybillUnrecordedMovement(row) !== null;
+                      const movedDelta = previous && validComparison
                         ? row.moved - previous.moved
                         : null;
                       const shareDelta =
-                        previous &&
+                        previous && validComparison &&
                         previous.movementShare !== null &&
                         row.movementShare !== null
                           ? row.movementShare - previous.movementShare
@@ -8932,6 +8943,7 @@ export default function Home() {
                         low: "Низко",
                         noMovement: "Нет движения",
                         noFleet: "Нет данных по ТС",
+                        invalid: "Некорректные данные",
                       }[zone];
                       return (
                         <tr key={row.sourceNumber}>
@@ -8983,12 +8995,14 @@ export default function Home() {
                                     : ""
                               }
                             >
-                              {row.movementShare === null
-                                ? "—"
-                                : `${format(row.movementShare, 2)}%`}
+                              {zone === "invalid"
+                                ? "Некорректно"
+                                : row.movementShare === null
+                                  ? "—"
+                                  : `${format(row.movementShare, 2)}%`}
                             </b>
                             <small>
-                              {row.moved} из {row.vehicles}
+                              {row.moved} из {row.vehicles}{zone === "invalid" ? " · исходные данные" : ""}
                             </small>
                           </td>
                           <td>
