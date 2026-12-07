@@ -11,7 +11,7 @@ const status = JSON.parse(fs.readFileSync(new URL("../baseline/archive/before-20
 
 test("indicator operational mode shows a dated comparison window", () => {
   assert.match(page, /useState<"operational" \| "month">\("operational"\)/u);
-  assert.match(page, /Оперативно — текущая выгрузка к срезу от 5 дней назад/u);
+  assert.match(page, /Оперативно — срез от 5 дней назад, иначе последний сопоставимый/u);
   assert.match(page, /Предыдущая выгрузка/u);
   assert.match(page, /Текущая выгрузка/u);
   assert.match(page, /<small>Разница<\/small>/u);
