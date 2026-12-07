@@ -28,6 +28,8 @@ import {
   waybillRegionalNonMovementImpact,
   waybillOrganizationNoMovementPercent,
   waybillUnrecordedMovement,
+  WAYBILL_ORGANIZATION_SCOPES,
+  filterWaybillOrganizations,
 } from "../lib/electronic-waybill-scope.js";
 import { maxHearingPlan, maxHearingDeficit } from "../lib/max-hearing-plan.js";
 import { planTransition } from "../lib/plan-transitions.js";
@@ -4593,6 +4595,7 @@ export default function Home() {
     useState<SortDirection>("asc");
   const [waybillQuery, setWaybillQuery] = useState("");
   const [waybillStatus, setWaybillStatus] = useState("all");
+  const [waybillOrganizationScope, setWaybillOrganizationScope] = useState("core");
   const [waybillMode, setWaybillMode] = useState<"week" | "month">("week");
   const [waybillSortKey, setWaybillSortKey] =
     useState<WaybillSortKey>("movementShare");
@@ -4970,11 +4973,14 @@ export default function Home() {
   };
   const waybillRows = useMemo(
     () => excludeWaybillGroupsWithoutTransport(
-      waybillMode === "week"
-        ? electronicWaybillWeekly.current.rows
-        : electronicWaybill.rows,
+      filterWaybillOrganizations(
+        waybillMode === "week"
+          ? electronicWaybillWeekly.current.rows
+          : electronicWaybill.rows,
+        waybillOrganizationScope,
+      ),
     ),
-    [waybillMode],
+    [waybillMode, waybillOrganizationScope],
   );
   const waybillMovementDelta =
     (electronicWaybillWeekly.current.systemSummary.vehiclesWithMovement /
@@ -8616,7 +8622,7 @@ export default function Home() {
                 <b>Контроль состава:</b> {waybillMode === "week"
                   ? electronicWaybillWeekly.periodCorrection
                   : "В октябрьском отчёте указано 126 организаций, но имеются 123 номерные группы: 39–41 отсутствуют. Их показатели не заменяются нулём."}{" "}
-                В детализации скрыты только группы с 0 ТС; исходный региональный итог не пересчитывается. Некорректные строки (ТС с движением больше всех ТС) сохранены в таблице, исключены из рейтингов и зон выполнения.
+                В детализации скрыты только группы с 0 ТС и организации вне выбранного контура; исходный региональный итог не пересчитывается. Некорректные строки (ТС с движением больше всех ТС) сохранены в таблице, исключены из рейтингов и зон выполнения.
               </p>
               <section
                 className="waybillZones"
@@ -8624,7 +8630,7 @@ export default function Home() {
               >
                 <div>
                   <b>Зоны использования</b>
-                  <span>проектные пороги для управленческого контроля</span>
+                  <span>проектные пороги · выбранный контур организаций</span>
                 </div>
                 <button onClick={() => setWaybillStatus("stable")}>
                   <i className="zoneStable" />
@@ -8747,7 +8753,7 @@ export default function Home() {
                 <div>
                   <p className="eyebrow">ДЕТАЛИЗАЦИЯ ПО ОРГАНИЗАЦИЯМ</p>
                   <h2>МО с транспортом</h2>
-                  <small>Организации с подтверждённым отсутствием ТС не отображаются</small>
+                  <small>Выбранный контур · организации с подтверждённым отсутствием ТС не отображаются</small>
                 </div>
                 <span>
                   {visibleWaybillRows.length} из {waybillRows.length}
@@ -8769,6 +8775,15 @@ export default function Home() {
                   <option value="low">Низко · 1–29%</option>
                   <option value="noMovement">Нет движения · 0%</option>
                   <option value="invalid">Некорректные данные</option>
+                </select>
+                <select
+                  aria-label="Тип учреждения ЭПЛ"
+                  value={waybillOrganizationScope}
+                  onChange={(e) => setWaybillOrganizationScope(e.target.value)}
+                >
+                  {WAYBILL_ORGANIZATION_SCOPES.map(({value,label}) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
                 </select>
                 <span className="sortHint">
                   Нажмите заголовок столбца для сортировки
