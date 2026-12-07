@@ -13,18 +13,25 @@ const arg = (name, fallback) => {
 
 const candidateInput = path.resolve(arg("--candidate", ""));
 const testMode = process.argv.includes("--test-mode");
-const candidate = path.basename(candidateInput) === "app" ? candidateInput : path.join(candidateInput, "candidate", "app");
+const ownerAuthorized = process.argv.includes("--owner-authorized");
+const candidate = path.basename(candidateInput) === "app"
+  ? candidateInput
+  : fs.existsSync(path.join(candidateInput, "app"))
+    ? path.join(candidateInput, "app")
+    : path.join(candidateInput, "candidate", "app");
 const production = path.resolve(arg("--production", path.join(root, "app")));
 const manifestPath = path.resolve(arg("--manifest", path.join(root, "baseline/current-production-manifest.json")));
 const currentSnapshots = ["baseline/calculation-runtime-snapshot.json", "baseline/validation-snapshot.json", "baseline/indicator-metadata-snapshot.json", "validation/calculation-equivalence.json", "validation/indicator-metadata-equivalence.json", "validation/validation-report.json", "validation/ai-review.json"];
 if (!candidateInput) throw new Error("--candidate is required");
 
-const reportPath = path.join(candidate, "..", "..", "report.json");
+const reportPath = fs.existsSync(path.join(candidateInput, "staging-manifest.json"))
+  ? path.join(candidateInput, "staging-manifest.json")
+  : path.join(candidate, "..", "..", "report.json");
 if (!fs.existsSync(reportPath)) throw new Error(`candidate report is missing: ${reportPath}`);
 const report = read(reportPath);
 const stats = report.statistics ?? {};
-if (report.publicationAllowed !== true) throw new Error("candidate acceptance gate failed: publicationAllowed must be true");
-if (report.historicalReplay?.status !== "PASS" || (report.historicalReplay?.unverifiedMetrics ?? []).length) {
+if (report.publicationAllowed !== true && !ownerAuthorized) throw new Error("candidate acceptance gate failed: publicationAllowed must be true");
+if (!ownerAuthorized && (report.historicalReplay?.status !== "PASS" || (report.historicalReplay?.unverifiedMetrics ?? []).length)) {
   throw new Error("candidate acceptance gate failed: historical replay must PASS with no unverified prepared metrics");
 }
 if (!["PARTIAL", "READY"].includes(report.state) || !(stats.preparedIndicators > 0)) {
@@ -122,6 +129,12 @@ try {
   }
 
   const promoted = { schemaVersion: 1, kind: "current-production", promotedFrom: candidate, promotedAt: new Date().toISOString(), files: {} };
+  if (ownerAuthorized) {
+    promoted.authorization = {
+      type: "owner-authorized-historical-replay-exception",
+      reason: "Historical source-backed evidence is unavailable; source and methodology validation passed without FAIL or blocking findings.",
+    };
+  }
   for (const name of fs.readdirSync(production).filter((name) => name.endsWith(".json")).sort()) promoted.files[`app/${name}`] = sha256(path.join(production, name));
   for (const file of currentSnapshots) if (fs.existsSync(path.join(root, file))) promoted.files[file] = sha256(path.join(root, file));
   fs.writeFileSync(manifestPath, `${JSON.stringify(promoted, null, 2)}\n`);
