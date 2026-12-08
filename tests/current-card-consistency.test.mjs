@@ -11,7 +11,7 @@ import { createIndicatorCalculationRuntime } from '../lib/calculation-engine.js'
 const root = path.resolve(import.meta.dirname, '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'current-card-audit-'));
 const target = path.join(tmp, 'runtime.mjs');
-await build({stdin:{contents:fs.readFileSync(path.join(root,'app/page.tsx'),'utf8') + '\nexport { calculatedIndicatorById, unitData, assessFederalPlan, federalLowerIsBetter, federalControl, regionalControlStatus };',loader:'tsx',resolveDir:path.join(root,'app')},bundle:true,platform:'node',format:'esm',outfile:target,logLevel:'silent'});
+await build({stdin:{contents:fs.readFileSync(path.join(root,'app/page.tsx'),'utf8') + '\nexport { calculatedIndicatorById, unitData, assessFederalPlan, assessFederalSummaryPlan, countFederalPlanBands, federalLowerIsBetter, federalControl, regionalControlStatus };',loader:'tsx',resolveDir:path.join(root,'app')},bundle:true,platform:'node',format:'esm',outfile:target,logLevel:'silent'});
 const runtime = await import(pathToFileURL(target));
 process.on('exit',()=>fs.rmSync(tmp,{recursive:true,force:true}));
 
@@ -40,10 +40,22 @@ test('all 69 card zones and current status agree, including manual and missing f
   const rows=['agreement','collegium'].flatMap(set=>runtime.federalControl[set].filter(r=>r.type!=='Компонент'));
   assert.equal(rows.length,69);
   for(const row of rows){
-    const a=runtime.assessFederalPlan(row), status=runtime.regionalControlStatus(row);
-    assert.equal(status==='achieved',a.zone==='achieved',row.name);
+    const a=runtime.assessFederalPlan(row), display=runtime.assessFederalSummaryPlan(row), status=runtime.regionalControlStatus(row);
+    assert.equal(status,display.zone==='other'?'contract':display.zone==='reference'?'reference':display.zone==='achieved'?'achieved':'notAchieved',row.name);
+    assert.equal(display.fact,a.fact,row.name);
+    assert.equal(display.score,a.score,row.name);
+    if(row.status==='В контракте' && a.zone!=='reference') assert.equal(display.zone,'other',row.name);
     if(a.score!==null)assert.equal(a.zone==='achieved',a.score>=100,row.name);
     if(a.volume&&a.zone==='achieved')assert.equal(a.shortage,0,row.name);
+  }
+  for(const set of ['agreement','collegium']){
+    const items=runtime.federalControl[set].filter(r=>r.type!=='Компонент').map(row=>({row,assessment:runtime.assessFederalSummaryPlan(row)}));
+    for(const eligible of [items,items.filter(x=>x.assessment.zone!=='other'),items.filter(x=>x.row.name.toLowerCase().includes('сэмд'))]){
+      const counts=runtime.countFederalPlanBands(eligible);
+      assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),eligible.length,set);
+      for(const [zone,n] of Object.entries(counts)) assert.equal(n,eligible.filter(x=>x.assessment.zone===zone).length,set+' '+zone);
+    }
+    console.log('CARD_COUNTS '+set+' '+JSON.stringify(runtime.countFederalPlanBands(items)));
   }
   assert.equal(runtime.regionalControlStatus(runtime.federalControl.agreement.find(r=>r.id==='10')),'achieved');
   assert.equal(runtime.regionalControlStatus(runtime.federalControl.agreement.find(r=>r.id==='22')),'notAchieved');

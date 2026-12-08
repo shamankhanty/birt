@@ -2723,15 +2723,15 @@ function regionalControlStatus(
   row: FederalControlRow,
   alternate?: FederalControlRow,
 ): Exclude<ExtendedStatus, "all"> {
-  if (row.regionalId && blockedIndicatorIds.has(row.regionalId)) return "noData";
+  if (row.regionalId && blockedIndicatorIds.has(row.regionalId)) return "contract";
   const effectiveRow = !row.regionalFact && alternate?.regionalFact
     ? { ...row, regionalFact: alternate.regionalFact, regionalPeriod: alternate.regionalPeriod }
     : row;
-  const assessment = assessFederalPlan(effectiveRow);
+  const assessment = assessFederalSummaryPlan(effectiveRow);
   if (assessment.zone === "achieved") return "achieved";
   if (["critical", "lag", "near"].includes(assessment.zone)) return "notAchieved";
   if (assessment.zone === "reference") return "reference";
-  return "noData";
+  return "contract";
 }
 
 function strictIndicatorKey(row: FederalControlRow) {
@@ -2770,7 +2770,7 @@ function federalPreliminaryFrloz(row: FederalControlRow) {
 }
 function federalDisplayStatus(zone: FederalPlanZone) {
   return zone === "achieved" ? "Достигнут"
-    : zone === "other" ? "Нет подтверждённых данных"
+    : zone === "other" ? "В контракте"
       : zone === "reference" ? "Справочно" : "Отклонение";
 }
 type FederalPlanZone = "critical" | "lag" | "near" | "achieved" | "other" | "reference";
@@ -2893,6 +2893,20 @@ function assessFederalPlan(row: FederalControlRow): FederalPlanAssessment {
   };
 }
 
+// Preserve the fact and its calculation; the summary uses one exclusive management band.
+function assessFederalSummaryPlan(row: FederalControlRow): FederalPlanAssessment {
+  const assessment = assessFederalPlan(row);
+  if (assessment.zone !== "reference" && federalInContract(row)) {
+    return { ...assessment, zone: "other" };
+  }
+  return assessment;
+}
+function countFederalPlanBands(items: { assessment: FederalPlanAssessment }[]) {
+  return items.reduce((acc, item) => {
+    acc[item.assessment.zone] += 1;
+    return acc;
+  }, { critical: 0, lag: 0, near: 0, achieved: 0, other: 0, reference: 0 });
+}
 function snapshotDate(period: string) {
   return (
     period.match(/(\d{2}\.\d{2}\.\d{4})$/)?.[1] ??
@@ -4604,13 +4618,13 @@ export default function Home() {
   const federalRows = useMemo(
     () =>
       federalControl[federalSet].filter((row) => {
-        const zone = assessFederalPlan(row).zone;
+        const zone = assessFederalSummaryPlan(row).zone;
         const displayStatus = federalDisplayStatus(zone);
         const statusMatches =
           federalStatus === "all" ||
           (federalStatus === "except-contract"
-            ? !federalInContract(row)
-            : federalStatus === "В контракте" ? federalInContract(row) : displayStatus === federalStatus);
+            ? zone !== "other"
+            : displayStatus === federalStatus);
         return (
           statusMatches &&
           (row.id + " " + row.name + " " + row.type)
@@ -4624,38 +4638,32 @@ export default function Home() {
   const federalPlanAll = useMemo(
     () => federalControl[federalSet]
       .filter((row) => row.type !== "Компонент")
-      .map((row) => ({ row, assessment: assessFederalPlan(row) })),
+      .map((row) => ({ row, assessment: assessFederalSummaryPlan(row) })),
     [federalSet],
   );
-  const federalPlanCounts = useMemo(() => federalPlanAll.reduce(
-    (acc, item) => {
-      acc[item.assessment.zone] += 1;
-      return acc;
-    },
-    { critical: 0, lag: 0, near: 0, achieved: 0, other: 0, reference: 0 },
-  ), [federalPlanAll]);
-  const showFederalReference = federalPlanCounts.reference > 0;
+  const federalPlanEligible = useMemo(() => {
+    const selectedIds = new Set(federalRows.map((row) => row.id));
+    return federalPlanAll.filter((item) => selectedIds.has(item.row.id));
+  }, [federalPlanAll, federalRows]);
+  const federalPlanCounts = useMemo(() => countFederalPlanBands(federalPlanEligible), [federalPlanEligible]);
+  const showFederalReference = federalPlanAll.some((item) => item.assessment.zone === "reference");
   const switchFederalSet = (next: typeof federalSet) => {
     setFederalSet(next);
     if (federalStatus === "Справочно") setFederalStatus("all");
     if (federalPlanBand === "reference") setFederalPlanBand("all");
   };
   const federalPlanVisible = useMemo(() => {
-    const selectedIds = new Set(federalRows.map((row) => row.id));
     const rank: Record<FederalPlanZone, number> = {
       critical: 0, lag: 1, near: 2, achieved: 3, other: 4, reference: 5,
     };
-    return federalPlanAll
-      .filter((item) =>
-        selectedIds.has(item.row.id) &&
-        (federalPlanBand === "all" || item.assessment.zone === federalPlanBand),
-      )
+    return federalPlanEligible
+      .filter((item) => federalPlanBand === "all" || item.assessment.zone === federalPlanBand)
       .sort((a, b) =>
         rank[a.assessment.zone] - rank[b.assessment.zone] ||
         (a.assessment.score ?? -1) - (b.assessment.score ?? -1) ||
         a.row.id.localeCompare(b.row.id, "ru", { numeric: true }),
       );
-  }, [federalPlanAll, federalRows, federalPlanBand]);
+  }, [federalPlanEligible, federalPlanBand]);
   const unifiedCatalog = useMemo<UnifiedRow[]>(() => {
     const rows: UnifiedRow[] = [];
     const byRegional = new Map<string, UnifiedRow>();
@@ -4779,8 +4787,8 @@ export default function Home() {
           (extendedCategory === "all" || category === extendedCategory) &&
           (extendedStatusFilter === "all" ||
             (extendedStatusFilter === "exceptContract"
-              ? !federalInContract(row)
-              : extendedStatusFilter === "contract" ? federalInContract(row) : status === extendedStatusFilter)) &&
+              ? status !== "contract"
+              : status === extendedStatusFilter)) &&
           factRangeMatches &&
           (row.id + " " + row.name + " " + (item.collegium?.id ?? ""))
             .toLowerCase()
@@ -4821,7 +4829,7 @@ export default function Home() {
     ).length,
   };
   const selectedFederalDetail = federalDetailCatalog.find((item) => item.key === federalDetailKey);
-  const selectedFederalAssessment = selectedFederalDetail ? assessFederalPlan(selectedFederalDetail.row) : null;
+  const selectedFederalAssessment = selectedFederalDetail ? assessFederalSummaryPlan(selectedFederalDetail.row) : null;
   const chooseDetailMetric = (key: string) => {
     if (key === "errors") {
       setFederalDetailKey(null);
@@ -4872,7 +4880,7 @@ export default function Home() {
       if (regionalStatus === "achieved") regionalAchieved += 1;
       else if (regionalStatus === "notAchieved") regionalNotAchieved += 1;
       else if (regionalStatus === "noData") noData += 1;
-      if (federalInContract(row)) contract += 1;
+      if (regionalStatus === "contract") contract += 1;
       const regional = row.regionalId
         ? calculatedIndicatorById[row.regionalId]
         : undefined;
@@ -6838,7 +6846,7 @@ export default function Home() {
                   ["lag", "Отставание", "80–94,9% плана"],
                   ["near", "Близко к плану", "95–99,9% плана"],
                   ["achieved", "План достигнут", "100% и более"],
-                  ["other", "Нет подтверждённых данных", "Нет сопоставимого факта"],
+                  ["other", "В контракте", "Реализуется · в том числе без подтверждённого факта"],
                   ["reference", "Справочно", "Справочные показатели источника"],
                 ] as const).filter(([zone]) => zone !== "reference" || showFederalReference).map(([zone, label, description]) => (
                   <button
@@ -6887,7 +6895,6 @@ export default function Home() {
                     ["Достигнут", "Достигнут"],
                     ["Отклонение", "Отклонение"],
                     ["В контракте", "В контракте"],
-                    ["Нет подтверждённых данных", "Нет подтверждённых данных"],
                     ["Справочно", "Справочно"],
                   ] as const).filter(([key]) => key !== "Справочно" || showFederalReference).map(([key, label]) => (
                     <button key={key} type="button" aria-pressed={federalStatus === key}
@@ -6908,11 +6915,11 @@ export default function Home() {
               <div className="federalPlanCardsIntro">
                 <div>
                   <h2>{federalPlanBand === "all" ? "Все показатели: от худших к выполненным" : (
-                    { critical: "Критическое отставание", lag: "Есть отставание", near: "Близко к плану", achieved: "План достигнут", other: "Нет подтверждённых данных", reference: "Справочно" }[federalPlanBand]
+                    { critical: "Критическое отставание", lag: "Есть отставание", near: "Близко к плану", achieved: "План достигнут", other: "В контракте", reference: "Справочно" }[federalPlanBand]
                   )}</h2>
                   <p>
                     Показано {federalPlanVisible.length} из {federalPlanAll.length} самостоятельных показателей.
-                    Цвет отражает исполнение индивидуального плана, а не абсолютный процент факта.
+                    Контрактные показатели и показатели без сопоставимого факта выделены в одну группу. Остальные цвета отражают исполнение индивидуального плана.
                   </p>
                 </div>
                 {federalPlanBand !== "all" && (
@@ -6929,10 +6936,9 @@ export default function Home() {
                         lag: "Есть отставание",
                         near: "Близко к плану",
                         achieved: "План достигнут",
-                        other: "Нет подтверждённых данных", reference: "Справочно",
+                        other: "В контракте", reference: "Справочно",
                       } as const)[assessment.zone]}</b>
                     </div>
-                    {federalInContract(row) && <small className="sourceDataNote">В контракте · отдельный признак</small>}
                     <h3>
                       <button
                         type="button"
@@ -6946,7 +6952,7 @@ export default function Home() {
                     <div className="federalPlanFacts">
                       <div>
                         <small>Факт РТ · {assessment.period}</small>
-                        <strong>{assessment.zone === "other" ? "Нет подтверждённых данных" : assessment.fact}</strong>
+                        <strong>{assessment.fact === "—" ? "Нет подтверждённого факта" : assessment.fact}</strong>
                       </div>
                       <div>
                         <small>План</small>
@@ -7048,7 +7054,7 @@ export default function Home() {
                             ? regional.fact
                             : (regional.quantity ?? regional.fact)
                           : null);
-                      const regionalAssessment = assessFederalPlan(row);
+                      const regionalAssessment = assessFederalSummaryPlan(row);
                        const regionalComparableToPlan =
                          (row.regionalManualStatus !== "reference" || federalPreliminaryFrloz(row)) && regionalValue !== null &&
                         planMetric.value !== null &&
@@ -7225,7 +7231,6 @@ export default function Home() {
                             <span className={`federalStatus ${fallbackTone}`}>
                               {fallbackStatus}{federalPreliminaryFrloz(row) ? " · предварительно" : ""}
                             </span>
-                            {federalInContract(row) && <small>В контракте</small>}
                           </td>
                         </tr>
                       );
@@ -9421,7 +9426,7 @@ export default function Home() {
                   <div className="federalDetailFacts">
                     <article><small>{selectedFederalDetail.row.regionalManualStatus === "reference" && !federalPreliminaryFrloz(selectedFederalDetail.row) ? "Справочный факт регистрации" : "Факт РТ"}</small><strong>{selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? selectedFederalAssessment.fact : selectedFederalDetail.row.regionalFact ?? "Нет данных"}</strong><span>{selectedFederalAssessment.period}</span></article>
                     <article><small>План</small><strong>{selectedFederalAssessment.plan}</strong><span>{selectedFederalAssessment.deviation}</span></article>
-                    <article><small>Статус исполнения</small><strong>{federalDisplayStatus(selectedFederalAssessment.zone) + (selectedFederalDetail.row.regionalRegistrationOperational ? " · оперативно" : federalPreliminaryFrloz(selectedFederalDetail.row) ? " · предварительно" : "")}</strong><span>{selectedFederalAssessment.volume ?? selectedFederalAssessment.deviation}</span>{federalInContract(selectedFederalDetail.row) && <small>В контракте · отдельный признак</small>}</article>
+                    <article><small>Статус исполнения</small><strong>{federalDisplayStatus(selectedFederalAssessment.zone) + (selectedFederalDetail.row.regionalRegistrationOperational ? " · оперативно" : federalPreliminaryFrloz(selectedFederalDetail.row) ? " · предварительно" : "")}</strong><span>{selectedFederalAssessment.volume ?? selectedFederalAssessment.deviation}</span></article>
                   </div>
                   {!(selectedFederalDetail.source === "collegium" && federalTvspCardIds.has(selectedFederalDetail.row.id)) && <p className="sourceDataNote"><b>Источник регионального факта:</b> {selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? moData[selectedFederalDetail.row.regionalId]?.note : (selectedFederalDetail.key === "federal:agreement:36" ? selectedFederalDetail.row.sourceNote?.replace(/ Должники по регистрации СЭМД за октябрь:.*?(?= Комментарий о выполнении|$)/u, "") : selectedFederalDetail.row.sourceNote) ?? "Региональный факт сохранён в перечне федерального контроля. Отдельная первичная выгрузка для этого показателя не подключена."}</p>}
                   {selectedFederalDetail.source === "agreement" && selectedFederalDetail.row.id === "6" && <FrlozTypesTable />}

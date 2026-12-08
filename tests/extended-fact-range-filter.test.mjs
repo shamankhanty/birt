@@ -10,10 +10,10 @@ const start = page.indexOf('{tab === "unified" && (');
 const end = page.indexOf('{tab === "ranking" && (', start);
 const summary = page.slice(start, end);
 
-test("section 01 shows four plan-attainment bands plus missing-data and reference categories", () => {
+test("section 01 shows four plan-attainment bands plus contract and reference categories", () => {
   assert.ok(start >= 0 && end > start, "section 01 must render");
   assert.match(page, /type FederalPlanZone = "critical" \| "lag" \| "near" \| "achieved" \| "other" \| "reference"/u);
-  for (const label of ["Критическое", "Отставание", "Близко к плану", "План достигнут", "Нет подтверждённых данных", "Справочно"]) {
+  for (const label of ["Критическое", "Отставание", "Близко к плану", "План достигнут", "В контракте", "Справочно"]) {
     assert.ok(summary.includes(label), "summary must include " + label);
   }
   assert.match(summary, /Менее 80% плана/u);
@@ -29,6 +29,9 @@ test("plan bands are non-overlapping, sortable and respect filters", () => {
   assert.match(page, /federalPlanBand === "all" \|\| item\.assessment\.zone === federalPlanBand/u);
   assert.match(page, /rank\[a\.assessment\.zone\] - rank\[b\.assessment\.zone\]/u);
   assert.match(page, /selectedIds\.has\(item\.row\.id\)/u);
+  assert.match(page, /countFederalPlanBands\(federalPlanEligible\)/u);
+  assert.match(page, /return federalPlanEligible\s*\.filter/u);
+  assert.doesNotMatch(summary, /Нет подтверждённых данных/u);
   assert.match(page, /federalLowerIsBetter\(row\)/u);
 });
 
@@ -62,23 +65,28 @@ const runtime = {
 };
 vm.runInNewContext(ts.transpileModule(
   page.slice(metricStart, metricEnd) + page.slice(assessmentStart, assessmentEnd) +
-    "\nglobalThis.assess = assessFederalPlan; globalThis.inContract = federalInContract; globalThis.displayStatus = federalDisplayStatus;",
+    "\nglobalThis.assess = assessFederalPlan; globalThis.inContract = federalInContract; globalThis.displayStatus = federalDisplayStatus; globalThis.summaryAssess = assessFederalSummaryPlan; globalThis.countBands = countFederalPlanBands;",
   { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } },
 ).outputText, runtime);
 const assess = runtime.assess;
 const base = {id:"11", type:"Дополнительный", name:"Заключение охранника", plan:"Да", federal:"Нет", status:"В контракте"};
 
-test("contract and performance are independent; registration counts cannot substitute for qualitative criteria", () => {
+test("raw assessment preserves evidence; summary contract band has priority", () => {
   const unknown = {...base, regionalFact:"4 584 СЭМД", regionalManualStatus:"reference"};
   assert.equal(assess(unknown).zone, "other");
   assert.equal(assess(unknown).score, null);
   assert.equal(runtime.inContract(unknown), true);
-  assert.equal(runtime.displayStatus(assess(unknown).zone), "Нет подтверждённых данных");
+  assert.equal(runtime.displayStatus(assess(unknown).zone), "В контракте");
   assert.equal(assess({...base, regionalManualStatus:"achieved"}).zone, "achieved");
   assert.equal(runtime.inContract({...base, regionalManualStatus:"achieved"}), true);
   assert.equal(assess({...base, regionalManualStatus:"notAchieved", regionalFact:"0 СЭМД"}).zone, "critical");
   assert.equal(runtime.inContract({...base, status:"Нет расчёта"}), false);
   assert.equal(assess({...base, status:"Нет расчёта"}).score, null);
+  for (const row of [unknown, {...base, regionalManualStatus:"achieved"}, {...base, regionalManualStatus:"notAchieved"}, {...base, status:"Нет расчёта"}]) {
+    assert.equal(runtime.summaryAssess(row).zone, "other");
+    assert.equal(runtime.summaryAssess(row).fact, assess(row).fact);
+    assert.equal(runtime.summaryAssess(row).score, assess(row).score);
+  }
 });
 
 test("FRLOZ preliminary deviation reports 24 of 35 and cannot claim verified achievement even at 35 of 35", () => {
@@ -107,6 +115,17 @@ test("production snapshot: mandatory agreement rows never enter the reference-on
     if (row.regionalManualStatus === "reference" && row.id !== "6") {
       assert.equal(assess(row).zone, "other", row.id);
       assert.equal(assess(row).score, null, row.id);
+    }
+  }
+  for (const id of ["6", "7", "8", "13", "19"]) {
+    assert.equal(runtime.summaryAssess(rows.find(row => row.id === id)).zone, "other", id);
+  }
+  for (const source of [rows, control.collegium.filter(row => row.type !== "Компонент")]) {
+    const items = source.map(row => ({row, assessment: runtime.summaryAssess(row)}));
+    for (const eligible of [items, items.filter(item => item.assessment.zone !== "other"), items.filter(item => item.row.id.includes("1"))]) {
+      const counts = runtime.countBands(eligible);
+      assert.equal(Object.values(counts).reduce((a,b) => a+b,0), eligible.length);
+      for (const [zone, count] of Object.entries(counts)) assert.equal(count, eligible.filter(item => item.assessment.zone === zone).length);
     }
   }
   const reference = control.collegium.find(row => row.id === "1.18.1");
