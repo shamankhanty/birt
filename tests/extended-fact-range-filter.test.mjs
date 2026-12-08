@@ -61,6 +61,7 @@ const assessmentEnd = page.indexOf("function snapshotDate(", assessmentStart);
 assert.ok(metricStart >= 0 && metricEnd > metricStart && assessmentStart >= 0 && assessmentEnd > assessmentStart);
 const runtime = {
   calculatedIndicatorById: {},
+  physicianWeeklySnapshot: {summary:{},periods:{}},
   format: (value, digits) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: digits }).format(value),
 };
 vm.runInNewContext(ts.transpileModule(
@@ -108,7 +109,7 @@ test("production snapshot: mandatory agreement rows never enter the reference-on
   const monthly = createSemdLinkedFacts(read("semd-summary-2026-11.json"), ...args);
   const operational = createSemdLinkedFacts(read("semd-summary.json"), ...args);
   const rows = control.agreement.filter(row => row.type !== "Компонент").map(row => ({
-    ...row, ...(row.id === "7" ? operational.patches[row.id] : monthly.patches[row.id]), status: row.status,
+    ...row, ...operational.patches[row.id], status: row.status,
   }));
   for (const row of rows) {
     assert.notEqual(assess(row).zone, "reference", "mandatory agreement row " + row.id);

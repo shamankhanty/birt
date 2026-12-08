@@ -11,7 +11,7 @@ import { createIndicatorCalculationRuntime } from '../lib/calculation-engine.js'
 const root = path.resolve(import.meta.dirname, '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'current-card-audit-'));
 const target = path.join(tmp, 'runtime.mjs');
-await build({stdin:{contents:fs.readFileSync(path.join(root,'app/page.tsx'),'utf8') + '\nexport { calculatedIndicatorById, unitData, assessFederalPlan, assessFederalSummaryPlan, countFederalPlanBands, federalLowerIsBetter, federalControl, regionalControlStatus };',loader:'tsx',resolveDir:path.join(root,'app')},bundle:true,platform:'node',format:'esm',outfile:target,logLevel:'silent'});
+await build({stdin:{contents:fs.readFileSync(path.join(root,'app/page.tsx'),'utf8') + '\nexport { calculatedIndicatorById, unitData, assessFederalPlan, assessFederalSummaryPlan, federalSummaryPhysician, countFederalPlanBands, federalLowerIsBetter, federalControl, regionalControlStatus };',loader:'tsx',resolveDir:path.join(root,'app')},bundle:true,platform:'node',format:'esm',outfile:target,logLevel:'silent'});
 const runtime = await import(pathToFileURL(target));
 process.on('exit',()=>fs.rmSync(tmp,{recursive:true,force:true}));
 
@@ -42,8 +42,10 @@ test('all 69 card zones and current status agree, including manual and missing f
   for(const row of rows){
     const a=runtime.assessFederalPlan(row), display=runtime.assessFederalSummaryPlan(row), status=runtime.regionalControlStatus(row);
     assert.equal(status,display.zone==='other'?'contract':display.zone==='reference'?'reference':display.zone==='achieved'?'achieved':'notAchieved',row.name);
-    assert.equal(display.fact,a.fact,row.name);
-    assert.equal(display.score,a.score,row.name);
+    if(!runtime.federalSummaryPhysician(row)) {
+      assert.equal(display.fact,a.fact,row.name);
+      assert.equal(display.score,a.score,row.name);
+    }
     if(row.status==='В контракте' && a.zone!=='reference') assert.equal(display.zone,'other',row.name);
     if(a.score!==null)assert.equal(a.zone==='achieved',a.score>=100,row.name);
     if(a.volume&&a.zone==='achieved')assert.equal(a.shortage,0,row.name);
@@ -65,3 +67,30 @@ test('unavailable object components stay missing instead of using old percentage
   assert.equal(runtime.byId.kdl.fact,null);
   assert.equal(runtime.byId.kdl.quantity,null);
 });
+
+ test('extended summary uses accepted December physician source without changing closed month or cumulative indicator',()=>{
+   const snapshot=JSON.parse(fs.readFileSync(path.join(root,'app/physician-weekly-snapshot.json'),'utf8'));
+   const rows=runtime.federalControl.collegium.filter(r=>r.regionalId==='doctorsLevel3'||r.regionalId?.startsWith('doctor500_'));
+   assert.equal(rows.length,10);
+   for(const row of rows){
+     const expected=snapshot.summary[row.regionalId];
+     const current=runtime.federalSummaryPhysician(row);
+     const a=runtime.assessFederalSummaryPlan(row);
+     assert.equal(current.indicator.fact,expected.numerator/expected.denominator*100,row.id);
+     assert.equal(current.indicator.calculation.numerator,expected.numerator,row.id);
+     assert.equal(current.indicator.calculation.denominator,expected.denominator,row.id);
+     assert.ok(a.period.includes(snapshot.periods[row.regionalId].period),row.id);
+     assert.equal(a.score,current.indicator.fact/Number(row.plan.match(/\d+(?=%)/)[0])*100,row.id);
+     console.log('CURRENT_CARD '+JSON.stringify({id:row.id,period:a.period,fact:a.fact,zone:a.zone,volume:a.volume}));
+   }
+   const cumulative=runtime.federalControl.collegium.find(r=>r.id==='1.3');
+   assert.equal(runtime.federalSummaryPhysician(cumulative),undefined);
+   assert.equal(runtime.assessFederalSummaryPlan(cumulative).fact,runtime.assessFederalPlan(cumulative).fact);
+   const frloz=runtime.federalControl.agreement.find(r=>r.id==='6');
+   assert.match(frloz.regionalFact,/25 из 35/u);
+   assert.match(frloz.regionalPeriod,/06\.12\.2026/u);
+   for(const id of ['6','7','11','12','13','14','15','37','38','39']){
+     const row=runtime.federalControl.agreement.find(r=>r.id===id);
+     assert.match(row.regionalPeriod,/06\.12\.2026/u,id);
+   }
+ });
