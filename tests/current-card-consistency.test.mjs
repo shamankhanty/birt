@@ -56,6 +56,7 @@ test('all 69 card zones and current status agree, including manual and missing f
       for(const [zone,n] of Object.entries(counts)) assert.equal(n,eligible.filter(x=>x.assessment.zone===zone).length,set+' '+zone);
     }
     console.log('CARD_COUNTS '+set+' '+JSON.stringify(runtime.countFederalPlanBands(items)));
+    for(const {row,assessment} of items) console.log('CARD_AUDIT '+JSON.stringify({set,id:row.id,zone:assessment.zone,fact:assessment.fact,score:assessment.score}));
   }
   assert.equal(runtime.regionalControlStatus(runtime.federalControl.agreement.find(r=>r.id==='10')),'achieved');
   assert.equal(runtime.regionalControlStatus(runtime.federalControl.agreement.find(r=>r.id==='22')),'notAchieved');
