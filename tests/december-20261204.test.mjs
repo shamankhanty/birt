@@ -12,7 +12,7 @@ test("December MAX source through Dec 8 reconciles both metrics against Dec 7", 
   assert.equal(source.operational.date, "08.12.2026");
   assert.equal(source.operational.period, "01.12–08.12.2026");
   assert.equal(source.operational.previousDate, "07.12.2026");
-  assert.equal(source.operational.previousPeriod, "01.12–08.12.2026");
+  assert.equal(source.operational.previousPeriod, "01.12–07.12.2026");
 
   for (const [id, key, total, plan, planned] of [
     ["tmk", "tmkMaxCount", 3460, 16000, 3457],
