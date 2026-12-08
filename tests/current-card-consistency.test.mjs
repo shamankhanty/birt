@@ -46,7 +46,8 @@ test('all 69 card zones and current status agree, including manual and missing f
       assert.equal(display.fact,a.fact,row.name);
       assert.equal(display.score,a.score,row.name);
     }
-    if(row.status==='В контракте' && a.zone!=='reference') assert.equal(display.zone,'other',row.name);
+    if(row.status==='В контракте' && a.zone!=='reference' && a.zone!=='achieved') assert.equal(display.zone,'other',row.name);
+    if(row.status==='В контракте' && a.zone==='achieved') assert.equal(display.zone,'achieved',row.name);
     if(a.score!==null)assert.equal(a.zone==='achieved',a.score>=100,row.name);
     if(a.volume&&a.zone==='achieved')assert.equal(a.shortage,0,row.name);
   }
