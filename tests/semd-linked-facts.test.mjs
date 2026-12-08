@@ -18,7 +18,7 @@ test('2 December historical SEMD snapshot: exact counts and separate status',()=
  assert.equal(a.patches['8'].regionalPeriod,'январь–октябрь 2026');
  for(const [id,n] of [['11',4652],['12',6],['13',0],['14',1],['15',3829],['37',2660],['38',17619],['39.1',1519623],['39.2',29185]]) {
    assert.equal(a.references['federal:agreement:'+id][0].count,n,id);
-   assert.equal(a.patches[id].regionalManualStatus,['11','12','14','37'].includes(id)?'achieved':id==='13'?'notAchieved':'reference',id);
+   assert.equal(a.patches[id].regionalManualStatus,['11','12','14','15','37'].includes(id)?'achieved':id==='13'?'notAchieved':'reference',id);
  }
  assert.equal(a.patches['13'].regionalManualStatus,'notAchieved');
  assert.equal(a.references['federal:agreement:39'].length,2);
