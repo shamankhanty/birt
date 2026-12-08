@@ -320,7 +320,7 @@ const semdOperationalLinkedFacts = createSemdLinkedFacts(semdSummaryRaw, frlozCa
 const federalControl = {
   ...federalControlRaw,
   agreement: federalControlRaw.agreement.map((row) => ({
-    ...row, ...(row.id === "7" ? semdOperationalLinkedFacts.patches[row.id] : semdLinkedFacts.patches[row.id]),
+    ...row, ...semdOperationalLinkedFacts.patches[row.id],
     // The historical federal assessment is never overwritten by the regional snapshot.
     status: row.status,
   })),
@@ -2786,10 +2786,10 @@ type FederalPlanAssessment = {
   warning: string | null;
 };
 
-function assessFederalPlan(row: FederalControlRow): FederalPlanAssessment {
-  const regional = row.regionalId
+function assessFederalPlan(row: FederalControlRow, regionalOverride?: Indicator, periodOverride?: string): FederalPlanAssessment {
+  const regional = regionalOverride ?? (row.regionalId
     ? calculatedIndicatorById[row.regionalId]
-    : undefined;
+    : undefined);
   const file = !regional && row.regionalFact
     ? federalMetric(row.regionalFact)
     : null;
@@ -2805,9 +2805,9 @@ function assessFederalPlan(row: FederalControlRow): FederalPlanAssessment {
     : null;
   const unit = regional ? (regional.unit === "%" ? "%" : "count") : (file?.unit ?? "text");
   const lower = federalLowerIsBetter(row);
-  const period = regional?.date
+  const period = periodOverride ?? (regional?.date
     ? "на " + regional.date
-    : (row.regionalPeriod ?? "период не указан");
+    : (row.regionalPeriod ?? "период не указан"));
   const planLabel = plan.value !== null
     ? (lower ? "≤ " : "") + plan.display
     : row.plan;
@@ -2893,9 +2893,28 @@ function assessFederalPlan(row: FederalControlRow): FederalPlanAssessment {
   };
 }
 
-// Preserve the fact and its calculation; the summary uses one exclusive management band.
+// Operational physician cards use the same accepted snapshot as their drill-down.
+function federalSummaryPhysician(row: FederalControlRow) {
+  const id = row.regionalId;
+  if (!id || (id !== "doctorsLevel3" && !id.startsWith("doctor500_"))) return undefined;
+  const closed = calculatedIndicatorById[id];
+  const current = physicianWeeklySnapshot.summary[id];
+  const period = physicianWeeklySnapshot.periods?.[id];
+  if (!closed || !current || !period?.date || !period.period ||
+      !Number.isFinite(current.numerator) || !Number.isFinite(current.denominator) ||
+      current.denominator <= 0 || current.numerator < 0 || current.numerator > current.denominator) return undefined;
+  const indicator: Indicator = {
+    ...closed, fact: current.numerator / current.denominator * 100,
+    quantity: current.numerator, date: period.date, trend: null, lag: null,
+    quantityLabel: "из " + format(current.denominator, 0) + " врачей",
+    calculation: { method: "source_summary", source: period.source, numerator: current.numerator, denominator: current.denominator },
+  };
+  return { indicator, period: period.period, source: period.source };
+}
 function assessFederalSummaryPlan(row: FederalControlRow): FederalPlanAssessment {
-  const assessment = assessFederalPlan(row);
+  const current = federalSummaryPhysician(row);
+  const raw = assessFederalPlan(row, current?.indicator, current ? current.period + " · оперативно" : undefined);
+  const assessment = current ? { ...raw, warning: "Неполный календарный месяц. Источник: " + current.source + ". Закрытый срез: " + assessFederalPlan(row).period + " · " + assessFederalPlan(row).fact + ". " + (raw.warning ?? "") } : raw;
   if (assessment.zone !== "reference" && federalInContract(row)) {
     return { ...assessment, zone: "other" };
   }
@@ -6959,7 +6978,8 @@ export default function Home() {
                         <strong>{assessment.plan}</strong>
                       </div>
                     </div>
-                    {assessment.plan === "Да" ? (
+                    {federalSummaryPhysician(row) && <p className="sourceDataNote">Оперативный неполный месяц. Закрытый срез: {assessFederalPlan(row).period} · {assessFederalPlan(row).fact}</p>}
+                     {assessment.plan === "Да" ? (
                       <div className="federalPlanQualitative" aria-label="Качественный критерий">
                         {assessment.fact === "Да" ? "✓ Условие выполнено" :
                           assessment.fact === "Нет" ? "✕ Условие не выполнено" :
@@ -7038,9 +7058,7 @@ export default function Home() {
                     {federalRows.map((row) => {
                       const planMetric = federalMetric(row.plan);
                       const federal = federalMetric(row.federal);
-                      const regional = row.regionalId
-                        ? calculatedIndicatorById[row.regionalId]
-                        : undefined;
+                      const regional = federalSummaryPhysician(row)?.indicator ?? (row.regionalId ? calculatedIndicatorById[row.regionalId] : undefined);
                       const fileRegional =
                         !regional && row.regionalFact
                           ? federalMetric(row.regionalFact)
@@ -9424,7 +9442,7 @@ export default function Home() {
                   </div>
                   <IndicatorHelp key={selectedFederalDetail.key} metric={selectedFederalDetail.key} name={selectedFederalDetail.row.name} />
                   <div className="federalDetailFacts">
-                    <article><small>{selectedFederalDetail.row.regionalManualStatus === "reference" && !federalPreliminaryFrloz(selectedFederalDetail.row) ? "Справочный факт регистрации" : "Факт РТ"}</small><strong>{selectedFederalDetail.row.regionalId && ["birth","death","tvspStationary"].includes(selectedFederalDetail.row.regionalId) ? selectedFederalAssessment.fact : selectedFederalDetail.row.regionalFact ?? "Нет данных"}</strong><span>{selectedFederalAssessment.period}</span></article>
+                    <article><small>{selectedFederalDetail.row.regionalManualStatus === "reference" && !federalPreliminaryFrloz(selectedFederalDetail.row) ? "Справочный факт регистрации" : "Факт РТ"}</small><strong>{selectedFederalDetail.row.regionalManualStatus === "reference" && !federalPreliminaryFrloz(selectedFederalDetail.row) ? selectedFederalDetail.row.regionalFact ?? "Нет данных" : selectedFederalAssessment.fact === "—" ? "Нет данных" : selectedFederalAssessment.fact}</strong><span>{selectedFederalAssessment.period}</span></article>
                     <article><small>План</small><strong>{selectedFederalAssessment.plan}</strong><span>{selectedFederalAssessment.deviation}</span></article>
                     <article><small>Статус исполнения</small><strong>{federalDisplayStatus(selectedFederalAssessment.zone) + (selectedFederalDetail.row.regionalRegistrationOperational ? " · оперативно" : federalPreliminaryFrloz(selectedFederalDetail.row) ? " · предварительно" : "")}</strong><span>{selectedFederalAssessment.volume ?? selectedFederalAssessment.deviation}</span></article>
                   </div>
