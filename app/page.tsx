@@ -2915,7 +2915,7 @@ function assessFederalSummaryPlan(row: FederalControlRow): FederalPlanAssessment
   const current = federalSummaryPhysician(row);
   const raw = assessFederalPlan(row, current?.indicator, current ? current.period + " · оперативно" : undefined);
   const assessment = current ? { ...raw, warning: "Неполный календарный месяц. Источник: " + current.source + ". Закрытый срез: " + assessFederalPlan(row).period + " · " + assessFederalPlan(row).fact + ". " + (raw.warning ?? "") } : raw;
-  if (assessment.zone !== "reference" && federalInContract(row)) {
+  if (assessment.zone !== "reference" && assessment.zone !== "achieved" && federalInContract(row)) {
     return { ...assessment, zone: "other" };
   }
   return assessment;

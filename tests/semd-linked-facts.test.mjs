@@ -18,7 +18,7 @@ test('2 December historical SEMD snapshot: exact counts and separate status',()=
  assert.equal(a.patches['8'].regionalPeriod,'январь–октябрь 2026');
  for(const [id,n] of [['11',4652],['12',6],['13',0],['14',1],['15',3829],['37',2660],['38',17619],['39.1',1519623],['39.2',29185]]) {
    assert.equal(a.references['federal:agreement:'+id][0].count,n,id);
-   assert.equal(a.patches[id].regionalManualStatus,['11','12','14','37'].includes(id)?'achieved':id==='13'?'notAchieved':'reference',id);
+   assert.equal(a.patches[id].regionalManualStatus,['11','12','14','15','37'].includes(id)?'achieved':id==='13'?'notAchieved':'reference',id);
  }
  assert.equal(a.patches['13'].regionalManualStatus,'notAchieved');
  assert.equal(a.references['federal:agreement:39'].length,2);
@@ -74,9 +74,10 @@ test('operational registration criterion preserves federal and period limitation
    assert.equal(a.patches[id].regionalRegistrationOperational,true,id);
    assert.match(a.patches[id].sourceNote,/не федеральный зачёт/);
  }
- for(const id of ['15','38','39.1','39.2']) assert.equal(a.patches[id].regionalManualStatus,'reference',id);
+ for(const id of ['38','39.1','39.2']) assert.equal(a.patches[id].regionalManualStatus,'reference',id);
  assert.match(a.patches['15'].sourceNote,/тестовом РЭМД за II полугодие/);
- assert.match(a.patches['15'].sourceNote,/промышленному РЭМД и не подтверждают критерий/);
+ assert.equal(a.patches['15'].regionalManualStatus,'achieved');
+ assert.match(a.patches['15'].sourceNote,/регистрация в промышленном РЭМД принимается/);
  assert.match(a.patches['38'].sourceNote,/Общий объём выписок не подтверждает цель/);
  const r=structuredClone(report);
  const prescription=a.references['federal:agreement:39'][1].name;
