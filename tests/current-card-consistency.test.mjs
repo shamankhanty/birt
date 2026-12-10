@@ -88,10 +88,10 @@ test('unavailable object components stay missing instead of using old percentage
    assert.equal(runtime.federalSummaryPhysician(cumulative),undefined);
    assert.equal(runtime.assessFederalSummaryPlan(cumulative).fact,runtime.assessFederalPlan(cumulative).fact);
    const frloz=runtime.federalControl.agreement.find(r=>r.id==='6');
-   assert.match(frloz.regionalFact,/25 из 35/u);
-   assert.match(frloz.regionalPeriod,/06\.12\.2026/u);
+   assert.match(frloz.regionalFact,/26 из 35/u);
+   assert.match(frloz.regionalPeriod,/09\.12\.2026/u);
    for(const id of ['6','7','11','12','13','14','15','37','38','39']){
      const row=runtime.federalControl.agreement.find(r=>r.id===id);
-     assert.match(row.regionalPeriod,/06\.12\.2026/u,id);
+     assert.match(row.regionalPeriod,/09\.12\.2026/u,id);
    }
  });

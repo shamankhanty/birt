@@ -2,9 +2,10 @@
   "schemaVersion": 1,
   "baselineVersion": "5.4.5",
   "acknowledgedFingerprints": [
-    "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1042|БУГУЛЬМИНСКАЯ ЦРБ|fact",
+    "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1042|БУГУЛЬМИНСКАЯ ЦРБ|previous",
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1065|КДМЦ г.Наб.Челны|fact",
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1065|КДМЦ г.Наб.Челны|previous",
+    "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1092|АКТАНЫШСКАЯ ЦРБ|fact",
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1171|НДРБ С ПЦ г.Нижнекамск|fact",
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1171|НДРБ С ПЦ г.Нижнекамск|previous",
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1231|ФГАОУВО КФУ|fact",
@@ -3695,7 +3696,6 @@
       "1.2.643.5.1.13.13.12.2.16.1055",
       "1.2.643.5.1.13.13.12.2.16.1058",
       "1.2.643.5.1.13.13.12.2.16.1059",
-      "1.2.643.5.1.13.13.12.2.16.1067",
       "1.2.643.5.1.13.13.12.2.16.1072",
       "1.2.643.5.1.13.13.12.2.16.1073",
       "1.2.643.5.1.13.13.12.2.16.1078",
@@ -5120,7 +5120,7 @@
     "operational-mo:tmkMaxCount": 94,
     "operational-mo:shortInput": 166,
     "operational-mo:hospitalCount": 129,
-    "operational-mo:fapSemdCount": 50,
+    "operational-mo:fapSemdCount": 49,
     "operational-mo:elnMaxCount": 94,
     "operational-mo:shortInputAmb": 166,
     "operational-mo:shortInputHosp": 166,
@@ -5140,7 +5140,7 @@
   },
   "acknowledgedCounts": {
     "unresolvedOrganizations": 146,
-    "percentageAnomalies": 21,
+    "percentageAnomalies": 22,
     "missingCurrentValues": 0
   }
 }

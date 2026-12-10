@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0,str(ROOT/'scripts/pipeline'))
 from adapters import (parse_certificates,adapt_egpu,adapt_hospital,adapt_ambulatory_cases,adapt_certificates,adapt_max,adapt_errors,adapt_physicians,adapt_preventive,adapt_waybill,
  adapt_tvsp_subunits,adapt_tvsp_buildings,adapt_presence,adapt_short_input,adapt_fap,adapt_asu_smp)
+from transactional_stage import invoke
 from staging_runner import stage
 
 def sha_tree(p):
@@ -167,6 +168,39 @@ def main():
     assert payload['detail']['vehicles']==12 and payload['detail']['vehiclesWithMovement']==9
     assert len(payload['rows'])==1 and len(payload['rows'][0]['components'])==2
    results.append({'adapter':label,'changed':r.changedFiles,'facts':r.facts})
+  # A structurally valid but empty physician export (all regional totals are
+  # zero and no MO/specialty rows exist) must not erase the last good weekly
+  # snapshot. Missing data are not an observed zero.
+  empty_physicians=d/'physicians-empty.xlsx'
+  wb_save(empty_physicians,[
+   ('Все врачи_Детализация по МО',lambda ws:None),
+   ('Врачи по спец-тям_По МО',lambda ws:None),
+   ('Врачи по спец-тям_По субъекту',lambda ws:None),
+   ('Все врачи_Детализация по врачам',lambda ws:None),
+  ])
+  app=fresh(d,'app-physicians-empty');before=sha_tree(app)
+  try:adapt_physicians(app,empty_physicians,date(2026,12,9),ROOT/'app/mo-registry.json')
+  except ValueError as error:assert 'прежний оперативный срез сохранён' in str(error),str(error)
+  else:raise AssertionError('Empty physician export must be rejected')
+  assert sha_tree(app)==before,'Rejected empty physician export changed the candidate'
+  # RMIAC report period is source-level metadata. "Дата выдачи" is the date
+  # for each certificate and must not be required to match an event-date field.
+  report_cert=d/'Свидетельства_о_рождении_01.01-09.12.2026.xlsx'
+  def report_cert_rows(ws):
+   ws.append(['Выданные медицинские свидетельства о рождении РТ'])
+   ws.append(['Учреждение выдавшее МСР','Номер свид','Дата выдачи','СЭМД'])
+   ws.append(['Тестовая МО','B2026-1',date(2026,1,5),'Зарегистрирован'])
+   ws.append(['Тестовая МО','B2026-2',date(2026,12,8),'Создан'])
+  wb_save(report_cert,[('Лист1',report_cert_rows)])
+  app=fresh(d,'app-report-period-certificates')
+  mo_path=app/'mo-data.json';mo_data=json.loads(mo_path.read_text(encoding='utf-8'));mo_data['birth']={};mo_path.write_text(json.dumps(mo_data,ensure_ascii=False),encoding='utf-8')
+  history_path=app/'operational-history.json';history=json.loads(history_path.read_text(encoding='utf-8'));history['birth']=[];history_path.write_text(json.dumps(history,ensure_ascii=False),encoding='utf-8')
+  cert_result=invoke(app,'birth_certificates','birth',{'path':str(report_cert),'name':report_cert.name,
+   'startDate':'2026-01-01','endDate':'2026-12-09'},None)
+  assert cert_result.status=='PASS',cert_result
+  accepted_birth=json.loads((app/'mo-data.json').read_text(encoding='utf-8'))['birth']
+  assert accepted_birth['date']=='09.12.2026' and accepted_birth['numerator']==1 and accepted_birth['denominator']==2,accepted_birth
+  assert 'весь согласованный отчёт' in accepted_birth['note'],accepted_birth['note']
   # Missing numerator is unknown, even for an external provider. An explicit
   # numeric zero remains a valid observation in the same source perimeter.
   external_oid='1.2.643.5.1.13.13.12.2.99.9001'

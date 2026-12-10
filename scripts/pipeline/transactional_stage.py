@@ -168,7 +168,11 @@ def invoke(app, family, metric, item, partner):
             raise ValueError('Некорректный период выгрузки отказов РЭМД')
     if family=='egpu_attachment': return adapt_egpu(app,source,end,metric)
     if family=='max_tmk_eln': return adapt_max(app,source,end,metric,december_only=bool(start and start.endswith('-12-01')))
-    if family in ('birth_certificates','death_certificates') and start=='2026-01-01' and item['endDate']=='2026-12-03' and '01.01.-03.12' in source.name:
+    # These RMIAC exports are already filtered to the reporting interval in
+    # the source report. Their "Дата выдачи" column belongs to each certificate
+    # and is not the report cutoff or event date; trust the catalogued report
+    # interval (from 01.01) instead of demanding a different per-row date.
+    if family in ('birth_certificates','death_certificates') and start=='2026-01-01':
         return __import__('adapters').adapt_certificates(app,source,end,metric,family,accepted_report_period=True)
     if family=='short_input': return adapt_short_input(app,source,end,metric)
     if family=='physicians': return adapt_physicians(app,source,end,ROOT/'app/mo-registry.json',metric)

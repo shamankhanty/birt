@@ -1021,6 +1021,11 @@ def adapt_physicians(app: Path, source: Path, end: date, registry_path: Path, on
     if not is_full_month(end):
         physician_audit = {}
         current = parse_physicians(source, registry_path, only_metric, physician_audit)
+        if not any(current.values()):
+            raise ValueError(
+                "Выгрузка врачей не содержит детализации ни по одной МО/специальности "
+                "(в итогах источника нули); прежний оперативный срез сохранён"
+            )
         facts = {
             metric: {
                 "numerator": sum(row["count"] for row in rows),

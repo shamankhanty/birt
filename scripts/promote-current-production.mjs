@@ -14,6 +14,7 @@ const arg = (name, fallback) => {
 const candidateInput = path.resolve(arg("--candidate", ""));
 const testMode = process.argv.includes("--test-mode");
 const ownerAuthorized = process.argv.includes("--owner-authorized");
+const ownerAcceptanceInput = arg("--owner-acceptance", "");
 const candidate = path.basename(candidateInput) === "app"
   ? candidateInput
   : fs.existsSync(path.join(candidateInput, "app"))
@@ -30,6 +31,26 @@ const reportPath = fs.existsSync(path.join(candidateInput, "staging-manifest.jso
 if (!fs.existsSync(reportPath)) throw new Error(`candidate report is missing: ${reportPath}`);
 const report = read(reportPath);
 const stats = report.statistics ?? {};
+let ownerAcceptance = null;
+let ownerAcceptancePath = null;
+if (ownerAuthorized) {
+  if (!ownerAcceptanceInput) throw new Error("--owner-authorized requires --owner-acceptance with a reviewed package record");
+  ownerAcceptancePath = path.resolve(ownerAcceptanceInput);
+  if (!fs.existsSync(ownerAcceptancePath)) throw new Error(`owner acceptance record is missing: ${ownerAcceptancePath}`);
+  ownerAcceptance = read(ownerAcceptancePath);
+  const head = spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" });
+  if (head.status !== 0) throw new Error("could not resolve repository HEAD for owner acceptance");
+  if (ownerAcceptance.baseCommit !== head.stdout.trim()) throw new Error("owner acceptance baseCommit does not match repository HEAD");
+  const sourceFiles = ownerAcceptance.sourceFiles ?? [];
+  const sourceProvenanceValid = Boolean(ownerAcceptance.sourceArchiveSha256)
+    || (sourceFiles.length > 0 && sourceFiles.every((file) => file.name && /^[a-f0-9]{64}$/u.test(file.sha256 ?? "")));
+  if (!sourceProvenanceValid || !(ownerAcceptance.sourceCount > 0) || !ownerAcceptance.publicationDisposition) {
+    throw new Error("owner acceptance record must identify its source archive, count and publication disposition");
+  }
+  if ((ownerAcceptance.formalValidation?.fail ?? 0) > 0 || (ownerAcceptance.formalValidation?.blocking ?? 0) > 0) {
+    throw new Error("owner acceptance cannot override FAIL or blocking validation findings");
+  }
+}
 if (report.publicationAllowed !== true && !ownerAuthorized) throw new Error("candidate acceptance gate failed: publicationAllowed must be true");
 if (!ownerAuthorized && (report.historicalReplay?.status !== "PASS" || (report.historicalReplay?.unverifiedMetrics ?? []).length)) {
   throw new Error("candidate acceptance gate failed: historical replay must PASS with no unverified prepared metrics");
@@ -128,14 +149,23 @@ try {
     runLifecycle("scripts/run-indicator-metadata-equivalence.mjs", "accepted indicator metadata verification");
   }
 
-  const promoted = { schemaVersion: 1, kind: "current-production", promotedFrom: candidate, promotedAt: new Date().toISOString(), files: {} };
+  const promoted = {
+    schemaVersion: 1,
+    kind: "current-production",
+    promotedFrom: ownerAuthorized ? `${ownerAcceptance.sourceArchive} (base ${ownerAcceptance.baseCommit})` : path.basename(candidateInput),
+    promotedAt: new Date().toISOString(),
+    files: {},
+  };
   if (ownerAuthorized) {
     promoted.authorization = {
       type: "owner-authorized-historical-replay-exception",
-      reason: "Historical source-backed evidence is unavailable; source and methodology validation passed without FAIL or blocking findings.",
+      reason: "Historical source-backed evidence is unavailable; owner acceptance record is attached and source/formal validation has no FAIL or blocking findings.",
+      acceptanceFile: path.relative(root, ownerAcceptancePath).split(path.sep).join("/"),
+      acceptanceSha256: sha256(ownerAcceptancePath),
     };
   }
   for (const name of fs.readdirSync(production).filter((name) => name.endsWith(".json")).sort()) promoted.files[`app/${name}`] = sha256(path.join(production, name));
+  if (ownerAuthorized) promoted.files[promoted.authorization.acceptanceFile] = promoted.authorization.acceptanceSha256;
   for (const file of currentSnapshots) if (fs.existsSync(path.join(root, file))) promoted.files[file] = sha256(path.join(root, file));
   fs.writeFileSync(manifestPath, `${JSON.stringify(promoted, null, 2)}\n`);
   console.log(JSON.stringify({ status: "PASS", promotedFrom: candidate, changedFiles: files, manifest: manifestPath, rollback: rollbackDir }));

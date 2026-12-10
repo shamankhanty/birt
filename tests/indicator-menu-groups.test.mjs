@@ -107,7 +107,7 @@ test('physician 500+ menu keeps the monthly value and adds the current operation
     assert.equal(getValue(item, { [item.target]: { numerator: 0, denominator: 0 } }), '69,08% / —');
     assert.equal(getValue(item, { [item.target]: { numerator: 0, denominator: 10 } }), '69,08% / 0%');
   }
-  assert.equal(getValue(physicianItems.find(item => item.target === 'doctor500_pediatrician')), '69,08% / 1,02%');
+  assert.equal(getValue(physicianItems.find(item => item.target === 'doctor500_pediatrician')), '69,08% / 7,27%');
   for (const item of items.filter(item => !item.target.startsWith('doctor500_'))) {
     assert.equal(getValue(item), item.source !== 'regional' && item.row ? '69,08%' : item.target === 'errors' ? '42' : '17%', item.target);
   }

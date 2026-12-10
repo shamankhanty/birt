@@ -23,8 +23,8 @@ test("v5.2.5 marks agreed RT facts as manual until primary reports arrive", () =
   assert.match(byId.get("29").sourceNote, /Ручной ввод по сообщённому значению/u);
   assert.match(byId.get("29").sourceNote, /без первичной регулярной выгрузки/u);
   assert.match(byId.get("39.2").sourceNote, /зарегистрированные СЭМД/u);
-  assert.equal(byId.get("39.2").regionalFact, "30 303 СЭМД");
-  assert.equal(byId.get("39.2").regionalPeriod, "01.01–06.12.2026");
+  assert.equal(byId.get("39.2").regionalFact, "30 979 СЭМД");
+  assert.equal(byId.get("39.2").regionalPeriod, "01.01–09.12.2026");
   assert.equal(byId.get("39.2").status, "Справочно");
   assert.equal(byId.get("39.2").regionalManualStatus, "reference");
   const historicalControl = JSON.parse(fs.readFileSync("baseline/archive/before-20261130/federal-control.json", "utf8"));
