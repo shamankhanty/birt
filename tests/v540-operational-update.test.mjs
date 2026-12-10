@@ -16,8 +16,8 @@ test('MAX compares the current export with the previous export without calling i
   for (const id of ['tmkMaxCount','elnMaxCount']) {
     assert.match(op[id].date, /^\d{2}\.\d{2}\.2026$/u);
     assert.match(op[id].period, /^01\.12–\d{2}\.12\.2026$/u);
-    assert.equal(op[id].previousDate, '09.12.2026');
-    assert.equal(op[id].previousPeriod, '01.12–09.12.2026');
+    assert.equal(op[id].previousDate, '10.12.2026');
+    assert.equal(op[id].previousPeriod, '01.12–10.12.2026');
   }
   assert.ok(page.includes('Оперативно — срез от 5 дней назад, иначе последний сопоставимый'));
   assert.ok(page.includes('Предыдущая выгрузка'));
