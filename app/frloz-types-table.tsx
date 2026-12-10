@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import catalog from "./frloz-types.json";
-import report from "./semd-summary-2026-11.json";
+import report from "./semd-summary.json";
 
 const rows = catalog.types.map((type, index) => ({
   agreementNumber: index + 1,
@@ -38,7 +38,7 @@ export default function FrlozTypesTable() {
   return (
     <details className="frlozDetails" open>
       <summary>Виды СЭМД для ФРЛОЗ: {registered} из 35 зарегистрированы по выгрузке</summary>
-      <p>Перечень: соглашение № 056-17-2026-099, приложение № 2, пункт 1.7. Ноябрьский накопительный срез (не итог полного календарного месяца): {report.source}; период {report.period}, сформирован {report.formed}. Федеральные 23/35 относятся к первому полугодию 2026 года. Регистрация сама по себе не подтверждает автоматизированное формирование.</p>
+      <p>Перечень: соглашение № 056-17-2026-099, приложение № 2, пункт 1.7. Накопительный срез (не итог полного календарного месяца): {report.source}; период {report.period}, сформирован {report.formed}. Федеральные 23/35 относятся к первому полугодию 2026 года. Регистрация сама по себе не подтверждает автоматизированное формирование.</p>
       <div className="frlozScroll"><table><thead><tr>{header("agreement", "№")}{header("name", "Вид СЭМД")}{header("oid", "OID")}{header("status", "Регистрация в РЭМД")}{header("count", "Количество")}</tr></thead><tbody>
         {sortedRows.map((row) => <tr key={row.oid}><td>{row.agreementNumber}</td><td>{row.name}</td><td>{row.oid}</td><td>{row.count === null ? "Нет данных" : row.count > 0 ? "Зарегистрирован" : "0 в этом срезе"}</td><td>{row.count === null ? "—" : row.count.toLocaleString("ru-RU")}</td></tr>)}
       </tbody></table></div>
