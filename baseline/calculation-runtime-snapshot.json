@@ -220,13 +220,13 @@
       "source": "page-baseline"
     },
     "elnMaxCount": {
-      "fact": 2516,
+      "fact": 2539,
       "plan": 9000,
-      "date": "10.12.2026",
-      "previous": 2192,
-      "trend": 324,
-      "quantity": 2516,
-      "numerator": 2516,
+      "date": "11.12.2026",
+      "previous": 2516,
+      "trend": 23,
+      "quantity": 2539,
+      "numerator": 2539,
       "denominator": null,
       "method": "count_rows",
       "source": "mo-data"
@@ -376,13 +376,13 @@
       "source": "page-baseline"
     },
     "tmkMaxCount": {
-      "fact": 7155,
+      "fact": 7156,
       "plan": 16000,
-      "date": "10.12.2026",
-      "previous": 6227,
-      "trend": 928,
-      "quantity": 7155,
-      "numerator": 7155,
+      "date": "11.12.2026",
+      "previous": 7155,
+      "trend": 1,
+      "quantity": 7156,
+      "numerator": 7156,
       "denominator": null,
       "method": "count_rows",
       "source": "mo-data"
@@ -753,5 +753,5 @@
     }
   },
   "approvedStaticVsRuntimeDivergences": [],
-  "sha256": "2b880371a827b2d0e45756be81d2ce8a8f74711e584a357ed52b32efb10b4c5c"
+  "sha256": "c2817ebb873d5b5d041757f97ab70aed1659c8832ff3e9479474a8ea7b0c8cea"
 }
