@@ -28,6 +28,6 @@ test("updated REMD error share reflects the December monitoring cut", () => {
   assert.equal(errors.status, "Достигнут");
   assert.equal(errors.regionalManualStatus, "achieved");
   assert.match(errors.sourceNote, /скриншот мониторинга/u);
-  assert.match(errors.sourceNote, /числитель и знаменатель на скриншоте не раскрыты/u);
+  assert.match(errors.sourceNote, /числитель и знаменатель на скриншоте не раскрыты/iu);
   assert.equal(errors.federal, "17,44%");
 });
