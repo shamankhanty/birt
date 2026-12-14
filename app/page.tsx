@@ -6008,7 +6008,7 @@ export default function Home() {
   const maxSidebarSnapshot = (id: string) => {
     const service = id === "visitMax" ? "visit" : id === "tmkMaxCount" ? "tmk" : "eln";
     const slice = service !== "visit" && !maxArchive ? maxPeriodViews.operational : maxPeriodView === "operational" ? maxOperationalSlice : maxPeriodViews.cumulative;
-    const metricSource = service === "visit" ? (maxPeriodView === "cumulative" ? maxAppointmentPlanRaw.cumulative : maxControlMonth === "2026-10" ? maxAppointmentPlanRaw.october : maxAppointmentPlanRaw.november) : slice.metrics[service];
+    const metricSource = service === "visit" ? (maxPeriodView === "cumulative" ? maxAppointmentPlanRaw.cumulative : maxControlMonth === "2026-10" ? maxAppointmentPlanRaw.october : maxControlMonth === "2026-12" ? maxAppointmentPlanRaw.december : maxAppointmentPlanRaw.november) : slice.metrics[service];
     const metric = activeMaxPlanMetric(metricSource, metricSource.date ?? slice.date ?? (maxControlMonth === "2026-10" ? "31.10.2026" : maxControlMonth === "2026-12" ? "13.12.2026" : "30.11.2026"), maxArchive && service !== "visit");
     const fact = metric.plannedMoFact as number | null;
     const plan = metric.republicPlan as number;
