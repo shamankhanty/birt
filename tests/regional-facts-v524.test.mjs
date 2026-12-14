@@ -21,10 +21,13 @@ test("November REMD source refresh preserves the earlier confirmed cut and curre
   assert.equal(prescription.status, "Справочно");
 });
 
-test("manual rate of REMD registration errors remains explicitly provisional", () => {
+test("updated REMD error share reflects the December monitoring cut", () => {
   const errors = agreement.get("29");
-  assert.equal(errors.regionalFact, "16,62%");
-  assert.equal(errors.regionalPeriod, "01.01.2026–21.10.2026");
-  assert.match(errors.sourceNote, /Ручной ввод по сообщённому значению/u);
-  assert.match(errors.sourceNote, /без первичной регулярной выгрузки с числителем и знаменателем/u);
+  assert.equal(errors.regionalFact, "7,56%");
+  assert.equal(errors.regionalPeriod, "01.07–30.11.2026");
+  assert.equal(errors.status, "Достигнут");
+  assert.equal(errors.regionalManualStatus, "achieved");
+  assert.match(errors.sourceNote, /скриншот мониторинга/u);
+  assert.match(errors.sourceNote, /числитель и знаменатель на скриншоте не раскрыты/u);
+  assert.equal(errors.federal, "17,44%");
 });
