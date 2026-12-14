@@ -31,14 +31,17 @@ test("EPGU document access uses the October primary report and its numerator and
   assert.match(row.sourceNote, /сформирован 10\.11\.2026/u);
 });
 
-test("EPGU and REMD error shares use 21 October cuts, independently of September source", () => {
-  for (const [id, fact] of [["18", "21,34%"], ["29", "16,62%"]]) {
-    const row = rows.get(id);
-    assert.equal(row?.regionalFact, fact, `indicator ${id}`);
-    assert.equal(row?.regionalPeriod, "01.01.2026–21.10.2026", `indicator ${id}`);
-    assert.match(row?.sourceNote ?? "", /без первичной регулярной выгрузки|Первичная регулярная выгрузка/u, `indicator ${id}`);
-    assert.equal(row?.status, "Отклонение", `indicator ${id}`);
-  }
+test("October EPGU error cut and December REMD cut stay separate", () => {
+  const egpuErrors = rows.get("18");
+  assert.equal(egpuErrors?.regionalFact, "21,34%");
+  assert.equal(egpuErrors?.regionalPeriod, "01.01.2026–21.10.2026");
+  assert.equal(egpuErrors?.status, "Отклонение");
+  const remdErrors = rows.get("29");
+  assert.equal(remdErrors?.regionalFact, "7,56%");
+  assert.equal(remdErrors?.regionalPeriod, "01.07–30.11.2026");
+  assert.equal(remdErrors?.status, "Достигнут");
+  assert.equal(remdErrors?.regionalManualStatus, "achieved");
+  assert.match(remdErrors?.sourceNote ?? "", /скриншот мониторинга/u);
 });
 
 test("blank September cells do not overwrite previously confirmed values", () => {
@@ -48,9 +51,9 @@ test("blank September cells do not overwrite previously confirmed values", () =>
   assert.equal(rows.get("24")?.regionalFact, "35 из 35 · 100%");
 });
 
-test("September statuses follow each indicator direction and plan", () => {
+test("status uses each indicator direction and the latest accepted fact", () => {
   assert.equal(rows.get("18")?.status, "Отклонение");
   assert.equal(rows.get("20")?.status, "Достигнут");
   assert.equal(rows.get("26")?.status, "Достигнут");
-  assert.equal(rows.get("29")?.status, "Отклонение");
+  assert.equal(rows.get("29")?.status, "Достигнут");
 });
