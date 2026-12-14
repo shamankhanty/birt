@@ -15,7 +15,10 @@ test("v5.2.5 marks agreed RT facts as manual until primary reports arrive", () =
     assert.match(byId.get(id).sourceNote, /Ручной ввод/u, id);
     assert.match(byId.get(id).regionalPeriod, /2026/u, id);
   }
-  assert.equal(byId.get("19").regionalFact, "Нет");
+  assert.equal(byId.get("19").regionalFact, "Да");
+  assert.equal(byId.get("19").regionalPeriod, "декабрь 2026 · оперативный срез на 14.12.2026");
+  assert.equal(byId.get("19").regionalManualStatus, "achieved");
+  assert.equal(byId.get("19").status, "Достигнут");
   assert.equal(byId.get("18").regionalFact, "21,34%");
   assert.equal(byId.get("18").regionalPeriod, "01.01.2026–21.10.2026");
   assert.equal(byId.get("29").regionalFact, "7,56%");

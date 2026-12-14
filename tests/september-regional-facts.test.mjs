@@ -45,8 +45,6 @@ test("October EPGU error cut and December REMD cut stay separate", () => {
 });
 
 test("blank September cells do not overwrite previously confirmed values", () => {
-  assert.equal(rows.get("19")?.regionalFact, "Нет");
-  assert.equal(rows.get("19")?.regionalPeriod, "01.01–06.09.2026");
   assert.equal(rows.get("22")?.regionalFact, "959 973 из 6 653 066 · 14,43%");
   assert.equal(rows.get("24")?.regionalFact, "35 из 35 · 100%");
 });
@@ -56,4 +54,8 @@ test("status uses each indicator direction and the latest accepted fact", () => 
   assert.equal(rows.get("20")?.status, "Достигнут");
   assert.equal(rows.get("26")?.status, "Достигнут");
   assert.equal(rows.get("29")?.status, "Достигнут");
+  assert.equal(rows.get("19")?.regionalFact, "Да");
+  assert.equal(rows.get("19")?.regionalPeriod, "декабрь 2026 · оперативный срез на 14.12.2026");
+  assert.equal(rows.get("19")?.regionalManualStatus, "achieved");
+  assert.equal(rows.get("19")?.status, "Достигнут");
 });

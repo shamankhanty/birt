@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "current-production",
-  "promotedFrom": "Выпуск 14.12.2026: показатель №29 и запись через МАХ за 01.12–13.12",
-  "promotedAt": "2026-12-14T08:52:36.806Z",
+  "promotedFrom": "Выпуск 14.12.2026: показатель №29, запись через МАХ за 01.12–13.12 и факт использования витрины НСУД",
+  "promotedAt": "2026-12-14T09:06:37.210Z",
   "files": {
     "app/contract-semd-monitoring.json": "0c1880605fb5f27758be179cbc39e237eccdb188f6ff0eb0b0aefb43d0e5097d",
     "app/egpu-attachment-volume-snapshots.json": "0f1db71d81b55ddb7a3f79ff5fe20ec35e713f7c5c3a154e3238406231a51426",
@@ -13,7 +13,7 @@
     "app/error-guidance.json": "689a85a9aa891b45ec86364f5af2e091dcfab770ff1e7e31abf516d7a7f8e792",
     "app/error-organizations.json": "e080fc2b1a707a203473bd5d0b0a9420304c6ae7617bfe2eea6f7d458102c8f6",
     "app/faq-data.json": "351102830ec712fd9290d179d7f6e7c72e0813e9222f28ce26a5d26d6a0832f4",
-    "app/federal-control.json": "ba0f63df4b44e50cdfb13514363afc0f21f3b58dd7bc9ea68fc8f02ef3291863",
+    "app/federal-control.json": "f6c587a214906d3ee3c752a287f088149678bece09db916326acb754704affb3",
     "app/frllo-october-2026.json": "b410c0eaeb571330d3dd76a0d8aac810be2cb251e89a2aa8c76f745af9bc5e55",
     "app/frloz-types.json": "efd7375b07bc815b9d1b59532eb2810ddcc067f2ec61a7e9cc27f2268cb6870a",
     "app/frmo-linkage-data-20261030.json": "efe007ff14d9e0895d9be2f5f6c72caf84ea75c75edbd87026ce6ede2839cc0d",
