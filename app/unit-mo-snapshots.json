@@ -1,25 +1,25 @@
 {
   "tvspStationary": {
     "previous": {
-      "date": "07.12.2026",
+      "date": "10.12.2026",
       "total": 91,
-      "good": 74,
-      "partial": 17,
+      "good": 78,
+      "partial": 13,
       "none": 0
     }
   },
   "tvspAmbulatory": {
     "previous": {
-      "date": "07.12.2026",
+      "date": "10.12.2026",
       "total": 108,
-      "good": 97,
-      "partial": 11,
+      "good": 98,
+      "partial": 10,
       "none": 0
     }
   },
   "tvspLaboratory": {
     "previous": {
-      "date": "07.12.2026",
+      "date": "10.12.2026",
       "total": 79,
       "good": 79,
       "partial": 0,

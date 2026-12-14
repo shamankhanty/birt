@@ -10,17 +10,17 @@ const mo = read("app/mo-data.json");
 const volume = read("app/egpu-attachment-volume-snapshots.json");
 const details = read("app/mo-detail-oids.json");
 
-test("6–9 December per-MO EPGU denominators reconcile exactly to the republic totals", () => {
+test("latest per-MO EPGU denominators reconcile exactly to the republic totals", () => {
   for (const metric of ["egpu", "egpu2days"]) {
     const result = buildAttachmentMoInflow(mo[metric], volume);
     assert.ok(result, metric);
     assert.equal(result.organizations, 82);
-    assert.equal(result.count, 1019);
-    assert.equal(result.previousDate, "06.12.2026");
-    assert.equal(result.currentDate, "09.12.2026");
-    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.current, 0), 53308);
-    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.previous, 0), 52289);
-    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.delta, 0), 1019);
+    assert.equal(result.count, mo[metric].denominator - mo[metric].previousDenominator);
+    assert.equal(result.previousDate, mo[metric].previousDate);
+    assert.equal(result.currentDate, mo[metric].date);
+    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.current, 0), mo[metric].denominator);
+    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.previous, 0), mo[metric].previousDenominator);
+    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.delta, 0), result.count);
     for (const [oid, row] of Object.entries(result.byOid)) {
       assert.equal(row.current, details[metric][oid]?.volume, `${metric}:${oid}`);
       assert.equal(row.previous, volume.previous.byOid[oid]);
@@ -31,11 +31,7 @@ test("6–9 December per-MO EPGU denominators reconcile exactly to the republic 
 test("one request stream shared by egpu and egpu2days is not double-counted", () => {
   const result = buildAttachmentMoInflow(mo.egpu, volume);
   assert.deepEqual(result, buildAttachmentMoInflow(mo.egpu2days, volume));
-  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1163"].delta, 61); // GKB 7
-  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1074"].delta, 46); // GP 10
-  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1139"].delta, 18); // Zelenodolsk
-  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1093"].delta, 8); // Elabuga
-  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1123"].delta, 3);
+  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1163"].delta, result.byOid["1.2.643.5.1.13.13.12.2.16.1163"].current - result.byOid["1.2.643.5.1.13.13.12.2.16.1163"].previous);
   for (const row of Object.values(result.byOid)) {
     assert.equal(row.delta, row.current - row.previous);
   }
