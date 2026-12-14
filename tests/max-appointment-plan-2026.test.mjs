@@ -6,7 +6,7 @@ const targets = read('config/max-targets-2026.json');
 const views = read('app/max-appointment-plan.json');
 const evidence = read('docs/max-appointment-plan-20261103.json');
 const page = fs.readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
-test('approved appointment plans keep 85 identities and all facts missing', () => {
+test('approved appointment plans stay intact and December keeps only a regional fact', () => {
   assert.deepEqual(targets.republic.visit, {'2026-09':514000,'2026-10':561000,'2026-11':608000,'2026-12':654000});
   assert.equal(Object.keys(targets.organizationPlans).length,85);
   for (const [month, total] of Object.entries(evidence.organizationPlanSums)) {
@@ -32,6 +32,16 @@ test('approved appointment plans keep 85 identities and all facts missing', () =
       assert.equal(row.previous,null);
     }
   }
+  assert.equal(views.december.date,"13.12.2026");
+  assert.equal(views.december.period,"01.12–13.12.2026");
+  assert.equal(views.december.sourceTotal,28633);
+  assert.equal(views.december.plannedMoFact,28633);
+  assert.equal(views.december.republicPlan,54500);
+  assert.equal(views.december.factStatus,"regional_total_only");
+  assert.equal(views.december.rows.length,85);
+  assert.ok(views.december.rows.every(row=>row.fact===null&&row.previous===null));
+  assert.match(views.december.sourceNote,/нет распределения факта по медицинским организациям/u);
   assert.match(page,/matrixMetric === "visitMax" \|\| matrixMetric === "tmkMaxCount"/u);
-  assert.match(page,/фактическая выгрузка записей по МО пока отсутствует/u);
+  assert.match(page,/Декабрь · 01–13\.12/u);
+  assert.match(page,/Региональный итог:.*разбивка по МО/u);
 });
