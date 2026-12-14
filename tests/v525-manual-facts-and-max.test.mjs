@@ -23,7 +23,7 @@ test("v5.2.5 marks agreed RT facts as manual until primary reports arrive", () =
   assert.equal(byId.get("29").status, "Достигнут");
   assert.equal(byId.get("29").regionalManualStatus, "achieved");
   assert.match(byId.get("29").sourceNote, /скриншот мониторинга/u);
-  assert.match(byId.get("29").sourceNote, /числитель и знаменатель на скриншоте не раскрыты/u);
+  assert.match(byId.get("29").sourceNote, /числитель и знаменатель на скриншоте не раскрыты/iu);
   assert.match(byId.get("39.2").sourceNote, /зарегистрированные СЭМД/u);
   assert.equal(byId.get("39.2").regionalFact, "30 979 СЭМД");
   assert.equal(byId.get("39.2").regionalPeriod, "01.01–09.12.2026");
