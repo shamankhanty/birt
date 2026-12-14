@@ -18,7 +18,7 @@
     "aiReviewItems": 0
   },
   "acknowledgedBaseline": {
-    "unresolvedOrganizations": 146,
+    "unresolvedOrganizations": 140,
     "percentageAnomalies": 23,
     "missingCurrentValues": 0
   },
@@ -189,10 +189,10 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "No new unresolved organizations beyond 146 acknowledged baseline rows",
+      "message": "No new unresolved organizations beyond 140 acknowledged baseline rows",
       "details": {
-        "currentUnresolvedRows": 146,
-        "acknowledgedBaselineRows": 146
+        "currentUnresolvedRows": 140,
+        "acknowledgedBaselineRows": 140
       },
       "issues": []
     },
