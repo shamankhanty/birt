@@ -2,6 +2,7 @@ import { createActiveDoctorsAllCumulativeDatasets } from "../lib/physician-docto
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { filterActiveOrganizationRows } from "../lib/mo-reorganization.js";
 import {
   aggregateComponents,
   aggregateQuantityPairs,
@@ -166,7 +167,8 @@ test("single calculation map covers all 38 registry indicators", () => {
 test("dataset-only count indicators reproduce the pre-stage5 filtered sums", () => {
   const ids = ["tmkMaxCount", "elnMaxCount", "shortInput", "hospitalCount", "fapSemdCount", "shortInputAmb", "shortInputHosp"];
   for (const id of ids) {
-    const rows = moData[id].rows.filter((row) => includeDatasetRow(id, row));
+    const active = filterActiveOrganizationRows(moData[id]);
+    const rows = active.rows.filter((row) => includeDatasetRow(id, row));
     const expectedFact = rows.reduce((sum, row) => sum + (Number(row.fact) || 0), 0);
     const expectedPrevious = rows.reduce((sum, row) => sum + (Number(row.previous) || 0), 0);
     assert.equal(runtime.allById[id].fact, expectedFact, id);
