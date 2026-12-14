@@ -18,10 +18,12 @@ test("v5.2.5 marks agreed RT facts as manual until primary reports arrive", () =
   assert.equal(byId.get("19").regionalFact, "Нет");
   assert.equal(byId.get("18").regionalFact, "21,34%");
   assert.equal(byId.get("18").regionalPeriod, "01.01.2026–21.10.2026");
-  assert.equal(byId.get("29").regionalFact, "16,62%");
-  assert.equal(byId.get("29").regionalPeriod, "01.01.2026–21.10.2026");
-  assert.match(byId.get("29").sourceNote, /Ручной ввод по сообщённому значению/u);
-  assert.match(byId.get("29").sourceNote, /без первичной регулярной выгрузки/u);
+  assert.equal(byId.get("29").regionalFact, "7,56%");
+  assert.equal(byId.get("29").regionalPeriod, "01.07–30.11.2026");
+  assert.equal(byId.get("29").status, "Достигнут");
+  assert.equal(byId.get("29").regionalManualStatus, "achieved");
+  assert.match(byId.get("29").sourceNote, /скриншот мониторинга/u);
+  assert.match(byId.get("29").sourceNote, /числитель и знаменатель на скриншоте не раскрыты/u);
   assert.match(byId.get("39.2").sourceNote, /зарегистрированные СЭМД/u);
   assert.equal(byId.get("39.2").regionalFact, "30 979 СЭМД");
   assert.equal(byId.get("39.2").regionalPeriod, "01.01–09.12.2026");
