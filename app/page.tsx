@@ -6480,7 +6480,8 @@ export default function Home() {
                   key={id}
                   className={tab === id ? "active" : ""}
                   onClick={() => {
-                    if (id === "frmr" || id === "frmrAccreditation") setFrmrTargetOid(null);
+                    if (id === "frmr") setFrmrTargetOid(null);
+                    if (id === "frmrAccreditation") setFrmrTargetOid(null);
                     setTab(id as typeof tab);
                     setShowMatrixSections(false);
                     setMobileMenuOpen(false);
