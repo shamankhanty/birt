@@ -32,16 +32,16 @@ test('approved appointment plans stay intact and December keeps only a regional 
       assert.equal(row.previous,null);
     }
   }
-  assert.equal(views.december.date,"13.12.2026");
-  assert.equal(views.december.period,"01.12–13.12.2026");
-  assert.equal(views.december.sourceTotal,28633);
-  assert.equal(views.december.plannedMoFact,28633);
+  assert.equal(views.december.date,"15.12.2026");
+  assert.equal(views.december.period,"01.12–15.12.2026");
+  assert.equal(views.december.sourceTotal,35419);
+  assert.equal(views.december.plannedMoFact,35419);
   assert.equal(views.december.republicPlan,54500);
   assert.equal(views.december.factStatus,"regional_total_only");
   assert.equal(views.december.rows.length,85);
   assert.ok(views.december.rows.every(row=>row.fact===null&&row.previous===null));
   assert.match(views.december.sourceNote,/нет распределения факта по медицинским организациям/u);
   assert.match(page,/matrixMetric === "visitMax" \|\| matrixMetric === "tmkMaxCount"/u);
-  assert.match(page,/Декабрь · 01–13\.12/u);
+  assert.ok(page.includes("maxAppointmentPlanRaw.december.period"));
   assert.match(page,/Региональный итог:.*разбивка по МО/u);
 });
