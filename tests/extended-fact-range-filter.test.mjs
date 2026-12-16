@@ -135,3 +135,17 @@ test("production snapshot: mandatory agreement rows never enter the reference-on
   assert.equal(assess(reference).zone, "reference");
   assert.equal(assess(reference).score, null);
 });
+
+
+test("manual achievement of agreement 36 is reflected in cards and counts without changing the numeric fact", () => {
+  const control = JSON.parse(readFileSync(new URL("../app/federal-control.json", import.meta.url), "utf8"));
+  const row = control.agreement.find(row => row.id === "36");
+  assert.equal(row.regionalManualStatus, "achieved");
+  const result = runtime.summaryAssess(row);
+  assert.equal(result.zone, "achieved");
+  assert.equal(result.fact, "99%");
+  assert.equal(result.score, 99);
+  assert.match(result.deviation, /управленческому решению/u);
+  assert.equal(runtime.summaryAssess({...row, regionalManualStatus: undefined}).zone, "near");
+  assert.equal(runtime.countBands([{row, assessment: result}]).achieved, 1);
+});

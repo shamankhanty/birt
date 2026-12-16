@@ -48,8 +48,8 @@ test('all 69 card zones and current status agree, including manual and missing f
     }
     if(row.status==='В контракте' && a.zone!=='reference' && a.zone!=='achieved') assert.equal(display.zone,'other',row.name);
     if(row.status==='В контракте' && a.zone==='achieved') assert.equal(display.zone,'achieved',row.name);
-    if(a.score!==null)assert.equal(a.zone==='achieved',a.score>=100,row.name);
-    if(a.volume&&a.zone==='achieved')assert.equal(a.shortage,0,row.name);
+    if(a.score!==null)assert.equal(a.zone==='achieved',row.regionalManualStatus==='achieved'||(row.regionalManualStatus!=='notAchieved'&&a.score>=100),row.name);
+    if(a.volume&&a.zone==='achieved'&&row.regionalManualStatus!=='achieved')assert.equal(a.shortage,0,row.name);
   }
   for(const set of ['agreement','collegium']){
     const items=runtime.federalControl[set].filter(r=>r.type!=='Компонент').map(row=>({row,assessment:runtime.assessFederalSummaryPlan(row)}));
