@@ -1,0 +1,26 @@
+.root{display:grid;gap:16px;color:#17283f;min-width:0;padding:4px 0 24px}
+.root h1,.root h2,.root h3,.root p{margin:0}
+.root h1{font-size:clamp(24px,3vw,36px);line-height:1.15}
+.root h2{font-size:20px;margin-top:8px}
+.root header{display:grid;gap:6px}
+.root small,.note{color:#53677d;font-size:13px;line-height:1.5}
+.eyebrow{font-size:12px;font-weight:700;color:#236888;text-transform:uppercase;letter-spacing:.06em}
+.cards,.issueGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.card,.panel,.issue,.tableWrap{border:1px solid #d5e0e9;border-radius:12px;background:#fff}
+.card,.panel{padding:16px;display:grid;gap:8px}
+.card strong{font-size:30px;color:#174e68}
+.issue{padding:12px;text-align:left;display:grid;gap:6px;cursor:pointer;color:inherit}
+.issue b{font-size:22px;color:#9b4b17}
+.issue[aria-pressed=true],.active{border-color:#22769c!important;background:#e8f4fa!important}
+.controls,.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.controls input,.controls select,.tabs button,.back{border:1px solid #bdcddd;border-radius:8px;padding:9px 12px;background:#fff;color:#20364b;font:inherit}
+.controls input{flex:1;min-width:150px}
+.tabs button,.back,.link{cursor:pointer}
+.back{justify-self:start}
+.tableWrap{overflow:auto}
+.root table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+.root th,.root td{padding:10px 12px;border-bottom:1px solid #e1e8ef;vertical-align:top}
+.root th{background:#edf3f7;font-size:13px}
+.link{border:0;background:none;color:#14658a;text-align:left;font:inherit;font-weight:600;padding:0}
+.link:hover{text-decoration:underline}
+.note{max-width:950px}
