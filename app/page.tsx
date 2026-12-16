@@ -6466,7 +6466,6 @@ export default function Home() {
               ["incident38", "И38 — запись к врачу", "08"],
               ["extraDivider", "Другие разделы", ""],
               ["waybill", "Электронный путевой лист", "09"],
-              ["vitrina", "Витрина", "14"],
               ["devDivider", "В разработке", ""],
               ["tvsp", "ТВСП", "16"],
               ["faq", "Вопросы и ответы (FAQ)", "15"],
@@ -6614,9 +6613,6 @@ export default function Home() {
                 onClick={() => { setTab("waybill"); setShowMatrixSections(false); }}
               >
                 <span>09</span> Электронный путевой лист
-              </button>
-              <button className={tab === "vitrina" ? "active" : ""} onClick={() => { setTab("vitrina"); setShowMatrixSections(false); }}>
-                <span>14</span> Витрина
               </button>
               <div className="sideDevelopment">
                 <span>В разработке</span>
