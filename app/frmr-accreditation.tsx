@@ -20,13 +20,30 @@ const issues: { key: IssueKey; title: string; action: string }[] = [
 ];
 const fmt = (n: number) => new Intl.NumberFormat("ru-RU").format(n);
 const pct = (n: number, d: number) => d > 0 ? (100 * n / d).toLocaleString("ru-RU", { maximumFractionDigits: 1 }) + "%" : "—";
-const missingShare = (r: Organization) => r.main && r.main[0] > 0 ? (r.main[0] - r.main[1]) / r.main[0] : -1;
+type SortKey = "name" | "accredited" | "unmarked" | "expired";
+const columns: { key: SortKey; label: string }[] = [
+  { key: "name", label: "МО" },
+  { key: "accredited", label: "С аккредитацией / сертификатом" },
+  { key: "unmarked", label: "Без отметки, занятостей" },
+  { key: "expired", label: "Просрочено*" },
+];
+const sortValue = (r: Organization, key: Exclude<SortKey, "name">): number | null => {
+  if (key === "expired") return r.issues.expired.count;
+  if (!r.main) return null;
+  if (key === "unmarked") return r.main[0] - r.main[1];
+  return r.main[0] > 0 ? r.main[1] / r.main[0] : null;
+};
 const sumPair = (key: "main" | "smp") => rows.reduce((a, r) => r[key] ? [a[0] + r[key]![0], a[1] + r[key]![1]] : a, [0, 0]);
 
 export default function FrmrAccreditation({ targetOid, onOpen }: { targetOid: string | null; onOpen: (oid: string | null) => void }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"all" | IssueKey>("all");
-  const [sort, setSort] = useState<"share" | "count" | "name">("share");
+  const [sort, setSort] = useState<SortKey>("accredited");
+  const [direction, setDirection] = useState<"asc" | "desc">("asc");
+  const sortBy = (key: SortKey) => {
+    if (key === sort) setDirection(d => d === "asc" ? "desc" : "asc");
+    else { setSort(key); setDirection(key === "name" || key === "accredited" ? "asc" : "desc"); }
+  };
   const [detailIssue, setDetailIssue] = useState<IssueKey>("missing");
   const [expanded, setExpanded] = useState(false);
   const selected = rows.find(r => r.oid === targetOid);
@@ -36,9 +53,14 @@ export default function FrmrAccreditation({ targetOid, onOpen }: { targetOid: st
   const shown = useMemo(() => rows.filter(r =>
     r.name.toLocaleLowerCase("ru").includes(query.trim().toLocaleLowerCase("ru")) &&
     (filter === "all" || r.issues[filter].count > 0)
-  ).sort((a, b) => sort === "name" ? a.name.localeCompare(b.name, "ru") :
-    sort === "count" ? ((b.main ? b.main[0] - b.main[1] : -1) - (a.main ? a.main[0] - a.main[1] : -1)) || a.name.localeCompare(b.name, "ru") :
-    missingShare(b) - missingShare(a) || a.name.localeCompare(b.name, "ru")), [query, filter, sort]);
+  ).sort((a, b) => {
+    const tie = a.name.localeCompare(b.name, "ru");
+    if (sort === "name") return (direction === "asc" ? 1 : -1) * tie;
+    const av = sortValue(a, sort), bv = sortValue(b, sort);
+    if (av === null) return bv === null ? tie : 1;
+    if (bv === null) return -1;
+    return (direction === "asc" ? av - bv : bv - av) || tie;
+  }), [query, filter, sort, direction]);
   const open = (oid: string | null) => { setExpanded(false); setDetailIssue("missing"); onOpen(oid); };
   if (absent) return <section className={styles.root}><button className={styles.back} onClick={() => open(null)}>← Все государственные МО</button><h1>{absent.name}</h1><p>{absent.type} · OID {absent.oid}</p><p>Нет строки в выгрузке ФРМР на {snapshot.date}. Проверьте OID и наличие данных в источнике.</p></section>;
   if (selected) {
@@ -84,11 +106,11 @@ export default function FrmrAccreditation({ targetOid, onOpen }: { targetOid: st
       <select aria-label="Категория проблемы" value={filter} onChange={e => setFilter(e.target.value as "all" | IssueKey)}>
         <option value="all">Все проблемы</option>{issues.map(i => <option key={i.key} value={i.key}>{i.title}</option>)}
       </select>
-      <select aria-label="Сортировка" value={sort} onChange={e => setSort(e.target.value as typeof sort)}>
-        <option value="share">По доле незаполненных</option><option value="count">По числу незаполненных</option><option value="name">По названию</option>
-      </select>
+      <small>Нажмите на заголовок столбца для сортировки.</small>
     </div>
-    <div className={styles.tableWrap}><table><thead><tr><th>МО</th><th>С аккредитацией / сертификатом</th><th>Без отметки, занятостей</th><th>Просрочено*</th></tr></thead>
+    <div className={styles.tableWrap}><table><thead><tr>{columns.map(col => <th key={col.key} scope="col" aria-sort={sort === col.key ? direction === "asc" ? "ascending" : "descending" : "none"}>
+      <button type="button" className={styles.link} onClick={() => sortBy(col.key)}>{col.label} <span aria-hidden="true">{sort === col.key ? direction === "asc" ? "↑" : "↓" : "↕"}</span></button>
+    </th>)}</tr></thead>
       <tbody>{shown.map(r => <tr key={r.oid}><td><button className={styles.link} onClick={() => open(r.oid)}>{r.name} →</button></td>
         <td>{r.main ? pct(r.main[1], r.main[0]) + " · " + fmt(r.main[1]) + " / " + fmt(r.main[0]) : "Нет данных"}</td>
         <td>{r.main ? fmt(r.main[0] - r.main[1]) : "—"}</td><td>{fmt(r.issues.expired.count)}</td></tr>)}</tbody>
