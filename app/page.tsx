@@ -82,6 +82,7 @@ import gisOmsOrganizationsRaw from "./gis-oms-organizations.json";
 import hearingSnapshotsRaw from "./hearing-snapshots.json";
 import hearingPriorityPolicyRaw from "./hearing-priority-policy.json";
 import FrmrReconciliation from "./frmr-reconciliation";
+import FrmrAccreditation from "./frmr-accreditation";
 import preventiveSemdAuditRaw from "./preventive-semd-audit.json";
 import physicianMetricsRaw from "./physician-metrics.json";
 import doctorsAllCumulativeRaw from "./physician-doctors-all-cumulative-2026-10.json";
@@ -1854,11 +1855,11 @@ const indicatorMenuGroups = buildIndicatorMenuGroups(federalControl, metricIds);
 type DashboardTab =
   | "summary" | "unified" | "federal" | "matrix" | "ranking" | "hearings"
   | "incident38" | "frmr" | "waybill" | "vitrina" | "semd" | "remdErrors"
-  | "errors" | "methods" | "history" | "gisOms" | "faq" | "tvsp";
+  | "errors" | "methods" | "history" | "gisOms" | "faq" | "tvsp" | "frmrAccreditation";
 
 const deepLinkTabs = new Set<DashboardTab>([
   "summary", "unified", "federal", "matrix", "ranking", "hearings", "incident38",
-  "frmr", "waybill", "vitrina", "semd", "remdErrors", "errors", "methods", "history", "gisOms", "faq", "tvsp",
+  "frmr", "frmrAccreditation", "waybill", "vitrina", "semd", "remdErrors", "errors", "methods", "history", "gisOms", "faq", "tvsp",
 ]);
 
 function readDashboardDeepLink(): {
@@ -3970,7 +3971,7 @@ export default function Home() {
       if (selectedErrorCategory) params.set("errorCategory", selectedErrorCategory);
       if (selectedErrorOrganization) params.set("errorOrganization", selectedErrorOrganization);
     }
-    if (tab === "frmr" && frmrTargetOid) params.set("oid", frmrTargetOid);
+    if ((tab === "frmr" || tab === "frmrAccreditation") && frmrTargetOid) params.set("oid", frmrTargetOid);
     const next = `${window.location.pathname}${params.toString() ? `?${params}` : ""}${window.location.hash}`;
     if (skipUrlPush.current) skipUrlPush.current = false;
     else if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.pushState({}, "", next);
@@ -6460,6 +6461,7 @@ export default function Home() {
               ["ranking", "Месячный рейтинг МО", "04"],
               ["methods", "Методика расчёта", "05"],
               ["frmr", "ФРМР ↔ ГИС", "06"],
+              ["frmrAccreditation", "ФРМР · Аккредитация", "17"],
               ["remdErrors", "РЭМД", "07"],
               ["incident38", "И38 — запись к врачу", "08"],
               ["extraDivider", "Другие разделы", ""],
@@ -6478,7 +6480,7 @@ export default function Home() {
                   key={id}
                   className={tab === id ? "active" : ""}
                   onClick={() => {
-                    if (id === "frmr") setFrmrTargetOid(null);
+                    if (id === "frmr" || id === "frmrAccreditation") setFrmrTargetOid(null);
                     setTab(id as typeof tab);
                     setShowMatrixSections(false);
                     setMobileMenuOpen(false);
@@ -6590,6 +6592,7 @@ export default function Home() {
               >
                 <span>06</span> ФРМР ↔ ГИС
               </button>
+              <button className={tab === "frmrAccreditation" ? "active" : ""} onClick={() => { setFrmrTargetOid(null); setTab("frmrAccreditation"); setShowMatrixSections(false); }}><span>17</span> ФРМР · Аккредитация</button>
               <button
                 className={tab === "remdErrors" ? "active" : ""}
                 onClick={() => { setTab("remdErrors"); setShowMatrixSections(false); }}
@@ -6639,6 +6642,7 @@ export default function Home() {
           {tab === "faq" && <FaqDashboard />}
           {tab === "tvsp" && <TvspOverview />}
           {tab === "frmr" && <FrmrReconciliation key={frmrTargetOid ?? "overview"} targetOid={frmrTargetOid} />}
+          {tab === "frmrAccreditation" && <FrmrAccreditation targetOid={frmrTargetOid} onOpen={setFrmrTargetOid} />}
           {tab === "summary" && (
             <>
               <div className="pageHead">
