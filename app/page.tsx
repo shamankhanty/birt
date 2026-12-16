@@ -2869,7 +2869,7 @@ function assessFederalPlan(row: FederalControlRow, regionalOverride?: Indicator,
   if (score === null) return otherwise("—");
   // Registration of all 35 types alone cannot prove automated EMK formation.
   if (preliminary && score >= 100) return otherwise(row.regionalFact || "—");
-  const zone: FederalPlanZone = manual === "notAchieved" && score >= 100 ? "critical" : score >= 100 ? "achieved"
+  const zone: FederalPlanZone = manual === "achieved" ? "achieved" : manual === "notAchieved" && score >= 100 ? "critical" : score >= 100 ? "achieved"
     : score >= 95 ? "near"
       : score >= 80 ? "lag" : "critical";
   const difference = lower ? plan.value - value : value - plan.value;
@@ -2887,7 +2887,7 @@ function assessFederalPlan(row: FederalControlRow, regionalOverride?: Indicator,
   return {
     zone, score,
     fact: preliminary ? row.regionalFact! : unit === "%" ? format(value, 2) + "%" : format(value, 0),
-    plan: planLabel, period, deviation: preliminary ? "Предварительно: " + deviation : deviation, volume, shortage,
+    plan: planLabel, period, deviation: manual === "achieved" && score < 100 ? "Выполнено по управленческому решению · " + deviation : preliminary ? "Предварительно: " + deviation : deviation, volume, shortage,
     warning: unit === "%" && value > 100
       ? "Доля превышает 100%: необходимо проверить числитель и знаменатель. " + (warning ?? "")
       : warning,
@@ -6869,7 +6869,7 @@ export default function Home() {
                   ["critical", "Критическое", "Менее 80% плана"],
                   ["lag", "Отставание", "80–94,9% плана"],
                   ["near", "Близко к плану", "95–99,9% плана"],
-                  ["achieved", "План достигнут", "100% и более"],
+                  ["achieved", "План достигнут", "100% и более / управленческое решение"],
                   ["other", "В контракте", "Реализуется · в том числе без подтверждённого факта"],
                   ["reference", "Справочно", "Справочные показатели источника"],
                 ] as const).filter(([zone]) => zone !== "reference" || showFederalReference).map(([zone, label, description]) => (
