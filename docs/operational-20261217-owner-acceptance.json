@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "2d775ad64e524c89a57374bcf5f55af52363f2bd",
+  "sourceArchive": "Исходники 17.09.26.rar",
+  "sourceArchiveSha256": "ef3501a8871818dbb0026a77394884ac34b05d1f605a02f4a6ea4197bc3eec76",
+  "sourceCount": 17,
+  "sourceFiles": [
+    {
+      "name": "1.Отчет СЭМД_РЭМД 01.01.-17.12.(Выгрузка из BI 17.12.).xlsx",
+      "sha256": "4f4aacaf5d5c66748c479e93d0cbb664604542c2d5f45478076cae9b3682505a"
+    },
+    {
+      "name": "I_Свид-ва о смерти по РТ (РМИАЦ) 01.01.-17.12.(Выгрузка из ГИС 17.12.).xlsx",
+      "sha256": "cd39f035739013799f8008c72dd7c303880c4bec75986972d727ef187cef2943"
+    },
+    {
+      "name": "Доля_ТВСП__обеспечивающих_передачу_СЭМД_«Протокол_диагностических 01.01.-17.12. (Выгрузка из BI 17.12).xlsx",
+      "sha256": "cc233cae5e7b2bc89bab8003062f8d28a945c1b6b34d3339f379fdf50b51591d"
+    },
+    {
+      "name": "Закрытые случаи ДОГВН ПМО и зарегистрированные СЭМД 122 и 228_01.01.-17.12.(Выгрузка из ГИС 17.12.).xlsx",
+      "sha256": "03e90de175e78df165b8188142af15b5144112164460e52f1f9f23c3dd2c5be2"
+    },
+    {
+      "name": "Количество_СЭМД_Результаты_профилактического_медицинского_осмотрадиспансеризации - 01.01.-17.12.(Выгрузка из ГИС 17.12.).xlsx",
+      "sha256": "0f98489c44d84498ca89f9745e846746805bfa381a8cbf131b0a0fafb90e2dda"
+    },
+    {
+      "name": "Отправка сведений в федеральные сервисы 01.01.-17.12. (Выгрузка из АСУ ССМП 17.12.26).xls",
+      "sha256": "f265d99c371441c38e649532604e321b0b3b37d9e8e1ba3a10e1a2bcb18ec7c2"
+    },
+    {
+      "name": "Отчет по госпитализациям_v2 -01.01.-17.12.(Выгрузка из ГИС 17.12.).xlsx",
+      "sha256": "41a17c41c062249bdc8a0a4a970898c6285369de50695a00fadb94ca2718e72f"
+    },
+    {
+      "name": "Отчет_Доля_ТВСП_СЭМД_Протокол лабораторного исследования_Январь-Декабрь(Выгрузка из BI 17.12.).xlsx",
+      "sha256": "a1ade0596fc1d6b6866ba618a52e68be3874351462e2c8ca3e33abd51a2117db"
+    },
+    {
+      "name": "Отчет_Доля_ТВСП_СЭМД_Эпикр по законч случаю амбулат_Талон амбулат пациента и Протокол консультации Январь-Декабрь(Выгрузка из BI 17.12.).xlsx",
+      "sha256": "f67b6bb745c59e80cf4fa4bc02ef2fa83707540155f44b0129a1d8a7424c2a37"
+    },
+    {
+      "name": "Отчет_Доля_ТВСП_СЭМД_Эпикриз_в_стационаре_выписной_или_Выписной_Январь-Декабрь(Выгрузка из BI 17.12.).xlsx",
+      "sha256": "9554d8e8e68860dcceccf961e07fb9623e55bd9e934625fbb0de3afab5904668"
+    },
+    {
+      "name": "Отчет_СМП_ТВСП 01.01.-17.12.(Выгрузка из BI 17.12.).xlsx",
+      "sha256": "5d1ecb91752b4051bd8492b3f224be64ad32cf204cd45f91f911ffabbb1d8b42"
+    },
+    {
+      "name": "Отчет_ТМК_РЭМД 01.01.-17.12.(Выгрузка из BI 17.12.).xlsx",
+      "sha256": "4025874f62a13da38dfc99cdafdb1c63a4a5d70ce2c3ab05ffad4ac207ffe910"
+    },
+    {
+      "name": "Отчёт - Отказы по регистрации ЭМД в РЭМД_01.01.-17.12.(Выгрузка из BI 17.12.).xlsx",
+      "sha256": "0373ad4d7bc47315ba8daa3bf538d94e5ce9ce3e7486f08b3a147e0287a2f2d8"
+    },
+    {
+      "name": "Отчёт - Отказы по регистрации ЭМД в РЭМД_01.12.-17.12.(Выгрузка из BI 17.12.).xlsx",
+      "sha256": "ff12e25c977b077f6f3fced2213edba9caa191cf04b0ff226db41088f2c51d8b"
+    },
+    {
+      "name": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 17.12.).xlsx",
+      "sha256": "26b01ac9e4cab6e59fdbf023dbbec9d6e989149e331c325d9386676f3b5050a2"
+    },
+    {
+      "name": "ПР_2_Кол-во заявл на прикр. от ЕГПУ за период. ИП ООГУЗ. Обраб. 2 раб.дн. 01.01.-17.12.(Выгрузка из ГИС 17.12.).xlsx",
+      "sha256": "662138e9f63012c2c4c7aa6c53ed216ea38340d588dd4d4cd973f40530cb5a09"
+    },
+    {
+      "name": "Свидетельства_о_рождении_по_РТ_(РМИАЦ)_01.01.-17.12.(Выгрузка из ГИС 17.12).xlsx",
+      "sha256": "a6a591b4b3dd0d77d9b6a87613ddb34ae9d38a7220a4cd6119257bfb8050959d"
+    }
+  ],
+  "sourceCut": "01.01–17.12.2026; врачи — декабрь по 16.12, выгрузка 17.12; отказы — 01.12–17.12 и 01.01–17.12.",
+  "staging": {
+    "state": "PARTIAL",
+    "expectedIndicators": 37,
+    "receivedIndicators": 29,
+    "preparedIndicators": 29,
+    "unchangedIndicators": 0,
+    "retainedInvalidIndicators": 0,
+    "missingSourceIndicators": 8,
+    "changedFiles": [
+      "egpu-attachment-volume-snapshots.json",
+      "error-categories.json",
+      "error-cumulative.json",
+      "error-organizations.json",
+      "federal-control.json",
+      "mo-data.json",
+      "mo-detail-oids.json",
+      "mo-details.json",
+      "operational-history.json",
+      "operational-mo.json",
+      "organization-status.json",
+      "physician-weekly-snapshot.json",
+      "physician500-audit.json",
+      "preventive-semd-audit.json",
+      "semd-summary.json",
+      "smp-statuses.json",
+      "unit-data.json",
+      "unit-mo-snapshots.json"
+    ],
+    "repeatability": "29/29 PASS"
+  },
+  "formalValidation": {
+    "status": "WARNING",
+    "pass": 14,
+    "warning": 2,
+    "fail": 0,
+    "blocking": 0
+  },
+  "historicalReplay": {
+    "status": "UNAVAILABLE",
+    "reason": "В ARCHIVE нет подтвержденного historical-replay.json с исходниками и эталоном. Публикация заблокирована.",
+    "unverifiedMetrics": [
+      "birth",
+      "death",
+      "doctor500_cardiologist",
+      "doctor500_dentist",
+      "doctor500_gp",
+      "doctor500_obgyn",
+      "doctor500_oncologist",
+      "doctor500_ophthalmologist",
+      "doctor500_pediatrician",
+      "doctor500_surgeon",
+      "doctor500_therapist",
+      "doctorsAll",
+      "doctorsLevel3",
+      "egpu",
+      "egpu2days",
+      "elmk",
+      "hospital",
+      "hospitalCount",
+      "remdErrors",
+      "remdErrorsCumulative",
+      "semd228",
+      "semdSummary",
+      "smp",
+      "smpFederal",
+      "tmkRemd",
+      "tvspAmbulatory",
+      "tvspDiagnostic",
+      "tvspLaboratory",
+      "tvspStationary"
+    ]
+  },
+  "ownerRule": "Сохранён ранее согласованный порядок текущей приемки без подмены исторического replay (см. docs/operational-20261214-owner-acceptance.json).",
+  "explicitOwnerCommand": "У тебя есть апи проверяй и обновляй все кроме Макс эпл",
+  "publicationDisposition": "Обновление 29 показателей по 17 источникам; МАХ и ЭПЛ не обновляются; при отсутствии источника сохраняются действующие факты, месячный рейтинг не меняется. Historical replay отсутствует; текущая проверка и повторяемость без FAIL, предупреждения не блокирующие.",
+  "notes": [
+    "Использован артефакт исходного кода последнего успешного GitHub Pages deploy, run 50013316453, artifact 17096409445; baseCommit подтвержден GitHub API.",
+    "Оперативные данные врачей не подменяют накопительный показатель и закрытый рейтинг.",
+    "Предупреждения: неполный рейтинг для смерти и 122/228 (прежние периоды), прежнее превышение 100% Бугульминской ЦРБ по госпитализациям; новое значение проверено.",
+    "Исправлены подписи источников и предшествующих срезов в данных, полный аудит 500+ собран по всем специальностям.",
+    "Два отчета МАХ намеренно исключены, ЭПЛ отсутствует. Амбулаторные эпикризы по случаям, краткий ввод и ФАП/ФП без входного источника оставлены без изменений."
+  ],
+  "historyPreserved": true
+}

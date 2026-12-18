@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "baselineVersion": "5.4.5",
-  "dataDate": "14.12.2026",
+  "dataDate": "17.12.2026",
   "reportingPeriod": {
     "latestFullMonth": "октябрь 2026",
     "previousFullMonth": "сентябрь 2026",
     "hasPartialNewerMonth": true,
-    "latestObservedDate": "14.12.2026"
+    "latestObservedDate": "17.12.2026"
   },
   "overallStatus": "WARNING",
   "summary": {
@@ -19,7 +19,7 @@
   },
   "acknowledgedBaseline": {
     "unresolvedOrganizations": 140,
-    "percentageAnomalies": 23,
+    "percentageAnomalies": 22,
     "missingCurrentValues": 0
   },
   "checks": [
@@ -107,9 +107,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "971 ratio rows reconcile to numerator/denominator components",
+      "message": "970 ratio rows reconcile to numerator/denominator components",
       "details": {
-        "inspectedRows": 971,
+        "inspectedRows": 970,
         "tolerancePercentagePoints": 0.015
       },
       "issues": []
@@ -152,7 +152,7 @@
         "activeRatingIndicators": 16,
         "latestFullMonth": "октябрь 2026",
         "previousFullMonth": "сентябрь 2026",
-        "latestObservedDate": "14.12.2026",
+        "latestObservedDate": "17.12.2026",
         "hasPartialNewerMonth": true
       },
       "issues": [
@@ -253,10 +253,10 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "No new percentage anomalies beyond 23 acknowledged baseline cases",
+      "message": "No new percentage anomalies beyond 22 acknowledged baseline cases",
       "details": {
-        "currentAnomalyRows": 23,
-        "acknowledgedBaselineCases": 23
+        "currentAnomalyRows": 22,
+        "acknowledgedBaselineCases": 22
       },
       "issues": []
     }
