@@ -94,9 +94,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "5123 rows contain no duplicate organization within a dataset",
+      "message": "5119 rows contain no duplicate organization within a dataset",
       "details": {
-        "inspectedRows": 5123
+        "inspectedRows": 5119
       },
       "issues": []
     },
@@ -107,9 +107,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "970 ratio rows reconcile to numerator/denominator components",
+      "message": "971 ratio rows reconcile to numerator/denominator components",
       "details": {
-        "inspectedRows": 970,
+        "inspectedRows": 971,
         "tolerancePercentagePoints": 0.015
       },
       "issues": []
@@ -121,9 +121,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "1957 trend rows reconcile to fact minus previous",
+      "message": "1969 trend rows reconcile to fact minus previous",
       "details": {
-        "inspectedRows": 1957
+        "inspectedRows": 1969
       },
       "issues": []
     },

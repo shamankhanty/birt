@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "55dfd3247831b1d52d3fbe59b6d213757194692a",
+  "sourceArchive": "Исходники 17.09.26(1).rar",
+  "sourceArchiveSha256": "95c19c649639aba85f7fc2e18600a21f2103fe5f2c09aefc405b0e3a81defef9",
+  "sourceCount": 3,
+  "sourceFiles": [
+    {
+      "name": "Отчет_по_ФАП_и_ФП_(кол-во_зарегистрированных_СЭМД)_-_01.01.2026-16.12.2026.xlsx",
+      "sha256": "49dc825da8b8bd984701adaf3a34cf6c1891aa263d745d77c9621bebd81224ac"
+    },
+    {
+      "name": "Отчет_по_законченному_случаю_амбулаторный__-_01.01.2026-16.12.2026.xlsx",
+      "sha256": "f821eebe808cada62841bc5e32962ab30e48409c02e573a0584d8726d575ae56"
+    },
+    {
+      "name": "Случаи_краткого_ввода_с_01.01.2026_по_16.12.2026.xlsx",
+      "sha256": "354c95c188015763d7c7a0d8e1ce24f395e186aaacd790c08af0db885d1894ee"
+    }
+  ],
+  "publicationDisposition": "Команда владельца: «Проверь если есть новые отчёты обнови прод». Обновлены только новые три файла; прежнее исключение historical replay, независимый эталонный архив недоступен.",
+  "sourceCut": "01.01–16.12.2026",
+  "staging": {
+    "expectedIndicators": 37,
+    "receivedIndicators": 5,
+    "preparedIndicators": 5,
+    "unchangedIndicators": 0,
+    "retainedInvalidIndicators": 0,
+    "missingSourceIndicators": 32
+  },
+  "formalValidation": {
+    "fail": 0,
+    "blocking": 0
+  },
+  "historicalReplay": {
+    "status": "UNAVAILABLE",
+    "reason": "В ARCHIVE нет подтвержденного historical-replay.json с исходниками и эталоном. Публикация заблокирована.",
+    "unverifiedMetrics": [
+      "ambulatoryCase",
+      "fapSemdCount",
+      "shortInput",
+      "shortInputAmb",
+      "shortInputHosp"
+    ]
+  },
+  "notes": [
+    "Амбулаторные эпикризы: 19 строк без числителя исключены из обоих компонентов; региональное сравнение с предыдущим смешанным срезом сброшено.",
+    "ФАП: 15 нулевых, по 2 нет OID в исходнике.",
+    "МАХ, ЭПЛ, закрытые месячные данные и остальная история сохранены.",
+    "4 архивных OID исключены по действующим правилам; итог 15 683 910 / 16 726 413."
+  ]
+}
