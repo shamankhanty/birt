@@ -5806,7 +5806,8 @@ export default function Home() {
   const maxIndicatorDate = matrixMetric === "visitMax" ? (maxPeriodView === "operational" ? maxIndicatorMetricSource.date ?? null : null) : maxIndicatorSlice.date;
   const maxIndicatorMetricData = activeMaxPlanMetric(maxIndicatorMetricSource, maxIndicatorDate ?? (maxControlMonth === "2026-10" ? "31.10.2026" : maxControlMonth === "2026-12" ? "13.12.2026" : "30.11.2026"), maxArchive && maxIndicatorServiceKey !== "visit");
   const maxIndicatorPlan = maxIndicatorMetricData.republicPlan as number;
-  const maxIndicatorFact = maxIndicatorMetricData.plannedMoFact as number | null;
+  // Visit control uses the complete regional source; the planned-MO subtotal is shown separately.
+  const maxIndicatorFact = (matrixMetric === "visitMax" ? maxIndicatorMetricData.sourceTotal : maxIndicatorMetricData.plannedMoFact) as number | null;
   const maxIndicatorPreviousFact = maxIndicatorMetricData.previousPlannedMoFact ?? null;
   const maxIndicatorAchievement = maxIndicatorPlan && maxIndicatorFact !== null
     ? (maxIndicatorFact / maxIndicatorPlan) * 100
@@ -5817,15 +5818,17 @@ export default function Home() {
   const maxIndicatorDaysRemaining = maxPeriodView === "operational" && maxIndicatorDate
     ? daysRemainingInCutMonth(maxIndicatorDate)
     : null;
-  const maxIndicatorIntervalDays = maxIndicatorSlice.previousDate && maxIndicatorDate
-    ? snapshotDistanceDays(maxIndicatorSlice.previousDate, maxIndicatorDate)
+  const maxIndicatorPreviousDate = matrixMetric === "visitMax" ? null : maxIndicatorSlice.previousDate;
+  const maxIndicatorIntervalDays = maxIndicatorPreviousDate && maxIndicatorDate
+    ? snapshotDistanceDays(maxIndicatorPreviousDate, maxIndicatorDate)
     : null;
+  const visitElapsedDays = matrixMetric === "visitMax" && maxPeriodView === "operational" && maxIndicatorDate && maxIndicatorMetricData.factStatus === "organization_detail" ? Number(maxIndicatorDate.slice(0, 2)) : null;
   const maxIndicatorGrowth = maxIndicatorPreviousFact === null || maxIndicatorFact === null
     ? null
     : maxIndicatorFact - maxIndicatorPreviousFact;
   const maxIndicatorRecentPace = maxIndicatorGrowth !== null && maxIndicatorIntervalDays
     ? maxIndicatorGrowth / maxIndicatorIntervalDays
-    : null;
+    : visitElapsedDays && maxIndicatorFact !== null ? maxIndicatorFact / visitElapsedDays : null;
   const maxIndicatorRequiredPace = maxIndicatorRemaining !== null && maxIndicatorDaysRemaining && maxIndicatorDaysRemaining > 0
     ? maxIndicatorRemaining / maxIndicatorDaysRemaining
     : null;
@@ -5833,7 +5836,7 @@ export default function Home() {
     ? maxIndicatorFact + Math.max(0, maxIndicatorRecentPace) * maxIndicatorDaysRemaining
     : null;
   const maxIndicatorForecastPercent = maxIndicatorForecast === null || !maxIndicatorPlan ? null : maxIndicatorForecast / maxIndicatorPlan * 100;
-  const maxIndicatorCompletionTone = matrixMetric === "visitMax" && maxIndicatorDate ? "neutral" : maxPlanTone(maxIndicatorAchievement);
+  const maxIndicatorCompletionTone = matrixMetric === "visitMax" && maxIndicatorMetricData.factStatus === "regional_total_only" ? "neutral" : maxPlanTone(maxIndicatorAchievement);
   const maxIndicatorForecastTone = maxPlanTone(maxIndicatorForecastPercent);
   const maxIndicatorTempoTone = maxPlanTone(maxIndicatorRemaining === 0 ? 100 : maxIndicatorRecentPace === null || !maxIndicatorRequiredPace ? null : maxIndicatorRecentPace / maxIndicatorRequiredPace * 100);
   const maxIndicatorRows = (maxIndicatorMetricData.rows as Array<any>)
@@ -5849,7 +5852,7 @@ export default function Home() {
         : null;
       const recentPace = growth !== null && maxIndicatorIntervalDays
         ? growth / maxIndicatorIntervalDays
-        : null;
+        : visitElapsedDays && fact !== null ? fact / visitElapsedDays : null;
       const forecast = maxPeriodView === "operational" && fact !== null && maxIndicatorDaysRemaining !== null && recentPace !== null
         ? fact + Math.max(0, recentPace) * maxIndicatorDaysRemaining
         : null;
@@ -5911,6 +5914,7 @@ export default function Home() {
   const maxIndicatorAttention = [...maxIndicatorRows]
     .filter((item) => item.achievement !== null && item.achievement < 100)
     .sort((a, b) => {
+      if (matrixMetric === "visitMax") return (b.remaining ?? 0) - (a.remaining ?? 0);
       const left = maxPeriodView === "operational" ? a.forecastAchievement : a.achievement;
       const right = maxPeriodView === "operational" ? b.forecastAchievement : b.achievement;
       if (left === null) return -1;
@@ -6011,15 +6015,17 @@ export default function Home() {
     const slice = service !== "visit" && !maxArchive ? maxPeriodViews.operational : maxPeriodView === "operational" ? maxOperationalSlice : maxPeriodViews.cumulative;
     const metricSource = service === "visit" ? (maxPeriodView === "cumulative" ? maxAppointmentPlanRaw.cumulative : maxControlMonth === "2026-10" ? maxAppointmentPlanRaw.october : maxControlMonth === "2026-12" ? maxAppointmentPlanRaw.december : maxAppointmentPlanRaw.november) : slice.metrics[service];
     const metric = activeMaxPlanMetric(metricSource, metricSource.date ?? slice.date ?? (maxControlMonth === "2026-10" ? "31.10.2026" : maxControlMonth === "2026-12" ? "13.12.2026" : "30.11.2026"), maxArchive && service !== "visit");
-    const fact = metric.plannedMoFact as number | null;
+    const fact = (service === "visit" ? metric.sourceTotal : metric.plannedMoFact) as number | null;
     const plan = metric.republicPlan as number;
     const achievement = plan > 0 && fact !== null ? (fact / plan) * 100 : null;
     const sidebarOperational = (service !== "visit" && !maxArchive) || maxPeriodView === "operational";
-    const intervalDays = sidebarOperational && slice.previousDate && slice.date ? snapshotDistanceDays(slice.previousDate, slice.date) : null;
-    const daysRemaining = sidebarOperational && slice.date ? daysRemainingInCutMonth(slice.date) : null;
-    const recentPace = fact !== null && metric.previousPlannedMoFact !== null && intervalDays && intervalDays > 0 ? (fact - metric.previousPlannedMoFact) / intervalDays : null;
+    const sidebarDate = service === "visit" ? metricSource.date : slice.date;
+    const intervalDays = service !== "visit" && sidebarOperational && slice.previousDate && slice.date ? snapshotDistanceDays(slice.previousDate, slice.date) : null;
+    const daysRemaining = sidebarOperational && sidebarDate ? daysRemainingInCutMonth(sidebarDate) : null;
+    const visitDays = service === "visit" && sidebarOperational && sidebarDate && metric.factStatus === "organization_detail" ? Number(sidebarDate.slice(0, 2)) : null;
+    const recentPace = fact !== null && metric.previousPlannedMoFact !== null && intervalDays && intervalDays > 0 ? (fact - metric.previousPlannedMoFact) / intervalDays : visitDays && fact !== null ? fact / visitDays : null;
     const forecast = fact !== null && recentPace !== null && daysRemaining !== null ? fact + Math.max(0, recentPace) * daysRemaining : null;
-    return { achievement, fact, forecast, label: service === "visit" ? "Факт ожидается" : sidebarOperational ? (slice.date ? `Оперативно ${slice.date.slice(0, 5)}` : "Нет декабрьских данных") : `Накопительно ${slice.date.slice(0, 5)}`, plan };
+    return { achievement, fact, forecast, label: service === "visit" ? (sidebarDate ? `Оперативно ${sidebarDate.slice(0, 5)}` : "Факт ожидается") : sidebarOperational ? (slice.date ? `Оперативно ${slice.date.slice(0, 5)}` : "Нет декабрьских данных") : `Накопительно ${slice.date.slice(0, 5)}`, plan };
   };
   const sidebarMetricValue = (id: string) => {
     if (["visitMax", "tmkMaxCount", "elnMaxCount"].includes(id)) {
@@ -9576,7 +9582,7 @@ export default function Home() {
               )}
               {isMaxMetric ? (
                 <p className="sourceDataNote">
-                  <b>Источник и ограничение:</b> {matrixMetric === "visitMax" ? (maxIndicatorMetricData.source ?? "Приказ МЗ РТ № под-2291 от 28.09.2026; факт ожидается") : maxIndicatorSlice.source ?? "Декабрьская выгрузка пока отсутствует"}. {matrixMetric === "visitMax" ? `Региональный итог: ${maxIndicatorMetricData.sourceTotal === null ? "нет данных" : format(maxIndicatorMetricData.sourceTotal, 0)}; в источнике отсутствует разбивка по МО.` : `В текущем периметре ${maxIndicatorMetricData.rows.length} МО; контрольный итог фактической выгрузки — ${maxIndicatorMetricData.sourceTotal === null ? "нет данных" : format(maxIndicatorMetricData.sourceTotal, 0)}.`} {matrixMetric !== "visitMax" && maxIndicatorSlice.date ? `Факт в плановом периметре подтверждён по ${(maxIndicatorMetricData.rows as Array<any>).filter((row) => row.fact !== null).length} из ${maxIndicatorMetricData.rows.length} МО; остальные строки — нет данных.` : ""} {matrixMetric !== "visitMax" && maxPeriodView === "operational" && maxControlMonth === "2026-12" && (maxSemd40Raw.operational.sourceWarnings as Array<any> | undefined)?.map((warning) => warning.code === "control_sheet_shortfall" ? `Примечание: итог основного листа принят; он выше контрольного листа на ${format(warning.difference, 0)} по ${warning.metrics.map((metric: string) => metric === "tmk" ? "ТМК" : "ЭЛН").join(" и ")}.` : warning.code === "eln_all_population_difference" ? `Примечание к общему числу закрытых ЭЛН: детализация по всем МО даёт ${format(warning.detailSheetTotal, 0)} против ${format(warning.mainSheetTotal, 0)} в основном листе (разница ${format(warning.difference, 0)} — ${warning.additionalOrganizationCount} дополнительных МО листа детализации); итоги относятся к разным совокупностям.` : "").filter(Boolean).join(" ")} Отсутствие строки не заменяется нулём. {maxIndicatorMetricData.archivedCount > 0 && `Исключено реорганизованных МО: ${maxIndicatorMetricData.archivedCount}. Их план (${format(maxIndicatorMetricData.archivedPlan, 0)}) не перераспределён без утверждения; план РТ сохранён.`}
+                  <b>Источник и ограничение:</b> {matrixMetric === "visitMax" ? (maxIndicatorMetricData.source ?? "Приказ МЗ РТ № под-2291 от 28.09.2026; факт ожидается") : maxIndicatorSlice.source ?? "Декабрьская выгрузка пока отсутствует"}. {matrixMetric === "visitMax" ? `Региональный итог: ${maxIndicatorMetricData.sourceTotal === null ? "нет данных" : format(maxIndicatorMetricData.sourceTotal, 0)}. ${maxIndicatorMetricData.sourceNote ?? "Фактическая выгрузка ожидается."}` : `В текущем периметре ${maxIndicatorMetricData.rows.length} МО; контрольный итог фактической выгрузки — ${maxIndicatorMetricData.sourceTotal === null ? "нет данных" : format(maxIndicatorMetricData.sourceTotal, 0)}.`} {matrixMetric !== "visitMax" && maxIndicatorSlice.date ? `Факт в плановом периметре подтверждён по ${(maxIndicatorMetricData.rows as Array<any>).filter((row) => row.fact !== null).length} из ${maxIndicatorMetricData.rows.length} МО; остальные строки — нет данных.` : ""} {matrixMetric !== "visitMax" && maxPeriodView === "operational" && maxControlMonth === "2026-12" && (maxSemd40Raw.operational.sourceWarnings as Array<any> | undefined)?.map((warning) => warning.code === "control_sheet_shortfall" ? `Примечание: итог основного листа принят; он выше контрольного листа на ${format(warning.difference, 0)} по ${warning.metrics.map((metric: string) => metric === "tmk" ? "ТМК" : "ЭЛН").join(" и ")}.` : warning.code === "eln_all_population_difference" ? `Примечание к общему числу закрытых ЭЛН: детализация по всем МО даёт ${format(warning.detailSheetTotal, 0)} против ${format(warning.mainSheetTotal, 0)} в основном листе (разница ${format(warning.difference, 0)} — ${warning.additionalOrganizationCount} дополнительных МО листа детализации); итоги относятся к разным совокупностям.` : "").filter(Boolean).join(" ")} Отсутствие строки не заменяется нулём. {maxIndicatorMetricData.archivedCount > 0 && `Исключено реорганизованных МО: ${maxIndicatorMetricData.archivedCount}. Их план (${format(maxIndicatorMetricData.archivedPlan, 0)}) не перераспределён без утверждения; план РТ сохранён.`}
                 </p>
               ) : selectedDataset.note && matrixMetric !== "semd228" && (
                 <p className="sourceDataNote">
@@ -9614,8 +9620,8 @@ export default function Home() {
                       <p className="eyebrow">{maxPeriodView === "operational" ? "ОПЕРАТИВНЫЙ МЕСЯЧНЫЙ СРЕЗ" : "НАКОПИТЕЛЬНЫЙ СРЕЗ"}</p>
                       <h2>{matrixMetric === "visitMax" ? (maxPeriodView === "operational" ? (maxControlMonth === "2026-10" ? "Октябрь 2026 · план" : maxControlMonth === "2026-12" ? "Декабрь 2026 · оперативный срез" : "Ноябрь 2026 · план") : "Октябрь 2026 · накопительный план") : maxDisplayedMonthLabel} · {maxIndicatorServiceKey === "visit" ? "Запись на приём" : maxIndicatorServiceKey === "tmk" ? "ТМК" : "ЛВН после ТМК"}</h2>
                     </div>
-                    <span className={`statusChip ${matrixMetric === "visitMax" && maxIndicatorDate ? "na" : maxIndicatorAchievement === null ? "na" : maxIndicatorAchievement >= 100 ? "good" : maxPeriodView === "operational" && maxIndicatorForecast !== null && maxIndicatorForecast >= maxIndicatorPlan ? "warn" : "bad"}`}>
-                      {matrixMetric === "visitMax" && maxIndicatorDate ? "Промежуточный срез" : maxIndicatorAchievement === null ? "Нет данных" : maxIndicatorAchievement >= 100 ? "План достигнут ✓" : maxPeriodView === "operational" && maxIndicatorForecast !== null && maxIndicatorForecast >= maxIndicatorPlan ? "Темп достаточен" : "Отставание"}
+                    <span className={`statusChip ${matrixMetric === "visitMax" && maxIndicatorMetricData.factStatus === "regional_total_only" ? "na" : maxIndicatorAchievement === null ? "na" : maxIndicatorAchievement >= 100 ? "good" : maxPeriodView === "operational" && maxIndicatorForecast !== null && maxIndicatorForecast >= maxIndicatorPlan ? "warn" : "bad"}`}>
+                      {matrixMetric === "visitMax" && maxIndicatorMetricData.factStatus === "regional_total_only" ? "Промежуточный срез" : maxIndicatorAchievement === null ? "Нет данных" : maxIndicatorAchievement >= 100 ? "План достигнут ✓" : maxPeriodView === "operational" && maxIndicatorForecast !== null && maxIndicatorForecast >= maxIndicatorPlan ? "Темп достаточен" : "Отставание"}
                     </span>
                   </header>
                   <div className="planControlCards">
@@ -9631,11 +9637,11 @@ export default function Home() {
                   </div>
                   <div className="maxToneLegend" aria-label="Цвета выполнения плана"><span className="maxToneText bad">Менее 80%</span><span className="maxToneText warn">80–94,9%</span><span className="maxToneText near">95–99,9%</span><span className="maxToneText good">100% и более</span><span className="maxToneText neutral">Нет данных</span></div>
                   <div className="planTempoLine">
-                    <span>{maxIndicatorSlice.previousDate && maxIndicatorDate ? `Изменение ${maxIndicatorSlice.previousDate} → ${maxIndicatorDate}` : "Динамика появится после следующей выгрузки"}</span><b className={(maxIndicatorGrowth ?? 0) > 0 ? "deltaUp" : ""}>{maxIndicatorGrowth === null ? "—" : `${maxIndicatorGrowth > 0 ? "+" : ""}${format(maxIndicatorGrowth, 0)}`}</b>
-                    <span>{maxPeriodView === "operational" ? "Текущий темп" : "Средний прирост"}</span><b className={`maxToneText ${maxIndicatorTempoTone}`}>{maxIndicatorRecentPace === null ? "—" : `${format(maxIndicatorRecentPace, 1)} в день`}</b>
+                    <span>{maxIndicatorPreviousDate && maxIndicatorDate ? `Изменение ${maxIndicatorPreviousDate} → ${maxIndicatorDate}` : "Динамика появится после сопоставимой выгрузки"}</span><b className={(maxIndicatorGrowth ?? 0) > 0 ? "deltaUp" : ""}>{maxIndicatorGrowth === null ? "—" : `${maxIndicatorGrowth > 0 ? "+" : ""}${format(maxIndicatorGrowth, 0)}`}</b>
+                    <span>{visitElapsedDays ? "Средний темп с начала месяца" : maxPeriodView === "operational" ? "Текущий темп" : "Средний прирост"}</span><b className={`maxToneText ${maxIndicatorTempoTone}`}>{maxIndicatorRecentPace === null ? "—" : `${format(maxIndicatorRecentPace, 1)} в день`}</b>
                     {maxPeriodView === "operational" && <><span>Нужно до конца месяца</span><b className={`maxToneText ${maxIndicatorTempoTone}`}>{maxIndicatorRequiredPace === null ? "—" : `${format(maxIndicatorRequiredPace, 1)} в день`}</b></>}
                   </div>
-                  <p>{matrixMetric === "visitMax" ? "План по приказу задан накопительным итогом. План месяца — разность соседних контрольных точек. Фактическая выгрузка ещё не поступила; выполнение, динамика и прогноз не рассчитываются." : maxPeriodView === "operational"
+                  <p>{matrixMetric === "visitMax" ? (maxIndicatorMetricData.factStatus === "organization_detail" ? `Факт по РТ — итог РМИАЦ; факт по плановым МО — сумма сопоставленных по OID строк. Прогноз ориентировочный, по среднему темпу за ${visitElapsedDays} календарных дней; динамика с прежним источником не рассчитывается.` : "План по приказу задан накопительным итогом. План месяца — разность соседних контрольных точек. Фактическая выгрузка по МО ожидается.") : maxPeriodView === "operational"
                     ? maxControlMonth === "2026-10"
                       ? "Факт взят напрямую из октябрьского отчёта; накопительный факт сентября из него не вычитается. Прогноз рассчитан по темпу между двумя октябрьскими выгрузками. Октябрь закрыт и сохранён."
                       : maxIndicatorSlice.date ? `Оперативный факт получен напрямую из месячной выгрузки за ${maxIndicatorSlice.period}. Выполнение плана рассчитано по плановым МО. Весь объём отчёта указан в источнике. ${maxIndicatorSlice.previousDate ? "Прогноз рассчитан по темпу между двумя ноябрьскими срезами." : "Для прогноза нужен второй ноябрьский срез."}` : "Ожидается прямая месячная выгрузка за ноябрь."
@@ -9644,11 +9650,11 @@ export default function Home() {
               )}
               {isMaxMetric && (
                 <section className="maxPlanOrganizations" data-testid="max-indicator-organization-table">
-                  {matrixMetric === "visitMax" ? <p className="sourceDataNote">{maxIndicatorMetricData.sourceTotal !== null ? `Региональный итог ${format(maxIndicatorMetricData.sourceTotal, 0)} за ${maxIndicatorMetricData.period}; источник не содержит разбивку по МО, поэтому выполнение и рейтинг организаций не рассчитываются.` : "По записи через МАХ доступны только утверждённые планы. После поступления выгрузки по МО здесь появятся выполнение, динамика, прогноз и организации, требующие внимания."}</p> : <div className="maxPlanInsights" data-testid="max-indicator-insights">
+                  {matrixMetric === "visitMax" && maxIndicatorMetricData.factStatus !== "organization_detail" ? <p className="sourceDataNote">{maxIndicatorMetricData.sourceTotal !== null ? `Региональный итог ${format(maxIndicatorMetricData.sourceTotal, 0)} за ${maxIndicatorMetricData.period}; источник не содержит разбивку по МО, поэтому выполнение и рейтинг организаций не рассчитываются.` : "По записи через МАХ доступны только утверждённые планы. После поступления выгрузки по МО здесь появятся выполнение, динамика, прогноз и организации, требующие внимания."}</p> : <div className="maxPlanInsights" data-testid="max-indicator-insights">
                     {[
                       { title: "Лидеры по выполнению", note: maxPeriodView === "operational" ? "факт к месячному плану" : "факт к накопительному плану", rows: maxIndicatorLeaders, kind: "good", value: "achievement" },
                       { title: "Наибольший прирост", note: `изменение за ${maxIndicatorIntervalDays ?? "—"} дн.`, rows: maxIndicatorGrowthLeaders, kind: "growth", value: "growth" },
-                      { title: "Требуют внимания", note: maxPeriodView === "operational" ? "минимальный прогноз выполнения" : "минимальное выполнение плана", rows: maxIndicatorAttention, kind: "bad", value: maxPeriodView === "operational" ? "forecast" : "achievement" },
+                      { title: "Требуют внимания", note: matrixMetric === "visitMax" ? "наибольший остаток до плана" : maxPeriodView === "operational" ? "минимальный прогноз выполнения" : "минимальное выполнение плана", rows: maxIndicatorAttention, kind: "bad", value: matrixMetric === "visitMax" ? "remaining" : maxPeriodView === "operational" ? "forecast" : "achievement" },
                     ].map((panel) => (
                       <article className={panel.kind} key={panel.title}>
                         <header><span><b>{panel.title}</b><small>{panel.note}</small></span><strong>{panel.rows.length}</strong></header>
@@ -9668,8 +9674,8 @@ export default function Home() {
                   <div className="allMosHead">
                     <div>
                       <p className="eyebrow">КОНТРОЛЬ ПЛАНА ПО МО</p>
-                      <h2>{matrixMetric === "visitMax" ? "Планы МО · факт ожидается" : "От наибольшего риска к выполнению"}</h2>
-                      <p>{matrixMetric === "visitMax" ? "Без фактической выгрузки МО не ранжируются и не получают статус отставания." : maxPeriodView === "operational" ? "Приоритет определяется по прогнозному выполнению месячного плана." : "Приоритет определяется по выполнению накопительного плана и количественному разрыву."}</p>
+                      <h2>{matrixMetric === "visitMax" && maxIndicatorMetricData.factStatus !== "organization_detail" ? "Планы МО · факт ожидается" : "От наибольшего риска к выполнению"}</h2>
+                      <p>{matrixMetric === "visitMax" ? (maxIndicatorMetricData.factStatus === "organization_detail" ? "Приоритет — количественный остаток до плана; отсутствующая строка — нет данных." : "Без фактической выгрузки МО не ранжируются и не получают статус отставания.") : maxPeriodView === "operational" ? "Приоритет определяется по прогнозному выполнению месячного плана." : "Приоритет определяется по выполнению накопительного плана и количественному разрыву."}</p>
                     </div>
                     <span>{maxIndicatorRows.length} МО</span>
                   </div>
