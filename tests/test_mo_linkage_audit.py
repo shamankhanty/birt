@@ -23,6 +23,19 @@ class MoLinkageAuditTests(unittest.TestCase):
             "sourceWarning": "", "oid": None,
         }))
 
+    def test_documented_ambulatory_na_remains_missing_and_numeric_rows_are_checked(self):
+        for oid in ("1.2.643.5.1.13.13.12.4.16.1135", "1.2.643.5.1.13.13.12.2.16.30686"):
+            row = {
+                "sourceStatus": "external_source", "fact": None, "count": None,
+                "previous": None, "trend": None, "oid": oid,
+                "sourceWarning": "Нет подтверждённых компонентов в актуальном отчёте; значение не заменено нулём.",
+            }
+            self.assertTrue(is_valid_no_current_source_row("ambulatoryCase", row))
+            self.assertFalse(is_valid_no_current_source_row("ambulatoryCase", {**row, "fact": 0}))
+            self.assertFalse(is_valid_no_current_source_row("ambulatoryCase", {**row, "count": 0}))
+            self.assertFalse(is_valid_no_current_source_row("ambulatoryCase", {**row, "oid": "other"}))
+            self.assertFalse(is_valid_no_current_source_row("ambulatoryCase", {**row, "sourceWarning": ""}))
+
     def test_other_metrics_do_not_get_global_exception(self):
         self.assertFalse(is_valid_no_current_source_row("semd228", {
             "sourceStatus": "external_source", "fact": None, "count": None,
