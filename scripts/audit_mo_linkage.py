@@ -37,6 +37,21 @@ def load(name: str):
 
 
 def is_valid_no_current_source_row(metric: str, row: dict) -> bool:
+    # Explicitly documented missing components in the accepted ambulatory
+    # source dated 16.12.2026. Preserve NA; never exempt a numeric fact,
+    # an unverified OID, or another metric.
+    if metric == "ambulatoryCase":
+        return (
+            row.get("sourceStatus") == "external_source"
+            and row.get("oid") in {
+                "1.2.643.5.1.13.13.12.4.16.1135",
+                "1.2.643.5.1.13.13.12.2.16.30686",
+            }
+            and all(row.get(field) is None for field in ("fact", "count", "previous", "trend"))
+            and str(row.get("sourceWarning") or "").startswith(
+                "Нет подтверждённых компонентов в актуальном отчёте"
+            )
+        )
     return (
         metric == "death"
         and row.get("sourceStatus") == "external_source"
