@@ -38,7 +38,7 @@
     "app/indicator-execution-criteria.json": "a4dd70f039f74737ed684f0bcd277689d5248d7082f4e2ac28e4e4134ac67b6a",
     "app/indicator-owners.json": "d7e9090e6bb31c74e417d40c6fb293e093d41eb1d8419ddcbf9d0f12a387a2fa",
     "app/indicator-reference.json": "3b4bcc6500cad906cdfd908503cf76e0db7c121cee8c9db59ba7d4eaff9a77d6",
-    "app/max-appointment-plan.json": "473a87db851a9651e64549b4a9eaac25c87c720ea7637f476cbdd64091bfdeca",
+    "app/max-appointment-plan.json": "90d65687b27eba59243534fe6b0d8c315762e42df6c6af23a978bebb59ea87b5",
     "app/max-appointments-municipal.json": "b951215cc53ca0e9eca54d6d1917dbe625f915b66764ef9d0a830dc57484202d",
     "app/max-hearing-november-202611.json": "15e28ebc9f1b38eab609da413c0b5f27e424bbefda63bb73f0dc3046ae5b4c84",
     "app/max-monthly-visits.json": "4ccd792fbc854b92ec7b5161e2e6e00ab68c3c5f14a06278e4332f63f522b31a",
@@ -93,5 +93,12 @@
     "reason": "Команда владельца на обновление PROD; прежний порядок при недоступном независимом архиве; повторяемость и формальные проверки выполнены.",
     "acceptanceFile": "docs/operational-20261216-supplement-acceptance.json",
     "acceptanceSha256": "75e00a24ad6c75cbd0d26ff26558aa66a63906bb6649abd2eb0a596a58fad110"
+  },
+  "latestOperationalUpdate": {
+    "source": "РМИАЦ · И_38.4.1, 01.12–18.12.2026",
+    "date": "19.12.2026",
+    "file": "app/max-appointment-plan.json",
+    "sourceSha256": "1a686e67dcdf48def1d78693c0b97d72cca51396248c4f44db7999d13919b5f9",
+    "baseCommit": "de6c6626b2284e1bdce4595f3a2a190bc91b199e"
   }
 }
