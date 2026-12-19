@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { activeMaxPlanMetric } from '../lib/max-active-control.js';
 const read = (p) => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const targets = read('config/max-targets-2026.json');
 const views = read('app/max-appointment-plan.json');
 const evidence = read('docs/max-appointment-plan-20261103.json');
 const page = fs.readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
-test('approved appointment plans stay intact and December keeps only a regional fact', () => {
+test('approved appointment plans stay intact and December uses the verified RMIAC source and active MO perimeter', () => {
   assert.deepEqual(targets.republic.visit, {'2026-09':514000,'2026-10':561000,'2026-11':608000,'2026-12':654000});
   assert.equal(Object.keys(targets.organizationPlans).length,85);
   for (const [month, total] of Object.entries(evidence.organizationPlanSums)) {
@@ -32,16 +33,37 @@ test('approved appointment plans stay intact and December keeps only a regional 
       assert.equal(row.previous,null);
     }
   }
-  assert.equal(views.december.date,"15.12.2026");
-  assert.equal(views.december.period,"01.12–15.12.2026");
-  assert.equal(views.december.sourceTotal,35419);
-  assert.equal(views.december.plannedMoFact,35419);
-  assert.equal(views.december.republicPlan,54500);
-  assert.equal(views.december.factStatus,"regional_total_only");
-  assert.equal(views.december.rows.length,85);
-  assert.ok(views.december.rows.every(row=>row.fact===null&&row.previous===null));
-  assert.match(views.december.sourceNote,/нет распределения факта по медицинским организациям/u);
-  assert.match(page,/matrixMetric === "visitMax" \|\| matrixMetric === "tmkMaxCount"/u);
+  const d=views.december;
+  assert.equal(d.date,"18.12.2026");
+  assert.equal(d.period,"01.12–18.12.2026");
+  assert.equal(d.sourceTotal,8341);
+  assert.equal(d.plannedMoFact,7855);
+  assert.equal(d.republicPlan,54500);
+  assert.equal(d.factStatus,"organization_detail");
+  assert.equal(d.rows.length,85);
+  assert.equal(d.sourceRows.length,110);
+  assert.equal(new Set(d.sourceRows.map(row=>row.oid)).size,110);
+  assert.equal(d.sourceRows.reduce((s,row)=>s+row.fact,0),d.sourceTotal);
+  const byOid=new Map(d.sourceRows.map(row=>[row.oid,row.fact]));
+  for(const row of d.rows) {
+    assert.equal(row.fact,byOid.get(row.oid)??null);
+    assert.equal(row.previous,null);
+  }
+  assert.equal(d.previousNonComparable.sourceTotal,35419);
+  assert.equal(d.previousSourceTotal,null);
+  assert.equal(d.previousPlannedMoFact,null);
+  const current=activeMaxPlanMetric(d,d.date);
+  assert.equal(current.rows.length,83);
+  assert.equal(current.archivedCount,2);
+  assert.equal(current.archivedPlan,1109);
+  assert.deepEqual(current.plannedCoverage,{matched:82,missing:1});
+  assert.equal(current.plannedMoFact,7855);
+  assert.equal(current.sourceTotal,8341);
+  assert.equal(current.sourceTotal-current.plannedMoFact,486);
+  assert.equal(current.rows.filter(row=>row.fact===0).length,11);
+  assert.ok(!current.rows.some(row=>/\.(1107|1146)$/.test(row.oid)));
+  assert.equal(current.rows.find(row=>row.oid.endsWith(".1108")).fact,409);
+  assert.equal(current.rows.find(row=>row.oid.endsWith(".18650")).fact,null);
+  assert.match(page,/matrixMetric === "visitMax" \? maxIndicatorMetricData\.sourceTotal/u);
   assert.ok(page.includes("maxAppointmentPlanRaw.december.period"));
-  assert.match(page,/Региональный итог:.*разбивка по МО/u);
 });
