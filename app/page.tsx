@@ -64,6 +64,7 @@ import maxPeriodViewsRaw from "./max-period-views.json";
 import maxSemd40Raw from "./max-semd40-current.json";
 import maxSemd40NovemberRaw from "./max-semd40-20261130.json";
 import maxAppointmentPlanRaw from "./max-appointment-plan.json";
+import maxAppointmentTotals from "./max-appointment-totals.json";
 import unitDataRaw from "./unit-data.json";
 import unitMoSnapshotsRaw from "./unit-mo-snapshots.json";
 import tvspExcludedObjectsRaw from "./tvsp-excluded-objects.json";
@@ -777,6 +778,7 @@ type MoSortKey =
   | "previous";
 type SortDirection = "asc" | "desc";
 type MaxPlanSortKey =
+  | "total"
   | "name"
   | "plan"
   | "fact"
@@ -5761,6 +5763,7 @@ export default function Home() {
         .sort((a, b) => {
           const statusRank = (value: string) => ({ "Отставание": 0, "Риск": 1, "Темп достаточен": 2, "План достигнут ✓": 3, "Нет данных": 4 })[value] ?? 5;
           const values = (row: typeof a) => ({
+            total: null as number | null,
             name: row.target.name,
             plan: row.plan,
             fact: row.fact,
@@ -5900,6 +5903,7 @@ export default function Home() {
       const statusRank = (value: string) => ({ "Отставание": 0, "План не достигнут": 0, "Темп достаточен": 1, "План достигнут ✓": 2, "Нет данных": 3 })[value] ?? 4;
       const values = (item: typeof a) => ({
         name: item.row.name as string,
+        total: matrixMetric === "visitMax" && maxPeriodView === "operational" && maxControlMonth === "2026-12" ? (maxAppointmentTotals.totals as Record<string, number>)[item.row.oid] ?? null : null,
         plan: item.plan,
         fact: item.fact,
         achievement: item.achievement,
@@ -9701,14 +9705,16 @@ export default function Home() {
                     </select>
                     <span className="sortHint">Нажмите заголовок столбца для сортировки</span>
                   </div>
+                  {matrixMetric === "visitMax" && maxPeriodView === "operational" && maxControlMonth === "2026-12" && <p className="sourceDataNote">«Всего» — записи по всем каналам без отменённых талонов. По РТ — {format(maxAppointmentTotals.sourceTotal, 0)} за {maxAppointmentTotals.period}. Неоднозначные OID не сопоставляются.</p>}
                   <div className="tableWrap">
                     <table className="matrix maxPlanTable">
                       <thead><tr>{[
-                        ["name", "МО"], ["plan", maxPeriodView === "operational" ? "План месяца" : "План накопительно"], ["fact", "Факт"], ["achievement", "Выполнение, %"], ["remaining", "Осталось"], ["growth", "Динамика"], ...(maxPeriodView === "operational" ? [["forecastDays", "Прогноз"]] : []), ["status", "Статус"],
+                        ["name", "МО"], ...(matrixMetric === "visitMax" && maxPeriodView === "operational" && maxControlMonth === "2026-12" ? [["total", "Всего"]] : []), ["plan", maxPeriodView === "operational" ? "План месяца" : "План накопительно"], ["fact", matrixMetric === "visitMax" ? "Факт МАХ" : "Факт"], ["achievement", "Выполнение, %"], ["remaining", "Осталось"], ["growth", "Динамика"], ...(maxPeriodView === "operational" ? [["forecastDays", "Прогноз"]] : []), ["status", "Статус"],
                       ].map(([key, label]) => <th key={key}><button type="button" className={maxPlanSortKey === key ? "sorted" : ""} onClick={() => changeMaxPlanSort(key as MaxPlanSortKey)}>{label}<i>{maxPlanSortKey === key ? (maxPlanSortDirection === "asc" ? "↑" : "↓") : "↕"}</i></button></th>)}</tr></thead>
                       <tbody>{maxIndicatorRows.map((item) => (
                         <tr key={`${item.row.oid ?? item.row.name}-${maxIndicatorServiceKey}`}>
                           <td><strong>{displayMoName(item.row.name, item.row.oid)}</strong><small>{item.row.oid}</small></td>
+                          {matrixMetric === "visitMax" && maxPeriodView === "operational" && maxControlMonth === "2026-12" && <td>{(maxAppointmentTotals.totals as Record<string, number>)[item.row.oid] === undefined ? "Нет данных" : format((maxAppointmentTotals.totals as Record<string, number>)[item.row.oid], 0)}</td>}
                           <td>{item.plan === null ? "—" : format(item.plan, 0)}</td>
                           <td>{item.fact === null ? "Нет данных" : format(item.fact, 0)}</td>
                           <td>{item.achievement === null ? "—" : <div className={`achievementCell maxToneText ${maxPlanTone(item.achievement)}`}><b>{format(item.achievement, 2)}%</b><span><i style={{ width: `${Math.min(Math.max(item.achievement, 0), 100)}%` }} /></span></div>}</td>
