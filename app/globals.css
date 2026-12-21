@@ -1178,3 +1178,15 @@ body{font-size:14px}
     flex-wrap: wrap;
   }
 }
+
+/* ПР_2: дополнительный датированный столбец для обработки прикреплений за 2 рабочих дня. */
+.attachmentInflowTable.attachmentOverTwoDaysTable th:nth-child(1),.attachmentInflowTable.attachmentOverTwoDaysTable td:nth-child(1){width:4%;min-width:0}
+.attachmentInflowTable.attachmentOverTwoDaysTable th:nth-child(2),.attachmentInflowTable.attachmentOverTwoDaysTable td:nth-child(2){width:25%;min-width:0}
+.attachmentInflowTable.attachmentOverTwoDaysTable th:nth-child(3),.attachmentInflowTable.attachmentOverTwoDaysTable td:nth-child(3){width:11%;min-width:0}
+.attachmentInflowTable.attachmentOverTwoDaysTable th:nth-child(4),.attachmentInflowTable.attachmentOverTwoDaysTable td:nth-child(4){width:10%;min-width:0}
+.attachmentInflowTable.attachmentOverTwoDaysTable th:nth-child(5),.attachmentInflowTable.attachmentOverTwoDaysTable td:nth-child(5){width:13%;min-width:0}
+.attachmentInflowTable.attachmentOverTwoDaysTable th:nth-child(6),.attachmentInflowTable.attachmentOverTwoDaysTable td:nth-child(6){width:10%;min-width:0}
+.attachmentInflowTable.attachmentOverTwoDaysTable th:nth-child(7),.attachmentInflowTable.attachmentOverTwoDaysTable td:nth-child(7){width:9%;min-width:0}
+.attachmentInflowTable.attachmentOverTwoDaysTable th:nth-child(8),.attachmentInflowTable.attachmentOverTwoDaysTable td:nth-child(8){width:10%;min-width:0}
+.attachmentInflowTable.attachmentOverTwoDaysTable th:nth-child(9),.attachmentInflowTable.attachmentOverTwoDaysTable td:nth-child(9){width:8%;min-width:0}
+.attachmentOverTwoDaysTable .attachmentOverTwoDaysCell{text-align:center;font-variant-numeric:tabular-nums}

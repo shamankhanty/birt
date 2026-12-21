@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "source": "ГИС ЭЗ РТ, ПР_2 — Количество заявлений о прикреплении через ЕПГУ",
+  "sourceColumn": "Более 2-х рабочих дней с момента поступления заявления в ГИС ЭЗ РТ",
+  "period": "01.01–20.12.2026",
+  "date": "20.12.2026",
+  "reportDate": "21.12.2026",
+  "sourceTotal": -7087,
+  "submittedTotal": 55276,
+  "timelyTotal": 48189,
+  "organizationCount": 82,
+  "byOid": {
+    "1.2.643.5.1.13.13.12.2.16.28030": {
+      "submitted": 1870,
+      "timely": 1860,
+      "sourceValue": -10
+    },
+    "1.2.643.5.1.13.13.12.2.16.44921": {
+      "submitted": 20,
+      "timely": 7,
+      "sourceValue": -13
+    },
+    "1.2.643.5.1.13.13.12.2.16.1116": {
+      "submitted": 629,
+      "timely": 567,
+      "sourceValue": -62
+    },
+    "1.2.643.5.1.13.13.12.2.16.1208": {
+      "submitted": 810,
+      "timely": 701,
+      "sourceValue": -109
+    },
+    "1.2.643.5.1.13.13.12.2.16.1112": {
+      "submitted": 860,
+      "timely": 601,
+      "sourceValue": -259
+    },
+    "1.2.643.5.1.13.13.12.2.16.1085": {
+      "submitted": 125,
+      "timely": 52,
+      "sourceValue": -73
+    },
+    "1.2.643.5.1.13.13.12.2.16.1067": {
+      "submitted": 304,
+      "timely": 277,
+      "sourceValue": -27
+    },
+    "1.2.643.5.1.13.13.12.2.16.1147": {
+      "submitted": 1184,
+      "timely": 1154,
+      "sourceValue": -30
+    },
+    "1.2.643.5.1.13.13.12.2.16.1045": {
+      "submitted": 173,
+      "timely": 171,
+      "sourceValue": -2
+    },
+    "1.2.643.5.1.13.13.12.2.16.1127": {
+      "submitted": 288,
+      "timely": 269,
+      "sourceValue": -19
+    },
+    "1.2.643.5.1.13.13.12.2.16.1089": {
+      "submitted": 11,
+      "timely": 6,
+      "sourceValue": -5
+    },
+    "1.2.643.5.1.13.13.12.2.16.1066": {
+      "submitted": 40,
+      "timely": 36,
+      "sourceValue": -4
+    },
+    "1.2.643.5.1.13.13.12.2.16.1051": {
+      "submitted": 1527,
+      "timely": 1381,
+      "sourceValue": -146
+    },
+    "1.2.643.5.1.13.13.12.2.16.1115": {
+      "submitted": 1117,
+      "timely": 1092,
+      "sourceValue": -25
+    },
+    "1.2.643.5.1.13.13.12.2.16.1065": {
+      "submitted": 134,
+      "timely": 75,
+      "sourceValue": -59
+    },
+    "1.2.643.5.1.13.13.12.2.16.1165": {
+      "submitted": 75,
+      "timely": 21,
+      "sourceValue": -54
+    },
+    "1.2.643.5.1.13.13.12.2.16.1192": {
+      "submitted": 1706,
+      "timely": 1658,
+      "sourceValue": -48
+    },
+    "1.2.643.5.1.13.13.12.2.16.1171": {
+      "submitted": 378,
+      "timely": 282,
+      "sourceValue": -96
+    },
+    "1.2.643.5.1.13.13.12.2.16.1108": {
+      "submitted": 2009,
+      "timely": 1239,
+      "sourceValue": -770
+    },
+    "1.2.643.5.1.13.13.12.2.16.1042": {
+      "submitted": 363,
+      "timely": 333,
+      "sourceValue": -30
+    },
+    "1.2.643.5.1.13.13.12.2.16.1093": {
+      "submitted": 878,
+      "timely": 819,
+      "sourceValue": -59
+    },
+    "1.2.643.5.1.13.13.12.2.16.1139": {
+      "submitted": 989,
+      "timely": 949,
+      "sourceValue": -40
+    },
+    "1.2.643.5.1.13.13.12.2.16.1073": {
+      "submitted": 273,
+      "timely": 238,
+      "sourceValue": -35
+    },
+    "1.2.643.5.1.13.13.12.2.16.1038": {
+      "submitted": 376,
+      "timely": 263,
+      "sourceValue": -113
+    },
+    "1.2.643.5.1.13.13.12.2.16.1084": {
+      "submitted": 151,
+      "timely": 135,
+      "sourceValue": -16
+    },
+    "1.2.643.5.1.13.13.12.2.16.1072": {
+      "submitted": 111,
+      "timely": 99,
+      "sourceValue": -12
+    },
+    "1.2.643.5.1.13.13.12.2.16.1088": {
+      "submitted": 51,
+      "timely": 7,
+      "sourceValue": -44
+    },
+    "1.2.643.5.1.13.13.12.2.16.1156": {
+      "submitted": 43,
+      "timely": 41,
+      "sourceValue": -2
+    },
+    "1.2.643.5.1.13.13.12.2.16.1092": {
+      "submitted": 20,
+      "timely": 17,
+      "sourceValue": -3
+    },
+    "1.2.643.5.1.13.13.12.2.16.1087": {
+      "submitted": 153,
+      "timely": 105,
+      "sourceValue": -48
+    },
+    "1.2.643.5.1.13.13.12.2.16.1161": {
+      "submitted": 23,
+      "timely": 5,
+      "sourceValue": -18
+    },
+    "1.2.643.5.1.13.13.12.2.16.1152": {
+      "submitted": 29,
+      "timely": 17,
+      "sourceValue": -12
+    },
+    "1.2.643.5.1.13.13.12.2.16.1164": {
+      "submitted": 98,
+      "timely": 45,
+      "sourceValue": -53
+    },
+    "1.2.643.5.1.13.13.12.2.16.1078": {
+      "submitted": 36,
+      "timely": 17,
+      "sourceValue": -19
+    },
+    "1.2.643.5.1.13.13.12.2.16.1120": {
+      "submitted": 102,
+      "timely": 79,
+      "sourceValue": -23
+    },
+    "1.2.643.5.1.13.13.12.2.16.1129": {
+      "submitted": 193,
+      "timely": 176,
+      "sourceValue": -17
+    },
+    "1.2.643.5.1.13.13.12.2.16.1081": {
+      "submitted": 260,
+      "timely": 233,
+      "sourceValue": -27
+    },
+    "1.2.643.5.1.13.13.12.2.16.1052": {
+      "submitted": 99,
+      "timely": 89,
+      "sourceValue": -10
+    },
+    "1.2.643.5.1.13.13.12.2.16.1050": {
+      "submitted": 850,
+      "timely": 480,
+      "sourceValue": -370
+    },
+    "1.2.643.5.1.13.13.12.2.16.1105": {
+      "submitted": 22,
+      "timely": 15,
+      "sourceValue": -7
+    },
+    "1.2.643.5.1.13.13.12.2.16.1131": {
+      "submitted": 11,
+      "timely": 1,
+      "sourceValue": -10
+    },
+    "1.2.643.5.1.13.13.12.2.16.1044": {
+      "submitted": 49,
+      "timely": 45,
+      "sourceValue": -4
+    },
+    "1.2.643.5.1.13.13.12.2.16.1144": {
+      "submitted": 136,
+      "timely": 96,
+      "sourceValue": -40
+    },
+    "1.2.643.5.1.13.13.12.2.16.1149": {
+      "submitted": 1088,
+      "timely": 769,
+      "sourceValue": -319
+    },
+    "1.2.643.5.1.13.13.12.2.16.1104": {
+      "submitted": 221,
+      "timely": 165,
+      "sourceValue": -56
+    },
+    "1.2.643.5.1.13.13.12.2.16.1058": {
+      "submitted": 93,
+      "timely": 43,
+      "sourceValue": -50
+    },
+    "1.2.643.5.1.13.13.12.2.16.1101": {
+      "submitted": 38,
+      "timely": 30,
+      "sourceValue": -8
+    },
+    "1.2.643.5.1.13.13.12.2.16.1055": {
+      "submitted": 24,
+      "timely": 19,
+      "sourceValue": -5
+    },
+    "1.2.643.5.1.13.13.12.2.16.1059": {
+      "submitted": 19,
+      "timely": 10,
+      "sourceValue": -9
+    },
+    "1.2.643.5.1.13.13.12.2.16.1138": {
+      "submitted": 275,
+      "timely": 253,
+      "sourceValue": -22
+    },
+    "1.2.643.5.1.13.13.12.2.16.1109": {
+      "submitted": 1122,
+      "timely": 670,
+      "sourceValue": -452
+    },
+    "1.2.643.5.1.13.13.12.2.16.1133": {
+      "submitted": 37,
+      "timely": 13,
+      "sourceValue": -24
+    },
+    "1.2.643.5.1.13.13.12.2.16.1126": {
+      "submitted": 167,
+      "timely": 127,
+      "sourceValue": -40
+    },
+    "1.2.643.5.1.13.13.12.2.16.1169": {
+      "submitted": 68,
+      "timely": 44,
+      "sourceValue": -24
+    },
+    "1.2.643.5.1.13.13.12.2.16.1130": {
+      "submitted": 158,
+      "timely": 139,
+      "sourceValue": -19
+    },
+    "1.2.643.5.1.13.13.12.2.16.1140": {
+      "submitted": 209,
+      "timely": 206,
+      "sourceValue": -3
+    },
+    "1.2.643.5.1.13.13.12.2.16.1162": {
+      "submitted": 12,
+      "timely": 8,
+      "sourceValue": -4
+    },
+    "1.2.643.5.1.13.13.12.2.16.1039": {
+      "submitted": 75,
+      "timely": 60,
+      "sourceValue": -15
+    },
+    "1.2.643.5.1.13.13.12.2.16.1097": {
+      "submitted": 53,
+      "timely": 41,
+      "sourceValue": -12
+    },
+    "1.2.643.5.1.13.13.12.2.16.1070": {
+      "submitted": 1326,
+      "timely": 823,
+      "sourceValue": -503
+    },
+    "1.2.643.5.1.13.13.12.2.16.1123": {
+      "submitted": 248,
+      "timely": 71,
+      "sourceValue": -177
+    },
+    "1.2.643.5.1.13.13.12.2.16.1227": {
+      "submitted": 15,
+      "timely": 0,
+      "sourceValue": -15
+    },
+    "1.2.643.5.1.13.13.12.2.16.1153": {
+      "submitted": 70,
+      "timely": 31,
+      "sourceValue": -39
+    },
+    "1.2.643.5.1.13.13.12.2.16.1182": {
+      "submitted": 456,
+      "timely": 427,
+      "sourceValue": -29
+    },
+    "1.2.643.5.1.13.13.12.2.16.1185": {
+      "submitted": 291,
+      "timely": 24,
+      "sourceValue": -267
+    },
+    "1.2.643.5.1.13.13.12.2.16.1122": {
+      "submitted": 414,
+      "timely": 386,
+      "sourceValue": -28
+    },
+    "1.2.643.5.1.13.13.12.2.16.1135": {
+      "submitted": 49,
+      "timely": 39,
+      "sourceValue": -10
+    },
+    "1.2.643.5.1.13.13.12.2.16.1136": {
+      "submitted": 2122,
+      "timely": 2088,
+      "sourceValue": -34
+    },
+    "1.2.643.5.1.13.13.12.2.16.1148": {
+      "submitted": 165,
+      "timely": 142,
+      "sourceValue": -23
+    },
+    "1.2.643.5.1.13.13.12.2.16.1163": {
+      "submitted": 4397,
+      "timely": 4343,
+      "sourceValue": -54
+    },
+    "1.2.643.5.1.13.13.12.2.16.1074": {
+      "submitted": 2933,
+      "timely": 2865,
+      "sourceValue": -68
+    },
+    "1.2.643.5.1.13.13.12.2.16.1113": {
+      "submitted": 319,
+      "timely": 309,
+      "sourceValue": -10
+    },
+    "1.2.643.5.1.13.13.12.2.16.1193": {
+      "submitted": 229,
+      "timely": 195,
+      "sourceValue": -34
+    },
+    "1.2.643.5.1.13.13.12.2.16.1155": {
+      "submitted": 686,
+      "timely": 642,
+      "sourceValue": -44
+    },
+    "1.2.643.5.1.13.13.12.2.16.1151": {
+      "submitted": 3410,
+      "timely": 3106,
+      "sourceValue": -304
+    },
+    "1.2.643.5.1.13.13.12.2.16.1080": {
+      "submitted": 2957,
+      "timely": 2760,
+      "sourceValue": -197
+    },
+    "1.2.643.5.1.13.13.12.2.16.1178": {
+      "submitted": 2997,
+      "timely": 2749,
+      "sourceValue": -248
+    },
+    "1.2.643.5.1.13.13.12.2.16.1179": {
+      "submitted": 5447,
+      "timely": 5195,
+      "sourceValue": -252
+    },
+    "1.2.643.5.1.13.13.12.2.16.1199": {
+      "submitted": 428,
+      "timely": 339,
+      "sourceValue": -89
+    },
+    "1.2.643.5.1.13.13.12.2.16.1200": {
+      "submitted": 1153,
+      "timely": 1061,
+      "sourceValue": -92
+    },
+    "1.2.643.5.1.13.13.12.2.16.1090": {
+      "submitted": 671,
+      "timely": 436,
+      "sourceValue": -235
+    },
+    "1.2.643.5.1.13.13.12.2.16.1082": {
+      "submitted": 2258,
+      "timely": 1808,
+      "sourceValue": -450
+    }
+  }
+}

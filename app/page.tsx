@@ -105,6 +105,7 @@ import { selectOperationalComparison } from "../lib/operational-comparison.js";
 import { estimateAttachmentInflow } from "../lib/egpu-attachment-inflow.js";
 import { buildAttachmentMoInflow } from "../lib/egpu-attachment-mo-inflow.js";
 import attachmentVolumeSnapshotsRaw from "./egpu-attachment-volume-snapshots.json";
+import attachmentOverTwoDaysSource from "./egpu-attachment-over-two-days.json";
 import { createReleaseRuntimeMetadata, RELEASE_VERSION } from "../lib/release-runtime-metadata.js";
 import type { IndicatorRegistryDocument } from "../lib/indicator-registry.js";
 import {
@@ -767,6 +768,7 @@ type MoSortKey =
   | "name"
   | "quantity"
   | "inflow"
+  | "overTwoDays"
   | "fact"
   | "deviation"
   | "trend"
@@ -5198,6 +5200,10 @@ export default function Home() {
   // when the general operational trend requires at least five days.
   const isAttachmentMetric = matrixMetric === "egpu" || matrixMetric === "egpu2days";
   const attachmentSourceDataset = activeMoDataRaw[matrixMetric];
+  // An independent dated field from PR_2. Never substitute it into the
+  // numerator/denominator of a different accepted operational snapshot.
+  const showAttachmentOverTwoDays = matrixMetric === "egpu2days" && dynamicsMode === "operational";
+  const attachmentOverTwoDaysByOid = attachmentOverTwoDaysSource.byOid as Record<string, { submitted: number; timely: number; sourceValue: number }>;
   const attachmentInflow = isAttachmentMetric
     ? estimateAttachmentInflow(attachmentSourceDataset)
     : null;
@@ -5343,6 +5349,10 @@ export default function Home() {
         return isAttachmentMetric && row.oid
           ? attachmentMoInflow?.byOid[row.oid]?.delta ?? -Infinity
           : row.fact;
+      if (moSortKey === "overTwoDays" && showAttachmentOverTwoDays) {
+        const source = row.oid ? attachmentOverTwoDaysByOid[row.oid] : undefined;
+        return source ? -source.sourceValue : -Infinity;
+      }
       if (moSortKey === "previous") return row.previous ?? -Infinity;
       if (moSortKey === "trend") return row.trend ?? -Infinity;
       if (moSortKey === "status")
@@ -5360,6 +5370,8 @@ export default function Home() {
     return [...rows].sort((a, b) => {
       const av = value(a),
         bv = value(b);
+      // Missing PR_2 rows stay at the end in both sort directions.
+      if (moSortKey === "overTwoDays" && showAttachmentOverTwoDays && (av === -Infinity || bv === -Infinity) && av !== bv) return av === -Infinity ? 1 : -1;
       const compared =
         typeof av === "string" && typeof bv === "string"
           ? av.localeCompare(bv, "ru")
@@ -5378,6 +5390,8 @@ export default function Home() {
     moSortKey,
     moSortDirection,
     attachmentMoInflow,
+    attachmentOverTwoDaysByOid,
+    showAttachmentOverTwoDays,
     isAttachmentMetric,
     isCountMetric,
     isPresenceMetric,
@@ -10240,7 +10254,7 @@ export default function Home() {
                       )}
                       <div className="tableWrap">
                         <table
-                          className={`matrix indicatorTable ${isCountMetric || isPresenceMetric ? "countTable" : ""} ${isAttachmentMetric ? "attachmentInflowTable" : ""}`}
+                          className={`matrix indicatorTable ${isCountMetric || isPresenceMetric ? "countTable" : ""} ${isAttachmentMetric ? "attachmentInflowTable" : ""} ${showAttachmentOverTwoDays ? "attachmentOverTwoDaysTable" : ""}`}
                         >
                           <thead>
                             <tr>
@@ -10401,6 +10415,19 @@ export default function Home() {
                                       <small>результат / объём</small>
                                     </button>
                                   </th>
+                                  {showAttachmentOverTwoDays && (
+                                    <th className="attachmentInflowColumn">
+                                      <button
+                                        className={moSortKey === "overTwoDays" ? "sorted" : ""}
+                                        onClick={() => setMoSort("overTwoDays")}
+                                        title={attachmentOverTwoDaysSource.sourceColumn}
+                                      >
+                                        Более 2-х дней
+                                        <i>{sortMark(moSortKey === "overTwoDays", moSortDirection)}</i>
+                                        <small>срез на {attachmentOverTwoDaysSource.date}</small>
+                                      </button>
+                                    </th>
+                                  )}
                                   {isAttachmentMetric && (
                                     <th className="attachmentInflowColumn">
                                       <button
@@ -10514,6 +10541,10 @@ export default function Home() {
                               const moInflow = isAttachmentMetric && o.oid
                                 ? attachmentMoInflow?.byOid[o.oid] ?? null
                                 : null;
+                              const attachmentOverTwoDaysRow = showAttachmentOverTwoDays && o.oid
+                                ? attachmentOverTwoDaysByOid[o.oid]
+                                : undefined;
+                              const attachmentOverTwoDaysValue = attachmentOverTwoDaysRow ? -attachmentOverTwoDaysRow.sourceValue : null;
                               const trendGood =
                                 o.trend !== null &&
                                 (lowerIsBetter ? o.trend < 0 : o.trend > 0);
@@ -10617,6 +10648,7 @@ export default function Home() {
                                       <td>
                                         <b className="countValue">—</b>
                                       </td>
+                                      {showAttachmentOverTwoDays && <td className="attachmentOverTwoDaysCell">{attachmentOverTwoDaysValue === null ? "—" : format(attachmentOverTwoDaysValue, 0)}</td>}
                                       {isAttachmentMetric && <td>—</td>}
                                       <td>
                                         <b>Нет данных</b>
@@ -10641,6 +10673,11 @@ export default function Home() {
                                             : "—"}
                                         </b>
                                       </td>
+                                      {showAttachmentOverTwoDays && (
+                                        <td className="attachmentOverTwoDaysCell">
+                                          <b>{attachmentOverTwoDaysValue === null ? "—" : format(attachmentOverTwoDaysValue, 0)}</b>
+                                        </td>
+                                      )}
                                       {isAttachmentMetric && (
                                         <td className="attachmentInflowCell">
                                           {moInflow
@@ -10694,6 +10731,13 @@ export default function Home() {
                           </tbody>
                         </table>
                       </div>
+                      {showAttachmentOverTwoDays && (
+                        <p className="prototypeNote" data-testid="attachment-over-two-days-note">
+                          <b>Более 2-х дней:</b> отдельный срез ГИС «ЭЗ РТ» ПР_2 за {attachmentOverTwoDaysSource.period}, выгрузка {attachmentOverTwoDaysSource.reportDate}.
+                          {" "}В исходнике значение отрицательное (рассмотрено в срок минус поступило); показано количество без знака минус. Не является только числом заявлений, находящихся в работе.
+                          {" "}Остальные столбцы имеют собственные даты срезов. Факт и план не пересчитываются по этому столбцу.
+                        </p>
+                      )}
                       {isAttachmentMetric && (
                         <p className="prototypeNote" data-testid="attachment-mo-inflow-note">
                           <b>Новые заявления по МО — ориентир:</b> разница накопительных знаменателей на {attachmentMoInflow?.previousDate ?? "предыдущую дату"} и {attachmentMoInflow?.currentDate ?? "текущую дату"}.
