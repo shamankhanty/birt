@@ -1190,3 +1190,6 @@ body{font-size:14px}
 .attachmentInflowTable.attachmentOverTwoDaysTable th:nth-child(8),.attachmentInflowTable.attachmentOverTwoDaysTable td:nth-child(8){width:10%;min-width:0}
 .attachmentInflowTable.attachmentOverTwoDaysTable th:nth-child(9),.attachmentInflowTable.attachmentOverTwoDaysTable td:nth-child(9){width:8%;min-width:0}
 .attachmentOverTwoDaysTable .attachmentOverTwoDaysCell{text-align:center;font-variant-numeric:tabular-nums}
+
+/* Readable source dates in every indicator header. */
+.titlePlan > span{font-size:14px;line-height:1.4;font-weight:600;color:#36564c}
