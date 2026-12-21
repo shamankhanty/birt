@@ -3042,6 +3042,8 @@ function isPrivateOrganization(name: string) {
 
 function isExcludedFromIndicators(name: string, metric?: string) {
   const normalized = name.replace(/[«»"']/g, " ").replace(/[–—-]/g, " ").replace(/\s+/g, " ").trim();
+  // The KGMА branch is excluded from the inpatient discharge indicator list.
+  if (metric === "hospital" && /(?:^|\s)КГМА(?:\s|$)/iu.test(normalized) && /РМАНПО/iu.test(normalized)) return true;
   // RCOZ has verified ambulatory cases; keep other metric exclusions unchanged.
   if (metric === "ambulatoryCase" && /(?:^|\s)РЦОЗ\s+и\s+МП(?:\s|$)/iu.test(normalized)) return false;
   // Medical academies and universities are standalone providers like KGMU/KFU.
