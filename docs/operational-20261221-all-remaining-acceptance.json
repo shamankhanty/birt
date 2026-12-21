@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "adddd83101adbe31cf5b884cd95781d2342f5c79",
+  "sourceArchive": "Исходники 21.12.26.rar",
+  "sourceArchiveSha256": "371b1c2758a0ba896fd3d1086ed4865cd2cb43ab70f75085567f94881009c440",
+  "sourceCount": 19,
+  "sourceFiles": [
+    {
+      "name": "1.Отчет СЭМД_РЭМД 01.01.-20.12.(Выгрузка из BI 21.12.).xlsx",
+      "sha256": "2ebc902b96da78e911dadf3a71c1380b9620a63fb6cbeaccb1a86176ea00c59c"
+    },
+    {
+      "name": "I_Свид-ва о смерти по РТ (РМИАЦ) 01.01.-20.01.(Выгрузка из ГИС 21.12.).xlsx",
+      "sha256": "7e1debaa285e317a4f7d8e42b17fff696035fa4875c96431426646c5d28d246c"
+    },
+    {
+      "name": "Доля_ТВСП__обеспечивающих_передачу_СЭМД_«Протокол_диагностических 01.01.-20.12. (Выгрузка из BI 21.12).xlsx",
+      "sha256": "b7878d9c62bd9e4a1dee18393f576c8db969e1b5c0e2bafa290caa096aa2ccd3"
+    },
+    {
+      "name": "Закрытые случаи ДОГВН ПМО и зарегистрированные СЭМД 122 и 228 - 01.01.-20.12.(Выгрузка из ГИС 21.12.).xlsx",
+      "sha256": "bad22221ed7ef6cea0bf2d1af34c5ab4a07a0ba56c6f24c11f79b2aef64e2f7e"
+    },
+    {
+      "name": "Количество_СЭМД_Результаты_профилактического_медицинского_осмотрадиспансеризации - 01.01.-20.12.(Выгрузка из ГИС 21.12.).xlsx",
+      "sha256": "81d3c69d739a3129bbf7592be899b0d5c9096454364cd405c2ce5a0444b8bd5c"
+    },
+    {
+      "name": "Отправка сведений в федеральные сервисы 01.01.-20.12. (Выгрузка из АСУ ССМП 21.12.26).xls",
+      "sha256": "5665c7b18cd2814952f9f26577af0e711ac118ce9f9d3640ab8a47f1fd299530"
+    },
+    {
+      "name": "Отчет по госпитализациям_v2 -01.01.-20.12.(Выгрузка из ГИС 21.12.).xlsx",
+      "sha256": "d7f5c8c84fb9482b8bbb32c117b94be6808f00af44d88a8ba8c55f11ee724ec7"
+    },
+    {
+      "name": "Отчет_Доля_ТВСП_СЭМД_Протокол лабораторного исследования_Январь-Декабрь(Выгрузка из BI 21.12.).xlsx",
+      "sha256": "4cea62754f33ed1dbe08e7afe0059e55b0b1623c0d4a2f770130980ffde309f0"
+    },
+    {
+      "name": "Отчет_Доля_ТВСП_СЭМД_Эпикр по законч случаю амбулат_Талон амбулат пациента и Протокол консультации Январь-Декабрь(Выгрузка из BI 21.12.).xlsx",
+      "sha256": "bb338435ae7d5862dd06a1d599faaeb0bec5f8885b56a16fc2e937c773549560"
+    },
+    {
+      "name": "Отчет_Доля_ТВСП_СЭМД_Эпикриз_в_стационаре_выписной_или_Выписной_Январь-Декабрь(Выгрузка из BI 21.12.).xlsx",
+      "sha256": "7c2c13024f793a6567ad2a7a5ee99617cffe8b089f4f9afc1a09229e0be07a70"
+    },
+    {
+      "name": "Отчет_СМП_ТВСП 01.01.-20.12.(Выгрузка из BI 21.12.).xlsx",
+      "sha256": "57ec0d8bb45eb8f6e7c522a73adcce763fc7793446844c7fc32825d765f74665"
+    },
+    {
+      "name": "Отчет_ТМК_РЭМД 01.01.-20.12.(Выгрузка из BI 21.12.).xlsx",
+      "sha256": "ea34c0937831ec222f533157319a0bc6a518dff7318adcc72e57d5449645a056"
+    },
+    {
+      "name": "Отчёт - Отказы по регистрации ЭМД в РЭМД_01.01.-20.12.(Выгрузка из BI 21.12.).xlsx",
+      "sha256": "f81a79b4767822b0ac168e08b93bd080a64b0318e7f741c1e4b483f9c4113f0c"
+    },
+    {
+      "name": "Отчёт - Отказы по регистрации ЭМД в РЭМД_01.12.-20.12.(Выгрузка из BI 21.12.).xlsx",
+      "sha256": "5a965cb6e61c791682f4b708cef11f1a313eb40cd474f07e00db33562b75ab69"
+    },
+    {
+      "name": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 21.12.).xlsx",
+      "sha256": "11b94d865492b0dd4253a74cfb861b833e5a54fb6bada78c68845a8b34ae0d42"
+    },
+    {
+      "name": "ПР_2_Кол-во заявл на прикр. от ЕГПУ за период. ИП ООГУЗ. Обраб. 2 раб.дн. 01.01.-20.12.(Выгрузка из ГИС 21.12.).xlsx",
+      "sha256": "433c88e5cb3a87d389db23d3d918185fa5d6387ae1f6452ec3c43bdd2fb4de71"
+    },
+    {
+      "name": "Свидетельства_о_рождении_по_РТ_(РМИАЦ)_01.01.-20.12.(Выгрузка из ГИС 21.12).xlsx",
+      "sha256": "bd07a726411aef09df1d74bee4aea4fb77caabfb4f2625f47dcef23524eb7f5c"
+    },
+    {
+      "name": "ТМК_МАХ - v2 - 01.01.-20.12.(Выгрузка из ГИС 21.12.).xlsx",
+      "sha256": "8ed93ec8b0cca8df10bcc42517eb298acf594ca2996917ad4604f5627e9aa0b9"
+    },
+    {
+      "name": "ТМК_МАХ - v2 - 01.12.-20.12.(Выгрузка из ГИС 21.12. в 7-44).xlsx",
+      "sha256": "acddaa223a49d9a10283be3c52ce28964a5917fac1ddc28ecc7fc2edce146af2"
+    }
+  ],
+  "publicationDisposition": "Обновление остальных 29 подготовленных показателей из архива 21.12; декабрьские ТМК и ЭЛН через МАХ уже опубликованы, они сохранены без изменений. Шесть показателей без исходников сохраняют прежний факт. Исторический replay не квалифицирован; повторяемость 29/29 PASS и формальная проверка не содержит FAIL.",
+  "preparedIndicators": [
+    "egpu",
+    "egpu2days",
+    "hospital",
+    "hospitalCount",
+    "semd228",
+    "birth",
+    "death",
+    "doctorsAll",
+    "doctorsLevel3",
+    "doctor500_obgyn",
+    "doctor500_gp",
+    "doctor500_cardiologist",
+    "doctor500_oncologist",
+    "doctor500_ophthalmologist",
+    "doctor500_pediatrician",
+    "doctor500_dentist",
+    "doctor500_therapist",
+    "doctor500_surgeon",
+    "remdErrors",
+    "remdErrorsCumulative",
+    "tvspAmbulatory",
+    "tvspStationary",
+    "tvspLaboratory",
+    "tvspDiagnostic",
+    "smpFederal",
+    "tmkRemd",
+    "elmk",
+    "semdSummary",
+    "smp"
+  ],
+  "excludedAlreadyPublished": [
+    "tmkMaxCount",
+    "elnMaxCount"
+  ],
+  "retainedWithoutSource": [
+    "ambulatoryCase",
+    "electronicWaybill",
+    "shortInput",
+    "shortInputAmb",
+    "shortInputHosp",
+    "fapSemdCount"
+  ],
+  "formalValidation": {
+    "status": "WARNING",
+    "fail": 0,
+    "blocking": 0,
+    "warning": 3
+  },
+  "historicalReplay": {
+    "status": "UNAVAILABLE",
+    "reason": "В ARCHIVE нет подтвержденного historical-replay.json с исходниками и эталоном. Публикация заблокирована.",
+    "unverifiedMetrics": [
+      "birth",
+      "death",
+      "doctor500_cardiologist",
+      "doctor500_dentist",
+      "doctor500_gp",
+      "doctor500_obgyn",
+      "doctor500_oncologist",
+      "doctor500_ophthalmologist",
+      "doctor500_pediatrician",
+      "doctor500_surgeon",
+      "doctor500_therapist",
+      "doctorsAll",
+      "doctorsLevel3",
+      "egpu",
+      "egpu2days",
+      "elmk",
+      "elnMaxCount",
+      "hospital",
+      "hospitalCount",
+      "remdErrors",
+      "remdErrorsCumulative",
+      "semd228",
+      "semdSummary",
+      "smp",
+      "smpFederal",
+      "tmkMaxCount",
+      "tmkRemd",
+      "tvspAmbulatory",
+      "tvspDiagnostic",
+      "tvspLaboratory",
+      "tvspStationary"
+    ]
+  },
+  "notes": [
+    "Неполный декабрь является оперативным срезом; закрытый рейтинг и месячные планы сохраняются.",
+    "Название файла смерти содержит 20.01, внутренний период проверен как 01.01–20.12.2026.",
+    "В основной выгрузке МАХ внутри указан период 01–21.12; эти два показателя не перезаписывались.",
+    "Предупреждения: ранее неполный рейтинг для смерти и 122/228; отсутствие отдельных источников не трактуется как ноль."
+  ]
+}

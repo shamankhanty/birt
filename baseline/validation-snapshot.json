@@ -2,10 +2,8 @@
   "schemaVersion": 1,
   "baselineVersion": "5.4.5",
   "acknowledgedFingerprints": [
-    "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1042|БУГУЛЬМИНСКАЯ ЦРБ|previous",
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1065|КДМЦ г.Наб.Челны|fact",
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1065|КДМЦ г.Наб.Челны|previous",
-    "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1092|АКТАНЫШСКАЯ ЦРБ|previous",
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1171|НДРБ С ПЦ г.Нижнекамск|fact",
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1171|НДРБ С ПЦ г.Нижнекамск|previous",
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1231|ФГАОУВО КФУ|fact",
@@ -5149,7 +5147,7 @@
   },
   "acknowledgedCounts": {
     "unresolvedOrganizations": 140,
-    "percentageAnomalies": 22,
+    "percentageAnomalies": 20,
     "missingCurrentValues": 0
   }
 }

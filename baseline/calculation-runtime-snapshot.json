@@ -16,26 +16,26 @@
       "source": "mo-details"
     },
     "birth": {
-      "fact": 99.73665387866572,
+      "fact": 99.80023198865833,
       "plan": 99,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "previous": null,
       "trend": null,
-      "quantity": 30677,
-      "numerator": 30677,
-      "denominator": 30758,
+      "quantity": 30974,
+      "numerator": 30974,
+      "denominator": 31036,
       "method": "ratio_components",
       "source": "mo-details"
     },
     "death": {
-      "fact": 99.332370086194,
+      "fact": 99.20947643205437,
       "plan": 99,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "previous": null,
       "trend": null,
-      "quantity": 39874,
-      "numerator": 39874,
-      "denominator": 40142,
+      "quantity": 40285,
+      "numerator": 40285,
+      "denominator": 40606,
       "method": "ratio_components",
       "source": "mo-details"
     },
@@ -198,7 +198,7 @@
     "elmk": {
       "fact": 100,
       "plan": 100,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "previous": null,
       "trend": null,
       "quantity": 71,
@@ -256,25 +256,25 @@
       "source": "mo-data"
     },
     "hospital": {
-      "fact": 94.29078722267495,
+      "fact": 94.53273268956166,
       "plan": 95,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "previous": null,
       "trend": null,
-      "quantity": 873590,
-      "numerator": 873590,
-      "denominator": 926485,
+      "quantity": 881150,
+      "numerator": 881150,
+      "denominator": 932111,
       "method": "ratio_components",
       "source": "mo-details"
     },
     "hospitalCount": {
-      "fact": 926485,
+      "fact": 932111,
       "plan": null,
-      "date": "17.12.2026",
-      "previous": 914035,
-      "trend": 12450,
-      "quantity": 926485,
-      "numerator": 926485,
+      "date": "20.12.2026",
+      "previous": 926485,
+      "trend": 5626,
+      "quantity": 932111,
+      "numerator": 932111,
       "denominator": null,
       "method": "count_rows",
       "source": "mo-data"
@@ -292,14 +292,14 @@
       "source": "page-baseline"
     },
     "semd228": {
-      "fact": 91.59612512207732,
+      "fact": 92.0334357606389,
       "plan": 95,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "previous": null,
       "trend": null,
-      "quantity": 2551062,
-      "numerator": 2551062,
-      "denominator": 2785120,
+      "quantity": 2575171,
+      "numerator": 2575171,
+      "denominator": 2798082,
       "method": "ratio_components",
       "source": "mo-details"
     },
@@ -340,14 +340,14 @@
       "source": "mo-data"
     },
     "smp": {
-      "fact": 93.99946948126819,
+      "fact": 93.94530754999113,
       "plan": 95,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "previous": null,
       "trend": null,
-      "quantity": 878833,
-      "numerator": 878833,
-      "denominator": 934934,
+      "quantity": 889632,
+      "numerator": 889632,
+      "denominator": 946968,
       "method": "ratio_components",
       "source": "mo-details"
     },
@@ -390,7 +390,7 @@
     "tmkRemd": {
       "fact": 100,
       "plan": 100,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "previous": null,
       "trend": null,
       "quantity": 39,
@@ -472,9 +472,9 @@
       "source": "mo-details"
     },
     "birth": {
-      "fact": 99.73665387866572,
+      "fact": 99.80023198865833,
       "plan": 99,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "quantity": 28990,
       "numerator": 28990,
       "denominator": 29027,
@@ -482,9 +482,9 @@
       "source": "mo-details"
     },
     "death": {
-      "fact": 99.332370086194,
+      "fact": 99.20947643205437,
       "plan": 99,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "quantity": 37778,
       "numerator": 37778,
       "denominator": 38085,
@@ -514,7 +514,7 @@
     "elmk": {
       "fact": 100,
       "plan": 100,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "quantity": 71,
       "numerator": 71,
       "denominator": 71,
@@ -542,9 +542,9 @@
       "source": "page-baseline"
     },
     "hospital": {
-      "fact": 94.29078722267495,
+      "fact": 94.53273268956166,
       "plan": 95,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "quantity": 815844,
       "numerator": 815844,
       "denominator": 874189,
@@ -562,9 +562,9 @@
       "source": "page-baseline"
     },
     "semd228": {
-      "fact": 91.59612512207732,
+      "fact": 92.0334357606389,
       "plan": 95,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "quantity": 2371583,
       "numerator": 2371583,
       "denominator": 2612452,
@@ -572,9 +572,9 @@
       "source": "mo-details"
     },
     "smp": {
-      "fact": 93.99946948126819,
+      "fact": 93.94530754999113,
       "plan": 95,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "quantity": 817206,
       "numerator": 817206,
       "denominator": 868603,
@@ -604,7 +604,7 @@
     "tmkRemd": {
       "fact": 100,
       "plan": 100,
-      "date": "17.12.2026",
+      "date": "20.12.2026",
       "quantity": 39,
       "numerator": 39,
       "denominator": 39,

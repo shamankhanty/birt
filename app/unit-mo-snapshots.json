@@ -1,27 +1,27 @@
 {
   "tvspStationary": {
     "previous": {
-      "date": "14.12.2026",
+      "date": "17.12.2026",
       "total": 91,
-      "good": 79,
-      "partial": 12,
+      "good": 81,
+      "partial": 10,
       "none": 0
     }
   },
   "tvspAmbulatory": {
     "previous": {
-      "date": "14.12.2026",
+      "date": "17.12.2026",
       "total": 108,
-      "good": 98,
-      "partial": 10,
+      "good": 100,
+      "partial": 8,
       "none": 0
     }
   },
   "tvspLaboratory": {
     "previous": {
-      "date": "14.12.2026",
-      "total": 79,
-      "good": 79,
+      "date": "17.12.2026",
+      "total": 78,
+      "good": 78,
       "partial": 0,
       "none": 0
     }
