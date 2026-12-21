@@ -492,22 +492,22 @@
       "source": "mo-details"
     },
     "egpu": {
-      "fact": 99.94208773707832,
+      "fact": 99.94934510456618,
       "plan": 100,
-      "date": "17.12.2026",
-      "quantity": 50066,
-      "numerator": 50066,
-      "denominator": 50294,
+      "date": "20.12.2026",
+      "quantity": 55248,
+      "numerator": 55248,
+      "denominator": 55276,
       "method": "ratio_components",
       "source": "mo-details"
     },
     "egpu2days": {
-      "fact": 87.1814825539308,
+      "fact": 87.17888414501773,
       "plan": 90,
-      "date": "17.12.2026",
-      "quantity": 43313,
-      "numerator": 43313,
-      "denominator": 50294,
+      "date": "20.12.2026",
+      "quantity": 48189,
+      "numerator": 48189,
+      "denominator": 55276,
       "method": "ratio_components",
       "source": "mo-details"
     },
@@ -753,5 +753,5 @@
     }
   },
   "approvedStaticVsRuntimeDivergences": [],
-  "sha256": "e95e131417d7733a41aa389eb563cdf04ac68717df679d1a009deb54f0bc18ef"
+  "sha256": "918293b4c678188b55c663b9ac3bcc9b9dbd9bacdecfb708a4f897f2a109c4f5"
 }
