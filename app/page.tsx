@@ -9709,7 +9709,7 @@ export default function Home() {
                   <div className="tableWrap">
                     <table className="matrix maxPlanTable">
                       <thead><tr>{[
-                        ["name", "МО"], ...(matrixMetric === "visitMax" && maxPeriodView === "operational" && maxControlMonth === "2026-12" ? [["total", "Всего"]] : []), ["plan", maxPeriodView === "operational" ? "План месяца" : "План накопительно"], ["fact", matrixMetric === "visitMax" ? "Факт МАХ" : "Факт"], ["achievement", "Выполнение, %"], ["remaining", "Осталось"], ["growth", "Динамика"], ...(maxPeriodView === "operational" ? [["forecastDays", "Прогноз"]] : []), ["status", "Статус"],
+                        ["name", "МО"], ...(matrixMetric === "visitMax" && maxPeriodView === "operational" && maxControlMonth === "2026-12" ? [["total", "Все источники"]] : []), ["plan", maxPeriodView === "operational" ? "План месяца" : "План накопительно"], ["fact", matrixMetric === "visitMax" ? "Факт МАХ" : "Факт"], ["achievement", "Выполнение, %"], ["remaining", "Осталось"], ["growth", "Динамика"], ...(maxPeriodView === "operational" ? [["forecastDays", "Прогноз"]] : []), ["status", "Статус"],
                       ].map(([key, label]) => <th key={key}><button type="button" className={maxPlanSortKey === key ? "sorted" : ""} onClick={() => changeMaxPlanSort(key as MaxPlanSortKey)}>{label}<i>{maxPlanSortKey === key ? (maxPlanSortDirection === "asc" ? "↑" : "↓") : "↕"}</i></button></th>)}</tr></thead>
                       <tbody>{maxIndicatorRows.map((item) => (
                         <tr key={`${item.row.oid ?? item.row.name}-${maxIndicatorServiceKey}`}>
