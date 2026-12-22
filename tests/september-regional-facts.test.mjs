@@ -7,7 +7,6 @@ const rows = new Map(federal.agreement.map((row) => [row.id, row]));
 
 const expected = new Map([
   ["1.1", "99%"],
-  ["20", "92,73%"],
   ["25", "55,76%"],
   ["36", "99%"],
 ]);
@@ -51,11 +50,20 @@ test("blank September cells do not overwrite previously confirmed values", () =>
 
 test("status uses each indicator direction and the latest accepted fact", () => {
   assert.equal(rows.get("18")?.status, "Отклонение");
-  assert.equal(rows.get("20")?.status, "Достигнут");
+  assert.equal(rows.get("20")?.status, "Отклонение");
   assert.equal(rows.get("26")?.status, "Достигнут");
   assert.equal(rows.get("29")?.status, "Достигнут");
   assert.equal(rows.get("19")?.regionalFact, "Да");
   assert.equal(rows.get("19")?.regionalPeriod, "декабрь 2026 · оперативный срез на 14.12.2026");
   assert.equal(rows.get("19")?.regionalManualStatus, "achieved");
   assert.equal(rows.get("19")?.status, "Достигнут");
+});
+
+test("distance booking uses the latest December fact", () => {
+  const row = rows.get("20");
+  assert.equal(row.regionalFact, "47,75%");
+  assert.equal(row.regionalPeriod, "на 01.12.2026");
+  assert.equal(row.plan, "65%");
+  assert.equal(row.status, "Отклонение");
+  assert.match(row.sourceNote, /73,46%/u);
 });
