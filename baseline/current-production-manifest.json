@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "current-production",
-  "promotedFrom": "РМИАЦ И_38.4.1, 01.12–22.12.2026 (base e093403c5ad7a21ef7666f10d697427b1b6f64e7)",
-  "promotedAt": "2026-12-22T05:10:00.000Z",
+  "promotedFrom": "Показатель №20: факт РТ 47,75% на 01.12.2026",
+  "promotedAt": "2026-12-22T08:08:16.372Z",
   "files": {
     "app/contract-semd-monitoring.json": "0c1880605fb5f27758be179cbc39e237eccdb188f6ff0eb0b0aefb43d0e5097d",
     "app/egpu-attachment-over-two-days.json": "b0f1b2ea3f144223aa1b49031c206ded2bdba2aea024296b5f1c78ae59f262af",
@@ -14,7 +14,7 @@
     "app/error-guidance.json": "d04dc806a15286665a6dd6f4086a4ecdbf2c8492531642cbbf29ac7418d139dc",
     "app/error-organizations.json": "f8768badce7fe9fa83481a0b1119fdef5e47eb0627526a03bcb9460d32a4e733",
     "app/faq-data.json": "351102830ec712fd9290d179d7f6e7c72e0813e9222f28ce26a5d26d6a0832f4",
-    "app/federal-control.json": "983a22a0af82d0b88b040efa656cba77e7e1f707a0d15014cb5220cf71b7037c",
+    "app/federal-control.json": "531c9988194143155d2bdb4ed8bed5ffe1dbe2a5e5f355771d0c168203f7d611",
     "app/frllo-october-2026.json": "b410c0eaeb571330d3dd76a0d8aac810be2cb251e89a2aa8c76f745af9bc5e55",
     "app/frloz-types.json": "efd7375b07bc815b9d1b59532eb2810ddcc067f2ec61a7e9cc27f2268cb6870a",
     "app/frmo-linkage-data-20261030.json": "efe007ff14d9e0895d9be2f5f6c72caf84ea75c75edbd87026ce6ede2839cc0d",
