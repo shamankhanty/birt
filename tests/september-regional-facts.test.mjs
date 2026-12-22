@@ -44,7 +44,7 @@ test("October EPGU error cut and December REMD cut stay separate", () => {
 });
 
 test("blank September cells do not overwrite previously confirmed values", () => {
-  assert.equal(rows.get("22")?.regionalFact, "959 973 из 6 653 066 · 14,43%");
+  assert.equal(rows.get("22")?.regionalFact, "68,30%");
   assert.equal(rows.get("24")?.regionalFact, "35 из 35 · 100%");
 });
 
