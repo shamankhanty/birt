@@ -1,0 +1,774 @@
+{
+  "sources": [
+    {
+      "name": "СЭФД_отправленные_по_МО.xlsx",
+      "period": "Период в файле не указан"
+    },
+    {
+      "name": "Интеграция_с_ГИС_ОМС-20261222 (1).xlsx",
+      "period": "01.11–21.12.2026"
+    }
+  ],
+  "rows": [
+    {
+      "name": "ГАУЗ \"Агрызская ЦРБ\"",
+      "ambRegistered": 122,
+      "amb500": 0,
+      "stcRegistered": 2,
+      "stc500": 9,
+      "smpAccepted": 542.0
+    },
+    {
+      "name": "ГАУЗ \"Азнакаевская ЦРБ\"",
+      "ambRegistered": 639,
+      "amb500": 0,
+      "stcRegistered": 18,
+      "stc500": 48,
+      "smpAccepted": 131.0
+    },
+    {
+      "name": "ГАУЗ \"Аксубаевская ЦРБ\"",
+      "ambRegistered": 44,
+      "amb500": 94,
+      "stcRegistered": 0,
+      "stc500": 43,
+      "smpAccepted": 0
+    },
+    {
+      "name": "ГАУЗ \"Актанышская ЦРБ\"",
+      "ambRegistered": 208,
+      "amb500": 25,
+      "stcRegistered": 0,
+      "stc500": 4,
+      "smpAccepted": 70.0
+    },
+    {
+      "name": "ГАУЗ \"Алексеевская ЦРБ\"",
+      "ambRegistered": 99,
+      "amb500": 0,
+      "stcRegistered": 3,
+      "stc500": 13,
+      "smpAccepted": 0
+    },
+    {
+      "name": "ГАУЗ \"Алькеевская РМБ\"",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Альметьевская ЦРБ\"",
+      "ambRegistered": 202,
+      "amb500": 0,
+      "stcRegistered": 75,
+      "stc500": 677,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Апастовская ЦРБ\"",
+      "ambRegistered": 236,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 29,
+      "smpAccepted": 0
+    },
+    {
+      "name": "ГАУЗ \"Арская ЦРБ\"",
+      "ambRegistered": 71,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": 743.0
+    },
+    {
+      "name": "ГАУЗ \"Атнинская ЦРБ\"",
+      "ambRegistered": 214,
+      "amb500": 9,
+      "stcRegistered": 0,
+      "stc500": 37,
+      "smpAccepted": 42.0
+    },
+    {
+      "name": "ГАУЗ \"Бавлинская ЦРБ\"",
+      "ambRegistered": 119,
+      "amb500": 0,
+      "stcRegistered": 2,
+      "stc500": 8,
+      "smpAccepted": 143.0
+    },
+    {
+      "name": "ГАУЗ \"Базарно-Матакская ЦРБ\"",
+      "ambRegistered": 123,
+      "amb500": 0,
+      "stcRegistered": 2,
+      "stc500": 4,
+      "smpAccepted": 0
+    },
+    {
+      "name": "ГАУЗ \"Балтасинская ЦРБ\"",
+      "ambRegistered": 160,
+      "amb500": 0,
+      "stcRegistered": 1,
+      "stc500": 44,
+      "smpAccepted": 0
+    },
+    {
+      "name": "ГАУЗ \"Бугульминская ЦРБ\"",
+      "ambRegistered": 267,
+      "amb500": 0,
+      "stcRegistered": 7,
+      "stc500": 28,
+      "smpAccepted": 312.0
+    },
+    {
+      "name": "ГАУЗ \"Буинская ЦРБ\"",
+      "ambRegistered": 587,
+      "amb500": 9,
+      "stcRegistered": 1,
+      "stc500": 32,
+      "smpAccepted": 382.0
+    },
+    {
+      "name": "ГАУЗ \"Верхнеуслонская ЦРБ\"",
+      "ambRegistered": 114,
+      "amb500": 0,
+      "stcRegistered": 1,
+      "stc500": 7,
+      "smpAccepted": 1.0
+    },
+    {
+      "name": "ГАУЗ \"Высокогорская ЦРБ\"",
+      "ambRegistered": 130,
+      "amb500": 39,
+      "stcRegistered": 0,
+      "stc500": 33,
+      "smpAccepted": 529.0
+    },
+    {
+      "name": "ГАУЗ \"ГДП №7\"",
+      "ambRegistered": 82,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"ГКБ №12\"",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"ГКБ №7 им. М.Н. Садыкова\"",
+      "ambRegistered": 98,
+      "amb500": 139,
+      "stcRegistered": 24,
+      "stc500": 122,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская больница №11\" г. Казани",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская больница №2\" г. Набережные Челны",
+      "ambRegistered": 88,
+      "amb500": 166,
+      "stcRegistered": 0,
+      "stc500": 6,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская больница №5\" г. Набережные Челны",
+      "ambRegistered": 167,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 8,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская детская больница №1 имени М.Ш.Уразаевой\" г. Казани",
+      "ambRegistered": 68,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская детская поликлиника №6\" г. Казани",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская поликлиника №10\" г. Казани",
+      "ambRegistered": 55,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская поликлиника №18\" г. Казани",
+      "ambRegistered": 123,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 54,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская поликлиника №21\" г. Казани",
+      "ambRegistered": 0,
+      "amb500": 121,
+      "stcRegistered": 0,
+      "stc500": 34,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская поликлиника №3\" г. Набережные Челны",
+      "ambRegistered": 738,
+      "amb500": 95,
+      "stcRegistered": 0,
+      "stc500": 40,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская поликлиника №4 им. Л.Н. Ганиевой\"",
+      "ambRegistered": 180,
+      "amb500": 6,
+      "stcRegistered": 0,
+      "stc500": 27,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская поликлиника №6\" г. Набережные Челны",
+      "ambRegistered": 23,
+      "amb500": 270,
+      "stcRegistered": 0,
+      "stc500": 18,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская поликлиника №7\"",
+      "ambRegistered": 100,
+      "amb500": 55,
+      "stcRegistered": 3,
+      "stc500": 1,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Городская поликлиника №7\" г. Казани",
+      "ambRegistered": 38,
+      "amb500": 2,
+      "stcRegistered": 0,
+      "stc500": 8,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Госпиталь для ветеранов войн\" г. Н. Челны",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"ДГП № 9\"",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"ДГП №10\" г. Казани",
+      "ambRegistered": 239,
+      "amb500": 1,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
+      "ambRegistered": 112,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 6,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"ДРКБ МЗ РТ\"",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Детская городская больница №8\" г. Казани",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 109,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Детская городская клиническая больница №7\" г. Казани",
+      "ambRegistered": 25,
+      "amb500": 17,
+      "stcRegistered": 0,
+      "stc500": 7,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Детская городская поликлиника № 11\"",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Детская городская поликлиника №2\" г. Казани",
+      "ambRegistered": 45,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Детская городская поликлиника №2\" г. Набережные Челны",
+      "ambRegistered": 67,
+      "amb500": 180,
+      "stcRegistered": 0,
+      "stc500": 11,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Детская городская поликлиника №3\"",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Детская городская поликлиника №4 им. Ф.Г. Ахмеровой\"",
+      "ambRegistered": 80,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 11,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Детская городская поликлиника №4\" г. Казани",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Детская городская поликлиника №5\" г. Набережные Челны",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Детская стоматологическая поликлиника №1\" г. Наб. Челны",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Елабужская ЦРБ\"",
+      "ambRegistered": 337,
+      "amb500": 119,
+      "stcRegistered": 0,
+      "stc500": 28,
+      "smpAccepted": 1352.0
+    },
+    {
+      "name": "ГАУЗ \"Заинская ЦРБ\"",
+      "ambRegistered": 97,
+      "amb500": 113,
+      "stcRegistered": 0,
+      "stc500": 12,
+      "smpAccepted": 638.0
+    },
+    {
+      "name": "ГАУЗ \"Зеленодольская ЦРБ\"",
+      "ambRegistered": 969,
+      "amb500": 58,
+      "stcRegistered": 0,
+      "stc500": 38,
+      "smpAccepted": 3883.0
+    },
+    {
+      "name": "ГАУЗ \"КДМЦ\"",
+      "ambRegistered": 246,
+      "amb500": 3,
+      "stcRegistered": 0,
+      "stc500": 29,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Кайбицкая ЦРБ\"",
+      "ambRegistered": 148,
+      "amb500": 42,
+      "stcRegistered": 7,
+      "stc500": 26,
+      "smpAccepted": 104.0
+    },
+    {
+      "name": "ГАУЗ \"Камско-Полянская РБ\"",
+      "ambRegistered": 32,
+      "amb500": 182,
+      "stcRegistered": 2,
+      "stc500": 12,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Камско-Устьинская ЦРБ\"",
+      "ambRegistered": 1403,
+      "amb500": 44,
+      "stcRegistered": 43,
+      "stc500": 238,
+      "smpAccepted": 131.0
+    },
+    {
+      "name": "ГАУЗ \"Клиника медицинского университета\" г. Казани",
+      "ambRegistered": 231,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 17,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Клиническая больница №2\" г. Казани",
+      "ambRegistered": 69,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Кукморская ЦРБ\"",
+      "ambRegistered": 169,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 34,
+      "smpAccepted": 454.0
+    },
+    {
+      "name": "ГАУЗ \"Лаишевская ЦРБ\"",
+      "ambRegistered": 88,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 8,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Лениногорская ЦРБ\"",
+      "ambRegistered": 114,
+      "amb500": 0,
+      "stcRegistered": 43,
+      "stc500": 15,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"МАМАДЫШСКАЯ ЦРБ\"",
+      "ambRegistered": 23,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 1,
+      "smpAccepted": 217.0
+    },
+    {
+      "name": "ГАУЗ \"МЕНДЕЛЕЕВСКАЯ ЦРБ\"",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 2,
+      "stc500": 5,
+      "smpAccepted": 77.0
+    },
+    {
+      "name": "ГАУЗ \"Мензелинская ЦРБ\"",
+      "ambRegistered": 291,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 43,
+      "smpAccepted": 325.0
+    },
+    {
+      "name": "ГАУЗ \"Муслюмовская ЦРБ\"",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 1,
+      "stc500": 0,
+      "smpAccepted": 0
+    },
+    {
+      "name": "ГАУЗ \"НДРБ с ПЦ\"",
+      "ambRegistered": 162,
+      "amb500": 436,
+      "stcRegistered": 1,
+      "stc500": 18,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"НЦРМБ\"",
+      "ambRegistered": 308,
+      "amb500": 8,
+      "stcRegistered": 3,
+      "stc500": 25,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Новошешминская ЦРБ\"",
+      "ambRegistered": 149,
+      "amb500": 0,
+      "stcRegistered": 8,
+      "stc500": 17,
+      "smpAccepted": 42.0
+    },
+    {
+      "name": "ГАУЗ \"Нурлатская ЦРБ\"",
+      "ambRegistered": 139,
+      "amb500": 96,
+      "stcRegistered": 0,
+      "stc500": 61,
+      "smpAccepted": 1007.0
+    },
+    {
+      "name": "ГАУЗ \"Пестречинская ЦРБ\"",
+      "ambRegistered": 273,
+      "amb500": 6,
+      "stcRegistered": 0,
+      "stc500": 3,
+      "smpAccepted": 719.0
+    },
+    {
+      "name": "ГАУЗ \"РКБ МЗ РТ\"",
+      "ambRegistered": 136,
+      "amb500": 0,
+      "stcRegistered": 11,
+      "stc500": 38,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"РКБ МЗ РТ\" – «Спасская ЦРБ»",
+      "ambRegistered": null,
+      "amb500": null,
+      "stcRegistered": null,
+      "stc500": null,
+      "smpAccepted": 0
+    },
+    {
+      "name": "ГАУЗ \"РКОБ МЗ РТ им. проф. Е.В. Адамюка\"",
+      "ambRegistered": 130,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"РКОД МЗ РТ им. проф. М.З. Сигала\"",
+      "ambRegistered": 1,
+      "amb500": 111,
+      "stcRegistered": 0,
+      "stc500": 108,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Рыбно-Слободская ЦРБ\"",
+      "ambRegistered": 426,
+      "amb500": 99,
+      "stcRegistered": 6,
+      "stc500": 28,
+      "smpAccepted": 101.0
+    },
+    {
+      "name": "ГАУЗ \"САБИНСКАЯ ЦРБ\"",
+      "ambRegistered": 65,
+      "amb500": 0,
+      "stcRegistered": 11,
+      "stc500": 59,
+      "smpAccepted": 378.0
+    },
+    {
+      "name": "ГАУЗ \"Сармановская ЦРБ\"",
+      "ambRegistered": 148,
+      "amb500": 9,
+      "stcRegistered": 2,
+      "stc500": 8,
+      "smpAccepted": 349.0
+    },
+    {
+      "name": "ГАУЗ \"Стоматологическая поликлиника №1\" г. Наб. Челны",
+      "ambRegistered": 48,
+      "amb500": 47,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Стоматологическая поликлиника №2\" г. Наб. Челны",
+      "ambRegistered": 13,
+      "amb500": 44,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Тетюшская ЦРБ\"",
+      "ambRegistered": 183,
+      "amb500": 3,
+      "stcRegistered": 2,
+      "stc500": 33,
+      "smpAccepted": 37.0
+    },
+    {
+      "name": "ГАУЗ \"Тукаевская ЦРБ\"",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Тюлячинская ЦРБ\"",
+      "ambRegistered": 108,
+      "amb500": 0,
+      "stcRegistered": 5,
+      "stc500": 21,
+      "smpAccepted": 0
+    },
+    {
+      "name": "ГАУЗ \"УРУССИНСКАЯ ЦРБ\"",
+      "ambRegistered": 185,
+      "amb500": 7,
+      "stcRegistered": 0,
+      "stc500": 15,
+      "smpAccepted": 55.0
+    },
+    {
+      "name": "ГАУЗ \"ЦГКБ №18 им. проф. К.Ш. Зыятдинова\"",
+      "ambRegistered": 14,
+      "amb500": 135,
+      "stcRegistered": 4,
+      "stc500": 17,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ \"Черемшанская ЦРБ\"",
+      "ambRegistered": 143,
+      "amb500": 3,
+      "stcRegistered": 0,
+      "stc500": 8,
+      "smpAccepted": 226.0
+    },
+    {
+      "name": "ГАУЗ \"Чистопольская ЦРБ\"",
+      "ambRegistered": 79,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": 1392.0
+    },
+    {
+      "name": "ГАУЗ Альметьевская ССМП",
+      "ambRegistered": null,
+      "amb500": null,
+      "stcRegistered": null,
+      "stc500": null,
+      "smpAccepted": 5095.0
+    },
+    {
+      "name": "ГАУЗ Дрожжановская ЦРБ",
+      "ambRegistered": null,
+      "amb500": null,
+      "stcRegistered": null,
+      "stc500": null,
+      "smpAccepted": 218.0
+    },
+    {
+      "name": "ГАУЗ Лениногорская ЦРБ ССМП",
+      "ambRegistered": null,
+      "amb500": null,
+      "stcRegistered": null,
+      "stc500": null,
+      "smpAccepted": 1122.0
+    },
+    {
+      "name": "ГАУЗ Нижнекамская ЦРМБ",
+      "ambRegistered": null,
+      "amb500": null,
+      "stcRegistered": null,
+      "stc500": null,
+      "smpAccepted": 4462.0
+    },
+    {
+      "name": "ГАУЗ РТ \"БСМП им. Р.С. Акчурина\"",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ГАУЗ ССМП Набережные Челны",
+      "ambRegistered": null,
+      "amb500": null,
+      "stcRegistered": null,
+      "stc500": null,
+      "smpAccepted": 2260.0
+    },
+    {
+      "name": "ГАУЗ ССМП г.Казань",
+      "ambRegistered": null,
+      "amb500": null,
+      "stcRegistered": null,
+      "stc500": null,
+      "smpAccepted": 12073.0
+    },
+    {
+      "name": "ООО \"ММЦ Профмедицина-НК\"",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    },
+    {
+      "name": "ТЦМК",
+      "ambRegistered": null,
+      "amb500": null,
+      "stcRegistered": null,
+      "stc500": null,
+      "smpAccepted": 5.0
+    },
+    {
+      "name": "ЧУЗ \"КБ \"РЖД-Медицина\" г. Казани\"",
+      "ambRegistered": 0,
+      "amb500": 0,
+      "stcRegistered": 0,
+      "stc500": 0,
+      "smpAccepted": null
+    }
+  ]
+}
