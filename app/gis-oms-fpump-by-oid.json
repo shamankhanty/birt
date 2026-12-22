@@ -1,0 +1,562 @@
+{
+  "1.2.643.5.1.13.13.12.2.16.1088": {
+    "name": "ГАУЗ \"Агрызская ЦРБ\"",
+    "ambRegistered": 122,
+    "amb500": 0,
+    "stcRegistered": 2,
+    "stc500": 9,
+    "smpAccepted": 542
+  },
+  "1.2.643.5.1.13.13.12.2.16.1084": {
+    "name": "ГАУЗ \"Азнакаевская ЦРБ\"",
+    "ambRegistered": 639,
+    "amb500": 0,
+    "stcRegistered": 18,
+    "stc500": 48,
+    "smpAccepted": 131
+  },
+  "1.2.643.5.1.13.13.12.2.16.1156": {
+    "name": "ГАУЗ \"Аксубаевская ЦРБ\"",
+    "ambRegistered": 44,
+    "amb500": 94,
+    "stcRegistered": 0,
+    "stc500": 43,
+    "smpAccepted": 0
+  },
+  "1.2.643.5.1.13.13.12.2.16.1092": {
+    "name": "ГАУЗ \"Актанышская ЦРБ\"",
+    "ambRegistered": 208,
+    "amb500": 25,
+    "stcRegistered": 0,
+    "stc500": 4,
+    "smpAccepted": 70
+  },
+  "1.2.643.5.1.13.13.12.2.16.1087": {
+    "name": "ГАУЗ \"Алексеевская ЦРБ\"",
+    "ambRegistered": 99,
+    "amb500": 0,
+    "stcRegistered": 3,
+    "stc500": 13,
+    "smpAccepted": 0
+  },
+  "1.2.643.5.1.13.13.12.2.16.1108": {
+    "name": "ГАУЗ \"Альметьевская ЦРБ\"",
+    "ambRegistered": 202,
+    "amb500": 0,
+    "stcRegistered": 75,
+    "stc500": 677,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1152": {
+    "name": "ГАУЗ \"Апастовская ЦРБ\"",
+    "ambRegistered": 236,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 29,
+    "smpAccepted": 0
+  },
+  "1.2.643.5.1.13.13.12.2.16.1164": {
+    "name": "ГАУЗ \"Арская ЦРБ\"",
+    "ambRegistered": 71,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": 743
+  },
+  "1.2.643.5.1.13.13.12.2.16.1078": {
+    "name": "ГАУЗ \"Атнинская ЦРБ\"",
+    "ambRegistered": 214,
+    "amb500": 9,
+    "stcRegistered": 0,
+    "stc500": 37,
+    "smpAccepted": 42
+  },
+  "1.2.643.5.1.13.13.12.2.16.1129": {
+    "name": "ГАУЗ \"Бавлинская ЦРБ\"",
+    "ambRegistered": 119,
+    "amb500": 0,
+    "stcRegistered": 2,
+    "stc500": 8,
+    "smpAccepted": 143
+  },
+  "1.2.643.5.1.13.13.12.2.16.1081": {
+    "name": "ГАУЗ \"Балтасинская ЦРБ\"",
+    "ambRegistered": 160,
+    "amb500": 0,
+    "stcRegistered": 1,
+    "stc500": 44,
+    "smpAccepted": 0
+  },
+  "1.2.643.5.1.13.13.12.2.16.1042": {
+    "name": "ГАУЗ \"Бугульминская ЦРБ\"",
+    "ambRegistered": 267,
+    "amb500": 0,
+    "stcRegistered": 7,
+    "stc500": 28,
+    "smpAccepted": 312
+  },
+  "1.2.643.5.1.13.13.12.2.16.1120": {
+    "name": "ГАУЗ \"Буинская ЦРБ\"",
+    "ambRegistered": 587,
+    "amb500": 9,
+    "stcRegistered": 1,
+    "stc500": 32,
+    "smpAccepted": 382
+  },
+  "1.2.643.5.1.13.13.12.2.16.1052": {
+    "name": "ГАУЗ \"Верхнеуслонская ЦРБ\"",
+    "ambRegistered": 114,
+    "amb500": 0,
+    "stcRegistered": 1,
+    "stc500": 7,
+    "smpAccepted": 1
+  },
+  "1.2.643.5.1.13.13.12.2.16.1050": {
+    "name": "ГАУЗ \"Высокогорская ЦРБ\"",
+    "ambRegistered": 130,
+    "amb500": 39,
+    "stcRegistered": 0,
+    "stc500": 33,
+    "smpAccepted": 529
+  },
+  "1.2.643.5.1.13.13.12.2.16.1113": {
+    "name": "ГАУЗ \"ГДП №7\"",
+    "ambRegistered": 82,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.28030": {
+    "name": "ГАУЗ \"ГКБ №12\"",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1163": {
+    "name": "ГАУЗ \"ГКБ №7 им. М.Н. Садыкова\"",
+    "ambRegistered": 98,
+    "amb500": 139,
+    "stcRegistered": 24,
+    "stc500": 122,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1070": {
+    "name": "ГАУЗ \"Городская больница №11\" г. Казани",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1116": {
+    "name": "ГАУЗ \"Городская больница №2\" г. Набережные Челны",
+    "ambRegistered": 88,
+    "amb500": 166,
+    "stcRegistered": 0,
+    "stc500": 6,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1112": {
+    "name": "ГАУЗ \"Городская больница №5\" г. Набережные Челны",
+    "ambRegistered": 167,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 8,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1090": {
+    "name": "ГАУЗ \"Городская детская поликлиника №6\" г. Казани",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1074": {
+    "name": "ГАУЗ \"Городская поликлиника №10\" г. Казани",
+    "ambRegistered": 55,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1080": {
+    "name": "ГАУЗ \"Городская поликлиника №18\" г. Казани",
+    "ambRegistered": 123,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 54,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1179": {
+    "name": "ГАУЗ \"Городская поликлиника №21\" г. Казани",
+    "ambRegistered": 0,
+    "amb500": 121,
+    "stcRegistered": 0,
+    "stc500": 34,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1208": {
+    "name": "ГАУЗ \"Городская поликлиника №3\" г. Набережные Челны",
+    "ambRegistered": 738,
+    "amb500": 95,
+    "stcRegistered": 0,
+    "stc500": 40,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1147": {
+    "name": "ГАУЗ \"Городская поликлиника №4 им. Л.Н. Ганиевой\"",
+    "ambRegistered": 180,
+    "amb500": 6,
+    "stcRegistered": 0,
+    "stc500": 27,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1051": {
+    "name": "ГАУЗ \"Городская поликлиника №6\" г. Набережные Челны",
+    "ambRegistered": 23,
+    "amb500": 270,
+    "stcRegistered": 0,
+    "stc500": 18,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1193": {
+    "name": "ГАУЗ \"ДГП № 9\"",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1199": {
+    "name": "ГАУЗ \"ДГП №10\" г. Казани",
+    "ambRegistered": 239,
+    "amb500": 1,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1066": {
+    "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
+    "ambRegistered": 112,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 6,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1202": {
+    "name": "ГАУЗ \"Детская городская больница №8\" г. Казани",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 109,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1123": {
+    "name": "ГАУЗ \"Детская городская клиническая больница №7\" г. Казани",
+    "ambRegistered": 25,
+    "amb500": 17,
+    "stcRegistered": 0,
+    "stc500": 7,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1200": {
+    "name": "ГАУЗ \"Детская городская поликлиника № 11\"",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1045": {
+    "name": "ГАУЗ \"Детская городская поликлиника №2\" г. Набережные Челны",
+    "ambRegistered": 67,
+    "amb500": 180,
+    "stcRegistered": 0,
+    "stc500": 11,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1067": {
+    "name": "ГАУЗ \"Детская городская поликлиника №3\"",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1127": {
+    "name": "ГАУЗ \"Детская городская поликлиника №4 им. Ф.Г. Ахмеровой\"",
+    "ambRegistered": 80,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 11,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1122": {
+    "name": "ГАУЗ \"Детская городская поликлиника №4\" г. Казани",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1089": {
+    "name": "ГАУЗ \"Детская городская поликлиника №5\" г. Набережные Челны",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1167": {
+    "name": "ГАУЗ \"Детская стоматологическая поликлиника №1\" г. Наб. Челны",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1093": {
+    "name": "ГАУЗ \"Елабужская ЦРБ\"",
+    "ambRegistered": 337,
+    "amb500": 119,
+    "stcRegistered": 0,
+    "stc500": 28,
+    "smpAccepted": 1352
+  },
+  "1.2.643.5.1.13.13.12.2.16.1072": {
+    "name": "ГАУЗ \"Заинская ЦРБ\"",
+    "ambRegistered": 97,
+    "amb500": 113,
+    "stcRegistered": 0,
+    "stc500": 12,
+    "smpAccepted": 638
+  },
+  "1.2.643.5.1.13.13.12.2.16.1139": {
+    "name": "ГАУЗ \"Зеленодольская ЦРБ\"",
+    "ambRegistered": 969,
+    "amb500": 58,
+    "stcRegistered": 0,
+    "stc500": 38,
+    "smpAccepted": 3883
+  },
+  "1.2.643.5.1.13.13.12.2.16.1131": {
+    "name": "ГАУЗ \"Кайбицкая ЦРБ\"",
+    "ambRegistered": 148,
+    "amb500": 42,
+    "stcRegistered": 7,
+    "stc500": 26,
+    "smpAccepted": 104
+  },
+  "1.2.643.5.1.13.13.12.2.16.1165": {
+    "name": "ГАУЗ \"Камско-Полянская РБ\"",
+    "ambRegistered": 32,
+    "amb500": 182,
+    "stcRegistered": 2,
+    "stc500": 12,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1044": {
+    "name": "ГАУЗ \"Камско-Устьинская ЦРБ\"",
+    "ambRegistered": 1403,
+    "amb500": 44,
+    "stcRegistered": 43,
+    "stc500": 238,
+    "smpAccepted": 131
+  },
+  "1.2.643.5.1.13.13.12.2.16.1125": {
+    "name": "ГАУЗ \"Клиника медицинского университета\" г. Казани",
+    "ambRegistered": 231,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 17,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1185": {
+    "name": "ГАУЗ \"Клиническая больница №2\" г. Казани",
+    "ambRegistered": 69,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1144": {
+    "name": "ГАУЗ \"Кукморская ЦРБ\"",
+    "ambRegistered": 169,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 34,
+    "smpAccepted": 454
+  },
+  "1.2.643.5.1.13.13.12.2.16.1149": {
+    "name": "ГАУЗ \"Лаишевская ЦРБ\"",
+    "ambRegistered": 88,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 8,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1073": {
+    "name": "ГАУЗ \"Лениногорская ЦРБ\"",
+    "ambRegistered": 114,
+    "amb500": 0,
+    "stcRegistered": 43,
+    "stc500": 15,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1104": {
+    "name": "ГАУЗ \"МАМАДЫШСКАЯ ЦРБ\"",
+    "ambRegistered": 23,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 1,
+    "smpAccepted": 217
+  },
+  "1.2.643.5.1.13.13.12.2.16.1058": {
+    "name": "ГАУЗ \"МЕНДЕЛЕЕВСКАЯ ЦРБ\"",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 2,
+    "stc500": 5,
+    "smpAccepted": 77
+  },
+  "1.2.643.5.1.13.13.12.2.16.1101": {
+    "name": "ГАУЗ \"Мензелинская ЦРБ\"",
+    "ambRegistered": 291,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 43,
+    "smpAccepted": 325
+  },
+  "1.2.643.5.1.13.13.12.2.16.1055": {
+    "name": "ГАУЗ \"Муслюмовская ЦРБ\"",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 1,
+    "stc500": 0,
+    "smpAccepted": 0
+  },
+  "1.2.643.5.1.13.13.12.2.16.1059": {
+    "name": "ГАУЗ \"Новошешминская ЦРБ\"",
+    "ambRegistered": 149,
+    "amb500": 0,
+    "stcRegistered": 8,
+    "stc500": 17,
+    "smpAccepted": 42
+  },
+  "1.2.643.5.1.13.13.12.2.16.1138": {
+    "name": "ГАУЗ \"Нурлатская ЦРБ\"",
+    "ambRegistered": 139,
+    "amb500": 96,
+    "stcRegistered": 0,
+    "stc500": 61,
+    "smpAccepted": 1007
+  },
+  "1.2.643.5.1.13.13.12.2.16.1109": {
+    "name": "ГАУЗ \"Пестречинская ЦРБ\"",
+    "ambRegistered": 273,
+    "amb500": 6,
+    "stcRegistered": 0,
+    "stc500": 3,
+    "smpAccepted": 719
+  },
+  "1.2.643.5.1.13.13.12.2.16.1133": {
+    "name": "ГАУЗ \"Рыбно-Слободская ЦРБ\"",
+    "ambRegistered": 426,
+    "amb500": 99,
+    "stcRegistered": 6,
+    "stc500": 28,
+    "smpAccepted": 101
+  },
+  "1.2.643.5.1.13.13.12.2.16.1126": {
+    "name": "ГАУЗ \"САБИНСКАЯ ЦРБ\"",
+    "ambRegistered": 65,
+    "amb500": 0,
+    "stcRegistered": 11,
+    "stc500": 59,
+    "smpAccepted": 378
+  },
+  "1.2.643.5.1.13.13.12.2.16.1169": {
+    "name": "ГАУЗ \"Сармановская ЦРБ\"",
+    "ambRegistered": 148,
+    "amb500": 9,
+    "stcRegistered": 2,
+    "stc500": 8,
+    "smpAccepted": 349
+  },
+  "1.2.643.5.1.13.13.12.2.16.1110": {
+    "name": "ГАУЗ \"Стоматологическая поликлиника №1\" г. Наб. Челны",
+    "ambRegistered": 48,
+    "amb500": 47,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1048": {
+    "name": "ГАУЗ \"Стоматологическая поликлиника №2\" г. Наб. Челны",
+    "ambRegistered": 13,
+    "amb500": 44,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1130": {
+    "name": "ГАУЗ \"Тетюшская ЦРБ\"",
+    "ambRegistered": 183,
+    "amb500": 3,
+    "stcRegistered": 2,
+    "stc500": 33,
+    "smpAccepted": 37
+  },
+  "1.2.643.5.1.13.13.12.2.16.1140": {
+    "name": "ГАУЗ \"Тукаевская ЦРБ\"",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  },
+  "1.2.643.5.1.13.13.12.2.16.1039": {
+    "name": "ГАУЗ \"Тюлячинская ЦРБ\"",
+    "ambRegistered": 108,
+    "amb500": 0,
+    "stcRegistered": 5,
+    "stc500": 21,
+    "smpAccepted": 0
+  },
+  "1.2.643.5.1.13.13.12.2.16.1162": {
+    "name": "ГАУЗ \"Черемшанская ЦРБ\"",
+    "ambRegistered": 143,
+    "amb500": 3,
+    "stcRegistered": 0,
+    "stc500": 8,
+    "smpAccepted": 226
+  },
+  "1.2.643.5.1.13.13.12.2.16.1038": {
+    "name": "ГАУЗ \"Чистопольская ЦРБ\"",
+    "ambRegistered": 79,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": 1392
+  },
+  "1.2.643.5.1.13.13.12.2.16.1105": {
+    "name": "ГАУЗ Дрожжановская ЦРБ",
+    "ambRegistered": null,
+    "amb500": null,
+    "stcRegistered": null,
+    "stc500": null,
+    "smpAccepted": 218
+  },
+  "1.2.643.5.1.13.13.12.2.16.1040": {
+    "name": "ГАУЗ РТ \"БСМП им. Р.С. Акчурина\"",
+    "ambRegistered": 0,
+    "amb500": 0,
+    "stcRegistered": 0,
+    "stc500": 0,
+    "smpAccepted": null
+  }
+}
