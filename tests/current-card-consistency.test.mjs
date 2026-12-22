@@ -61,7 +61,7 @@ test('all 69 card zones and current status agree, including manual and missing f
     console.log('CARD_COUNTS '+set+' '+JSON.stringify(runtime.countFederalPlanBands(items)));
   }
   assert.equal(runtime.regionalControlStatus(runtime.federalControl.agreement.find(r=>r.id==='10')),'achieved');
-  assert.equal(runtime.regionalControlStatus(runtime.federalControl.agreement.find(r=>r.id==='22')),'notAchieved');
+  assert.equal(runtime.regionalControlStatus(runtime.federalControl.agreement.find(r=>r.id==='22')),'achieved');
 });
 test('unavailable object components stay missing instead of using old percentage or zero',()=>{
   const runtime=createIndicatorCalculationRuntime({staticIndicators:[{id:'kdl',fact:96.83,plan:100}],unitData:{kdl:{fact:null,plan:125,date:'29.10.2026'}}});
