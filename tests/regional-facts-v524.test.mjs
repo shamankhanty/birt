@@ -9,9 +9,10 @@ test("November REMD source refresh preserves the earlier confirmed cut and curre
   const historicalControl = JSON.parse(fs.readFileSync(new URL("../baseline/archive/before-20261130/federal-control.json", import.meta.url), "utf8"));
   const historicalAgreement = new Map(historicalControl.agreement.map((row) => [row.id, row]));
   const firstDay = agreement.get("22");
-  assert.equal(firstDay.regionalFact, "959 973 из 6 653 066 · 14,43%");
-  assert.equal(firstDay.regionalPeriod, "01.08–31.08.2026");
-  assert.match(firstDay.sourceNote, /числитель и знаменатель сверены/u);
+  assert.equal(firstDay.regionalFact, "68,30%");
+  assert.equal(firstDay.regionalPeriod, "01.07–30.11.2026");
+  assert.match(firstDay.sourceNote, /Числитель и знаменатель не указаны/u);
+  assert.equal(firstDay.status, "Достигнут");
 
   const prescription = agreement.get("39.1");
   assert.equal(historicalAgreement.get("39.1").regionalFact, "1 438 921 СЭМД");
