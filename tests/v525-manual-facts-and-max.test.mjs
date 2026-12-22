@@ -11,10 +11,13 @@ const styles = fs.readFileSync("app/globals.css", "utf8");
 test("v5.2.5 marks agreed RT facts as manual until primary reports arrive", () => {
   const byId = new Map(control.agreement.map((row) => [row.id, row]));
   assert.equal(byId.get("24").regionalFact, "35 из 35 · 100%");
-  for (const id of ["1.1", "18", "20", "25", "36"]) {
+  for (const id of ["1.1", "18", "25", "36"]) {
     assert.match(byId.get(id).sourceNote, /Ручной ввод/u, id);
     assert.match(byId.get(id).regionalPeriod, /2026/u, id);
   }
+  assert.equal(byId.get("20").regionalFact, "47,75%");
+  assert.equal(byId.get("20").regionalPeriod, "на 01.12.2026");
+  assert.match(byId.get("20").sourceNote, /предоставлен владельцем/u);
   assert.equal(byId.get("19").regionalFact, "Да");
   assert.equal(byId.get("19").regionalPeriod, "декабрь 2026 · оперативный срез на 14.12.2026");
   assert.equal(byId.get("19").regionalManualStatus, "achieved");
