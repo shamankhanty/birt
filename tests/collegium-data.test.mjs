@@ -45,13 +45,15 @@ test("30 November regional update keeps private MO denominator and confirmed pla
   assert.equal((218/1660*100).toFixed(2),"13.13");
 });
 
-test("AI regional imaging percentages are reported through September without synthetic components",()=>{
-  const expected={"41":"3,91%","42":"4,96%","43":"8,70%"};
-  for(const [id,fact] of Object.entries(expected)){
+test("AI regional imaging percentages reconcile to 1–15 December source components",()=>{
+  const expected={"41":[2349,10124,"23,20%"],"42":[9197,108554,"8,47%"],"43":[1791,10237,"17,50%"]};
+  for(const [id,[numerator,denominator,fact]] of Object.entries(expected)){
     const row=data.agreement.find(item=>item.id===id);
     assert.equal(row.regionalFact,fact);
-    assert.equal(row.regionalPeriod,"январь–сентябрь 2026");
+    assert.equal(row.regionalPeriod,"01.12–15.12.2026");
     assert.match(row.plan,id==="41"?/^50%$/u:/^25%/u);
-    assert.match(row.sourceNote,/числитель и знаменатель за новый период не представлены/u);
+    assert.match(row.sourceNote,new RegExp(numerator.toLocaleString("ru-RU").replace(/\s/gu,"[\\s\\u00a0\\u202f]*"),"u"));
+    assert.match(row.sourceNote,/Декабрь не закрыт/u);
+    assert.equal((numerator/denominator*100).toFixed(2).replace(".",",")+"%",fact);
   }
 });
