@@ -6954,7 +6954,7 @@ export default function Home() {
                     ["Отклонение", "Отклонение"],
                     ["В контракте", "В контракте"],
                     ["Справочно", "Справочно"],
-                  ] as const).filter(([key]) => (key !== "Справочно" || showFederalReference) && (key !== "В контракте" && key !== "except-contract" || federalPlanCounts.other > 0)).map(([key, label]) => (
+                  ] as const).filter(([key]) => key !== "Справочно" || showFederalReference).filter(([key]) => key !== "В контракте" && key !== "except-contract" || federalPlanCounts.other > 0).map(([key, label]) => (
                     <button key={key} type="button" aria-pressed={federalStatus === key}
                       className={federalStatus === key ? "active" : ""}
                       onClick={() => setFederalStatus(key)}>{label}</button>
