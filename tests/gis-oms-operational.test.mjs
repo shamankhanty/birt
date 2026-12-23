@@ -14,6 +14,14 @@ test("federal plan is reconciled by OID without treating missing FPUMP as zero",
   assert.equal(plan.rows.filter(r=>r.plan.attachment).length,snapshots.at(-1).officialFerzl.attachPlan);
   assert.equal(Object.keys(fpByOid).filter(oid=>plan.rows.some(r=>r.oid===oid)).length,70);
   assert.equal(plan.rows.filter(r=>!Object.hasOwn(fpByOid,r.oid)).length,34);
+  for(const [key,field,expected] of [
+    ["pmsp","ambRegistered",{active:54,zero:15,unknown:32}],
+    ["stationary","stcRegistered",{active:22,zero:42,unknown:28}],
+    ["smp","smpAccepted",{active:29,zero:6,unknown:7}],
+  ]){
+    const values=plan.rows.filter(r=>r.plan[key]).map(r=>fpByOid[r.oid]?.[field]??null);
+    assert.deepEqual({active:values.filter(n=>n!==null&&n>0).length,zero:values.filter(n=>n===0).length,unknown:values.filter(n=>n===null).length},expected,key);
+  }
 });
 test("TECH-002 snapshot reconciles MO applicability, counts and activity",()=>{
   for(const s of snapshots){
@@ -53,4 +61,6 @@ test("operational dashboard replaces independent menu entry and preserves deep l
   assert.match(card,/«—» не применимо, «н\/д» нет данных/);
   assert.match(card,/Комплексный факт: нет данных/);
   assert.match(card,/planByOid\.get\(x\.oid\)/);
+  assert.match(card,/ФПУМП · что видно в оперативных данных/u);
+  assert.match(card,/Смена периода ФЕРЗЛ выше не изменяет эти данные ФПУМП/u);
 });
