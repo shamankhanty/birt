@@ -3,6 +3,18 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 const read = path => fs.readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const {snapshots}=JSON.parse(read("app/gis-oms-operational.json"));
+const plan=JSON.parse(read("app/gis-oms-plan-2026.json"));
+const fpByOid=JSON.parse(read("app/gis-oms-fpump-by-oid.json"));
+test("federal plan is reconciled by OID without treating missing FPUMP as zero",()=>{
+  const expected={included:104,identify:104,attachment:81,fpump100:104,pmsp:101,stationary:92,smp:42};
+  assert.deepEqual(plan.plans,expected);
+  assert.equal(new Set(plan.rows.map(r=>r.oid)).size,104);
+  assert.deepEqual(new Set(plan.rows.map(r=>r.oid)),new Set(snapshots.at(-1).rows.map(r=>r.oid)));
+  for(const [key,n] of Object.entries(expected))assert.equal(plan.rows.filter(r=>r.plan[key]).length,n,key);
+  assert.equal(plan.rows.filter(r=>r.plan.attachment).length,snapshots.at(-1).officialFerzl.attachPlan);
+  assert.equal(Object.keys(fpByOid).filter(oid=>plan.rows.some(r=>r.oid===oid)).length,70);
+  assert.equal(plan.rows.filter(r=>!Object.hasOwn(fpByOid,r.oid)).length,34);
+});
 test("TECH-002 snapshot reconciles MO applicability, counts and activity",()=>{
   for(const s of snapshots){
     const rows=s.rows;
@@ -39,4 +51,6 @@ test("operational dashboard replaces independent menu entry and preserves deep l
   assert.match(card,/Расхождение листов источника/);
   assert.match(card,/Комплексный факт: нет данных/);
   assert.match(card,/«—» не применимо, «н\/д» нет данных/);
+  assert.match(card,/Комплексный факт: нет данных/);
+  assert.match(card,/planByOid\.get\(x\.oid\)/);
 });

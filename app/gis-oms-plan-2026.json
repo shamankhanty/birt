@@ -1,0 +1,1475 @@
+{
+  "source": [
+    "Приложение 1_Сведения о плановых значениях компонентов ГИС ОМС.xlsx",
+    "Приложение 2_Список МО_ включенных в расчет компонентов ГИС ОМС.xlsx"
+  ],
+  "sourceDate": null,
+  "subject": "Республика Татарстан",
+  "plans": {
+    "included": 104,
+    "identify": 104,
+    "attachment": 81,
+    "fpump100": 104,
+    "pmsp": 101,
+    "stationary": 92,
+    "smp": 42
+  },
+  "rows": [
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1084",
+      "name": "АЗНАКАЕВСКАЯ ЦРБ",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"АЗНАКАЕВСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1052",
+      "name": "ВЕРХНЕУСЛОНСКАЯ ЦРБ",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ВЕРХНЕУСЛОНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1088",
+      "name": "ГАУЗ \"АГРЫЗСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"АГРЫЗСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1156",
+      "name": "ГАУЗ \"АКСУБАЕВСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"АКСУБАЕВСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1092",
+      "name": "ГАУЗ \"АКТАНЫШСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"АКТАНЫШСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1087",
+      "name": "ГАУЗ \"АЛЕКСЕЕВСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"АЛЕКСЕЕВСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.44921",
+      "name": "ГАУЗ \"АЛЬМЕТЬЕВСКАЯ РМБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"АЛЬМЕТЬЕВСКАЯ РАЙОННАЯ МНОГОПРОФИЛЬНАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1108",
+      "name": "ГАУЗ \"АЛЬМЕТЬЕВСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"АЛЬМЕТЬЕВСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1152",
+      "name": "ГАУЗ \"АПАСТОВСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"АПАСТОВСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1164",
+      "name": "ГАУЗ \"АРСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"АРСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1078",
+      "name": "ГАУЗ \"АТНИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"АТНИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1129",
+      "name": "ГАУЗ \"БАВЛИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"БАВЛИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1161",
+      "name": "ГАУЗ \"БАЗАРНО-МАТАКСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"БАЗАРНО-МАТАКСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА АЛЬКЕЕВСКОГО МУНИЦИПАЛЬНОГО РАЙОНА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1081",
+      "name": "ГАУЗ \"БАЛТАСИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"БАЛТАСИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1042",
+      "name": "ГАУЗ \"БУГУЛЬМИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"БУГУЛЬМИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1120",
+      "name": "ГАУЗ \"БУИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"БУИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1050",
+      "name": "ГАУЗ \"ВЫСОКОГОРСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ВЫСОКОГОРСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1148",
+      "name": "ГАУЗ \"ГДБ № 1\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ДЕТСКАЯ БОЛЬНИЦА № 1\" Г. КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1113",
+      "name": "ГАУЗ \"ГДП №7\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ДЕТСКАЯ ПОЛИКЛИНИКА №7\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.28030",
+      "name": "ГАУЗ \"ГКБ № 12\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ КЛИНИЧЕСКАЯ БОЛЬНИЦА № 12\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1136",
+      "name": "ГАУЗ \"ГКБ №16\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ КЛИНИЧЕСКАЯ БОЛЬНИЦА №16\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1163",
+      "name": "ГАУЗ \"ГКБ№7 ИМ. М.Н.САДЫКОВА\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ КЛИНИЧЕСКАЯ БОЛЬНИЦА №7 ИМЕНИ М.Н.САДЫКОВА\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1070",
+      "name": "ГАУЗ \"ГОРОДСКАЯ БОЛЬНИЦА № 11\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ БОЛЬНИЦА № 11\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1116",
+      "name": "ГАУЗ \"ГОРОДСКАЯ БОЛЬНИЦА №2\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ БОЛЬНИЦА №2\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1112",
+      "name": "ГАУЗ \"ГОРОДСКАЯ БОЛЬНИЦА №5\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ БОЛЬНИЦА №5\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1090",
+      "name": "ГАУЗ \"ГОРОДСКАЯ ДЕТСКАЯ ПОЛИКЛИНИКА № 6\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ДЕТСКАЯ ПОЛИКЛИНИКА № 6\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1074",
+      "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 10\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 10\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1178",
+      "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 20\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 20\" Г. КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1179",
+      "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 21\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 21\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1153",
+      "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 7\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 7\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1082",
+      "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 8\" Г.КАЗАНИ",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 8\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1080",
+      "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №18\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №18\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1208",
+      "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №3\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №3\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1147",
+      "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №4 ИМ.Л.Н.ГАНИЕВОЙ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №4 ИМЕНИ Л.Н.ГАНИЕВОЙ\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1051",
+      "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1115",
+      "name": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №7\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №7\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1135",
+      "name": "ГАУЗ \"ГОСПИТАЛЬ ДЛЯ ВЕТЕРАНОВ ВОЙН\" Г. КАЗАНИ",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОСПИТАЛЬ ДЛЯ ВЕТЕРАНОВ ВОЙН\" Г. КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1085",
+      "name": "ГАУЗ \"ГОСПИТАЛЬ ДЛЯ ВЕТЕРАНОВ ВОЙН\" Г. Н. ЧЕЛНЫ",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ГОСПИТАЛЬ ДЛЯ ВЕТЕРАНОВ ВОЙН\" Г. НАБЕРЕЖНЫЕ ЧЕЛНЫ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1123",
+      "name": "ГАУЗ \"ДГКБ № 7\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ ГОРОДСКАЯ КЛИНИЧЕСКАЯ БОЛЬНИЦА № 7\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1182",
+      "name": "ГАУЗ \"ДГП № 2\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 2\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1193",
+      "name": "ГАУЗ \"ДГП № 9\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 9\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1067",
+      "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ  ПОЛИКЛИНИКА №3\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №3\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1202",
+      "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ БОЛЬНИЦА № 8\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ ГОРОДСКАЯ БОЛЬНИЦА № 8\" Г. КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1199",
+      "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 10\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 10\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": false,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1200",
+      "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 11\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 11\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": false,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1122",
+      "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 4\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 4\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1045",
+      "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №2\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №2\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1127",
+      "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №4 ИМ. Ф.Г. АХМЕРОВОЙ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №4 ИМ. Ф.Г. АХМЕРОВОЙ\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1089",
+      "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №5\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №5\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1066",
+      "name": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1060",
+      "name": "ГАУЗ \"ДЕТСКАЯ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА № 1\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА № 1\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": false,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1150",
+      "name": "ГАУЗ \"ДЕТСКАЯ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА № 6\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА № 6\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": false,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1167",
+      "name": "ГАУЗ \"ДЕТСКАЯ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА №1\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА №1\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": false,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1155",
+      "name": "ГАУЗ \"ДРКБ МЗ РТ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКАЯ РЕСПУБЛИКАНСКАЯ КЛИНИЧЕСКАЯ БОЛЬНИЦА МИНИСТЕРСТВА ЗДРАВООХРАНЕНИЯ РЕСПУБЛИКИ ТАТАРСТАН\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1105",
+      "name": "ГАУЗ \"ДРОЖЖАНОВСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДРОЖЖАНОВСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1099",
+      "name": "ГАУЗ \"ДЦМР\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ДЕТСКИЙ ЦЕНТР МЕДИЦИНСКОЙ РЕАБИЛИТАЦИИ\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": false,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1093",
+      "name": "ГАУЗ \"ЕЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ЕЛАБУЖСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1072",
+      "name": "ГАУЗ \"ЗАИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ЗАИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1139",
+      "name": "ГАУЗ \"ЗЕЛЕНОДОЛЬСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ЗЕЛЕНОДОЛЬСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1131",
+      "name": "ГАУЗ \"КАЙБИЦКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"КАЙБИЦКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1044",
+      "name": "ГАУЗ \"КАМСКО-УСТЬИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"КАМСКО-УСТЬИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1065",
+      "name": "ГАУЗ \"КДМЦ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"КАМСКИЙ ДЕТСКИЙ МЕДИЦИНСКИЙ ЦЕНТР\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1125",
+      "name": "ГАУЗ \"КЛИНИКА МЕДИЦИНСКОГО УНИВЕРСИТЕТА\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"КЛИНИКА МЕДИЦИНСКОГО УНИВЕРСИТЕТА\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1185",
+      "name": "ГАУЗ \"КЛИНИЧЕСКАЯ БОЛЬНИЦА №2\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"КЛИНИЧЕСКАЯ БОЛЬНИЦА №2\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1165",
+      "name": "ГАУЗ \"КПРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"КАМСКО-ПОЛЯНСКАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1144",
+      "name": "ГАУЗ \"КУКМОРСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"КУКМОРСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1154",
+      "name": "ГАУЗ \"КЭД\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"КАЗАНСКИЙ ЭНДОКРИНОЛОГИЧЕСКИЙ ДИСПАНСЕР\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1073",
+      "name": "ГАУЗ \"ЛЕНИНОГОРСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ЛЕНИНОГОРСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1104",
+      "name": "ГАУЗ \"МАМАДЫШСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"МАМАДЫШСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1058",
+      "name": "ГАУЗ \"МЕНДЕЛЕЕВСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"МЕНДЕЛЕЕВСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1101",
+      "name": "ГАУЗ \"МЕНЗЕЛИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"МЕНЗЕЛИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1079",
+      "name": "ГАУЗ \"МКДЦ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ  \"МЕЖРЕГИОНАЛЬНЫЙ КЛИНИКО-ДИАГНОСТИЧЕСКИЙ ЦЕНТР\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1064",
+      "name": "ГАУЗ \"НАБЕРЕЖНО-ЧЕЛНИНСКАЯ ИБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"НАБЕРЕЖНО-ЧЕЛНИНСКАЯ ИНФЕКЦИОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1059",
+      "name": "ГАУЗ \"НОВОШЕШМИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"НОВОШЕШМИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1138",
+      "name": "ГАУЗ \"НУРЛАТСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"НУРЛАТСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1192",
+      "name": "ГАУЗ \"НЦРМБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"НИЖНЕКАМСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ МНОГОПРОФИЛЬНАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1109",
+      "name": "ГАУЗ \"ПЕСТРЕЧИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ПЕСТРЕЧИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1094",
+      "name": "ГАУЗ \"РКБ МЗ РТ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"РЕСПУБЛИКАНСКАЯ КЛИНИЧЕСКАЯ БОЛЬНИЦА МИНИСТЕРСТВА ЗДРАВООХРАНЕНИЯ РЕСПУБЛИКИ ТАТАРСТАН\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1041",
+      "name": "ГАУЗ \"РКИБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"РЕСПУБЛИКАНСКАЯ КЛИНИЧЕСКАЯ ИНФЕКЦИОННАЯ БОЛЬНИЦА ИМЕНИ ПРОФЕССОРА А.Ф.АГАФОНОВА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1086",
+      "name": "ГАУЗ \"РККВД\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"РЕСПУБЛИКАНСКИЙ КЛИНИЧЕСКИЙ КОЖНО-ВЕНЕРОЛОГИЧЕСКИЙ ДИСПАНСЕР МИНИСТЕРСТВА ЗДРАВООХРАНЕНИЯ РЕСПУБЛИКИ ТАТАРСТАН ИМЕНИ ПРОФЕССОРА А.Г.ГЕ\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1046",
+      "name": "ГАУЗ \"РКОБ МЗ РТ ИМ. ПРОФ. Е.В.АДАМЮКА\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"РЕСПУБЛИКАНСКАЯ КЛИНИЧЕСКАЯ ОФТАЛЬМОЛОГИЧЕСКАЯ БОЛЬНИЦА МИНИСТЕРСТВА ЗДРАВООХРАНЕНИЯ РЕСПУБЛИКИ ТАТАРСТАН ИМЕНИ ПРОФЕССОРА Е.В.АДАМЮКА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1063",
+      "name": "ГАУЗ \"РКОД МЗ РТ ИМ. ПРОФ. М.З.СИГАЛА\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"РЕСПУБЛИКАНСКИЙ КЛИНИЧЕСКИЙ ОНКОЛОГИЧЕСКИЙ ДИСПАНСЕР МИНИСТЕРСТВА ЗДРАВООХРАНЕНИЯ РЕСПУБЛИКИ ТАТАРСТАН ИМЕНИ ПРОФЕССОРА М.З.СИГАЛА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1121",
+      "name": "ГАУЗ \"РСП МЗ РТ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"РЕСПУБЛИКАНСКАЯ СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА МИНИСТЕРСТВА ЗДРАВООХРАНЕНИЯ РЕСПУБЛИКИ ТАТАРСТАН\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": false,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1096",
+      "name": "ГАУЗ \"РЦОЗ И МП\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"РЕСПУБЛИКАНСКИЙ ЦЕНТР ОБЩЕСТВЕННОГО ЗДОРОВЬЯ И МЕДИЦИНСКОЙ ПРОФИЛАКТИКИ\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": false,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1133",
+      "name": "ГАУЗ \"РЫБНО-СЛОБОДСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"РЫБНО-СЛОБОДСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1126",
+      "name": "ГАУЗ \"САБИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"САБИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1169",
+      "name": "ГАУЗ \"САРМАНОВСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"САРМАНОВСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1158",
+      "name": "ГАУЗ \"ССМП\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"СТАНЦИЯ СКОРОЙ МЕДИЦИНСКОЙ ПОМОЩИ\" Г.КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": false,
+        "stationary": false,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1106",
+      "name": "ГАУЗ \"СТАНЦИЯ СКОРОЙ МЕДИЦИНСКОЙ ПОМОЩИ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"СТАНЦИЯ СКОРОЙ МЕДИЦИНСКОЙ ПОМОЩИ\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": false,
+        "stationary": false,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1062",
+      "name": "ГАУЗ \"СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА № 3\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА № 3\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": false,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1110",
+      "name": "ГАУЗ \"СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА №1\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА №1\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": false,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1048",
+      "name": "ГАУЗ \"СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА №2\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"СТОМАТОЛОГИЧЕСКАЯ ПОЛИКЛИНИКА №2\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": false,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1130",
+      "name": "ГАУЗ \"ТЕТЮШСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ТЕТЮШСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1140",
+      "name": "ГАУЗ \"ТУКАЕВСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ТУКАЕВСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1039",
+      "name": "ГАУЗ \"ТЮЛЯЧИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ТЮЛЯЧИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1097",
+      "name": "ГАУЗ \"УРУССИНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"УРУССИНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА ЮТАЗИНСКОГО МУНИЦИПАЛЬНОГО РАЙОНА РЕСПУБЛИКИ ТАТАРСТАН\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1151",
+      "name": "ГАУЗ \"ЦГКБ № 18 ИМ. ПРОФ. К.Ш. ЗЫЯТДИНОВА\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ЦЕНТРАЛЬНАЯ ГОРОДСКАЯ КЛИНИЧЕСКАЯ БОЛЬНИЦА № 18 ИМЕНИ ПРОФЕССОРА К.Ш. ЗЫЯТДИНОВА\" Г. КАЗАНИ",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1162",
+      "name": "ГАУЗ \"ЧЕРЕМШАНСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ЧЕРЕМШАНСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1038",
+      "name": "ГАУЗ \"ЧИСТОПОЛЬСКАЯ ЦРБ\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ЧИСТОПОЛЬСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1171",
+      "name": "ГАУЗ НДРБ С ПЦ",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"НИЖНЕКАМСКАЯ ДЕТСКАЯ РАЙОННАЯ БОЛЬНИЦА С ПЕРИНАТАЛЬНЫМ ЦЕНТРОМ\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1040",
+      "name": "ГАУЗ РТ \"БСМП ИМ.Р.С.АКЧУРИНА\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ РЕСПУБЛИКИ ТАТАРСТАН \"БОЛЬНИЦА СКОРОЙ МЕДИЦИНСКОЙ ПОМОЩИ ИМЕНИ Р.С.АКЧУРИНА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1061",
+      "name": "ГБУЗ \"ЦЕНТР РЕАБИЛИТАЦИИ СЛУХА\"",
+      "fullName": "ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ЦЕНТР РЕАБИЛИТАЦИИ СЛУХА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": false,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1149",
+      "name": "ЛАИШЕВСКАЯ ЦРБ",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"ЛАИШЕВСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": false
+      }
+    },
+    {
+      "oid": "1.2.643.5.1.13.13.12.2.16.1055",
+      "name": "МУСЛЮМОВСКАЯ ЦРБ",
+      "fullName": "ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ \"МУСЛЮМОВСКАЯ ЦЕНТРАЛЬНАЯ РАЙОННАЯ БОЛЬНИЦА\"",
+      "plan": {
+        "included": true,
+        "identify": true,
+        "attachment": true,
+        "fpump100": true,
+        "pmsp": true,
+        "stationary": true,
+        "smp": true
+      }
+    }
+  ]
+}
