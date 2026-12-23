@@ -57,9 +57,12 @@ test("attachment component identifies the only achieved organization", () => {
   );
 });
 
-test("federal historical rows remain archived and UI opens operational card", () => {
+test("historical federal slice stays separate from the current plan and operational card", () => {
   const rows = Object.fromEntries(federal.agreement.map((row) => [row.id, row]));
-  assert.equal(rows["1.2.2"].regionalFact, "1 из 83 · 1,2%");
+  assert.equal(rows["1.2.2"].plan, "100% · 81 МО");
+  assert.equal(rows["1.2.2"].regionalFact, "81 из 81 · 100% (оперативно)");
+  assert.match(rows["1.2.2"].sourceNote, /1 из 83/u);
+  assert.equal(data.indicators["1.2.2"].denominator, 83);
   assert.match(page, /gisOmsOrganizations\.indicators\[row\.id\]/);
   assert.match(page, /Оперативный мониторинг ГИС ОМС/);
   assert.match(page, /federalDetailKey === "federal:agreement:1" \? <GisOmsOperational/);
