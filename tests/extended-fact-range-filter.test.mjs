@@ -85,7 +85,7 @@ test("raw assessment preserves evidence; confirmed achievement has priority over
   assert.equal(assess({...base, status:"Нет расчёта"}).score, null);
   for (const row of [unknown, {...base, regionalManualStatus:"achieved"}, {...base, regionalManualStatus:"notAchieved"}, {...base, status:"Нет расчёта"}]) {
     const raw = assess(row);
-    const zero = row.status === "В контракте" && ["other", "reference"].includes(raw.zone);
+    const zero = raw.zone === "other" || (row.status === "В контракте" && raw.zone === "reference");
     assert.equal(runtime.summaryAssess(row).zone, zero ? "critical" : raw.zone);
     assert.equal(runtime.summaryAssess(row).fact, zero ? "0" : raw.fact);
     assert.equal(runtime.summaryAssess(row).score, zero ? 0 : raw.score);
@@ -124,7 +124,7 @@ test("production snapshot: mandatory agreement rows never enter the reference-on
     const row = rows.find(row => row.id === id);
     const raw = assess(row);
     assert.equal(runtime.summaryAssess(row).zone,
-      row.status === "В контракте" && ["other", "reference"].includes(raw.zone) ? "critical" : raw.zone, id);
+      raw.zone === "other" || (row.status === "В контракте" && raw.zone === "reference") ? "critical" : raw.zone, id);
   }
   for (const source of [rows, control.collegium.filter(row => row.type !== "Компонент")]) {
     const items = source.map(row => ({row, assessment: runtime.summaryAssess(row)}));

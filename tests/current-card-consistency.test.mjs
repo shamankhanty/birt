@@ -43,7 +43,7 @@ test('all 69 card zones and current status agree, including manual and missing f
     const a=runtime.assessFederalPlan(row), display=runtime.assessFederalSummaryPlan(row), status=runtime.regionalControlStatus(row);
     assert.equal(status,display.zone==='other'?'contract':display.zone==='reference'?'reference':display.zone==='achieved'?'achieved':'notAchieved',row.name);
     if(!runtime.federalSummaryPhysician(row)) {
-      const missingContract = row.status==='В контракте' && ['other','reference'].includes(a.zone);
+      const missingContract = a.zone==='other' || (row.status==='В контракте' && a.zone==='reference');
       assert.equal(display.fact,missingContract?'0':a.fact,row.name);
       assert.equal(display.score,missingContract?0:a.score,row.name);
     }

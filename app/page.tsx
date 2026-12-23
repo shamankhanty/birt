@@ -2732,7 +2732,6 @@ function regionalControlStatus(
     const zone = assessFederalSummaryPlan(row).zone;
     return zone === "achieved" ? "achieved" : "notAchieved";
   }
-  if (row.regionalId && blockedIndicatorIds.has(row.regionalId)) return "contract";
   const effectiveRow = !row.regionalFact && alternate?.regionalFact
     ? { ...row, regionalFact: alternate.regionalFact, regionalPeriod: alternate.regionalPeriod }
     : row;
@@ -2924,7 +2923,7 @@ function assessFederalSummaryPlan(row: FederalControlRow): FederalPlanAssessment
   const current = federalSummaryPhysician(row);
   const raw = assessFederalPlan(row, current?.indicator, current ? current.period + " · оперативно" : undefined);
   const assessment = current ? { ...raw, warning: "Неполный календарный месяц. Источник: " + current.source + ". Закрытый срез: " + assessFederalPlan(row).period + " · " + assessFederalPlan(row).fact + ". " + (raw.warning ?? "") } : raw;
-  if (federalInContract(row) && (assessment.zone === "other" || assessment.zone === "reference")) {
+  if (assessment.zone === "other" || (federalInContract(row) && assessment.zone === "reference")) {
     return {
       ...assessment,
       zone: "critical",
@@ -6907,7 +6906,7 @@ export default function Home() {
                   ["achieved", "План достигнут", "100% и более / управленческое решение"],
                   ["other", "В контракте", "Реализуется · в том числе без подтверждённого факта"],
                   ["reference", "Справочно", "Справочные показатели источника"],
-                ] as const).filter(([zone]) => zone !== "reference" || showFederalReference).map(([zone, label, description]) => (
+                ] as const).filter(([zone]) => (zone !== "reference" || showFederalReference) && (zone !== "other" || federalPlanCounts.other > 0)).map(([zone, label, description]) => (
                   <button
                     type="button"
                     key={zone}
@@ -6955,7 +6954,7 @@ export default function Home() {
                     ["Отклонение", "Отклонение"],
                     ["В контракте", "В контракте"],
                     ["Справочно", "Справочно"],
-                  ] as const).filter(([key]) => key !== "Справочно" || showFederalReference).map(([key, label]) => (
+                  ] as const).filter(([key]) => (key !== "Справочно" || showFederalReference) && (key !== "В контракте" && key !== "except-contract" || federalPlanCounts.other > 0)).map(([key, label]) => (
                     <button key={key} type="button" aria-pressed={federalStatus === key}
                       className={federalStatus === key ? "active" : ""}
                       onClick={() => setFederalStatus(key)}>{label}</button>
@@ -6978,7 +6977,7 @@ export default function Home() {
                   )}</h2>
                   <p>
                     Показано {federalPlanVisible.length} из {federalPlanAll.length} самостоятельных показателей.
-                    Контрактные показатели и показатели без сопоставимого факта выделены в одну группу. Остальные цвета отражают исполнение индивидуального плана.
+                    При отсутствии сопоставимого подтверждения для оценки принято 0. Цвет отражает исполнение индивидуального плана.
                   </p>
                 </div>
                 {federalPlanBand !== "all" && (
