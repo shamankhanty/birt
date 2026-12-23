@@ -6906,7 +6906,7 @@ export default function Home() {
                   ["achieved", "План достигнут", "100% и более / управленческое решение"],
                   ["other", "В контракте", "Реализуется · в том числе без подтверждённого факта"],
                   ["reference", "Справочно", "Справочные показатели источника"],
-                ] as const).filter(([zone]) => (zone !== "reference" || showFederalReference) && (zone !== "other" || federalPlanCounts.other > 0)).map(([zone, label, description]) => (
+                ] as const).filter(([zone]) => zone !== "reference" || showFederalReference).filter(([zone]) => zone !== "other" || federalPlanCounts.other > 0).map(([zone, label, description]) => (
                   <button
                     type="button"
                     key={zone}
