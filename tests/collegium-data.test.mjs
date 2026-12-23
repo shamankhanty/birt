@@ -27,22 +27,23 @@ test("updated collegium facts and periods are preserved",()=>{
   assert.equal(byId.get("1.24").regionalPeriod,"январь–октябрь 2026");
 });
 
-test("invalid regional 200 percent plan does not replace the federal plan",()=>{
+test("private organization plan remains 20 percent",()=>{
   const row=data.collegium.find(item=>item.id==="1.25");
   assert.equal(row.plan,"20%");
-  assert.match(row.sourceNote,/200%/u);
+  assert.match(row.sourceNote,/340 ЧМО/u);
 });
 
-test("30 November regional update keeps private MO denominator and confirmed plan distinct",()=>{
+test("private MO operational fact keeps source verification caveat",()=>{
   const row=data.collegium.find(item=>item.id==="1.25");
-  assert.equal(row.regionalFact,"218 из 1 660 · 13,13%");
-  assert.equal(row.regionalPeriod,"на 19.11.2026");
+  assert.equal(row.regionalFact,"432 из 1 660 · 26,02%");
+  assert.equal(row.regionalPeriod,"оперативные данные на 23.12.2026");
   assert.equal(row.plan,"20%");
   assert.equal(row.federal,"11%");
   assert.match(row.sourceNote,/340 ЧМО/u);
-  assert.match(row.sourceNote,/122/u);
+  assert.match(row.sourceNote,/92/u);
   assert.match(row.sourceNote,/20,48%/u);
-  assert.equal((218/1660*100).toFixed(2),"13.13");
+  assert.match(row.sourceNote,/не подтверждает это значение/u);
+  assert.equal((432/1660*100).toFixed(2),"26.02");
 });
 
 test("AI regional imaging percentages reconcile to 1–15 December source components",()=>{
