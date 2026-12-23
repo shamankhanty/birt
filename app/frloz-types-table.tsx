@@ -35,14 +35,17 @@ export default function FrlozTypesTable() {
   };
   const header = (key: SortKey, label: string) => <th aria-sort={sortKey === key ? (descending ? "descending" : "ascending") : "none"}><button type="button" className="frlozSort" onClick={() => sort(key)}>{label}<span aria-hidden="true">{sortKey === key ? (descending ? " ↓" : " ↑") : " ↕"}</span></button></th>;
   const registered = rows.filter((row) => row.count !== null && row.count > 0).length;
+  const zero = rows.filter((row) => row.count === 0);
+  const missing = rows.filter((row) => row.count === null);
   return (
     <details className="frlozDetails" open>
       <summary>Виды СЭМД для ФРЛОЗ: {registered} из 35 зарегистрированы по выгрузке</summary>
       <p>Перечень: соглашение № 056-17-2026-099, приложение № 2, пункт 1.7. Накопительный срез (не итог полного календарного месяца): {report.source}; период {report.period}, сформирован {report.formed}. Федеральные 23/35 относятся к первому полугодию 2026 года. Регистрация сама по себе не подтверждает автоматизированное формирование.</p>
-      <div className="frlozScroll"><table><thead><tr>{header("agreement", "№")}{header("name", "Вид СЭМД")}{header("oid", "OID")}{header("status", "Регистрация в РЭМД")}{header("count", "Количество")}</tr></thead><tbody>
+      <p><strong>Без регистраций в срезе: {zero.length}.</strong> {zero.map(row => row.name).join("; ") || "Нет"}. {missing.length > 0 && <>Нет сопоставимых данных: {missing.length}.</>}</p>
+      <div className="frlozScroll"><table><thead><tr>{header("agreement", "№")}{header("name", "Вид СЭМД")}{header("oid", "OID по соглашению")}{header("status", "Регистрация в РЭМД")}{header("count", "Количество")}</tr></thead><tbody>
         {sortedRows.map((row) => <tr key={row.oid}><td>{row.agreementNumber}</td><td>{row.name}</td><td>{row.oid}</td><td>{row.count === null ? "Нет данных" : row.count > 0 ? "Зарегистрирован" : "0 в этом срезе"}</td><td>{row.count === null ? "—" : row.count.toLocaleString("ru-RU")}</td></tr>)}
       </tbody></table></div>
-      <small>Для OID 76/118 и 77/332 используется один вид. Для OID 76/118 отчёт даёт общее число свидетельств о рождении. Остальные строки сопоставлены по точному наименованию: в своде нет столбца OID. Сверка редакций требует выгрузки с OID.</small>
+      <small>Для OID 76/118 и 77/332 используется один вид. Для OID 76/118 отчёт даёт общее число свидетельств о рождении. Строки сопоставлены по точному наименованию: в своде нет столбца OID. Количество относится к виду документа, редакция по этой выгрузке не подтверждается. Для сверки редакций нужна выгрузка с OID.</small>
     </details>
   );
 }
