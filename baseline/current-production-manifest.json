@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "current-production",
-  "promotedFrom": "Показатель №20: факт РТ 47,75% на 01.12.2026",
-  "promotedAt": "2026-12-22T08:08:16.372Z",
+  "promotedFrom": "РМИАЦ И_38.4.1, 01.12–23.12.2026",
+  "promotedAt": "2026-12-23T04:59:23.841Z",
   "files": {
     "app/contract-semd-monitoring.json": "0c1880605fb5f27758be179cbc39e237eccdb188f6ff0eb0b0aefb43d0e5097d",
     "app/egpu-attachment-over-two-days.json": "b0f1b2ea3f144223aa1b49031c206ded2bdba2aea024296b5f1c78ae59f262af",
@@ -39,8 +39,8 @@
     "app/indicator-execution-criteria.json": "a4dd70f039f74737ed684f0bcd277689d5248d7082f4e2ac28e4e4134ac67b6a",
     "app/indicator-owners.json": "d7e9090e6bb31c74e417d40c6fb293e093d41eb1d8419ddcbf9d0f12a387a2fa",
     "app/indicator-reference.json": "3b4bcc6500cad906cdfd908503cf76e0db7c121cee8c9db59ba7d4eaff9a77d6",
-    "app/max-appointment-plan.json": "c2796a7f9caf1163f6b9e29190e7e0928beb1bf8c276710e12ad5284d5284e3b",
-    "app/max-appointment-totals.json": "648f5f6de518414b6bb334c7e5059492e0f5d6f29addbbcdd2dcaac301f197f1",
+    "app/max-appointment-plan.json": "dc707b03174e8ca26c010f19bb0893f972471ee16fbaceb72430e7fde25686d3",
+    "app/max-appointment-totals.json": "b26531c3edfdce456311781ec79fbd1ac14efa6644bcffe5da1698e2bfec5907",
     "app/max-appointments-municipal.json": "b951215cc53ca0e9eca54d6d1917dbe625f915b66764ef9d0a830dc57484202d",
     "app/max-hearing-november-202611.json": "15e28ebc9f1b38eab609da413c0b5f27e424bbefda63bb73f0dc3046ae5b4c84",
     "app/max-monthly-visits.json": "4ccd792fbc854b92ec7b5161e2e6e00ab68c3c5f14a06278e4332f63f522b31a",
