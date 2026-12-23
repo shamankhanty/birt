@@ -1330,7 +1330,7 @@ type WeeklyWaybillData = {
   periodCorrection: string;
 };
 const electronicWaybillWeekly = electronicWaybillWeeklyRaw as WeeklyWaybillData;
-type SemdItem = { name: string; count: number; format: string };
+type SemdItem = { name: string; count: number; format: string; status?: { oid: string; revision: number; formed: boolean; sent: boolean; registered: boolean | null; note: string } };
 const semdSummary = semdSummaryRaw as {
   period: string;
   formed: string;
@@ -9420,6 +9420,7 @@ export default function Home() {
                         <td>{index + 1}</td>
                         <td>
                           <strong>{item.name}</strong>
+                          {item.status && <div><small>OID {item.status.oid} · ред. {item.status.revision} · {item.status.note}</small></div>}
                         </td>
                         <td>
                           <span>{item.format}</span>
