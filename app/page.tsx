@@ -2728,6 +2728,10 @@ function regionalControlStatus(
   row: FederalControlRow,
   alternate?: FederalControlRow,
 ): Exclude<ExtendedStatus, "all"> {
+  if (federalInContract(row)) {
+    const zone = assessFederalSummaryPlan(row).zone;
+    return zone === "achieved" ? "achieved" : "notAchieved";
+  }
   if (row.regionalId && blockedIndicatorIds.has(row.regionalId)) return "contract";
   const effectiveRow = !row.regionalFact && alternate?.regionalFact
     ? { ...row, regionalFact: alternate.regionalFact, regionalPeriod: alternate.regionalPeriod }
@@ -2920,8 +2924,17 @@ function assessFederalSummaryPlan(row: FederalControlRow): FederalPlanAssessment
   const current = federalSummaryPhysician(row);
   const raw = assessFederalPlan(row, current?.indicator, current ? current.period + " · оперативно" : undefined);
   const assessment = current ? { ...raw, warning: "Неполный календарный месяц. Источник: " + current.source + ". Закрытый срез: " + assessFederalPlan(row).period + " · " + assessFederalPlan(row).fact + ". " + (raw.warning ?? "") } : raw;
-  if (assessment.zone !== "reference" && assessment.zone !== "achieved" && federalInContract(row)) {
-    return { ...assessment, zone: "other" };
+  if (federalInContract(row) && (assessment.zone === "other" || assessment.zone === "reference")) {
+    return {
+      ...assessment,
+      zone: "critical",
+      score: 0,
+      fact: "0",
+      deviation: "Нет подтверждения · для оценки принято 0",
+      volume: null,
+      shortage: null,
+      warning: "Нулевое значение принято по управленческому решению при отсутствии подтверждения. " + (assessment.warning ?? ""),
+    };
   }
   return assessment;
 }
@@ -7010,6 +7023,7 @@ export default function Home() {
                       <div className="federalPlanQualitative" aria-label="Качественный критерий">
                         {assessment.fact === "Да" ? "✓ Условие выполнено" :
                           assessment.fact === "Нет" ? "✕ Условие не выполнено" :
+                          assessment.fact === "0" ? "✕ Нет подтверждения · принято 0" :
                           "Нет подтверждённого значения"}
                       </div>
                     ) : (
