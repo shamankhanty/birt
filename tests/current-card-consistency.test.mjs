@@ -43,10 +43,14 @@ test('all 69 card zones and current status agree, including manual and missing f
     const a=runtime.assessFederalPlan(row), display=runtime.assessFederalSummaryPlan(row), status=runtime.regionalControlStatus(row);
     assert.equal(status,display.zone==='other'?'contract':display.zone==='reference'?'reference':display.zone==='achieved'?'achieved':'notAchieved',row.name);
     if(!runtime.federalSummaryPhysician(row)) {
-      assert.equal(display.fact,a.fact,row.name);
-      assert.equal(display.score,a.score,row.name);
+      const missingContract = row.status==='В контракте' && ['other','reference'].includes(a.zone);
+      assert.equal(display.fact,missingContract?'0':a.fact,row.name);
+      assert.equal(display.score,missingContract?0:a.score,row.name);
     }
-    if(row.status==='В контракте' && a.zone!=='reference' && a.zone!=='achieved') assert.equal(display.zone,'other',row.name);
+    if(row.status==='В контракте') {
+      assert.equal(display.zone,['other','reference'].includes(a.zone)?'critical':a.zone,row.name);
+      assert.notEqual(display.zone,'other',row.name);
+    }
     if(row.status==='В контракте' && a.zone==='achieved') assert.equal(display.zone,'achieved',row.name);
     if(a.score!==null)assert.equal(a.zone==='achieved',row.regionalManualStatus==='achieved'||(row.regionalManualStatus!=='notAchieved'&&a.score>=100),row.name);
     if(a.volume&&a.zone==='achieved'&&row.regionalManualStatus!=='achieved')assert.equal(a.shortage,0,row.name);
