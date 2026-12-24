@@ -1,5 +1,6 @@
 "use client";
 import {useMemo,useState} from "react";
+import controlSummary from "./vitrina-control-summary-20261221.json";
 import reportData from "./vitrina-resource-report.json";
 import resourceData from "./vitrina-resource-details.json";
 import archiveData from "./vitrina-archive-20261130-report.json";
@@ -83,7 +84,7 @@ function Archive({government}:{government:string}){
  const yes=a.reduce((s,o)=>s+o.yes,0),no=a.reduce((s,o)=>s+o.no,0);
  return <section className="v213-panel"><h2>Архив · {archiveData.date} · прежняя методика v4</h2><p className="v213-note">Архив не участвует в актуальном расчёте. Прежняя методика не учитывала участие СП в И38; динамика с 03.12 несопоставима.</p><div className="v213-cards"><article><span>Ресурсов</span><strong>{fmt(yes+no)}</strong></article><article><span>Соответствуют</span><strong>{fmt(yes)}</strong></article><article><span>Не соответствуют</span><strong>{fmt(no)}</strong></article><article><span>Доля по старой методике</span><strong>{pct(yes,yes+no)}</strong></article></div><div className="v213-filters"><label>Поиск МО в архиве<input value={q} onChange={e=>setQ(e.target.value)}/></label><a href="https://github.com/shamankhanty/birt/blob/main/archive/vitrina/2026-11-30/details.json" target="_blank" rel="noopener noreferrer">Архивная детализация ресурсов ↗</a></div><div className="v213-tablewrap"><table><thead><tr><th>МО</th><th>Соответствуют</th><th>Не соответствуют</th><th>Доля соответствующих, %</th></tr></thead><tbody>{[...a].sort((a,b)=>b.no-a.no).map(o=><tr key={o.code}><td>{short(o.name)}<small>{o.code}</small></td><td>{o.yes+o.no?fmt(o.yes):"—"}</td><td>{o.yes+o.no?fmt(o.no):"—"}</td><td>{pct(o.yes,o.yes+o.no)}</td></tr>)}</tbody></table></div></section>;
 }
-export default function VitrinaDashboard(){
+function ResourceDetailSnapshot(){
  const [government,setGovernment]=useState("Да"),[query,setQuery]=useState(""),[sort,setSort]=useState<Sort>("rate"),[direction,setDirection]=useState<VitrinaSortDirection>("asc"),[selected,setSelected]=useState(""),[level,setLevel]=useState<"ministry"|"organization"|"archive">("ministry"),[help,setHelp]=useState("");
  const [status,setStatus]=useState<Status|"all">("fail"),[specialty,setSpecialty]=useState(""),[branch,setBranch]=useState(""),[department,setDepartment]=useState(""),[spType,setSpType]=useState(""),[failure,setFailure]=useState(0),[resourceQuery,setResourceQuery]=useState(""),[activeId,setActiveId]=useState(""),[limit,setLimit]=useState(100);
  const reset=()=>{setStatus("fail");setSpecialty("");setBranch("");setDepartment("");setSpType("");setFailure(0);setResourceQuery("");setActiveId("");setLimit(100);};
@@ -117,5 +118,23 @@ export default function VitrinaDashboard(){
  {active&&<section className="v213-resource-card"><h3>ID {active.id} · <span className={statusClass(resourceStatus(active.mask))}>{statuses[resourceStatus(active.mask)]}</span></h3><div className="v213-resource-fields">{[["Филиал",active.branch],["СП",active.department],["Вид СП по ФРМР",active.spType],["Специальность",active.specialty],["Должность по ФРМР",active.role],["Установка для витрины",active.mode],["Разрешения записи",active.federalPermission]].map(([l,v])=><div key={l}><span>{l}</span><strong>{shown(v)}</strong></div>)}</div>{VITRINA_FLAGS.map(k=><div className="v213-criterion" key={k.bit}><b>{k.label}: {checkLabel(active.mask,k.bit)}</b><p>{k.meaning}. {!(active.mask&k.bit)&&resourceStatus(active.mask)!=="outside"?k.action:""}</p></div>)}{resourceStatus(active.mask)==="outside"&&<p className="v213-note">СП не участвует в И38. По формуле исходного отчёта ресурс считается соответствующим. Исправление для данного показателя не требуется.</p>}</section>}
  </>}</>:<p>Выберите МО в списке либо нажмите название в рейтинге.</p>}</section>}
  <p className="v213-muted">Источник: {report.source}. Срез v5. ФИО и иные персональные поля не публикуются.</p>
+ </section>;
+}
+
+export default function VitrinaDashboard(){
+ const [view,setView]=useState<"summary"|"detail">("summary");
+ const [scope,setScope]=useState("all"),[query,setQuery]=useState(""),[ascending,setAscending]=useState(false);
+ const rows=controlSummary.organizations.filter(o=>(scope==="all"||(scope==="state")===o.government)&&[o.name,o.code].some(v=>v.toLocaleLowerCase("ru").includes(query.toLocaleLowerCase("ru")))).sort((a,b)=>(ascending?1:-1)*(a.left-b.left)||a.name.localeCompare(b.name,"ru"));
+ const totals=rows.reduce((a,o)=>({target:a.target+o.target,done:a.done+o.done,left:a.left+o.left}),{target:0,done:0,left:0});
+ return <section className="v213 v5">
+ <nav className="v213-filters"><button aria-pressed={view==="summary"} onClick={()=>setView("summary")}>Свод на 21.12</button><button aria-pressed={view==="detail"} onClick={()=>setView("detail")}>Детализация на 03.12</button></nav>
+ {view==="detail"?<ResourceDetailSnapshot/>:<>
+ <header className="v213-head"><div><h1>И38.13 · Контроль ресурсов для витрины</h1><p>Срез 21.12.2026 · свод по 14 специальностям</p></div></header>
+ <div className="v213-filters"><label>МО<select value={scope} onChange={e=>setScope(e.target.value)}><option value="all">Все</option><option value="state">Государственные</option><option value="private">Негосударственные</option></select></label><label>Поиск<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Название или код"/></label></div>
+ <div className="v213-cards">{[["Целевой показатель",fmt(totals.target)],["Работа проведена",fmt(totals.done)],["Осталось минимум",fmt(totals.left)],["Осталось, %",pct(totals.left,totals.target)]].map(([label,value])=><article key={label}><span>{label}</span><strong>{value}</strong></article>)}</div>
+ <p className="v213-note">Сводный контроль ресурсов. Данные по отдельным должностям и причинам доступны на 03.12; актуальная детализация не предоставлена.</p>
+ <section className="v213-panel"><h2>МО · {fmt(rows.length)}</h2><div className="v213-tablewrap"><table><thead><tr><th>МО</th><th>Цель</th><th>Работа проведена</th><th><button onClick={()=>setAscending(v=>!v)}>Осталось {ascending?"↑":"↓"}</button></th><th>Осталось, %</th></tr></thead><tbody>{rows.map(o=><tr key={o.code}><td>{o.name}<small> · {o.code}</small></td><td>{fmt(o.target)}</td><td>{fmt(o.done)}</td><td>{fmt(o.left)}</td><td>{pct(o.left,o.target)}</td></tr>)}</tbody></table></div></section>
+ <p className="v213-muted">Источник: {controlSummary.source.name}</p>
+ </>}
  </section>;
 }
