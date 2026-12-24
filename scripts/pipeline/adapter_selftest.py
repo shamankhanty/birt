@@ -47,7 +47,9 @@ def build_sources(d:Path):
  wb_save(b,[('Лист1',cert)])
  de=d/f'I_Свид-ва о смерти_01.01-30.09.2026.xlsx';wb_save(de,[('Лист1',cert)])
  mx=d/f'ТМК_МАХ_{end}.xlsx'
- def maxw(ws):ws.cell(3,1,name);ws.cell(3,4,12);ws.cell(3,5,7)
+ def maxw(ws):
+  ws.append(['Наименование МО','Создано слотов на ТМК','Занято','Количество проведенных ТМК','Количество закрытых ЭЛН (по МАХ)'])
+  ws.cell(3,1,name);ws.cell(3,4,12);ws.cell(3,5,7)
  wb_save(mx,[('Лист1',maxw)])
  er=d/f'Отчёт - Отказы_{end}.xlsx'
  def erw(ws):

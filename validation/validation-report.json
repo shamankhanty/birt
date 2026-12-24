@@ -94,9 +94,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "5121 rows contain no duplicate organization within a dataset",
+      "message": "5109 rows contain no duplicate organization within a dataset",
       "details": {
-        "inspectedRows": 5121
+        "inspectedRows": 5109
       },
       "issues": []
     },
@@ -121,9 +121,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "1971 trend rows reconcile to fact minus previous",
+      "message": "1960 trend rows reconcile to fact minus previous",
       "details": {
-        "inspectedRows": 1971
+        "inspectedRows": 1960
       },
       "issues": []
     },
