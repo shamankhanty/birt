@@ -22,7 +22,7 @@ test('every regional and federal indicator has execution conditions', () => {
     assert.ok(criteria.pages[page]?.summary, 'Missing summary: ' + id);
     assert.ok(criteria.pages[page]?.extract, 'Missing source text: ' + id);
   }
-  assert.ok(criteria.source.includes('10.07.2026'));
+  assert.ok(criteria.source.includes('21.12.2026'));
 });
 
 test('critical federal criteria explicitly preserve contour, period and document-specific conditions', () => {
@@ -30,12 +30,12 @@ test('critical federal criteria explicitly preserve contour, period and document
   assert.match(summary('7'), /тестовый РЭМД/i);
   assert.match(summary('7'), /100 успешных регистраций каждого вида/);
   assert.match(summary('7'), /600/);
-  assert.match(summary('15'), /ТЕСТОВОЙ/);
+  assert.match(summary('15'), /тестовой ИЛИ промышленной/i);
   assert.match(summary('15'), /II полугодие/);
   assert.match(summary('38'), /Назначение незарегистрированного/);
   assert.match(summary('39'), /OID 141/);
   assert.match(summary('39'), /OID 148/);
-  assert.match(summary('11'), /IV квартал/);
+  assert.match(summary('11'), /1 сентября — 31 декабря/);
   assert.match(criteria.pages[criteria.pageMap.semd228].summary, /репродуктивному здоровью/);
 });
 

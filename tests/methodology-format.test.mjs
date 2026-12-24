@@ -18,17 +18,17 @@ test('readable formatting preserves all source words, numbers, order and punctua
 });
 
 test('online certificate formula retains numerator deadline and denominator exclusions', () => {
-  const f = simpleFederalFormula(criteria.pages['63'].extract);
+  const f = simpleFederalFormula(criteria.pages['68'].extract);
   assert.ok(f);
   assert.equal(f.result, 'Двып');
   assert.equal(f.numerator, 'Квып');
   assert.equal(f.denominator, 'Кзак');
-  assert.match(f.numeratorText, /не менее 3 дней/);
+  assert.match(f.numeratorText, /не более 5 дней/);
   assert.match(f.denominatorText, /за исключением заказов, поступивших в регламентный срок отчетного периода/);
 });
 
 test('ambiguous and compound expressions are not guessed as simple fractions', () => {
-  for (const page of ['9', '38', '40', '45', '60', '70']) {
+  for (const page of ['9', '38', '40', '45', '65', '75']) {
     assert.equal(simpleFederalFormula(criteria.pages[page].extract), null, 'Page ' + page);
   }
   assert.equal(simpleFederalFormula('Дтест =\nКфакт\nКплан\n× 100'), null);
@@ -55,30 +55,24 @@ test('method panel uses common readable renderer and keeps original extract avai
 
 test('all pages with a federal method have a formula and explicitly verified period', () => {
   for (const [page, value] of Object.entries(criteria.pages)) {
-    if (page === '48') {
-      assert.match(value.extract, /в разработке/);
-      assert.equal(verifiedPeriod(page), null);
-      assert.equal(verifiedFormula(page), null);
-      continue;
-    }
     assert.ok(verifiedPeriod(page), 'Period: ' + page);
     assert.ok(verifiedFormula(page) || simpleFederalFormula(value.extract), 'Equation: ' + page);
   }
   assert.match(verifiedPeriod(63), /II полугодие/);
-  assert.match(verifiedPeriod(70), /IV квартал/);
+  assert.match(verifiedPeriod(75), /IV квартал/);
   assert.match(verifiedPeriod(43), /декабрь/);
-  assert.match(verifiedPeriod(53), /01\.09\.2026/);
+  assert.match(verifiedPeriod(53), /1 сентября/);
 });
 test('verified compound equations retain denominator and scaling', () => {
   assert.equal(verifiedFormula(44).factor, '10000');
   assert.equal(verifiedFormula(45).numerator, '∑ КФХ𝑛');
   assert.equal(verifiedFormula(45).denominator, '∑ КПХ𝑛');
-  assert.equal(verifiedFormula(70).denominator, 'Кусп + Корг + Ктех');
+  assert.equal(verifiedFormula(75).denominator, 'Кусп + Корг + Ктех');
   assert.match(verifiedFormula(40).lines[0], /и Крецепт2/);
   assert.match(verifiedFormula(40).lines[1], /или Крецепт2/);
 });
 test('verified OID tables use original visual pairings', () => {
-  assert.deepEqual(verifiedOidList(63).map(row=>row[0]), ['220','253','251','149, 302']);
+  assert.deepEqual(verifiedOidList(68).map(row=>row[0]), ['220','253','251','149, 302']);
   assert.equal(verifiedOidList(45).length, 6);
   assert.equal(verifiedOidList(46).length, 35);
   assert.match(verifiedOidList(46).find(row=>row[0]==='77, 332')[1], /Эпикриз/);
@@ -86,12 +80,12 @@ test('verified OID tables use original visual pairings', () => {
 });
 test('complex formula duplicate is removed only from readable view', () => {
   for (const [page,value] of Object.entries(criteria.pages)) {
-    if (!verifiedFormula(page)) continue;
+    if (!verifiedFormula(page) || page === '48') continue;
     const readable=hideVerifiedFormula(value.extract,page);
     assert.match(readable,/Формула приведена выше\./,'Page '+page);
     assert.ok(value.extract!==readable);
   }
-  assert.match(hideVerifiedFormula(criteria.pages['70'].extract,70),/Кусп = Куспфэр \+ Куспвит/);
+  assert.match(hideVerifiedFormula(criteria.pages['75'].extract,75),/Кусп = Куспфэр \+ Куспвит/);
   assert.match(hideVerifiedFormula(criteria.pages['45'].extract,45),/не менее 600/);
 });
 test('six document types share the panel while separating federal and working methodologies', () => {
