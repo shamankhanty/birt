@@ -3,14 +3,14 @@ import {applyFrmrScope} from '../lib/frmr-scope.js';import {frmrControlView,comp
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const raw=read('app/frmr-all-specialties.json'),types=read('app/frmr-sp-types.json'),previous=read('app/frmr-previous-control.json');
 const data=applyFrmrScope(raw,types.types).data;
-test('4 December uses its dated column and preserves 1 December as the comparable cut',()=>{
- assert.equal(raw.summary.sourceCut,'04.12.2026');assert.equal(raw.metadata.parsedRows,6466);assert.equal(raw.metadata.nonProblemRows,19123);assert.equal(raw.metadata.summaryCountColumn,19);
- assert.equal(previous.cut,'01.12.2026');assert.equal(previous.rows.reduce((n,r)=>n+r[4],0),5324);
- assert.equal(raw.metadata.source.sha256,'f9a43e49fe670a6f7f7f32a1dac3fb59e0717bc81f7eab90b0d625dee3770b84');
- assert.equal(raw.metadata.sourceIssueCount,10881);assert.equal(raw.records.rows.length,6466);
+test('11 December uses its dated column and preserves 1 December as the comparable cut',()=>{
+ assert.equal(raw.summary.sourceCut,'11.12.2026');assert.equal(raw.metadata.parsedRows,6068);assert.equal(raw.metadata.nonProblemRows,19540);assert.equal(raw.metadata.summaryCountColumn,19);
+ assert.equal(previous.cut,'04.12.2026');assert.equal(previous.rows.reduce((n,r)=>n+r[4],0),5314);
+ assert.equal(raw.metadata.source.sha256,'35d112379dc802c60bcc6e0fa4767cf928a32daa305bd62c9d82f250ea28e27b');
+ assert.equal(raw.metadata.sourceIssueCount,10218);assert.equal(raw.records.rows.length,6068);
 });
-test('same rules and OIDs yield 3352 to 3350 and 1972 to 1964; every organization matches',()=>{
- for(const [level,old,n] of [['mo',3352,3350],['department',1972,1964]]){
+test('same rules and OIDs yield 3350 to 3132 and 1964 to 1835; every organization matches',()=>{
+ for(const [level,old,n] of [['mo',3350,3132],['department',1964,1835]]){
   const current=frmrControlView(data,level),c=compareFrmrControl(previous,current,level);
   assert.equal(c.previousTotal,old);assert.equal(c.currentTotal,n);assert.equal(c.comparableOrganizations,135);assert.equal(c.missingBaseline,0);
   const stage=level==='mo'?0:1;
@@ -25,7 +25,7 @@ test('type-filtered comparisons use the same source type on both dates',()=>{
 });
 test('new or absent organizations cannot silently become zero previous values',()=>{
  const current=frmrControlView(data);const custom={...current,summary:{...current.summary,rows:[...current.summary.rows,['new','New MO',null,null,7,7,0,null,[]]]}};
- const c=compareFrmrControl(previous,custom);assert.equal(c.byMo.new,null);assert.equal(c.missingBaseline,1);assert.equal(c.currentTotal,3350);
+ const c=compareFrmrControl(previous,custom);assert.equal(c.byMo.new,null);assert.equal(c.missingBaseline,1);assert.equal(c.currentTotal,3132);
  const first=current.summary.rows[0][0];const restricted={...previous,organizations:[first],rows:previous.rows.filter(r=>r[0]===first)};
  const d=compareFrmrControl(restricted,current);assert.equal(d.comparableOrganizations,1);assert.equal(d.missingBaseline,134);assert.equal(d.currentTotal,current.summary.rows[0][4]);
 });

@@ -50,7 +50,7 @@ for rownum,r in enumerate(ws.iter_rows(min_row=3,values_only=True),3):
  issue=0 if stage1 else 1;digits=re.sub(r'\D','',clean(r[0]).split('_')[0]);last4=digits[-4:] if len(digits)==11 else None;flags=0
  if last4 is None:flags|=1;quality['missingIdentifier']+=1
  if sourceOid=='НЕТ СВЯЗКИ С ФРМО':flags|=8;quality['missingOrganizationLink']+=1
- records.append([m,a,b,last4,issue,rownum,flags]);employment.append(tuple(clean(r[k]) for k in [0,16,23,25,26]));group[(m,a,b)][issue]+=1
+ records.append([m,a,b,None,issue,rownum,flags]);employment.append(tuple(clean(r[k]) for k in [0,16,23,25,26]));group[(m,a,b)][issue]+=1
  by[oid]['current']+=1;by[oid]['stage1' if issue==0 else 'stage2']+=1;by[oid]['role:'+role]+=1;specialties[role]+=1
  assert isinstance(r[issueCountColumn],(int,float)) and r[issueCountColumn]>=1
  sourceIssueSum+=r[issueCountColumn]
