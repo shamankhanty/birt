@@ -804,15 +804,43 @@ def adapt_certificates(app: Path, source: Path, end: date, metric: str, family: 
 
 
 def parse_max(path: Path, col: int) -> list[dict]:
-    wb=open_workbook(path,read_only=True,data_only=True); ws=_sheet(wb,["Лист1"]); out=[]; totals=[]
-    for r in ws.iter_rows(min_row=3,values_only=True):
-        if len(r)>col and is_total(r[0]) and r[col] is not None: totals.append(n(r[col]))
-        if len(r)>col and r[0] and not is_total(r[0]): out.append({"name":str(r[0]),"fact":n(r[col]),"count":n(r[col])})
-    wb.close()
-    if not out: raise ValueError("ТМК_МАХ: не найдено строк данных")
-    if totals and any(total!=sum(r['count'] for r in out) for total in totals):
-        raise ValueError('MAX: строка Итого не равна сумме МО')
-    return out
+    """Read MAX by column headings, including exports with an inserted OID."""
+    wb = open_workbook(path, read_only=True, data_only=True)
+    try:
+        ws = _sheet(wb, ["Лист1", "1"])
+        rows = ws.iter_rows(values_only=True)
+        for header in rows:
+            headings = [norm(v) for v in header]
+            if ("наименование мо" in headings and
+                "количество проведенных тмк" in headings and
+                "количество закрытых элн по мах" in headings):
+                break
+        else:
+            raise ValueError("MAX: не найдены заголовки основного листа")
+        name_col = headings.index("наименование мо")
+        oid_col = headings.index("oid") if "oid" in headings else None
+        value_col = headings.index("количество проведенных тмк" if col == 3 else "количество закрытых элн по мах")
+        out, totals = [], []
+        for row in rows:
+            name = row[name_col] if len(row) > name_col else None
+            if not name: continue
+            value = row[value_col] if len(row) > value_col else None
+            if is_total(name):
+                if value is not None: totals.append(n(value))
+                continue
+            if value is None:
+                raise ValueError(f"MAX: отсутствует значение для МО {name}")
+            if not isinstance(value, (int, float)) or value < 0:
+                raise ValueError(f"MAX: некорректное значение для МО {name}")
+            item = {"name": str(name), "fact": n(value), "count": n(value)}
+            if oid_col is not None and row[oid_col]: item["oid"] = str(row[oid_col])
+            out.append(item)
+        if not out: raise ValueError("ТМК_МАХ: не найдено строк данных")
+        if totals and any(total != sum(r["count"] for r in out) for total in totals):
+            raise ValueError("MAX: строка Итого не равна сумме МО")
+        return out
+    finally:
+        wb.close()
 
 
 def adapt_max(app: Path, source: Path, end: date, only_metric=None, *, december_only=False) -> AdapterResult:
