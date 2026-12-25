@@ -240,7 +240,7 @@ def project_metric(current, generated, metric, item):
 def retain_operational_cut(base, generated, metric):
     """Keep accepted MO values so a later export can use a five-day baseline."""
     history_path = generated/'operational-history.json'
-    history = read(history_path) if history_path.exists() else {}
+    history = __import__('adapters').load(generated, 'operational-history.json') if history_path.exists() else {}
     old_weekly = read(base/'physician-weekly-snapshot.json')
     new_weekly = read(generated/'physician-weekly-snapshot.json')
     if metric in old_weekly.get('datasets', {}) and metric in new_weekly.get('datasets', {}):

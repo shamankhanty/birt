@@ -1,0 +1,12 @@
+{
+  "baseCommit": "1a5b85f12eeeed0b717a87e4305c79870bdd44e4",
+  "sourceArchive": "Исходники 25.12.26.rar",
+  "sourceArchiveSha256": "74c6fa77f09590caf15977196580c896c9e68e0b3bcc44eb951ecda70fefa131",
+  "sourceCount": 19,
+  "publicationDisposition": "Пользователь поручил обновить production. Опубликованы только подготовленные показатели, остальные сохранены. Исторический replay недоступен.",
+  "formalValidation": {
+    "fail": 0,
+    "blocking": 0
+  },
+  "historicalReplay": "UNAVAILABLE"
+}

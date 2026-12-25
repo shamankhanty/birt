@@ -50,7 +50,16 @@ class AdapterResult:
 
 
 def load(app: Path, name: str):
-    return json.loads((app / name).read_text(encoding="utf-8"))
+    data = json.loads((app / name).read_text(encoding="utf-8"))
+    if name == "operational-history.json":
+        for path in sorted(app.glob("operational-history-20261225-*.json")):
+            for key, cuts in json.loads(path.read_text(encoding="utf-8")).items():
+                target = data.setdefault(key, [])
+                for cut in cuts:
+                    index = next((i for i, item in enumerate(target) if item.get("date") == cut.get("date")), None)
+                    if index is None: target.append(cut)
+                    else: target[index] = cut
+    return data
 
 
 def save(app: Path, name: str, data):

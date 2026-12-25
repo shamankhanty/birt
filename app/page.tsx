@@ -54,6 +54,11 @@ import contractSemdRaw from "./contract-semd-monitoring.json";
 import methodologyAudit from "./methodology-audit.json";
 import operationalMoRaw from "./operational-mo.json";
 import operationalHistoryRaw from "./operational-history.json";
+import operationalHistoryUpdate0 from "./operational-history-20261225-0.json";
+import operationalHistoryUpdate1 from "./operational-history-20261225-1.json";
+import operationalHistoryUpdate2 from "./operational-history-20261225-2.json";
+import operationalHistoryUpdate3 from "./operational-history-20261225-3.json";
+
 import errorCategoriesRaw from "./error-categories.json";
 import errorOrganizationsRaw from "./error-organizations.json";
 import errorCumulativeRaw from "./error-cumulative.json";
@@ -675,7 +680,18 @@ const baselineIndicators: Indicator[] = [
 const activeMoDataRaw = filterActiveDatasetMap(applySourcePeriodAudit(moDataRaw) as Record<string, any>, {detailsByMetric: moDetailOidsRaw});
 const activeOperationalMoRaw = filterActiveDatasetMap(operationalMoRaw as Record<string, any>);
 const activeOrganizationStatusRaw = filterActiveDatasetMap(organizationStatusRaw as Record<string, any>);
-const activeOperationalHistory = Object.fromEntries(Object.entries(operationalHistoryRaw).map(([id,cuts]) => [id, cuts.map(cut=>filterActiveOrganizationRows(cut)).filter(cut=>!cut.activeComparisonUnavailable)])) as Record<string, MoDataset[]>;
+function mergeOperationalHistory(base: Record<string, any[]>, updates: Record<string, any[]>[]) {
+  const result = Object.fromEntries(Object.entries(base).map(([key, cuts]) => [key, [...cuts]]));
+  for (const update of updates) for (const [key, cuts] of Object.entries(update)) {
+    const target = result[key] ??= [];
+    for (const cut of cuts) {
+      const index = target.findIndex((item) => item.date === cut.date);
+      if (index >= 0) target[index] = cut; else target.push(cut);
+    }
+  }
+  return result;
+}
+const activeOperationalHistory = Object.fromEntries(Object.entries(mergeOperationalHistory(operationalHistoryRaw, [operationalHistoryUpdate0, operationalHistoryUpdate1, operationalHistoryUpdate2, operationalHistoryUpdate3])).map(([id,cuts]) => [id, cuts.map(cut=>filterActiveOrganizationRows(cut)).filter(cut=>!cut.activeComparisonUnavailable)])) as Record<string, MoDataset[]>;
 const operationalDatasets = {
   ...activeMoDataRaw,
   ...activeOperationalMoRaw,

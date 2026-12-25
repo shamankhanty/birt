@@ -156,6 +156,13 @@ def classify(path:Path,cfg=None):
                 structure['error']='Название файла противоречит структуре книги'
             hits=structural
         if structure.get('endDate'): end=date.fromisoformat(structure['endDate'])
+    # For these exports the explicit reporting interval precedes the export timestamp.
+    if hits and hits[0]['id'] in ('egpu_attachment','birth_certificates','death_certificates'):
+        reporting_name=re.split(r"\(\s*Выгрузка",path.name,flags=re.I)[0]
+        explicit=re.search(r"(?<!\d)01[._]01(?:[.](?:20)?\d{2})?[.]?\s*[-–]\s*(\d{1,2})[._](\d{1,2})(?:[.](?:20)?\d{2})?",reporting_name)
+        if explicit:
+            day,month=map(int,explicit.groups()); end=date(2026,month,day)
+            structure['startDate']=f'{end.year}-01-01'
     start=structure.get('startDate')
     # Physician reports carry their reporting cut in the filename, while the
     # workbook's formation date is usually one day later.  The latter must not

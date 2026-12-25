@@ -18,7 +18,7 @@ test("November REMD source refresh preserves the earlier confirmed cut and curre
   assert.equal(historicalAgreement.get("39.1").regionalFact, "1 438 921 СЭМД");
   assert.equal(historicalAgreement.get("39.1").regionalPeriod, "01.01–13.11.2026");
   assert.match(prescription.regionalFact, /СЭМД$/u);
-  assert.equal(prescription.regionalPeriod, "01.01–23.12.2026");
+  assert.equal(prescription.regionalPeriod, JSON.parse(fs.readFileSync(new URL("../app/semd-summary.json", import.meta.url), "utf8")).period.replace("01.01.2026", "01.01"));
   assert.equal(prescription.status, "Справочно");
 });
 

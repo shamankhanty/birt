@@ -121,9 +121,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "1960 trend rows reconcile to fact minus previous",
+      "message": "1962 trend rows reconcile to fact minus previous",
       "details": {
-        "inspectedRows": 1960
+        "inspectedRows": 1962
       },
       "issues": []
     },
