@@ -34,10 +34,10 @@ test('approved appointment plans stay intact and December uses the verified RMIA
     }
   }
   const d=views.december;
-  assert.equal(d.date,"24.12.2026");
-  assert.equal(d.period,"01.12–24.12.2026");
-  assert.equal(d.sourceTotal,25967);
-  assert.equal(d.plannedMoFact,25047);
+  assert.equal(d.date,"25.12.2026");
+  assert.equal(d.period,"01.12–25.12.2026");
+  assert.equal(d.sourceTotal,29939);
+  assert.equal(d.plannedMoFact,28952);
   assert.equal(d.republicPlan,54500);
   assert.equal(d.factStatus,"organization_detail");
   assert.equal(d.rows.length,85);
@@ -49,27 +49,27 @@ test('approved appointment plans stay intact and December uses the verified RMIA
     assert.equal(row.fact,byOid.get(row.oid)??null);
     assert.ok(row.previous === null || Number.isInteger(row.previous));
   }
-  assert.equal(d.previousSourceTotal,21938);
-  assert.equal(d.previousPlannedMoFact,21094);
-  assert.equal(d.rows.reduce((s,row)=>s+(row.previous??0),0),21094);
-  assert.equal(d.previousDate,"23.12.2026");
+  assert.equal(d.previousSourceTotal,25967);
+  assert.equal(d.previousPlannedMoFact,25047);
+  assert.equal(d.rows.reduce((s,row)=>s+(row.previous??0),0),25047);
+  assert.equal(d.previousDate,"24.12.2026");
   const current=activeMaxPlanMetric(d,d.date);
   assert.equal(current.rows.length,83);
   assert.equal(current.archivedCount,2);
   assert.equal(current.archivedPlan,1109);
   assert.deepEqual(current.plannedCoverage,{matched:82,missing:1});
-  assert.equal(current.plannedMoFact,25047);
-  assert.equal(current.sourceTotal,25967);
-  assert.equal(current.sourceTotal-current.plannedMoFact,920);
+  assert.equal(current.plannedMoFact,28952);
+  assert.equal(current.sourceTotal,29939);
+  assert.equal(current.sourceTotal-current.plannedMoFact,987);
   assert.ok(!current.rows.some(row=>/\.(1107|1146)$/.test(row.oid)));
   assert.equal(current.rows.find(row=>row.oid.endsWith(".18650")).fact,null);
-  assert.equal(d.sourceTotal-d.previousSourceTotal,4029);
-  assert.equal(current.plannedMoFact-current.previousPlannedMoFact,3953);
+  assert.equal(d.sourceTotal-d.previousSourceTotal,3972);
+  assert.equal(current.plannedMoFact-current.previousPlannedMoFact,3905);
   const totals=read('app/max-appointment-totals.json');
   assert.equal(totals.period,d.period);
-  assert.equal(totals.sourceTotal,1561820);
+  assert.equal(totals.sourceTotal,1614745);
   assert.equal(totals.sourceRowCount,139);
-  assert.equal(Object.values(totals.totals).reduce((a,b)=>a+b,0),1561538);
+  assert.equal(Object.values(totals.totals).reduce((a,b)=>a+b,0),1614460);
   assert.equal(totals.totals['1.2.643.5.1.13.13.12.2.16.15115'],undefined);
   assert.match(page,/matrixMetric === "visitMax" \? maxIndicatorMetricData\.sourceTotal/u);
   assert.ok(page.includes("maxAppointmentPlanRaw.december.period"));
