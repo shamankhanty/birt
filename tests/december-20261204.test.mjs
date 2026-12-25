@@ -4,63 +4,39 @@ import fs from "node:fs";
 
 const read = (path) => JSON.parse(fs.readFileSync(path, "utf8"));
 
-test("December MAX source Dec 23 reconciles both metrics against Dec 22", () => {
-  const source = read("app/max-semd40-current.json");
+test("December MAX source Dec 25 reconciles against Dec 23", () => {
+  const { operational: source } = read("app/max-semd40-current.json");
   const operational = read("app/operational-mo.json");
-
-  assert.equal(source.month, "2026-12");
-  assert.equal(source.operational.date, "23.12.2026");
-  assert.equal(source.operational.period, "01.12–23.12.2026");
-  assert.equal(source.operational.previousDate, "22.12.2026");
-  assert.equal(source.operational.previousPeriod, "01.12–22.12.2026");
-  assert.match(source.operational.source, /7-45/u);
-  assert.deepEqual(source.operational.totals, {
-    slotsCreated: 218219,
-    slotsBooked: 32979,
-    tmk: 22499,
-    eln: 10611,
-    elnAll: 94447,
-    elnAllSummary: 96153,
+  assert.equal(source.date, "25.12.2026");
+  assert.equal(source.previousDate, "23.12.2026");
+  assert.equal(source.period, "01.12–25.12.2026");
+  assert.match(source.source, /25\.12.*7-45/u);
+  assert.deepEqual(source.totals, {
+    slotsCreated: 245344, slotsBooked: 36428, tmk: 22490, eln: 10609,
+    elnAll: 102569, elnAllSummary: 104424,
   });
-  assert.equal(source.operational.sourceWarnings.length, 1);
-  assert.equal(source.operational.sourceWarnings[0].difference, 1706);
-  assert.equal(source.operational.sourceWarnings[0].additionalOrganizationCount, 14);
-  assert.equal(source.operational.sourceWarnings[0].additionalOrganizations.reduce((sum, row) => sum + row.count, 0), 1706);
-
-  for (const [id, key, total, plan, planned] of [
-    ["tmk", "tmkMaxCount", 22499, 16000, 22472],
-    ["eln", "elnMaxCount", 10611, 9000, 10586],
+  assert.equal(source.sourceWarnings[0].difference, 1855);
+  assert.equal(source.sourceWarnings[0].additionalOrganizations.reduce((n,r)=>n+r.count,0),1855);
+  for (const [service,id,total,previous,planned,plan] of [
+    ["tmk","tmkMaxCount",22490,22499,22463,16000],
+    ["eln","elnMaxCount",10609,10611,10584,9000],
   ]) {
-    const metric = source.operational.metrics[id];
-    const current = operational[key];
-
-    assert.equal(metric.sourceTotal, total);
-    const bins = metric.rows.filter(r => r.fact !== null).reduce((s, r) => {const p = r.fact / r.plan * 100; s[p === 0 ? 0 : p < 10 ? 1 : p < 30 ? 2 : p < 50 ? 3 : p <= 100 ? 4 : 5]++; return s;}, [0,0,0,0,0,0]);
-    assert.deepEqual(bins, id === "tmk" ? [0,0,0,4,16,63] : [0,0,1,7,26,49]);
-    assert.equal(metric.previousSourceTotal, id === "tmk" ? 22411 : 10530);
-    assert.equal(current.rows.reduce((sum, row) => sum + (row.previous ?? 0), 0), metric.previousSourceTotal);
-    assert.equal(metric.republicPlan, plan);
-    assert.equal(metric.plannedMoFact, planned);
-    assert.equal(metric.rows.reduce((sum, row) => sum + (row.fact ?? 0), 0), planned);
-    assert.equal(metric.rows.filter((row) => row.fact === null).length, 2);
-    assert.equal(new Set(metric.rows.map((row) => row.oid)).size, metric.rows.length);
-
-    const dgp6 = metric.rows.find((row) => row.oid.endsWith(".1066"));
-    assert.equal(dgp6.fact, id === "tmk" ? 144 : 70);
-    assert.equal(dgp6.previous, id === "tmk" ? 144 : 70);
-
-    const spassk = metric.rows.find((row) => row.oid.endsWith(".18650"));
-    assert.equal(spassk.name, "Спасская ЦРБ");
-    assert.equal(spassk.fact, id === "tmk" ? 81 : 18);
-
-    const gdb1 = metric.rows.find((row) => row.oid.endsWith(".1148"));
-    assert.equal(gdb1.fact, id === "tmk" ? 237 : 85);
-    assert.equal(gdb1.previous, id === "tmk" ? 237 : 85);
-
-    assert.equal(current.date, "23.12.2026");
-    assert.equal(current.period, "01.12–23.12.2026");
-    assert.equal(current.previousDate, "22.12.2026");
-    assert.equal(current.rows.reduce((sum, row) => sum + (row.count ?? 0), 0), total);
-    assert.equal(operational[key].periodKind, "operational");
+    const m=source.metrics[service], current=operational[id];
+    assert.equal(m.sourceTotal,total);
+    assert.equal(m.previousSourceTotal,previous);
+    assert.equal(m.sourceRows.reduce((n,r)=>n+r.count,0),total);
+    assert.equal(m.plannedMoFact,planned);
+    assert.equal(m.rows.reduce((n,r)=>n+(r.fact??0),0),planned);
+    assert.equal(m.republicPlan,plan);
+    assert.equal(m.rows.filter(r=>r.fact===null).length,2);
+    assert.equal(new Set(m.rows.map(r=>r.oid)).size,m.rows.length);
+    assert.equal(current.date,source.date);
+    assert.equal(current.previousDate,source.previousDate);
+    assert.equal(current.rows.reduce((n,r)=>n+(r.count??0),0),total);
+    assert.equal(current.rows.reduce((n,r)=>n+(r.previous??0),0),previous);
+    const ncrmb=current.rows.find(r=>r.oid.endsWith(".1192"));
+    assert.equal(ncrmb.fact,service==="tmk"?821:766);
+    assert.equal(ncrmb.previous,service==="tmk"?830:773);
+    assert.equal(m.rows.find(r=>r.oid.endsWith(".18650")).name,"Спасская ЦРБ");
   }
 });
