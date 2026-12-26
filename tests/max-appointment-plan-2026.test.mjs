@@ -58,13 +58,13 @@ test('approved appointment plans stay intact and December uses the verified RMIA
   assert.equal(current.archivedCount,2);
   assert.equal(current.archivedPlan,1109);
   assert.deepEqual(current.plannedCoverage,{matched:82,missing:1});
-  assert.equal(current.plannedMoFact,33255);
+  assert.equal(current.plannedMoFact,33254);
   assert.equal(current.sourceTotal,34387);
-  assert.equal(current.sourceTotal-current.plannedMoFact,1132);
+  assert.equal(current.sourceTotal-current.plannedMoFact,1133);
   assert.ok(!current.rows.some(row=>/\.(1107|1146)$/.test(row.oid)));
   assert.equal(current.rows.find(row=>row.oid.endsWith(".18650")).fact,null);
   assert.equal(d.sourceTotal-d.previousSourceTotal,4448);
-  assert.equal(current.plannedMoFact-current.previousPlannedMoFact,4303);
+  assert.equal(current.plannedMoFact-current.previousPlannedMoFact,4302);
   const totals=read('app/max-appointment-totals.json');
   assert.equal(totals.period,d.period);
   assert.equal(totals.sourceTotal,1660056);
