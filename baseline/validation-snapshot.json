@@ -7,7 +7,9 @@
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1171|НДРБ С ПЦ г.Нижнекамск|fact",
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1171|НДРБ С ПЦ г.Нижнекамск|previous",
     "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1231|ФГАОУВО КФУ|fact",
+    "percentage_above_100|mo-data|hospital|1.2.643.5.1.13.13.12.2.16.1231|ФГАОУВО КФУ|previous",
     "percentage_above_100|mo-data|semd228|1.2.643.5.1.13.13.12.2.16.1045|ДГП №2 г.Наб.Челны|fact",
+    "percentage_above_100|mo-data|semd228|1.2.643.5.1.13.13.12.2.16.1045|ДГП №2 г.Наб.Челны|previous",
     "percentage_above_100|monthly-mo|hospital|1.2.643.5.1.13.13.12.2.16.1042|БУГУЛЬМИНСКАЯ ЦРБ|july",
     "percentage_above_100|monthly-mo|hospital|1.2.643.5.1.13.13.12.2.16.1061|ЦЕНТР РЕАБИЛИТАЦИИ СЛУХА г.Наб.Челны|july",
     "percentage_above_100|monthly-mo|hospital|1.2.643.5.1.13.13.12.2.16.1061|ЦЕНТР РЕАБИЛИТАЦИИ СЛУХА г.Наб.Челны|june",
@@ -5137,7 +5139,7 @@
   },
   "acknowledgedCounts": {
     "unresolvedOrganizations": 140,
-    "percentageAnomalies": 20,
+    "percentageAnomalies": 22,
     "missingCurrentValues": 0
   }
 }

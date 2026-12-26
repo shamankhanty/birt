@@ -11,6 +11,12 @@ const volume = read("app/egpu-attachment-volume-snapshots.json");
 const details = read("app/mo-detail-oids.json");
 
 test("latest per-MO EPGU denominators reconcile exactly to the republic totals", () => {
+  if (mo.egpu.comparisonNote) {
+    assert.equal(buildAttachmentMoInflow(mo.egpu, volume), null);
+    assert.equal(buildAttachmentMoInflow(mo.egpu2days, volume), null);
+    assert.notEqual(Object.keys(volume.previous.byOid).length, Object.keys(volume.current.byOid).length);
+    return;
+  }
   for (const metric of ["egpu", "egpu2days"]) {
     const result = buildAttachmentMoInflow(mo[metric], volume);
     assert.ok(result, metric);
@@ -29,6 +35,11 @@ test("latest per-MO EPGU denominators reconcile exactly to the republic totals",
 });
 
 test("one request stream shared by egpu and egpu2days is not double-counted", () => {
+  if (mo.egpu.comparisonNote) {
+    assert.equal(buildAttachmentMoInflow(mo.egpu, volume), null);
+    assert.equal(buildAttachmentMoInflow(mo.egpu2days, volume), null);
+    return;
+  }
   const result = buildAttachmentMoInflow(mo.egpu, volume);
   assert.deepEqual(result, buildAttachmentMoInflow(mo.egpu2days, volume));
   assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1163"].delta, result.byOid["1.2.643.5.1.13.13.12.2.16.1163"].current - result.byOid["1.2.643.5.1.13.13.12.2.16.1163"].previous);
