@@ -74,7 +74,9 @@ test('operational registration criterion preserves federal and period limitation
    assert.equal(a.patches[id].regionalRegistrationOperational,true,id);
    assert.match(a.patches[id].sourceNote,/не федеральный зачёт/);
  }
- for(const id of ['38','39.1','39.2']) assert.equal(a.patches[id].regionalManualStatus,'reference',id);
+ assert.equal(a.patches['38'].regionalManualStatus,'achieved');
+ assert.equal(a.patches['38'].regionalRegistrationOperational,true);
+ for(const id of ['39.1','39.2']) assert.equal(a.patches[id].regionalManualStatus,'reference',id);
  assert.match(a.patches['15'].sourceNote,/тестовом РЭМД за II полугодие/);
  assert.equal(a.patches['15'].regionalManualStatus,'achieved');
  assert.match(a.patches['15'].sourceNote,/регистрация в промышленном РЭМД принимается/);
