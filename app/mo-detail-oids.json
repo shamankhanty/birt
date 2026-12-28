@@ -1,347 +1,339 @@
 {
   "semd228": {
     "1.2.643.5.1.13.13.12.2.16.1088": {
-      "volume": 19800,
-      "registered": 18586
-    },
-    "1.2.643.5.1.13.13.12.2.16.1146": {
-      "volume": 42572,
-      "registered": 38562
+      "volume": 19801,
+      "registered": 18885
     },
     "1.2.643.5.1.13.13.12.2.16.1084": {
-      "volume": 44535,
-      "registered": 43483
+      "volume": 44545,
+      "registered": 43555
     },
     "1.2.643.5.1.13.13.12.2.16.1156": {
-      "volume": 17001,
-      "registered": 16067
+      "volume": 17002,
+      "registered": 16070
     },
     "1.2.643.5.1.13.13.12.2.16.1092": {
       "volume": 20789,
-      "registered": 20600
+      "registered": 20616
     },
     "1.2.643.5.1.13.13.12.2.16.1087": {
-      "volume": 15915,
-      "registered": 15355
-    },
-    "1.2.643.5.1.13.13.12.2.16.1107": {
-      "volume": 18247,
-      "registered": 13766
+      "volume": 15924,
+      "registered": 15438
     },
     "1.2.643.5.1.13.13.12.2.16.44921": {
-      "volume": 16402,
-      "registered": 14788
+      "volume": 16405,
+      "registered": 14793
     },
     "1.2.643.5.1.13.13.12.2.16.1108": {
-      "volume": 72606,
-      "registered": 68618
+      "volume": 133482,
+      "registered": 121528
     },
     "1.2.643.5.1.13.13.12.2.16.1152": {
-      "volume": 11666,
-      "registered": 11414
+      "volume": 11667,
+      "registered": 11437
     },
     "1.2.643.5.1.13.13.12.2.16.1164": {
-      "volume": 35699,
-      "registered": 32202
+      "volume": 35702,
+      "registered": 32300
     },
     "1.2.643.5.1.13.13.12.2.16.1078": {
-      "volume": 11394,
-      "registered": 10833
+      "volume": 11396,
+      "registered": 10866
     },
     "1.2.643.5.1.13.13.12.2.16.1129": {
-      "volume": 21526,
-      "registered": 21122
+      "volume": 21529,
+      "registered": 21128
     },
     "1.2.643.5.1.13.13.12.2.16.1161": {
-      "volume": 9881,
-      "registered": 9234
+      "volume": 9882,
+      "registered": 9251
     },
     "1.2.643.5.1.13.13.12.2.16.1081": {
-      "volume": 26396,
-      "registered": 25568
+      "volume": 26398,
+      "registered": 25625
     },
     "1.2.643.5.1.13.13.12.2.16.1042": {
-      "volume": 52841,
-      "registered": 50616
+      "volume": 52852,
+      "registered": 50731
     },
     "1.2.643.5.1.13.13.12.2.16.1120": {
       "volume": 23235,
-      "registered": 21772
+      "registered": 21932
     },
     "1.2.643.5.1.13.13.12.2.16.1052": {
-      "volume": 9726,
-      "registered": 8754
+      "volume": 9736,
+      "registered": 8830
     },
     "1.2.643.5.1.13.13.12.2.16.1050": {
-      "volume": 37134,
-      "registered": 33142
+      "volume": 37168,
+      "registered": 33184
     },
     "1.2.643.5.1.13.13.12.2.16.1113": {
-      "volume": 25940,
-      "registered": 24279
+      "volume": 25946,
+      "registered": 24471
     },
     "1.2.643.5.1.13.13.12.2.16.28030": {
-      "volume": 36074,
-      "registered": 32888
+      "volume": 36076,
+      "registered": 32890
     },
     "1.2.643.5.1.13.13.12.2.16.1136": {
-      "volume": 39159,
-      "registered": 37674
+      "volume": 39162,
+      "registered": 38028
     },
     "1.2.643.5.1.13.13.12.2.16.1163": {
-      "volume": 79630,
-      "registered": 75621
+      "volume": 79633,
+      "registered": 75841
     },
     "1.2.643.5.1.13.13.12.2.16.1070": {
-      "volume": 25131,
-      "registered": 20898
+      "volume": 25182,
+      "registered": 20968
     },
     "1.2.643.5.1.13.13.12.2.16.1116": {
-      "volume": 11659,
-      "registered": 10848
+      "volume": 11674,
+      "registered": 10919
     },
     "1.2.643.5.1.13.13.12.2.16.1112": {
-      "volume": 60187,
-      "registered": 58268
+      "volume": 60210,
+      "registered": 58357
     },
     "1.2.643.5.1.13.13.12.2.16.1148": {
-      "volume": 18679,
-      "registered": 16951
+      "volume": 18685,
+      "registered": 17034
     },
     "1.2.643.5.1.13.13.12.2.16.1090": {
-      "volume": 52793,
-      "registered": 50068
+      "volume": 52795,
+      "registered": 50130
     },
     "1.2.643.5.1.13.13.12.2.16.1074": {
-      "volume": 65325,
-      "registered": 59070
+      "volume": 65329,
+      "registered": 59351
     },
     "1.2.643.5.1.13.13.12.2.16.1080": {
-      "volume": 52249,
-      "registered": 46489
+      "volume": 52255,
+      "registered": 46850
     },
     "1.2.643.5.1.13.13.12.2.16.1178": {
-      "volume": 59367,
-      "registered": 56051
+      "volume": 59383,
+      "registered": 56293
     },
     "1.2.643.5.1.13.13.12.2.16.1179": {
-      "volume": 73652,
-      "registered": 69329
+      "volume": 73660,
+      "registered": 69722
     },
     "1.2.643.5.1.13.13.12.2.16.1208": {
-      "volume": 45522,
-      "registered": 39132
+      "volume": 45527,
+      "registered": 39301
     },
     "1.2.643.5.1.13.13.12.2.16.1147": {
-      "volume": 28584,
-      "registered": 26314
+      "volume": 28585,
+      "registered": 26418
     },
     "1.2.643.5.1.13.13.12.2.16.1051": {
-      "volume": 38324,
-      "registered": 33529
+      "volume": 38346,
+      "registered": 33579
     },
     "1.2.643.5.1.13.13.12.2.16.1115": {
-      "volume": 46288,
-      "registered": 44213
+      "volume": 46311,
+      "registered": 44358
     },
     "1.2.643.5.1.13.13.12.2.16.1153": {
-      "volume": 25155,
-      "registered": 23959
+      "volume": 25158,
+      "registered": 24018
     },
     "1.2.643.5.1.13.13.12.2.16.1082": {
-      "volume": 34828,
-      "registered": 30774
+      "volume": 34832,
+      "registered": 31588
     },
     "1.2.643.5.1.13.13.12.2.16.1135": {
-      "volume": 13604,
-      "registered": 13143
+      "volume": 13683,
+      "registered": 13264
     },
     "1.2.643.5.1.13.13.12.2.16.1085": {
-      "volume": 15732,
-      "registered": 15063
+      "volume": 15736,
+      "registered": 15141
     },
     "1.2.643.5.1.13.13.12.2.16.1193": {
-      "volume": 22738,
-      "registered": 20748
+      "volume": 22739,
+      "registered": 20873
     },
     "1.2.643.5.1.13.13.12.2.16.1199": {
-      "volume": 34800,
-      "registered": 32646
+      "volume": 34818,
+      "registered": 32947
     },
     "1.2.643.5.1.13.13.12.2.16.1123": {
-      "volume": 33235,
-      "registered": 30063
+      "volume": 33245,
+      "registered": 30090
     },
     "1.2.643.5.1.13.13.12.2.16.1200": {
-      "volume": 29723,
-      "registered": 28098
+      "volume": 29736,
+      "registered": 28311
     },
     "1.2.643.5.1.13.13.12.2.16.1182": {
       "volume": 23000,
-      "registered": 22466
+      "registered": 22530
     },
     "1.2.643.5.1.13.13.12.2.16.1045": {
-      "volume": 22735,
-      "registered": 22936
+      "volume": 22736,
+      "registered": 22994
     },
     "1.2.643.5.1.13.13.12.2.16.1067": {
-      "volume": 23412,
-      "registered": 21867
+      "volume": 23413,
+      "registered": 21872
     },
     "1.2.643.5.1.13.13.12.2.16.1127": {
-      "volume": 29469,
-      "registered": 26957
+      "volume": 29560,
+      "registered": 27756
     },
     "1.2.643.5.1.13.13.12.2.16.1122": {
-      "volume": 33220,
-      "registered": 32270
+      "volume": 33224,
+      "registered": 32480
     },
     "1.2.643.5.1.13.13.12.2.16.1089": {
-      "volume": 24077,
-      "registered": 23147
+      "volume": 24093,
+      "registered": 23202
     },
     "1.2.643.5.1.13.13.12.2.16.1066": {
-      "volume": 18915,
-      "registered": 18072
+      "volume": 18940,
+      "registered": 18132
     },
     "1.2.643.5.1.13.13.12.2.16.1155": {
-      "volume": 39930,
-      "registered": 39727
+      "volume": 39933,
+      "registered": 39844
     },
     "1.2.643.5.1.13.13.12.2.16.1105": {
       "volume": 12205,
-      "registered": 11123
+      "registered": 11138
     },
     "1.2.643.5.1.13.13.12.2.16.1093": {
-      "volume": 67704,
-      "registered": 66231
+      "volume": 67717,
+      "registered": 66457
     },
     "1.2.643.5.1.13.13.12.2.16.1072": {
-      "volume": 27701,
-      "registered": 27240
+      "volume": 27704,
+      "registered": 27331
     },
     "1.2.643.5.1.13.13.12.2.16.1139": {
-      "volume": 109591,
-      "registered": 106370
+      "volume": 109608,
+      "registered": 106571
     },
     "1.2.643.5.1.13.13.12.2.16.1131": {
-      "volume": 7469,
-      "registered": 7364
+      "volume": 7470,
+      "registered": 7369
     },
     "1.2.643.5.1.13.13.12.2.16.1165": {
-      "volume": 16406,
-      "registered": 14740
+      "volume": 16412,
+      "registered": 14798
     },
     "1.2.643.5.1.13.13.12.2.16.1044": {
-      "volume": 11406,
-      "registered": 10895
+      "volume": 11408,
+      "registered": 10897
     },
     "1.2.643.5.1.13.13.12.2.16.1065": {
       "volume": 23815,
-      "registered": 23428
+      "registered": 23517
     },
     "1.2.643.5.1.13.13.12.2.16.1125": {
-      "volume": 19147,
-      "registered": 17329
+      "volume": 19148,
+      "registered": 17728
     },
     "1.2.643.5.1.13.13.12.2.16.1185": {
-      "volume": 35844,
-      "registered": 31818
+      "volume": 35851,
+      "registered": 32087
     },
     "1.2.643.5.1.13.13.12.2.16.1144": {
-      "volume": 32498,
-      "registered": 31736
+      "volume": 32504,
+      "registered": 31911
     },
     "1.2.643.5.1.13.13.12.2.16.1149": {
-      "volume": 35830,
-      "registered": 32099
+      "volume": 35844,
+      "registered": 32113
     },
     "1.2.643.5.1.13.13.12.2.16.1073": {
-      "volume": 53580,
-      "registered": 51616
+      "volume": 53586,
+      "registered": 52071
     },
     "1.2.643.5.1.13.13.12.2.16.1104": {
-      "volume": 27991,
-      "registered": 26783
+      "volume": 28008,
+      "registered": 26811
     },
     "1.2.643.5.1.13.13.12.2.16.1058": {
-      "volume": 19982,
-      "registered": 18874
+      "volume": 19984,
+      "registered": 18936
     },
     "1.2.643.5.1.13.13.12.2.16.1101": {
-      "volume": 19932,
-      "registered": 19429
+      "volume": 19934,
+      "registered": 19431
     },
     "1.2.643.5.1.13.13.12.2.16.1055": {
       "volume": 13067,
-      "registered": 11752
+      "registered": 11790
     },
     "1.2.643.5.1.13.13.12.2.16.1171": {
-      "volume": 62286,
-      "registered": 59977
+      "volume": 62288,
+      "registered": 60546
     },
     "1.2.643.5.1.13.13.12.2.16.1059": {
-      "volume": 8604,
-      "registered": 7853
+      "volume": 8605,
+      "registered": 7897
     },
     "1.2.643.5.1.13.13.12.2.16.1138": {
-      "volume": 38605,
-      "registered": 37989
+      "volume": 38606,
+      "registered": 38147
     },
     "1.2.643.5.1.13.13.12.2.16.1192": {
-      "volume": 101467,
-      "registered": 98673
+      "volume": 101488,
+      "registered": 98953
     },
     "1.2.643.5.1.13.13.12.2.16.1109": {
-      "volume": 37932,
-      "registered": 34424
+      "volume": 37968,
+      "registered": 34932
     },
     "1.2.643.5.1.13.13.12.2.16.1094": {
-      "volume": 9989,
-      "registered": 9018
+      "volume": 9992,
+      "registered": 9033
     },
     "1.2.643.5.1.13.13.12.2.16.1133": {
       "volume": 15010,
-      "registered": 14179
+      "registered": 14210
     },
     "1.2.643.5.1.13.13.12.2.16.1126": {
-      "volume": 22817,
-      "registered": 21512
+      "volume": 22821,
+      "registered": 21631
     },
     "1.2.643.5.1.13.13.12.2.16.1169": {
-      "volume": 22607,
-      "registered": 21925
+      "volume": 22608,
+      "registered": 21936
     },
     "1.2.643.5.1.13.13.12.2.16.1130": {
-      "volume": 12036,
-      "registered": 11234
+      "volume": 12037,
+      "registered": 11331
     },
     "1.2.643.5.1.13.13.12.2.16.1140": {
-      "volume": 26901,
-      "registered": 25816
+      "volume": 26902,
+      "registered": 25939
     },
     "1.2.643.5.1.13.13.12.2.16.1039": {
       "volume": 8577,
-      "registered": 8314
+      "registered": 8321
     },
     "1.2.643.5.1.13.13.12.2.16.1097": {
-      "volume": 16460,
-      "registered": 15812
+      "volume": 16465,
+      "registered": 15816
     },
     "1.2.643.5.1.13.13.12.2.16.1151": {
-      "volume": 43365,
-      "registered": 39892
+      "volume": 43379,
+      "registered": 40005
     },
     "1.2.643.5.1.13.13.12.2.16.1162": {
-      "volume": 12071,
-      "registered": 11224
+      "volume": 12072,
+      "registered": 11225
     },
     "1.2.643.5.1.13.13.12.2.16.1038": {
-      "volume": 47867,
-      "registered": 46555
+      "volume": 47870,
+      "registered": 46711
     },
     "1.2.643.5.1.13.13.12.2.16.1188": {
-      "volume": 19992,
+      "volume": 19995,
       "registered": 2646
     },
     "1.2.643.5.1.13.13.12.2.16.10323": {
@@ -350,15 +342,15 @@
     },
     "1.2.643.5.1.13.13.12.2.16.1228": {
       "volume": 6916,
-      "registered": 3512
+      "registered": 3513
     },
     "1.2.643.5.1.13.13.12.2.16.1083": {
-      "volume": 1967,
+      "volume": 1968,
       "registered": 453
     },
     "1.2.643.5.1.13.13.12.2.16.1224": {
-      "volume": 8732,
-      "registered": 5532
+      "volume": 8734,
+      "registered": 5571
     },
     "1.2.643.5.1.13.13.12.2.16.12459": {
       "volume": 14172,
@@ -366,182 +358,170 @@
     },
     "1.2.643.5.1.13.13.12.2.16.1229": {
       "volume": 5758,
-      "registered": 5351
+      "registered": 5354
     },
     "1.2.643.5.1.13.13.12.2.16.1190": {
-      "volume": 13862,
-      "registered": 12937
+      "volume": 13892,
+      "registered": 13016
     },
     "1.2.643.5.1.13.13.12.2.16.1231": {
-      "volume": 25353,
-      "registered": 23572
+      "volume": 25376,
+      "registered": 23579
     },
     "1.2.643.5.1.13.13.12.2.16.1197": {
-      "volume": 16407,
-      "registered": 13616
+      "volume": 16419,
+      "registered": 13623
     }
   },
   "hospital": {
     "1.2.643.5.1.13.13.12.2.16.1088": {
-      "volume": 6423,
-      "registered": 5260,
-      "inpatient": 5260,
-      "maternity": 0
-    },
-    "1.2.643.5.1.13.13.12.2.16.1146": {
-      "volume": 4299,
-      "registered": 4036,
-      "inpatient": 4036,
+      "volume": 6424,
+      "registered": 5358,
+      "inpatient": 5358,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1084": {
-      "volume": 12053,
-      "registered": 11579,
-      "inpatient": 11457,
+      "volume": 12063,
+      "registered": 11651,
+      "inpatient": 11529,
       "maternity": 122
     },
     "1.2.643.5.1.13.13.12.2.16.1156": {
-      "volume": 5245,
-      "registered": 5081,
-      "inpatient": 5081,
+      "volume": 5251,
+      "registered": 5098,
+      "inpatient": 5098,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1092": {
-      "volume": 4968,
-      "registered": 4906,
-      "inpatient": 4858,
-      "maternity": 48
+      "volume": 4970,
+      "registered": 4920,
+      "inpatient": 4871,
+      "maternity": 49
     },
     "1.2.643.5.1.13.13.12.2.16.1087": {
-      "volume": 4834,
-      "registered": 4584,
-      "inpatient": 4584,
-      "maternity": 0
-    },
-    "1.2.643.5.1.13.13.12.2.16.1107": {
-      "volume": 1483,
-      "registered": 981,
-      "inpatient": 981,
+      "volume": 4860,
+      "registered": 4642,
+      "inpatient": 4642,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.44921": {
-      "volume": 19344,
-      "registered": 18802,
-      "inpatient": 17103,
+      "volume": 19355,
+      "registered": 18803,
+      "inpatient": 17104,
       "maternity": 1699
     },
     "1.2.643.5.1.13.13.12.2.16.1108": {
-      "volume": 19397,
-      "registered": 18650,
-      "inpatient": 18650,
+      "volume": 25189,
+      "registered": 23823,
+      "inpatient": 23823,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1152": {
-      "volume": 3442,
-      "registered": 3312,
-      "inpatient": 3312,
+      "volume": 3443,
+      "registered": 3319,
+      "inpatient": 3319,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1164": {
-      "volume": 9166,
-      "registered": 8699,
-      "inpatient": 8660,
+      "volume": 9175,
+      "registered": 8733,
+      "inpatient": 8694,
       "maternity": 39
     },
     "1.2.643.5.1.13.13.12.2.16.1078": {
-      "volume": 3706,
+      "volume": 3710,
       "registered": 3442,
       "inpatient": 3442,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1129": {
-      "volume": 6980,
-      "registered": 6784,
-      "inpatient": 6782,
+      "volume": 6982,
+      "registered": 6835,
+      "inpatient": 6833,
       "maternity": 2
     },
     "1.2.643.5.1.13.13.12.2.16.1161": {
-      "volume": 4830,
-      "registered": 4626,
-      "inpatient": 4626,
+      "volume": 4835,
+      "registered": 4648,
+      "inpatient": 4648,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1081": {
-      "volume": 4746,
-      "registered": 4459,
-      "inpatient": 4459,
+      "volume": 4750,
+      "registered": 4527,
+      "inpatient": 4527,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1042": {
-      "volume": 22987,
-      "registered": 22877,
-      "inpatient": 22463,
+      "volume": 22991,
+      "registered": 22931,
+      "inpatient": 22517,
       "maternity": 414
     },
     "1.2.643.5.1.13.13.12.2.16.1120": {
       "volume": 8369,
-      "registered": 7355,
-      "inpatient": 7324,
+      "registered": 7378,
+      "inpatient": 7347,
       "maternity": 31
     },
     "1.2.643.5.1.13.13.12.2.16.1052": {
       "volume": 3856,
-      "registered": 3696,
-      "inpatient": 3696,
+      "registered": 3709,
+      "inpatient": 3709,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1050": {
-      "volume": 5012,
-      "registered": 4563,
-      "inpatient": 4563,
+      "volume": 5014,
+      "registered": 4578,
+      "inpatient": 4578,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1113": {
       "volume": 1394,
-      "registered": 1106,
-      "inpatient": 1106,
+      "registered": 1107,
+      "inpatient": 1107,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.28030": {
-      "volume": 11833,
+      "volume": 11835,
       "registered": 11093,
       "inpatient": 11093,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1136": {
-      "volume": 15912,
-      "registered": 15128,
-      "inpatient": 15128,
+      "volume": 15931,
+      "registered": 15249,
+      "inpatient": 15249,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1163": {
-      "volume": 67853,
-      "registered": 65926,
-      "inpatient": 57516,
-      "maternity": 8410
+      "volume": 67916,
+      "registered": 66249,
+      "inpatient": 57786,
+      "maternity": 8463
     },
     "1.2.643.5.1.13.13.12.2.16.1070": {
-      "volume": 7830,
-      "registered": 7040,
-      "inpatient": 7040,
+      "volume": 7831,
+      "registered": 7088,
+      "inpatient": 7088,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1116": {
-      "volume": 12649,
-      "registered": 11826,
-      "inpatient": 11826,
+      "volume": 12664,
+      "registered": 11932,
+      "inpatient": 11932,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1112": {
-      "volume": 29811,
-      "registered": 28694,
-      "inpatient": 28694,
+      "volume": 29814,
+      "registered": 28893,
+      "inpatient": 28893,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1148": {
-      "volume": 5735,
-      "registered": 5512,
-      "inpatient": 5512,
+      "volume": 5738,
+      "registered": 5533,
+      "inpatient": 5533,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1090": {
@@ -551,15 +531,15 @@
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1074": {
-      "volume": 887,
-      "registered": 782,
-      "inpatient": 782,
+      "volume": 846,
+      "registered": 794,
+      "inpatient": 794,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1080": {
       "volume": 1476,
-      "registered": 1428,
-      "inpatient": 1428,
+      "registered": 1442,
+      "inpatient": 1442,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1178": {
@@ -570,20 +550,20 @@
     },
     "1.2.643.5.1.13.13.12.2.16.1179": {
       "volume": 2612,
-      "registered": 2482,
-      "inpatient": 2482,
+      "registered": 2492,
+      "inpatient": 2492,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1208": {
       "volume": 2313,
-      "registered": 2298,
-      "inpatient": 2298,
+      "registered": 2300,
+      "inpatient": 2300,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1147": {
       "volume": 1823,
-      "registered": 1696,
-      "inpatient": 1696,
+      "registered": 1722,
+      "inpatient": 1722,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1051": {
@@ -600,26 +580,26 @@
     },
     "1.2.643.5.1.13.13.12.2.16.1153": {
       "volume": 1767,
-      "registered": 1678,
-      "inpatient": 1678,
+      "registered": 1695,
+      "inpatient": 1695,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1082": {
-      "volume": 3017,
-      "registered": 2279,
-      "inpatient": 2279,
+      "volume": 3018,
+      "registered": 2303,
+      "inpatient": 2303,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1135": {
       "volume": 10606,
-      "registered": 10047,
-      "inpatient": 10047,
+      "registered": 10112,
+      "inpatient": 10112,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1085": {
-      "volume": 6977,
-      "registered": 6626,
-      "inpatient": 6626,
+      "volume": 6980,
+      "registered": 6633,
+      "inpatient": 6633,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1193": {
@@ -629,15 +609,15 @@
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1202": {
-      "volume": 5070,
-      "registered": 4881,
-      "inpatient": 4881,
+      "volume": 5075,
+      "registered": 4960,
+      "inpatient": 4960,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1123": {
       "volume": 5892,
-      "registered": 5550,
-      "inpatient": 5550,
+      "registered": 5569,
+      "inpatient": 5569,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1182": {
@@ -654,8 +634,8 @@
     },
     "1.2.643.5.1.13.13.12.2.16.1067": {
       "volume": 1505,
-      "registered": 1447,
-      "inpatient": 1447,
+      "registered": 1459,
+      "inpatient": 1459,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1127": {
@@ -666,8 +646,8 @@
     },
     "1.2.643.5.1.13.13.12.2.16.1122": {
       "volume": 596,
-      "registered": 579,
-      "inpatient": 579,
+      "registered": 582,
+      "inpatient": 582,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1089": {
@@ -683,40 +663,40 @@
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1155": {
-      "volume": 43782,
-      "registered": 41459,
-      "inpatient": 41459,
+      "volume": 43798,
+      "registered": 41500,
+      "inpatient": 41500,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1105": {
       "volume": 3976,
-      "registered": 3585,
-      "inpatient": 3585,
+      "registered": 3601,
+      "inpatient": 3601,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1099": {
-      "volume": 1622,
+      "volume": 1629,
       "registered": 1593,
       "inpatient": 1593,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1093": {
-      "volume": 19021,
-      "registered": 18731,
-      "inpatient": 18711,
+      "volume": 19029,
+      "registered": 18803,
+      "inpatient": 18783,
       "maternity": 20
     },
     "1.2.643.5.1.13.13.12.2.16.1072": {
-      "volume": 11414,
-      "registered": 11241,
-      "inpatient": 11240,
+      "volume": 11426,
+      "registered": 11315,
+      "inpatient": 11314,
       "maternity": 1
     },
     "1.2.643.5.1.13.13.12.2.16.1139": {
-      "volume": 33463,
-      "registered": 31656,
-      "inpatient": 31104,
-      "maternity": 552
+      "volume": 33467,
+      "registered": 31785,
+      "inpatient": 31232,
+      "maternity": 553
     },
     "1.2.643.5.1.13.13.12.2.16.1154": {
       "volume": 793,
@@ -725,159 +705,159 @@
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1131": {
-      "volume": 4182,
-      "registered": 4083,
-      "inpatient": 4083,
+      "volume": 4181,
+      "registered": 4092,
+      "inpatient": 4092,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1165": {
       "volume": 5588,
-      "registered": 5187,
-      "inpatient": 5187,
+      "registered": 5205,
+      "inpatient": 5205,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1044": {
-      "volume": 4298,
+      "volume": 4302,
       "registered": 4145,
       "inpatient": 4145,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1065": {
-      "volume": 25964,
-      "registered": 26942,
-      "inpatient": 23056,
-      "maternity": 3886
+      "volume": 25990,
+      "registered": 27057,
+      "inpatient": 23158,
+      "maternity": 3899
     },
     "1.2.643.5.1.13.13.12.2.16.1125": {
-      "volume": 15408,
-      "registered": 13919,
-      "inpatient": 12532,
-      "maternity": 1387
+      "volume": 15415,
+      "registered": 14493,
+      "inpatient": 13103,
+      "maternity": 1390
     },
     "1.2.643.5.1.13.13.12.2.16.1185": {
       "volume": 6875,
-      "registered": 6572,
-      "inpatient": 6572,
+      "registered": 6621,
+      "inpatient": 6621,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1144": {
-      "volume": 8862,
-      "registered": 8675,
-      "inpatient": 8579,
-      "maternity": 96
+      "volume": 8866,
+      "registered": 8718,
+      "inpatient": 8620,
+      "maternity": 98
     },
     "1.2.643.5.1.13.13.12.2.16.1149": {
-      "volume": 5629,
-      "registered": 5271,
-      "inpatient": 5271,
+      "volume": 5630,
+      "registered": 5295,
+      "inpatient": 5295,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1073": {
-      "volume": 16365,
-      "registered": 15876,
-      "inpatient": 15876,
+      "volume": 16366,
+      "registered": 15954,
+      "inpatient": 15954,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1104": {
-      "volume": 9550,
-      "registered": 8985,
-      "inpatient": 8985,
+      "volume": 9552,
+      "registered": 8986,
+      "inpatient": 8986,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1058": {
-      "volume": 5496,
-      "registered": 5211,
-      "inpatient": 5211,
+      "volume": 5501,
+      "registered": 5230,
+      "inpatient": 5230,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1101": {
-      "volume": 4109,
+      "volume": 4117,
       "registered": 3923,
       "inpatient": 3923,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1055": {
-      "volume": 4403,
-      "registered": 3514,
-      "inpatient": 3514,
+      "volume": 4402,
+      "registered": 3539,
+      "inpatient": 3539,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1064": {
       "volume": 13136,
-      "registered": 12505,
-      "inpatient": 12505,
+      "registered": 12560,
+      "inpatient": 12560,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1171": {
-      "volume": 11970,
-      "registered": 12399,
-      "inpatient": 10742,
-      "maternity": 1657
+      "volume": 11989,
+      "registered": 12431,
+      "inpatient": 10765,
+      "maternity": 1666
     },
     "1.2.643.5.1.13.13.12.2.16.1059": {
-      "volume": 3767,
-      "registered": 3408,
-      "inpatient": 3408,
+      "volume": 3766,
+      "registered": 3432,
+      "inpatient": 3432,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1138": {
-      "volume": 8529,
-      "registered": 8208,
-      "inpatient": 8148,
+      "volume": 8528,
+      "registered": 8265,
+      "inpatient": 8205,
       "maternity": 60
     },
     "1.2.643.5.1.13.13.12.2.16.1192": {
-      "volume": 29615,
-      "registered": 28954,
-      "inpatient": 28954,
+      "volume": 29626,
+      "registered": 29043,
+      "inpatient": 29043,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1109": {
-      "volume": 4879,
-      "registered": 4635,
-      "inpatient": 4635,
+      "volume": 4883,
+      "registered": 4661,
+      "inpatient": 4661,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1168": {
-      "volume": 5397,
-      "registered": 5284,
-      "inpatient": 5284,
+      "volume": 5403,
+      "registered": 5313,
+      "inpatient": 5313,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1094": {
-      "volume": 4859,
-      "registered": 3846,
-      "inpatient": 3846,
+      "volume": 4860,
+      "registered": 3883,
+      "inpatient": 3883,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1041": {
-      "volume": 24140,
-      "registered": 23045,
-      "inpatient": 23045,
+      "volume": 24240,
+      "registered": 23226,
+      "inpatient": 23226,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1086": {
       "volume": 2,
-      "registered": 0,
-      "inpatient": 0,
+      "registered": 2,
+      "inpatient": 2,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1046": {
-      "volume": 14259,
-      "registered": 13780,
-      "inpatient": 13780,
+      "volume": 14264,
+      "registered": 13822,
+      "inpatient": 13822,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1063": {
-      "volume": 87550,
-      "registered": 83354,
-      "inpatient": 83354,
+      "volume": 87583,
+      "registered": 83733,
+      "inpatient": 83733,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1049": {
       "volume": 1091,
-      "registered": 1062,
-      "inpatient": 1062,
+      "registered": 1071,
+      "inpatient": 1071,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.9261": {
@@ -887,51 +867,51 @@
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1133": {
-      "volume": 4875,
-      "registered": 4472,
-      "inpatient": 4472,
+      "volume": 4876,
+      "registered": 4500,
+      "inpatient": 4500,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1126": {
-      "volume": 6824,
-      "registered": 6603,
-      "inpatient": 6570,
+      "volume": 6825,
+      "registered": 6614,
+      "inpatient": 6581,
       "maternity": 33
     },
     "1.2.643.5.1.13.13.12.2.16.1169": {
-      "volume": 6762,
-      "registered": 6518,
-      "inpatient": 6492,
+      "volume": 6765,
+      "registered": 6566,
+      "inpatient": 6540,
       "maternity": 26
     },
     "1.2.643.5.1.13.13.12.2.16.1130": {
       "volume": 5130,
-      "registered": 4960,
-      "inpatient": 4960,
+      "registered": 4968,
+      "inpatient": 4968,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1140": {
       "volume": 4167,
-      "registered": 3983,
-      "inpatient": 3983,
+      "registered": 4008,
+      "inpatient": 4008,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1039": {
       "volume": 2942,
-      "registered": 2789,
-      "inpatient": 2789,
+      "registered": 2806,
+      "inpatient": 2806,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1097": {
       "volume": 4200,
-      "registered": 3722,
-      "inpatient": 3721,
+      "registered": 3739,
+      "inpatient": 3738,
       "maternity": 1
     },
     "1.2.643.5.1.13.13.12.2.16.1151": {
       "volume": 15298,
-      "registered": 14043,
-      "inpatient": 14043,
+      "registered": 14072,
+      "inpatient": 14072,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1162": {
@@ -941,15 +921,15 @@
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1038": {
-      "volume": 18663,
-      "registered": 17817,
-      "inpatient": 17563,
-      "maternity": 254
+      "volume": 18672,
+      "registered": 17879,
+      "inpatient": 17622,
+      "maternity": 257
     },
     "1.2.643.5.1.13.13.12.2.16.1040": {
-      "volume": 22999,
-      "registered": 22176,
-      "inpatient": 22176,
+      "volume": 23007,
+      "registered": 22317,
+      "inpatient": 22317,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1061": {
@@ -983,7 +963,7 @@
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1188": {
-      "volume": 828,
+      "volume": 884,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
@@ -995,7 +975,7 @@
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.21634": {
-      "volume": 96,
+      "volume": 97,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
@@ -1025,7 +1005,7 @@
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.20953": {
-      "volume": 257,
+      "volume": 262,
       "registered": 0,
       "inpatient": 0,
       "maternity": 0
@@ -1091,31 +1071,31 @@
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1056": {
-      "volume": 15477,
-      "registered": 14945,
-      "inpatient": 14945,
+      "volume": 15482,
+      "registered": 14997,
+      "inpatient": 14997,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1231": {
-      "volume": 21644,
-      "registered": 21696,
-      "inpatient": 20400,
+      "volume": 21667,
+      "registered": 21699,
+      "inpatient": 20403,
       "maternity": 1296
     },
     "1.2.643.5.1.13.13.12.2.16.9665": {
       "volume": 1517,
-      "registered": 1455,
-      "inpatient": 1455,
+      "registered": 1460,
+      "inpatient": 1460,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.9622": {
       "volume": 1232,
-      "registered": 1199,
-      "inpatient": 1199,
+      "registered": 1202,
+      "inpatient": 1202,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.9641": {
-      "volume": 1891,
+      "volume": 1897,
       "registered": 1839,
       "inpatient": 1839,
       "maternity": 0
@@ -1134,14 +1114,14 @@
     },
     "1.2.643.5.1.13.13.12.2.16.9258": {
       "volume": 142,
-      "registered": 136,
-      "inpatient": 136,
+      "registered": 137,
+      "inpatient": 137,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.9259": {
       "volume": 117,
-      "registered": 101,
-      "inpatient": 101,
+      "registered": 107,
+      "inpatient": 107,
       "maternity": 0
     },
     "1.2.643.5.1.13.13.12.2.16.9667": {
@@ -1165,490 +1145,490 @@
   },
   "ambulatoryCase": {
     "1.2.643.5.1.13.13.12.2.16.1088": {
-      "volume": 159441,
-      "registered": 146566
+      "volume": 160507,
+      "registered": 149043
     },
     "1.2.643.5.1.13.13.12.2.16.1084": {
-      "volume": 302389,
-      "registered": 288415
+      "volume": 304270,
+      "registered": 291040
     },
     "1.2.643.5.1.13.13.12.2.16.1156": {
-      "volume": 146256,
-      "registered": 135749
+      "volume": 146224,
+      "registered": 137853
     },
     "1.2.643.5.1.13.13.12.2.16.1092": {
-      "volume": 157523,
-      "registered": 154207
+      "volume": 157649,
+      "registered": 155101
     },
     "1.2.643.5.1.13.13.12.2.16.1087": {
-      "volume": 96746,
-      "registered": 88658
+      "volume": 99614,
+      "registered": 91946
     },
     "1.2.643.5.1.13.13.12.2.16.44921": {
-      "volume": 106587,
-      "registered": 97958
+      "volume": 108483,
+      "registered": 98093
     },
     "1.2.643.5.1.13.13.12.2.16.1108": {
-      "volume": 662597,
-      "registered": 611200
+      "volume": 674406,
+      "registered": 626102
     },
     "1.2.643.5.1.13.13.12.2.16.1152": {
-      "volume": 110047,
-      "registered": 106768
+      "volume": 110757,
+      "registered": 107956
     },
     "1.2.643.5.1.13.13.12.2.16.1164": {
-      "volume": 151614,
-      "registered": 141218
+      "volume": 151014,
+      "registered": 142583
     },
     "1.2.643.5.1.13.13.12.2.16.1078": {
-      "volume": 87136,
-      "registered": 80052
+      "volume": 88069,
+      "registered": 82628
     },
     "1.2.643.5.1.13.13.12.2.16.1129": {
-      "volume": 157454,
-      "registered": 150100
+      "volume": 158386,
+      "registered": 152306
     },
     "1.2.643.5.1.13.13.12.2.16.1161": {
-      "volume": 100204,
-      "registered": 91148
+      "volume": 101104,
+      "registered": 92794
     },
     "1.2.643.5.1.13.13.12.2.16.1081": {
-      "volume": 147669,
-      "registered": 143775
+      "volume": 149551,
+      "registered": 145680
     },
     "1.2.643.5.1.13.13.12.2.16.1042": {
-      "volume": 323666,
-      "registered": 315649
+      "volume": 326524,
+      "registered": 319477
     },
     "1.2.643.5.1.13.13.12.2.16.1120": {
-      "volume": 190759,
-      "registered": 185140
+      "volume": 193174,
+      "registered": 188137
     },
     "1.2.643.5.1.13.13.12.2.16.1052": {
-      "volume": 68639,
-      "registered": 65975
+      "volume": 69821,
+      "registered": 66881
     },
     "1.2.643.5.1.13.13.12.2.16.1050": {
-      "volume": 204885,
-      "registered": 186435
+      "volume": 205291,
+      "registered": 188763
     },
     "1.2.643.5.1.13.13.12.2.16.1113": {
-      "volume": 235748,
-      "registered": 220096
+      "volume": 238064,
+      "registered": 223427
     },
     "1.2.643.5.1.13.13.12.2.16.28030": {
-      "volume": 193822,
-      "registered": 167524
+      "volume": 197476,
+      "registered": 167806
     },
     "1.2.643.5.1.13.13.12.2.16.1136": {
-      "volume": 245795,
-      "registered": 234953
+      "volume": 250430,
+      "registered": 239138
     },
     "1.2.643.5.1.13.13.12.2.16.1163": {
-      "volume": 449490,
-      "registered": 431913
+      "volume": 451373,
+      "registered": 434095
     },
     "1.2.643.5.1.13.13.12.2.16.1070": {
-      "volume": 123738,
-      "registered": 95277
+      "volume": 124536,
+      "registered": 96871
     },
     "1.2.643.5.1.13.13.12.2.16.1116": {
-      "volume": 84942,
-      "registered": 79287
+      "volume": 84985,
+      "registered": 79368
     },
     "1.2.643.5.1.13.13.12.2.16.1112": {
-      "volume": 221434,
-      "registered": 207111
+      "volume": 221056,
+      "registered": 209843
     },
     "1.2.643.5.1.13.13.12.2.16.1148": {
-      "volume": 151189,
-      "registered": 146688
+      "volume": 150638,
+      "registered": 148173
     },
     "1.2.643.5.1.13.13.12.2.16.1090": {
-      "volume": 103028,
-      "registered": 94332
+      "volume": 102704,
+      "registered": 96545
     },
     "1.2.643.5.1.13.13.12.2.16.1074": {
-      "volume": 298583,
-      "registered": 285157
+      "volume": 304108,
+      "registered": 291628
     },
     "1.2.643.5.1.13.13.12.2.16.1080": {
-      "volume": 236822,
-      "registered": 207324
+      "volume": 243003,
+      "registered": 213832
     },
     "1.2.643.5.1.13.13.12.2.16.1178": {
-      "volume": 311722,
-      "registered": 277767
+      "volume": 310345,
+      "registered": 282169
     },
     "1.2.643.5.1.13.13.12.2.16.1179": {
-      "volume": 203400,
-      "registered": 193017
+      "volume": 206399,
+      "registered": 196735
     },
     "1.2.643.5.1.13.13.12.2.16.1208": {
-      "volume": 169568,
-      "registered": 149761
+      "volume": 169481,
+      "registered": 149739
     },
     "1.2.643.5.1.13.13.12.2.16.1147": {
-      "volume": 138188,
-      "registered": 124520
+      "volume": 142132,
+      "registered": 126299
     },
     "1.2.643.5.1.13.13.12.2.16.1051": {
-      "volume": 203826,
-      "registered": 175735
+      "volume": 206985,
+      "registered": 179707
     },
     "1.2.643.5.1.13.13.12.2.16.1115": {
-      "volume": 195111,
-      "registered": 173816
+      "volume": 199392,
+      "registered": 174708
     },
     "1.2.643.5.1.13.13.12.2.16.1153": {
-      "volume": 117648,
-      "registered": 113915
+      "volume": 118870,
+      "registered": 115474
     },
     "1.2.643.5.1.13.13.12.2.16.1082": {
-      "volume": 198009,
-      "registered": 181127
+      "volume": 205102,
+      "registered": 185664
     },
     "1.2.643.5.1.13.13.12.2.16.1135": {
-      "volume": 129357,
-      "registered": 117470
+      "volume": 132224,
+      "registered": 119220
     },
     "1.2.643.5.1.13.13.12.2.16.1085": {
-      "volume": 87256,
-      "registered": 85772
+      "volume": 88889,
+      "registered": 86866
     },
     "1.2.643.5.1.13.13.12.2.16.1193": {
-      "volume": 144002,
-      "registered": 137325
+      "volume": 146215,
+      "registered": 140245
     },
     "1.2.643.5.1.13.13.12.2.16.1199": {
-      "volume": 182297,
-      "registered": 166902
+      "volume": 182214,
+      "registered": 168069
     },
     "1.2.643.5.1.13.13.12.2.16.1202": {
-      "volume": 184,
+      "volume": 186,
       "registered": 184
     },
     "1.2.643.5.1.13.13.12.2.16.1123": {
-      "volume": 132534,
-      "registered": 124338
+      "volume": 141643,
+      "registered": 130794
     },
     "1.2.643.5.1.13.13.12.2.16.1200": {
-      "volume": 163050,
-      "registered": 157830
+      "volume": 166098,
+      "registered": 160704
     },
     "1.2.643.5.1.13.13.12.2.16.1182": {
-      "volume": 126474,
-      "registered": 123127
+      "volume": 127485,
+      "registered": 124718
     },
     "1.2.643.5.1.13.13.12.2.16.1045": {
-      "volume": 141109,
-      "registered": 138620
+      "volume": 145215,
+      "registered": 142539
     },
     "1.2.643.5.1.13.13.12.2.16.1067": {
-      "volume": 135742,
-      "registered": 123894
+      "volume": 137395,
+      "registered": 125647
     },
     "1.2.643.5.1.13.13.12.2.16.1127": {
-      "volume": 176647,
-      "registered": 160769
+      "volume": 178719,
+      "registered": 164290
     },
     "1.2.643.5.1.13.13.12.2.16.1122": {
-      "volume": 182032,
-      "registered": 178887
+      "volume": 181997,
+      "registered": 180929
     },
     "1.2.643.5.1.13.13.12.2.16.1089": {
-      "volume": 157126,
-      "registered": 150957
+      "volume": 162106,
+      "registered": 152788
     },
     "1.2.643.5.1.13.13.12.2.16.1066": {
-      "volume": 108212,
-      "registered": 102506
+      "volume": 108185,
+      "registered": 102607
     },
     "1.2.643.5.1.13.13.12.2.16.1060": {
-      "volume": 26262,
-      "registered": 25978
+      "volume": 26237,
+      "registered": 25999
     },
     "1.2.643.5.1.13.13.12.2.16.1167": {
-      "volume": 123787,
-      "registered": 122516
+      "volume": 123732,
+      "registered": 122463
     },
     "1.2.643.5.1.13.13.12.2.16.1150": {
-      "volume": 40706,
-      "registered": 39924
+      "volume": 40266,
+      "registered": 39605
     },
     "1.2.643.5.1.13.13.12.2.16.1155": {
-      "volume": 291199,
-      "registered": 276928
+      "volume": 295466,
+      "registered": 282139
     },
     "1.2.643.5.1.13.13.12.2.16.1105": {
-      "volume": 104712,
-      "registered": 92859
+      "volume": 105317,
+      "registered": 94254
     },
     "1.2.643.5.1.13.13.12.2.16.1093": {
-      "volume": 394340,
-      "registered": 384126
+      "volume": 399145,
+      "registered": 390673
     },
     "1.2.643.5.1.13.13.12.2.16.1072": {
-      "volume": 205110,
-      "registered": 200352
+      "volume": 208593,
+      "registered": 203688
     },
     "1.2.643.5.1.13.13.12.2.16.1139": {
-      "volume": 698048,
-      "registered": 664690
+      "volume": 704424,
+      "registered": 673162
     },
     "1.2.643.5.1.13.13.12.2.16.1154": {
-      "volume": 25672,
-      "registered": 22830
+      "volume": 26063,
+      "registered": 23097
     },
     "1.2.643.5.1.13.13.12.2.16.1131": {
-      "volume": 91122,
-      "registered": 89315
+      "volume": 91774,
+      "registered": 90181
     },
     "1.2.643.5.1.13.13.12.2.16.1165": {
-      "volume": 108238,
-      "registered": 105396
+      "volume": 108187,
+      "registered": 105676
     },
     "1.2.643.5.1.13.13.12.2.16.1044": {
-      "volume": 86443,
-      "registered": 84420
+      "volume": 87302,
+      "registered": 85577
     },
     "1.2.643.5.1.13.13.12.2.16.1065": {
-      "volume": 148096,
-      "registered": 144804
+      "volume": 147812,
+      "registered": 144805
     },
     "1.2.643.5.1.13.13.12.2.16.1125": {
-      "volume": 103692,
-      "registered": 90164
+      "volume": 104958,
+      "registered": 91692
     },
     "1.2.643.5.1.13.13.12.2.16.1185": {
-      "volume": 229002,
-      "registered": 218682
+      "volume": 234265,
+      "registered": 223951
     },
     "1.2.643.5.1.13.13.12.2.16.1144": {
-      "volume": 252364,
-      "registered": 249159
+      "volume": 255566,
+      "registered": 252741
     },
     "1.2.643.5.1.13.13.12.2.16.1149": {
-      "volume": 233110,
-      "registered": 215315
+      "volume": 244634,
+      "registered": 219135
     },
     "1.2.643.5.1.13.13.12.2.16.1073": {
-      "volume": 298008,
-      "registered": 283892
+      "volume": 302840,
+      "registered": 289699
     },
     "1.2.643.5.1.13.13.12.2.16.1104": {
-      "volume": 211213,
-      "registered": 195867
+      "volume": 215193,
+      "registered": 203116
     },
     "1.2.643.5.1.13.13.12.2.16.1079": {
       "volume": 104,
-      "registered": 88
+      "registered": 104
     },
     "1.2.643.5.1.13.13.12.2.16.1058": {
-      "volume": 150911,
-      "registered": 143225
+      "volume": 150845,
+      "registered": 144381
     },
     "1.2.643.5.1.13.13.12.2.16.1101": {
-      "volume": 140902,
-      "registered": 134572
+      "volume": 142859,
+      "registered": 136230
     },
     "1.2.643.5.1.13.13.12.2.16.1055": {
-      "volume": 86164,
-      "registered": 83022
+      "volume": 90580,
+      "registered": 86263
     },
     "1.2.643.5.1.13.13.12.2.16.1064": {
       "volume": 242,
       "registered": 238
     },
     "1.2.643.5.1.13.13.12.2.16.1171": {
-      "volume": 322499,
-      "registered": 317169
+      "volume": 330754,
+      "registered": 324274
     },
     "1.2.643.5.1.13.13.12.2.16.1059": {
-      "volume": 78335,
-      "registered": 69047
+      "volume": 79230,
+      "registered": 70010
     },
     "1.2.643.5.1.13.13.12.2.16.1138": {
-      "volume": 219214,
-      "registered": 217305
+      "volume": 223384,
+      "registered": 220596
     },
     "1.2.643.5.1.13.13.12.2.16.1192": {
-      "volume": 444980,
-      "registered": 426704
+      "volume": 451303,
+      "registered": 431853
     },
     "1.2.643.5.1.13.13.12.2.16.1109": {
-      "volume": 230254,
-      "registered": 218748
+      "volume": 231284,
+      "registered": 219908
     },
     "1.2.643.5.1.13.13.12.2.16.1168": {
-      "volume": 64575,
-      "registered": 57987
+      "volume": 65233,
+      "registered": 58575
     },
     "1.2.643.5.1.13.13.12.2.16.1094": {
-      "volume": 116213,
-      "registered": 107134
+      "volume": 118749,
+      "registered": 109993
     },
     "1.2.643.5.1.13.13.12.2.16.1041": {
-      "volume": 13320,
-      "registered": 12859
+      "volume": 13661,
+      "registered": 13129
     },
     "1.2.643.5.1.13.13.12.2.16.1046": {
-      "volume": 65572,
-      "registered": 62430
+      "volume": 66135,
+      "registered": 63155
     },
     "1.2.643.5.1.13.13.12.2.16.1063": {
-      "volume": 244539,
-      "registered": 234643
+      "volume": 249668,
+      "registered": 239181
     },
     "1.2.643.5.1.13.13.12.2.16.1049": {
-      "volume": 52126,
-      "registered": 51489
+      "volume": 52047,
+      "registered": 51411
     },
     "1.2.643.5.1.13.13.12.2.16.1121": {
-      "volume": 61543,
-      "registered": 60302
+      "volume": 61883,
+      "registered": 60710
     },
     "1.2.643.5.1.13.13.12.2.16.1096": {
-      "volume": 7668,
-      "registered": 7345
+      "volume": 7963,
+      "registered": 7605
     },
     "1.2.643.5.1.13.13.12.2.16.1133": {
-      "volume": 164375,
-      "registered": 158330
+      "volume": 165631,
+      "registered": 160317
     },
     "1.2.643.5.1.13.13.12.2.16.1126": {
-      "volume": 138820,
-      "registered": 135456
+      "volume": 142089,
+      "registered": 137713
     },
     "1.2.643.5.1.13.13.12.2.16.1169": {
-      "volume": 163573,
-      "registered": 158727
+      "volume": 163530,
+      "registered": 159844
     },
     "1.2.643.5.1.13.13.12.2.16.1110": {
-      "volume": 25294,
-      "registered": 24146
+      "volume": 25288,
+      "registered": 24377
     },
     "1.2.643.5.1.13.13.12.2.16.1048": {
-      "volume": 69165,
-      "registered": 64386
+      "volume": 69926,
+      "registered": 65394
     },
     "1.2.643.5.1.13.13.12.2.16.1062": {
-      "volume": 66535,
-      "registered": 64768
+      "volume": 66496,
+      "registered": 64740
     },
     "1.2.643.5.1.13.13.12.2.16.1130": {
-      "volume": 123683,
-      "registered": 119517
+      "volume": 123828,
+      "registered": 120593
     },
     "1.2.643.5.1.13.13.12.2.16.1140": {
-      "volume": 196839,
-      "registered": 189594
+      "volume": 200880,
+      "registered": 193246
     },
     "1.2.643.5.1.13.13.12.2.16.1039": {
-      "volume": 85040,
-      "registered": 82111
+      "volume": 86514,
+      "registered": 83038
     },
     "1.2.643.5.1.13.13.12.2.16.1097": {
-      "volume": 106511,
-      "registered": 101809
+      "volume": 107323,
+      "registered": 103122
     },
     "1.2.643.5.1.13.13.12.2.16.1151": {
-      "volume": 251393,
-      "registered": 227577
+      "volume": 254734,
+      "registered": 230945
     },
     "1.2.643.5.1.13.13.12.2.16.1162": {
-      "volume": 83959,
-      "registered": 80399
+      "volume": 85773,
+      "registered": 81521
     },
     "1.2.643.5.1.13.13.12.2.16.1038": {
-      "volume": 292478,
-      "registered": 282631
+      "volume": 296317,
+      "registered": 286489
     },
     "1.2.643.5.1.13.13.12.2.16.1040": {
       "volume": 1186,
       "registered": 1175
     },
     "1.2.643.5.1.13.13.12.2.16.1061": {
-      "volume": 12735,
-      "registered": 11990
+      "volume": 13674,
+      "registered": 12425
     },
     "1.2.643.5.1.13.13.12.2.16.1188": {
-      "volume": 84832,
-      "registered": 7342
+      "volume": 87409,
+      "registered": 7356
     },
     "1.2.643.5.1.13.13.12.2.16.1227": {
-      "volume": 15276,
-      "registered": 47
+      "volume": 16103,
+      "registered": 65
     },
     "1.2.643.5.1.13.13.12.2.16.1083": {
-      "volume": 3889,
-      "registered": 1113
+      "volume": 3943,
+      "registered": 1190
     },
     "1.2.643.5.1.13.13.12.2.16.1224": {
-      "volume": 29825,
-      "registered": 6730
+      "volume": 30842,
+      "registered": 6785
     },
     "1.2.643.5.1.13.13.12.2.16.13098": {
       "volume": 201,
-      "registered": 55
+      "registered": 60
     },
     "1.2.643.5.1.13.13.12.2.16.12459": {
-      "volume": 50137,
+      "volume": 47680,
       "registered": 1481
     },
     "1.2.643.5.1.13.13.12.2.16.1190": {
-      "volume": 46890,
-      "registered": 32560
+      "volume": 47624,
+      "registered": 33102
     },
     "1.2.643.5.1.13.13.12.2.16.1056": {
-      "volume": 210944,
-      "registered": 209961
+      "volume": 210596,
+      "registered": 209686
     },
     "1.2.643.5.1.13.13.12.2.16.1231": {
-      "volume": 152873,
-      "registered": 145460
+      "volume": 160148,
+      "registered": 151523
     },
     "1.2.643.5.1.13.13.12.2.16.9665": {
-      "volume": 19803,
-      "registered": 18485
+      "volume": 20200,
+      "registered": 18646
     },
     "1.2.643.5.1.13.13.12.2.16.9622": {
-      "volume": 22883,
-      "registered": 22774
+      "volume": 23233,
+      "registered": 23010
     },
     "1.2.643.5.1.13.13.12.2.16.9641": {
-      "volume": 27612,
-      "registered": 26624
+      "volume": 27560,
+      "registered": 26605
     },
     "1.2.643.5.1.13.13.12.2.16.9255": {
-      "volume": 9631,
-      "registered": 9156
+      "volume": 10445,
+      "registered": 9597
     },
     "1.2.643.5.1.13.13.12.2.16.9256": {
-      "volume": 3919,
-      "registered": 3464
+      "volume": 3909,
+      "registered": 3455
     },
     "1.2.643.5.1.13.13.12.2.16.9259": {
-      "volume": 3113,
-      "registered": 2884
+      "volume": 3103,
+      "registered": 3003
     },
     "1.2.643.5.1.13.13.12.2.16.9667": {
-      "volume": 19307,
-      "registered": 18223
+      "volume": 19486,
+      "registered": 18597
     },
     "1.2.643.5.1.13.13.12.2.16.9257": {
-      "volume": 10319,
-      "registered": 10220
+      "volume": 11046,
+      "registered": 10861
     },
     "1.2.643.5.1.13.13.12.2.16.1197": {
-      "volume": 61699,
-      "registered": 57021
+      "volume": 63488,
+      "registered": 58088
     }
   },
   "egpu": {
     "1.2.643.5.1.13.13.12.2.16.28030": {
-      "volume": 1913,
-      "registered": 1913
+      "volume": 1918,
+      "registered": 1916
     },
     "1.2.643.5.1.13.13.12.2.16.44921": {
       "volume": 20,
@@ -1719,24 +1699,16 @@
       "registered": 384
     },
     "1.2.643.5.1.13.13.12.2.16.1108": {
-      "volume": 1046,
-      "registered": 1044
-    },
-    "1.2.643.5.1.13.13.12.2.16.1146": {
-      "volume": 266,
-      "registered": 266
-    },
-    "1.2.643.5.1.13.13.12.2.16.1107": {
-      "volume": 730,
-      "registered": 730
+      "volume": 2042,
+      "registered": 2040
     },
     "1.2.643.5.1.13.13.12.2.16.1042": {
       "volume": 376,
       "registered": 376
     },
     "1.2.643.5.1.13.13.12.2.16.1093": {
-      "volume": 889,
-      "registered": 889
+      "volume": 890,
+      "registered": 890
     },
     "1.2.643.5.1.13.13.12.2.16.1139": {
       "volume": 1042,
@@ -1808,7 +1780,7 @@
     },
     "1.2.643.5.1.13.13.12.2.16.1050": {
       "volume": 877,
-      "registered": 874
+      "registered": 877
     },
     "1.2.643.5.1.13.13.12.2.16.1105": {
       "volume": 37,
@@ -1868,7 +1840,7 @@
     },
     "1.2.643.5.1.13.13.12.2.16.1169": {
       "volume": 278,
-      "registered": 270
+      "registered": 278
     },
     "1.2.643.5.1.13.13.12.2.16.1130": {
       "volume": 217,
@@ -1895,11 +1867,11 @@
       "registered": 1363
     },
     "1.2.643.5.1.13.13.12.2.16.1123": {
-      "volume": 314,
-      "registered": 279
+      "volume": 363,
+      "registered": 363
     },
     "1.2.643.5.1.13.13.12.2.16.1227": {
-      "volume": 15,
+      "volume": 16,
       "registered": 0
     },
     "1.2.643.5.1.13.13.12.2.16.1153": {
@@ -1911,8 +1883,8 @@
       "registered": 465
     },
     "1.2.643.5.1.13.13.12.2.16.1185": {
-      "volume": 291,
-      "registered": 291
+      "volume": 292,
+      "registered": 292
     },
     "1.2.643.5.1.13.13.12.2.16.1122": {
       "volume": 425,
@@ -1923,16 +1895,16 @@
       "registered": 49
     },
     "1.2.643.5.1.13.13.12.2.16.1136": {
-      "volume": 2177,
-      "registered": 2177
+      "volume": 2178,
+      "registered": 2178
     },
     "1.2.643.5.1.13.13.12.2.16.1148": {
       "volume": 173,
       "registered": 173
     },
     "1.2.643.5.1.13.13.12.2.16.1163": {
-      "volume": 4497,
-      "registered": 4497
+      "volume": 4501,
+      "registered": 4501
     },
     "1.2.643.5.1.13.13.12.2.16.1074": {
       "volume": 2983,
@@ -1951,15 +1923,15 @@
       "registered": 701
     },
     "1.2.643.5.1.13.13.12.2.16.1151": {
-      "volume": 3489,
+      "volume": 3491,
       "registered": 3489
     },
     "1.2.643.5.1.13.13.12.2.16.1080": {
-      "volume": 3028,
-      "registered": 3028
+      "volume": 3029,
+      "registered": 3029
     },
     "1.2.643.5.1.13.13.12.2.16.1178": {
-      "volume": 3058,
+      "volume": 3060,
       "registered": 3055
     },
     "1.2.643.5.1.13.13.12.2.16.1179": {
@@ -1979,14 +1951,14 @@
       "registered": 702
     },
     "1.2.643.5.1.13.13.12.2.16.1082": {
-      "volume": 2300,
+      "volume": 2301,
       "registered": 2300
     }
   },
   "egpu2days": {
     "1.2.643.5.1.13.13.12.2.16.28030": {
-      "volume": 1913,
-      "registered": 1903
+      "volume": 1918,
+      "registered": 1908
     },
     "1.2.643.5.1.13.13.12.2.16.44921": {
       "volume": 20,
@@ -2057,24 +2029,16 @@
       "registered": 288
     },
     "1.2.643.5.1.13.13.12.2.16.1108": {
-      "volume": 1046,
-      "registered": 1015
-    },
-    "1.2.643.5.1.13.13.12.2.16.1146": {
-      "volume": 266,
-      "registered": 66
-    },
-    "1.2.643.5.1.13.13.12.2.16.1107": {
-      "volume": 730,
-      "registered": 191
+      "volume": 2042,
+      "registered": 1272
     },
     "1.2.643.5.1.13.13.12.2.16.1042": {
       "volume": 376,
       "registered": 346
     },
     "1.2.643.5.1.13.13.12.2.16.1093": {
-      "volume": 889,
-      "registered": 830
+      "volume": 890,
+      "registered": 831
     },
     "1.2.643.5.1.13.13.12.2.16.1139": {
       "volume": 1042,
@@ -2233,12 +2197,12 @@
       "registered": 860
     },
     "1.2.643.5.1.13.13.12.2.16.1123": {
-      "volume": 314,
-      "registered": 137
+      "volume": 363,
+      "registered": 186
     },
     "1.2.643.5.1.13.13.12.2.16.1227": {
-      "volume": 15,
-      "registered": 0
+      "volume": 16,
+      "registered": 1
     },
     "1.2.643.5.1.13.13.12.2.16.1153": {
       "volume": 71,
@@ -2249,8 +2213,8 @@
       "registered": 435
     },
     "1.2.643.5.1.13.13.12.2.16.1185": {
-      "volume": 291,
-      "registered": 24
+      "volume": 292,
+      "registered": 25
     },
     "1.2.643.5.1.13.13.12.2.16.1122": {
       "volume": 425,
@@ -2261,16 +2225,16 @@
       "registered": 39
     },
     "1.2.643.5.1.13.13.12.2.16.1136": {
-      "volume": 2177,
-      "registered": 2143
+      "volume": 2178,
+      "registered": 2144
     },
     "1.2.643.5.1.13.13.12.2.16.1148": {
       "volume": 173,
       "registered": 150
     },
     "1.2.643.5.1.13.13.12.2.16.1163": {
-      "volume": 4497,
-      "registered": 4443
+      "volume": 4501,
+      "registered": 4447
     },
     "1.2.643.5.1.13.13.12.2.16.1074": {
       "volume": 2983,
@@ -2289,16 +2253,16 @@
       "registered": 657
     },
     "1.2.643.5.1.13.13.12.2.16.1151": {
-      "volume": 3489,
-      "registered": 3185
+      "volume": 3491,
+      "registered": 3187
     },
     "1.2.643.5.1.13.13.12.2.16.1080": {
-      "volume": 3028,
-      "registered": 2831
+      "volume": 3029,
+      "registered": 2832
     },
     "1.2.643.5.1.13.13.12.2.16.1178": {
-      "volume": 3058,
-      "registered": 2810
+      "volume": 3060,
+      "registered": 2812
     },
     "1.2.643.5.1.13.13.12.2.16.1179": {
       "volume": 5546,
@@ -2317,8 +2281,8 @@
       "registered": 467
     },
     "1.2.643.5.1.13.13.12.2.16.1082": {
-      "volume": 2300,
-      "registered": 1850
+      "volume": 2301,
+      "registered": 1851
     }
   },
   "tvspStationary": {
@@ -2881,8 +2845,8 @@
       "registered": 9
     },
     "1.2.643.5.1.13.13.12.2.16.1066": {
-      "volume": 2,
-      "registered": 2
+      "volume": 1,
+      "registered": 1
     },
     "1.2.643.5.1.13.13.12.2.16.1060": {
       "volume": 3,
@@ -2961,7 +2925,7 @@
       "registered": 3
     },
     "1.2.643.5.1.13.13.12.2.16.1079": {
-      "volume": 3,
+      "volume": 2,
       "registered": 2
     },
     "1.2.643.5.1.13.13.12.2.16.1059": {
@@ -3002,7 +2966,7 @@
     },
     "1.2.643.5.1.13.13.12.2.16.1056": {
       "volume": 23,
-      "registered": 22
+      "registered": 23
     },
     "1.2.643.5.1.13.13.12.2.16.1049": {
       "volume": 5,
