@@ -331,6 +331,14 @@ const federalControl = {
     ...row, ...semdOperationalLinkedFacts.patches[row.id],
     // The historical federal assessment is never overwritten by the regional snapshot.
     status: row.status,
+    // The production snapshot is operational evidence only. The agreement names the test environment.
+    ...(row.id === "7" && /РЭМД/iu.test(row.name) ? {
+      regionalFact: "Нет данных",
+      regionalPeriod: testRemdRaw.period ?? "Период тестового РЭМД не подтверждён",
+      regionalManualStatus: "reference",
+      status: "Нет расчёта",
+      sourceNote: "Федеральный критерий: успешная регистрация от ГИСЗ субъекта с прохождением ФЛК в тестовом РЭМД, не менее 100 документов каждого из 6 видов. Полная сопоставимая тестовая выгрузка отсутствует. Промышленный срез показан отдельно в таблице и не подтверждает тестовый результат.",
+    } : {}),
   })),
 } as FederalControlData;
 const mvdAgreementMetrics = federalControl.agreement
@@ -2869,6 +2877,9 @@ function assessFederalPlan(row: FederalControlRow, regionalOverride?: Indicator,
       : "Сопоставимый региональный расчёт по методике показателя не представлен",
     volume: null, shortage: null, warning,
   });
+  if (row.id === "7" && /РЭМД/iu.test(row.name) && manual === "reference") {
+    return { ...otherwise("Нет данных"), zone: "reference", deviation: "Нет подтверждённого тестового среза" };
+  }
   if (federalReferenceOnly(row) || (manual === "reference" && !preliminary)) {
     return otherwise(federalReferenceOnly(row) ? row.regionalFact || "—" : "—");
   }
