@@ -24,8 +24,8 @@ test('every noncomponent federal card resolves to an existing indicator or its o
   assert.equal(control.agreement.find(x => x.id === '9').regionalManualStatus, 'achieved');
   assert.equal(count, 69);
   assert.equal(catalog.length, 43);
-  assert.equal(catalog.filter(x => x.row.regionalFact).length, 30);
-  assert.equal(catalog.filter(x => !x.row.regionalFact).length, 13);
+  assert.equal(catalog.filter(x => x.row.regionalFact).length, 31);
+  assert.equal(catalog.filter(x => !x.row.regionalFact).length, 12);
 });
 
 test('source numbering collisions stay separate and invalid regional ids fall back safely', () => {
