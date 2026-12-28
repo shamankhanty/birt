@@ -10,6 +10,21 @@ const mo = read("app/mo-data.json");
 const volume = read("app/egpu-attachment-volume-snapshots.json");
 const details = read("app/mo-detail-oids.json");
 
+test("20–27 December attachment comparison uses only source OIDs", () => {
+  const result = buildAttachmentMoInflow(mo.egpu, volume);
+  assert.ok(result);
+  assert.equal(result.previousDate, "20.12.2026");
+  assert.equal(result.currentDate, "27.12.2026");
+  assert.equal(result.organizations, 82);
+  assert.equal(result.count, 2497);
+  assert.deepEqual(result, buildAttachmentMoInflow(mo.egpu2days, volume));
+  for (const suffix of [".1107", ".1146"]) {
+    const row = mo.egpu.rows.find(r => r.oid.endsWith(suffix));
+    assert.ok(row);
+    assert.equal(result.byOid[row.oid], undefined);
+  }
+});
+
 test("latest per-MO EPGU denominators reconcile exactly to the republic totals", () => {
   if (mo.egpu.comparisonNote) {
     assert.equal(buildAttachmentMoInflow(mo.egpu, volume), null);
