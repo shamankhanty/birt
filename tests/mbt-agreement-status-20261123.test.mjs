@@ -9,7 +9,9 @@ const rows = new Map(control.agreement.map((row) => [row.id, row]));
 
 test("MBT independently counted indicators keep the agreed perimeter and contract categories", () => {
   assert.equal(control.agreement.filter((row) => row.type !== "Компонент").length, 41);
-  for (const id of ["6", "8"]) {
+  assert.equal(rows.get("6").status, "Достигнут");
+  assert.equal(rows.get("6").regionalFact, "35 из 35 · 100%");
+  for (const id of ["8"]) {
     assert.equal(rows.get(id).status, "В контракте");
     assert.equal(rows.get(id).regionalFact, undefined);
   }
