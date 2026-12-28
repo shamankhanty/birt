@@ -102,3 +102,11 @@ test('FRLOZ operational snapshot includes both formats and preserves other repor
  assert.equal(a.patches['6'].regionalPeriod,'01.01.2026–27.12.2026');
  assert.equal(a.period,report.period);
 });
+
+test('approved FRLOZ decision survives runtime patches for the matching snapshot',()=>{
+ const a=build();
+ assert.equal(a.patches['6'].regionalManualStatus,'achieved');
+ assert.equal(a.patches['6'].status,'Достигнут');
+ assert.equal(a.patches['6'].regionalFact,'35 из 35 · 100%');
+ assert.equal(build(load('semd-summary-2026-12-02')).patches['6'].regionalManualStatus,'reference');
+});
