@@ -94,11 +94,11 @@ test('operational registration criterion preserves federal and period limitation
 
 test('FRLOZ operational snapshot includes both formats and preserves other report periods',()=>{
  const a=build();
- assert.equal(a.frlozRegistered,33);
+ assert.equal(a.frlozRegistered,35);
  assert.equal(a.frlozMissing,0);
- assert.deepEqual(a.frlozRows.filter(x=>x.count===0).map(x=>x.oid).sort(),['226','315']);
- assert.equal(a.frlozRows.find(x=>x.oid==='163').count,530603);
- assert.equal(a.frlozRows.find(x=>x.oid==='189').count,99287);
- assert.equal(a.patches['6'].regionalPeriod,'01.01.2026–26.12.2026');
+ assert.deepEqual(a.frlozRows.filter(x=>x.count===0).map(x=>x.oid).sort(),[]);
+ assert.equal(a.frlozRows.find(x=>x.oid==='163').count,544749);
+ assert.equal(a.frlozRows.find(x=>x.oid==='189').count,100797);
+ assert.equal(a.patches['6'].regionalPeriod,'01.01.2026–27.12.2026');
  assert.equal(a.period,report.period);
 });
