@@ -4,22 +4,22 @@ import fs from "node:fs";
 
 const read = (path) => JSON.parse(fs.readFileSync(path, "utf8"));
 
-test("December MAX source Dec 25 reconciles against Dec 23", () => {
+test("December MAX source Dec 28 reconciles against Dec 25", () => {
   const { operational: source } = read("app/max-semd40-current.json");
   const operational = read("app/operational-mo.json");
-  assert.equal(source.date, "25.12.2026");
-  assert.equal(source.previousDate, "23.12.2026");
-  assert.equal(source.period, "01.12–25.12.2026");
-  assert.match(source.source, /25\.12.*7-45/u);
+  assert.equal(source.date, "28.12.2026");
+  assert.equal(source.previousDate, "25.12.2026");
+  assert.equal(source.period, "01.12–28.12.2026");
+  assert.match(source.source, /28\.12.*7-58/u);
   assert.deepEqual(source.totals, {
-    slotsCreated: 245344, slotsBooked: 36428, tmk: 22490, eln: 10609,
-    elnAll: 102569, elnAllSummary: 104424,
+    slotsCreated: 261387, slotsBooked: 38408, tmk: 24899, eln: 11965,
+    elnAll: 111445, elnAllSummary: 113454,
   });
-  assert.equal(source.sourceWarnings[0].difference, 1855);
-  assert.equal(source.sourceWarnings[0].additionalOrganizations.reduce((n,r)=>n+r.count,0),1855);
+  assert.equal(source.sourceWarnings[0].difference, 2009);
+  assert.equal(source.sourceWarnings[0].additionalOrganizations.reduce((n,r)=>n+r.count,0),2009);
   for (const [service,id,total,previous,planned,plan] of [
-    ["tmk","tmkMaxCount",22490,22499,22463,16000],
-    ["eln","elnMaxCount",10609,10611,10584,9000],
+    ["tmk","tmkMaxCount",24899,22490,24872,16000],
+    ["eln","elnMaxCount",11965,10609,11940,9000],
   ]) {
     const m=source.metrics[service], current=operational[id];
     assert.equal(m.sourceTotal,total);
@@ -35,8 +35,8 @@ test("December MAX source Dec 25 reconciles against Dec 23", () => {
     assert.equal(current.rows.reduce((n,r)=>n+(r.count??0),0),total);
     assert.equal(current.rows.reduce((n,r)=>n+(r.previous??0),0),previous);
     const ncrmb=current.rows.find(r=>r.oid.endsWith(".1192"));
-    assert.equal(ncrmb.fact,service==="tmk"?821:766);
-    assert.equal(ncrmb.previous,service==="tmk"?830:773);
+    assert.equal(ncrmb.fact,service==="tmk"?1100:1038);
+    assert.equal(ncrmb.previous,service==="tmk"?821:766);
     assert.equal(m.rows.find(r=>r.oid.endsWith(".18650")).name,"Спасская ЦРБ");
   }
 });
