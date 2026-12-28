@@ -107,9 +107,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "980 ratio rows reconcile to numerator/denominator components",
+      "message": "972 ratio rows reconcile to numerator/denominator components",
       "details": {
-        "inspectedRows": 980,
+        "inspectedRows": 972,
         "tolerancePercentagePoints": 0.015
       },
       "issues": []
