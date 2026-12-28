@@ -95,7 +95,7 @@ test('unavailable object components stay missing instead of using old percentage
    assert.equal(frloz.status,'Достигнут');
    for(const id of ['6','7','11','12','13','14','15','37','38','39']){
      const row=runtime.federalControl.agreement.find(r=>r.id===id);
-     if(id==='6') assert.equal(row.regionalPeriod,'01.01–27.12.2026',id);
+     if(id==='6') assert.equal(row.regionalPeriod,'01.01.2026–27.12.2026',id);
      else assert.match(row.regionalPeriod,/2[34567]\.12\.2026/u,id);
    }
  });
