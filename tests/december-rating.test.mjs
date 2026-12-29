@@ -30,7 +30,7 @@ test('December places are ordered within organization types',()=>{
 test('MAX uses December activity and the December increment of the approved target',()=>{
  const plans=JSON.parse(fs.readFileSync('config/max-targets-2026.json','utf8')).organizationPlans;
  const source=JSON.parse(fs.readFileSync('app/max-semd40-current.json','utf8')).operational.metrics;
- for(const [id,key] of [['tmkMax','tmk'],['elnMax','eln']]){
+ for(const [id,key] of [['tmkMaxCount','tmk'],['elnMaxCount','eln']]){
   const values=new Map(source[key].sourceRows.map(r=>[r.oid,r.fact]));
   for(const org of snapshot.rows){
    const m=org.metrics.find(x=>x.id===id);
