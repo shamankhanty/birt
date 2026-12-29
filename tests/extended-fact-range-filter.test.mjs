@@ -114,6 +114,13 @@ test("production snapshot: mandatory agreement rows never enter the reference-on
     ...row, ...operational.patches[row.id], status: row.status,
   }));
   for (const row of rows) {
+    // The GIR VU delivery count cannot be compared to unique citizens per 10,000.
+    if (row.id === "5" && row.name.includes("РСОСЗ") && row.regionalManualStatus === "reference") {
+      assert.equal(assess(row).zone, "reference");
+      assert.equal(assess(row).score, null);
+      assert.equal(runtime.summaryAssess(row).zone, "reference");
+      continue;
+    }
     assert.notEqual(assess(row).zone, "reference", "mandatory agreement row " + row.id);
     if (row.regionalManualStatus === "reference" && row.id !== "6") {
       assert.equal(assess(row).zone, "other", row.id);
