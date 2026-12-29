@@ -10,53 +10,44 @@ const mo = read("app/mo-data.json");
 const volume = read("app/egpu-attachment-volume-snapshots.json");
 const details = read("app/mo-detail-oids.json");
 
-test("changed EPGU scope disables incomparable arrivals", () => {
-  assert.ok(mo.egpu.comparisonNote);
-  assert.equal(buildAttachmentMoInflow(mo.egpu, volume), null);
-  assert.equal(buildAttachmentMoInflow(mo.egpu2days, volume), null);
-  assert.equal(volume.previous.date, "27.12.2026");
-  assert.equal(volume.current.date, "28.12.2026");
-  assert.equal(Object.keys(volume.previous.byOid).length, 82);
-  assert.equal(Object.keys(volume.current.byOid).length, 84);
-  assert.equal(volume.previous.total, volume.current.total);
-});
-
-test("latest per-MO EPGU denominators reconcile exactly to the republic totals", () => {
-  if (mo.egpu.comparisonNote) {
-    assert.equal(buildAttachmentMoInflow(mo.egpu, volume), null);
-    assert.equal(buildAttachmentMoInflow(mo.egpu2days, volume), null);
-    assert.notEqual(Object.keys(volume.previous.byOid).length, Object.keys(volume.current.byOid).length);
-    return;
-  }
-  for (const metric of ["egpu", "egpu2days"]) {
-    const result = buildAttachmentMoInflow(mo[metric], volume);
-    assert.ok(result, metric);
-    assert.equal(result.organizations, 82);
-    assert.equal(result.count, mo[metric].denominator - mo[metric].previousDenominator);
-    assert.equal(result.previousDate, mo[metric].previousDate);
-    assert.equal(result.currentDate, mo[metric].date);
-    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.current, 0), mo[metric].denominator);
-    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.previous, 0), mo[metric].previousDenominator);
-    assert.equal(Object.values(result.byOid).reduce((sum, row) => sum + row.delta, 0), result.count);
-    for (const [oid, row] of Object.entries(result.byOid)) {
-      assert.equal(row.current, details[metric][oid]?.volume, `${metric}:${oid}`);
-      assert.equal(row.previous, volume.previous.byOid[oid]);
-    }
-  }
-});
-
-test("one request stream shared by egpu and egpu2days is not double-counted", () => {
-  if (mo.egpu.comparisonNote) {
-    assert.equal(buildAttachmentMoInflow(mo.egpu, volume), null);
-    assert.equal(buildAttachmentMoInflow(mo.egpu2days, volume), null);
-    return;
-  }
+test("changed EPGU scope retains only comparable OIDs", () => {
   const result = buildAttachmentMoInflow(mo.egpu, volume);
-  assert.deepEqual(result, buildAttachmentMoInflow(mo.egpu2days, volume));
-  assert.equal(result.byOid["1.2.643.5.1.13.13.12.2.16.1163"].delta, result.byOid["1.2.643.5.1.13.13.12.2.16.1163"].current - result.byOid["1.2.643.5.1.13.13.12.2.16.1163"].previous);
-  for (const row of Object.values(result.byOid)) {
-    assert.equal(row.delta, row.current - row.previous);
+  assert.ok(result?.partial);
+  assert.equal(result.previousDate, "27.12.2026");
+  assert.equal(result.currentDate, "28.12.2026");
+  assert.equal(result.organizations, 81);
+  assert.equal(result.excludedOids.length, 3);
+  const oid = suffix => "1.2.643.5.1.13.13.12.2.16." + suffix;
+  for (const suffix of ["1108", "1107", "1146"]) {
+    assert.equal(result.byOid[oid(suffix)], undefined);
+    assert.ok(result.excludedOids.includes(oid(suffix)));
   }
+  assert.deepEqual(result, buildAttachmentMoInflow(mo.egpu2days, volume));
+  for (const [key, row] of Object.entries(result.byOid)) {
+    assert.equal(row.previous, volume.previous.byOid[key]);
+    assert.equal(row.current, volume.current.byOid[key]);
+    assert.equal(row.delta, row.current - row.previous);
+    assert.equal(row.current, details.egpu[key]?.volume);
+  }
+  assert.equal(result.count, Object.values(result.byOid).reduce((s, row) => s + row.delta, 0));
+});
+
+test("source totals and dates must reconcile even for partial comparisons", () => {
+  for (const change of [
+    v => { v.current.total++; },
+    v => { v.previous.byOid[Object.keys(v.previous.byOid)[0]]++; },
+    v => { v.current.byOid[Object.keys(v.current.byOid)[0]] = null; },
+    v => { v.previous.date = "26.12.2026"; },
+    v => { v.current.period = "01.02–28.12.2026"; },
+  ]) {
+    const altered = structuredClone(volume);
+    change(altered);
+    assert.equal(buildAttachmentMoInflow(mo.egpu, altered), null);
+  }
+});
+
+test("a shared request stream is counted once", () => {
+  assert.deepEqual(buildAttachmentMoInflow(mo.egpu, volume), buildAttachmentMoInflow(mo.egpu2days, volume));
 });
 
 test("stale cut, lost organization, null volume or sum mismatch disables estimates", () => {

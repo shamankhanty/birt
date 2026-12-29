@@ -9629,16 +9629,20 @@ export default function Home() {
               {(matrixMetric === "egpu" || matrixMetric === "egpu2days") && (
                 <section className="attachmentInflowStrip" data-testid="attachment-inflow" aria-label="Ориентир новых заявлений на прикрепление">
                   <div className="attachmentInflowValue">
-                    <small>Новые заявления · ориентир</small>
-                    <strong>{attachmentInflow ? `+${format(attachmentInflow.count, 0)}` : "Нет сопоставимых данных"}</strong>
+                    <small>{attachmentMoInflow?.partial ? "Изменение по сопоставимым МО" : "Новые заявления · ориентир"}</small>
+                    <strong>{attachmentMoInflow?.partial
+                      ? `${attachmentMoInflow.count > 0 ? "+" : ""}${format(attachmentMoInflow.count, 0)}`
+                      : attachmentInflow ? `+${format(attachmentInflow.count, 0)}` : "Нет сопоставимых данных"}</strong>
                   </div>
                   <div className="attachmentInflowContext">
-                    <b>{attachmentInflow
-                      ? `${attachmentInflow.previousDate} → ${attachmentInflow.currentDate}`
-                      : "Нужны два сопоставимых накопительных среза"}</b>
-                    <span>{attachmentInflow
-                      ? `Прирост поданных: ${format(attachmentInflow.currentTotal, 0)} − ${format(attachmentInflow.previousTotal, 0)}. Не число уникальных новых обращений: возможны корректировки.`
-                      : "Отсутствие сопоставимого среза не означает нулевое количество заявлений."}</span>
+                    <b>{attachmentMoInflow
+                      ? `${attachmentMoInflow.previousDate} → ${attachmentMoInflow.currentDate}`
+                      : attachmentInflow ? `${attachmentInflow.previousDate} → ${attachmentInflow.currentDate}` : "Нужны два сопоставимых накопительных среза"}</b>
+                    <span>{attachmentMoInflow?.partial
+                      ? `Сопоставлено ${attachmentMoInflow.organizations} МО. ${attachmentMoInflow.excludedOids.length} OID исключены из сравнения из-за изменения состава или снижения объёма. Региональный итог может включать корректировки.`
+                      : attachmentInflow
+                        ? `Прирост поданных: ${format(attachmentInflow.currentTotal, 0)} − ${format(attachmentInflow.previousTotal, 0)}. Возможны корректировки источника.`
+                        : "Отсутствие сопоставимого среза не означает нулевое количество заявлений."} Не число уникальных новых обращений: возможны корректировки.</span>
                   </div>
                 </section>
               )}
@@ -10754,7 +10758,9 @@ export default function Home() {
                                                 <small>{format(moInflow.previous, 0)} → {format(moInflow.current, 0)}</small>
                                                 {moInflow.delta < 0 && <small>корректировка</small>}
                                               </>
-                                            : <small>Нет сопоставимых данных</small>}
+                                            : <small>{o.oid && attachmentMoInflow?.excludedOids.includes(o.oid)
+                                                ? "Изменился состав МО"
+                                                : "Нет сопоставимых данных"}</small>}
                                         </td>
                                       )}
                                       <td>
@@ -10807,7 +10813,7 @@ export default function Home() {
                       {isAttachmentMetric && (
                         <p className="prototypeNote" data-testid="attachment-mo-inflow-note">
                           <b>Новые заявления по МО — ориентир:</b> разница накопительных знаменателей на {attachmentMoInflow?.previousDate ?? "предыдущую дату"} и {attachmentMoInflow?.currentDate ?? "текущую дату"}.
-                          {attachmentMoInflow ? ` Сопоставлено ${attachmentMoInflow.organizations} МО, итог РТ +${format(attachmentMoInflow.count, 0)} заявлений.` : " Для текущего периода нет подтверждённой пары срезов по всем МО."}
+                          {attachmentMoInflow ? ` Сопоставлено ${attachmentMoInflow.organizations} МО. ${attachmentMoInflow.partial ? "Сумма относится только к сопоставимым МО; остальные OID исключены из сравнения." : "Состав МО совпадает."}` : " Для текущего периода нет подтверждённой пары срезов."}
                           {" "}Отрицательное изменение означает корректировку в источнике, а не отрицательное количество новых заявлений.
                           Один поток прикреплений используется в двух показателях и не суммируется.
                         </p>
