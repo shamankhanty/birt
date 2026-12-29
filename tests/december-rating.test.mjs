@@ -8,7 +8,7 @@ test('December snapshot contains unique organizations and no comparative scores'
  for(const r of snapshot.rows){
   assert.equal(Object.hasOwn(r,'previousScore'),false);
   assert.equal(r.place===null,!r.complete);
-  if(r.complete)assert.ok(Number.isFinite(r.score)&&r.score>=0&&r.score<=100);
+  if(r.complete)assert.ok(Number.isFinite(r.score)&&r.score>=0&&r.score<=100+snapshot.excellencePolicy.bonusPoints);
   else assert.equal(r.score,null);
  }
 });
@@ -72,7 +72,8 @@ test('All December metrics belong to their actual selected menu groups',()=>{
  for(const org of snapshot.rows){
   for(const metric of org.metrics)assert.equal(metric.block,byMetric.get(metric.id));
   const recalc=calculateDecemberOrganization(org,policy);
-  assert.equal(recalc.score,org.score);
+  assert.equal(recalc.score,org.baseScore);
+  assert.equal(org.score,recalc.score===null?null:recalc.score+org.bonusPoints);
   assert.deepEqual(recalc.blocks,org.blocks);
  }
 });

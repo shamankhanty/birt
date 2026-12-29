@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { isArchivedOrganizationOid } from '../../lib/mo-reorganization.js';
 import { monthlyRatingBranchKeys, excludeMonthlyRatingBranches } from '../../lib/monthly-rating-scope.js';
-import { calculateDecemberOrganization, decemberMetricFamily, resolveDecemberSmpOid, decemberSmpComponents } from '../../lib/december-rating.js';
+import { calculateDecemberOrganization, applyDecemberExcellence, decemberMetricFamily, resolveDecemberSmpOid, decemberSmpComponents } from '../../lib/december-rating.js';
 import { createMoRegistryRuntime } from '../../lib/mo-registry.js';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const base=read('app/rating/september-v2-inputs.json'), mo=read('app/mo-data.json'),
@@ -120,12 +120,14 @@ const organizations=excludeMonthlyRatingBranches(base.organizations,keys)
   }
   return {...org,metrics};
  });
-const rows=organizations.map(o=>calculateDecemberOrganization(o,policy));
+const excellencePolicy=read('config/december-rating-excellence.json');
+if(excellencePolicy.month!==policy.month) throw new Error('Wrong excellence award period');
+const rows=applyDecemberExcellence(organizations.map(o=>calculateDecemberOrganization(o,policy)),excellencePolicy);
 for(const type of new Set(rows.map(r=>r.type))){
  const ranked=rows.filter(r=>r.type===type&&r.complete).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'ru'));
  ranked.forEach((r,i)=>r.place=i&&Math.abs(r.score-ranked[i-1].score)<1e-9?ranked[i-1].place:i+1);
 }
 for(const r of rows)r.place??=null;
-const output={policy,month:'2026-12',label:'Декабрь 2026 · итоговый срез по доступным данным',note:'Даты срезов различаются. Динамика и изменение места не рассчитываются. Официальное место только при полном наборе обязательных применимых показателей.',sources:{...Object.fromEntries(Object.entries(mo).map(([k,v])=>[k,{period:v.period,date:v.date}])),physicians:physicians.periods,max:'СЭМД 40: 01.12–28.12; план декабря = накопительный план декабря минус план ноября',preventive:preventive.summary?.formula},rows:rows.map(({key,name,type,score,low,high,blocks,complete,coverage,available,total,passed,critical,status,metrics,place})=>({key,name,type,score,low,high,blocks,complete,coverage,available,total,passed,critical:critical.map(m=>m.id),status,metrics,place}))};
+const output={policy,excellencePolicy:{label:excellencePolicy.label,description:excellencePolicy.description,bonusPoints:excellencePolicy.bonusPoints},month:'2026-12',label:'Декабрь 2026 · итоговый срез по доступным данным',note:'Даты срезов различаются. Динамика и изменение места не рассчитываются. Официальное место только при полном наборе обязательных применимых показателей.',sources:{...Object.fromEntries(Object.entries(mo).map(([k,v])=>[k,{period:v.period,date:v.date}])),physicians:physicians.periods,max:'СЭМД 40: 01.12–28.12; план декабря = накопительный план декабря минус план ноября',preventive:preventive.summary?.formula},rows:rows.map(({key,name,type,score,baseScore,excellence,bonusPoints,low,high,blocks,complete,coverage,available,total,passed,critical,status,metrics,place})=>({key,name,type,score,baseScore,excellence,bonusPoints,low,high,blocks,complete,coverage,available,total,passed,critical:critical.map(m=>m.id),status,metrics,place}))};
 fs.writeFileSync('app/rating/december-2026.json',JSON.stringify(output)+'\n');
 console.log({organizations:rows.length,complete:rows.filter(r=>r.complete).length,missing:rows.reduce((s,r)=>s+r.missing.length,0)});
