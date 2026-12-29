@@ -2754,7 +2754,7 @@ function regionalControlStatus(
 ): Exclude<ExtendedStatus, "all"> {
   if (federalInContract(row)) {
     const zone = assessFederalSummaryPlan(row).zone;
-    return zone === "achieved" ? "achieved" : "notAchieved";
+    return zone === "achieved" ? "achieved" : zone === "reference" ? "reference" : "notAchieved";
   }
   const effectiveRow = !row.regionalFact && alternate?.regionalFact
     ? { ...row, regionalFact: alternate.regionalFact, regionalPeriod: alternate.regionalPeriod }
@@ -2869,6 +2869,11 @@ function assessFederalPlan(row: FederalControlRow, regionalOverride?: Indicator,
       : /^Да$/iu.test(row.regionalFact?.trim() ?? "") ? true
         : /^Нет$/iu.test(row.regionalFact?.trim() ?? "") ? false : null;
   const warning = row.sourceNote ?? null;
+  if (row.id === "5" && /РСОСЗ/iu.test(row.name) && manual === "reference") {
+    return { zone: "reference", score: null, fact: row.regionalFact ?? "—",
+      plan: planLabel, period, deviation: "Нет данных об уникальных гражданах с начала года",
+      volume: null, shortage: null, warning };
+  }
   const otherwise = (fact: string): FederalPlanAssessment => ({
     zone: federalReferenceOnly(row) ? "reference" : "other", score: null, fact, plan: planLabel, period,
     deviation: federalReferenceOnly(row) ? "Справочный показатель"
