@@ -26,6 +26,6 @@ test('Unknown/duplicate awards are rejected and only approved OIDs get a medal',
  assert.equal(snapshot.excellencePolicy.description,'Оказал существенную помощь в достижении региональных показателей');
 });
 test('All five approved December excellence awards yield their verified new group places',()=>{
- const expected={'1.2.643.5.1.13.13.12.2.16.1208':8,'1.2.643.5.1.13.13.12.2.16.1120':30,'1.2.643.5.1.13.13.12.2.16.1044':1,'1.2.643.5.1.13.13.12.2.16.1163':1,'1.2.643.5.1.13.13.12.2.16.1113':1};
+ const expected={'1.2.643.5.1.13.13.12.2.16.1208':8,'1.2.643.5.1.13.13.12.2.16.1120':29,'1.2.643.5.1.13.13.12.2.16.1044':1,'1.2.643.5.1.13.13.12.2.16.1163':1,'1.2.643.5.1.13.13.12.2.16.1113':1};
  assert.deepEqual(Object.fromEntries(snapshot.rows.filter(r=>r.excellence).map(r=>[r.key,r.place])),expected);
 });

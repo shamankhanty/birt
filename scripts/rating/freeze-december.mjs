@@ -122,7 +122,11 @@ const organizations=excludeMonthlyRatingBranches(base.organizations,keys)
  });
 const excellencePolicy=read('config/december-rating-excellence.json');
 if(excellencePolicy.month!==policy.month) throw new Error('Wrong excellence award period');
-const rows=applyDecemberExcellence(organizations.map(o=>calculateDecemberOrganization(o,policy)),excellencePolicy);
+const crbPolicy=read('config/december-rating-crb.json');
+const crbType='Центральные районные больницы';
+const specializedType='Республиканские и специализированные МО';
+const rows=applyDecemberExcellence(organizations.map(o=>calculateDecemberOrganization(o,policy)),excellencePolicy)
+ .map(row=>row.type===crbType&&!Object.hasOwn(crbPolicy.allowedCrbOids,row.key)?{...row,type:specializedType}:row);
 for(const type of new Set(rows.map(r=>r.type))){
  const ranked=rows.filter(r=>r.type===type&&r.complete).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'ru'));
  ranked.forEach((r,i)=>r.place=i&&Math.abs(r.score-ranked[i-1].score)<1e-9?ranked[i-1].place:i+1);
