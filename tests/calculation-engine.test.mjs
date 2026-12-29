@@ -97,6 +97,14 @@ function legacyRuntime() {
       const details = oidDetails.length ? oidDetails : Object.values(moDetails[indicator.id] ?? {});
       const dataset = moData[indicator.id];
       if (details.length && dataset) {
+        if (dataset.regionalSourceTotals === true) {
+          const raw = Object.values(moDetailOids[indicator.id]);
+          const quantity = raw.reduce((sum, row) => sum + (row.registered ?? 0), 0);
+          const volume = raw.reduce((sum, row) => sum + row.volume, 0);
+          assert.equal(quantity, dataset.numerator);
+          assert.equal(volume, dataset.denominator);
+          return [indicator.id, { ...indicator, fact: quantity / volume * 100, quantity, lag: volume - quantity, date: dataset.date }];
+        }
         const quantity = details.reduce((sum, row) => sum + row.registered, 0);
         const volume = details.reduce((sum, row) => sum + row.volume, 0);
         return [indicator.id, { ...indicator, fact: volume ? (quantity / volume) * 100 : 0, quantity, lag: volume - quantity, date: dataset.date }];

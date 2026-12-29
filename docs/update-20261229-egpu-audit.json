@@ -1,0 +1,22 @@
+{
+  "date": "29.12.2026",
+  "sourceSha256": "ada53ea97c772ee7d95e7224143c491c568392fe8fc6abea73bc91e08412a208",
+  "period": "01.01–28.12.2026",
+  "submitted": 57773,
+  "finalStatus": 57756,
+  "timely": 50674,
+  "organizationCount": 84,
+  "missingFinalStatusOid": [
+    "1.2.643.5.1.13.13.12.2.16.1227"
+  ],
+  "sourceLateSigned": -7099,
+  "scopeChange": {
+    "1108": {
+      "previousVolume": 2042,
+      "currentVolume": 1046
+    },
+    "1107": 730,
+    "1146": 266
+  },
+  "note": "Архивные OID присутствуют в исходнике. Сравнение по МО отключено до сверки состава. Значение финального статуса клиники Латыпова отсутствует."
+}

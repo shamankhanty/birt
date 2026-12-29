@@ -172,25 +172,25 @@
       "source": "physician-metrics"
     },
     "egpu": {
-      "fact": 99.94461080435497,
+      "fact": 99.97057448981359,
       "plan": 100,
-      "date": "27.12.2026",
+      "date": "28.12.2026",
       "previous": null,
       "trend": null,
-      "quantity": 57741,
-      "numerator": 57741,
+      "quantity": 57756,
+      "numerator": 57756,
       "denominator": 57773,
       "method": "ratio_components",
       "source": "mo-details"
     },
     "egpu2days": {
-      "fact": 87.71398404098801,
+      "fact": 87.7122531286241,
       "plan": 90,
-      "date": "27.12.2026",
+      "date": "28.12.2026",
       "previous": null,
       "trend": null,
-      "quantity": 50675,
-      "numerator": 50675,
+      "quantity": 50674,
+      "numerator": 50674,
       "denominator": 57773,
       "method": "ratio_components",
       "source": "mo-details"
@@ -492,9 +492,9 @@
       "source": "mo-details"
     },
     "egpu": {
-      "fact": 99.94461080435497,
+      "fact": 99.97057448981359,
       "plan": 100,
-      "date": "27.12.2026",
+      "date": "28.12.2026",
       "quantity": 55248,
       "numerator": 55248,
       "denominator": 55276,
@@ -502,9 +502,9 @@
       "source": "mo-details"
     },
     "egpu2days": {
-      "fact": 87.71398404098801,
+      "fact": 87.7122531286241,
       "plan": 90,
-      "date": "27.12.2026",
+      "date": "28.12.2026",
       "quantity": 48189,
       "numerator": 48189,
       "denominator": 55276,

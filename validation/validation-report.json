@@ -107,9 +107,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "972 ratio rows reconcile to numerator/denominator components",
+      "message": "975 ratio rows reconcile to numerator/denominator components",
       "details": {
-        "inspectedRows": 972,
+        "inspectedRows": 975,
         "tolerancePercentagePoints": 0.015
       },
       "issues": []
@@ -121,9 +121,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "1962 trend rows reconcile to fact minus previous",
+      "message": "1959 trend rows reconcile to fact minus previous",
       "details": {
-        "inspectedRows": 1962
+        "inspectedRows": 1959
       },
       "issues": []
     },
