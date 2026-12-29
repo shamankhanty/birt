@@ -2950,6 +2950,18 @@ function assessFederalSummaryPlan(row: FederalControlRow): FederalPlanAssessment
   const current = federalSummaryPhysician(row);
   const raw = assessFederalPlan(row, current?.indicator, current ? current.period + " · оперативно" : undefined);
   const assessment = current ? { ...raw, warning: "Неполный календарный месяц. Источник: " + current.source + ". Закрытый срез: " + assessFederalPlan(row).period + " · " + assessFederalPlan(row).fact + ". " + (raw.warning ?? "") } : raw;
+  // Successful GIR VU deliveries are a reference count, not unique citizens.
+  if (row.id === "5" && /РСОСЗ/iu.test(row.name) && row.regionalManualStatus === "reference") {
+    return {
+      ...assessment,
+      zone: "reference",
+      score: null,
+      fact: row.regionalFact ?? "—",
+      deviation: "Нет данных об уникальных гражданах с начала года",
+      volume: null,
+      shortage: null,
+    };
+  }
   if (assessment.zone === "other" || (federalInContract(row) && assessment.zone === "reference")) {
     return {
       ...assessment,
