@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "month": "2026-12",
+  "weights": {"agreement-regular": 60, "max": 30, "collegium": 10},
+  "collegiumFamilies": {"tvsp": 50, "activity": 25, "500": 25},
+  "leaderScore": 95,
+  "criticalCareExecution": 80,
+  "criticalCareMetrics": ["semd228", "hospital", "ambulatoryCase", "smp"]
+}

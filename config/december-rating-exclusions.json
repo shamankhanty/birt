@@ -11,5 +11,5 @@
     "1.2.643.5.1.13.13.12.2.16.1063",
     "1.2.643.5.1.13.13.12.2.16.1049"
   ],
-  "excludeUnconfirmedRows": ["birth", "death", "smp", "smpFederal", "tvspLaboratory", "tvspStationary", "tvspAmbulatory"]
+  "excludeUnconfirmedRows": ["birth", "death", "smpFederal", "tvspLaboratory", "tvspStationary", "tvspAmbulatory"]
 }

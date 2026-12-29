@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import {createMoRegistryRuntime} from '../../lib/mo-registry.js';
+import {resolveDecemberSmpOid} from '../../lib/december-rating.js';
 import {buildIndicatorMenuGroups} from '../../lib/federal-navigation.js';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const control=read('app/federal-control.json'), mo=read('app/mo-data.json');
@@ -17,7 +18,7 @@ const getRows=(item)=>{
  if(id && mo[id]?.rows) return {rows:mo[id].rows,source:'app/mo-data.json · '+id,period:mo[id].period,complete:true};
  if(id && physicians[id]) return {rows:physicians[id],source:'app/physician-weekly-snapshot.json · '+id,period:physicianSnapshot.periods?.[id]?.period,complete:true};
  if(id==='tmkMaxCount'||id==='elnMaxCount') return {rows:max.metrics[id==='tmkMaxCount'?'tmk':'eln'].sourceRows,source:'app/max-semd40-current.json',period:max.period,complete:true};
- if(id==='visitMax' && visits.factStatus==='organization_detail') return {rows:visits.rows,source:'app/max-appointment-plan.json · december',period:'Декабрь 2026',complete:true};
+ if(id==='visitMax' && visits.factStatus==='organization_detail') return {rows:visits.rows,source:'app/max-appointment-plan.json · december',period:visits.period,complete:true};
  if(item.row?.semdEvidence?.organizations) return {rows:item.row.semdEvidence.organizations,source:'app/federal-control.json · semdEvidence',period:'Исторический срез',complete:false};
  const c=item.source==='agreement' && contract.items.find(x=>x.agreementId===item.row?.id);
  if(c?.organizations) return {rows:c.organizations,source:'app/contract-semd-monitoring.json',period:contract.currentPeriod,complete:false};
@@ -26,7 +27,7 @@ const getRows=(item)=>{
 const idFor=item=>item.row?.regionalId ?? item.target;
 const indicators=groups.flatMap(g=>g.items.map(item=>{
  const s=getRows(item);
- const members=s?[...new Set(s.rows.map(r=>r.oid ?? runtime.organizationByMetricAndName(idFor(item),r.name)?.oid).filter(k=>keys.has(k)))]:[];
+ const members=s?[...new Set(s.rows.map(r=>idFor(item)==='smp'?resolveDecemberSmpOid(runtime,r):(r.oid ?? runtime.organizationByMetricAndName(idFor(item),r.name)?.oid)).filter(k=>keys.has(k)))]:[];
  return {key:item.sourceKey,group:g.id,name:item.row?.name??item.shortName,metric:item.row?.regionalId??(item.source==='regional'?item.target:null),source:s?.source??null,period:s?.period??null,complete:s?.complete??false,members};
 }));
 fs.writeFileSync('app/rating/december-participation.json',JSON.stringify({rule:'Строка МО в таблице показателя подтверждает участие. При неполной таблице отсутствие строки требует проверки.',indicators})+'\n');

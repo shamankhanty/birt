@@ -1,16 +1,19 @@
 import fs from 'node:fs';
 import { isArchivedOrganizationOid } from '../../lib/mo-reorganization.js';
 import { monthlyRatingBranchKeys, excludeMonthlyRatingBranches } from '../../lib/monthly-rating-scope.js';
-import { calculateSeptemberOrganization } from '../../lib/september-rating.js';
+import { calculateDecemberOrganization, decemberMetricFamily, resolveDecemberSmpOid, decemberSmpComponents } from '../../lib/december-rating.js';
+import { createMoRegistryRuntime } from '../../lib/mo-registry.js';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const base=read('app/rating/september-v2-inputs.json'), mo=read('app/mo-data.json'),
  details=read('app/mo-detail-oids.json'), physicians=read('app/physician-weekly-snapshot.json'),
- policy=read('config/september-rating-v2.json'), registry=read('app/mo-registry.json'),
+ policy=read('config/december-rating-v2.json'), registry=read('app/mo-registry.json'),
  branch=read('config/rkb-spassk-branch.json'), plans=read('config/max-targets-2026.json'),
  maxNov=read('app/max-hearing-november-202611.json'), maxDec=read('app/max-semd40-current.json'),
  preventive=read('app/preventive-semd-audit.json');
 const by=(rows)=>new Map((rows??[]).filter(r=>r.oid).map(r=>[r.oid,r]));
 const moRows=Object.fromEntries(Object.entries(mo).map(([k,v])=>[k,by(v.rows)]));
+const runtime=createMoRegistryRuntime(registry);
+const smpRows=new Map(mo.smp.rows.map(r=>[resolveDecemberSmpOid(runtime,r),r]).filter(([key])=>key));
 const physicianRows=Object.fromEntries(Object.entries(physicians.datasets).map(([k,v])=>[k,by(v)]));
 const prevAudit=by(preventive.rows);
 const maxRows=Object.fromEntries(['tmk','eln'].map(k=>[k,by(maxDec.operational.metrics[k].sourceRows)]));
@@ -20,6 +23,7 @@ const metadata=read('config/indicator-registry.json').indicators;
 const exclusions=read('config/december-rating-exclusions.json');
 const excludedMetrics=new Set(participation.indicators.filter(i=>exclusions.excludedMenuKeys.includes(i.key)&&i.metric).map(i=>i.metric));
 const visitRows=by(read('app/max-appointment-plan.json').december.rows);
+const groupsByMetric=new Map(participation.indicators.filter(i=>i.metric).map(i=>[i.metric,i.group]));
 const participationByMetric=new Map(participation.indicators.filter(i=>i.metric && i.complete).map(i=>[i.metric,i]));
 const keys=monthlyRatingBranchKeys(registry,branch);
 const organizations=excludeMonthlyRatingBranches(base.organizations,keys)
@@ -35,6 +39,9 @@ const organizations=excludeMonthlyRatingBranches(base.organizations,keys)
       status=n===null?'missing':'reference_only';
       reason='Доступен декабрьский срез врачей. Для накопительного расчёта нужны уникальные подписанты за год и состав ФРМР на дату среза.';
     }
+   } else if(id==='smp'){
+    const r=decemberSmpComponents(smpRows.get(org.key));
+    if(r){n=r.registered;d=r.volume;status='available';}
    } else if(mo[id]){
     const r=moRows[id].get(org.key), component=details[id]?.[org.key];
     if(r && !r.sourceStatus && Number.isFinite(r.fact) && component && Number.isFinite(component.registered) && Number.isFinite(component.volume)){
@@ -71,7 +78,9 @@ const organizations=excludeMonthlyRatingBranches(base.organizations,keys)
    const plan=id==='visitMax'?100:meta.plan?.value;
    if(!(plan>0)) continue;
    let n=null,d=null;
-   if(id==='visitMax'){
+   if(id==='smp'){
+    const r=decemberSmpComponents(smpRows.get(org.key));n=r?.registered??null;d=r?.volume??null;
+   } else if(id==='visitMax'){
     const r=visitRows.get(org.key);n=r?.fact??null;d=r?.plan??null;
    } else if(physicianRows[id]){
     const r=physicianRows[id].get(org.key);n=r?.count??null;d=r?.volume??null;
@@ -82,7 +91,7 @@ const organizations=excludeMonthlyRatingBranches(base.organizations,keys)
    // Cumulative physician activity cannot be inferred from an operational slice.
    const reference=id==='doctorsAll';
    const status=reference?'reference_only':valid?'available':'missing';
-   metrics.push({id,name:table.name,block,family,plan,period:table.period??'',periodKind:'source',
+   metrics.push({id,name:table.name,block,family,plan,period:table.period??'',periodKind:id==='visitMax'?'monthly':'source',
     numerator:valid?n:null,denominator:valid?d:null,fact:valid?100*n/d:null,status,
     reason:reference?'Нужен накопительный годовой срез уникальных подписантов.':valid?null:'Нет подтверждённых компонентов расчёта.'});
   }
@@ -104,14 +113,19 @@ const organizations=excludeMonthlyRatingBranches(base.organizations,keys)
     :metric.status==='missing'&&exclusions.excludeUnconfirmedRows.includes(metric.id)?'Строка исключена из декабрьского рейтинга: компоненты не подтверждены.':null;
    if(reason){metric.status='not_applicable';metric.fact=null;metric.numerator=null;metric.denominator=null;metric.reason=reason;}
   }
+  for(const metric of metrics){
+   metric.block=groupsByMetric.get(metric.id);
+   if(!metric.block) throw new Error('Metric outside selected menu: '+metric.id);
+   metric.family=decemberMetricFamily(metric.id,metric.block);
+  }
   return {...org,metrics};
  });
-const rows=organizations.map(o=>calculateSeptemberOrganization(o,policy));
+const rows=organizations.map(o=>calculateDecemberOrganization(o,policy));
 for(const type of new Set(rows.map(r=>r.type))){
  const ranked=rows.filter(r=>r.type===type&&r.complete).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'ru'));
  ranked.forEach((r,i)=>r.place=i&&Math.abs(r.score-ranked[i-1].score)<1e-9?ranked[i-1].place:i+1);
 }
 for(const r of rows)r.place??=null;
-const output={month:'2026-12',label:'Декабрь 2026 · итоговый срез по доступным данным',note:'Даты срезов различаются. Динамика и изменение места не рассчитываются. Официальное место только при полном наборе обязательных применимых показателей.',sources:{...Object.fromEntries(Object.entries(mo).map(([k,v])=>[k,{period:v.period,date:v.date}])),physicians:physicians.periods,max:'СЭМД 40: 01.12–28.12; план декабря = накопительный план декабря минус план ноября',preventive:preventive.summary?.formula},rows:rows.map(({key,name,type,score,low,high,blocks,complete,coverage,available,total,passed,critical,status,metrics,place})=>({key,name,type,score,low,high,blocks,complete,coverage,available,total,passed,critical:critical.map(m=>m.id),status,metrics,place}))};
+const output={policy,month:'2026-12',label:'Декабрь 2026 · итоговый срез по доступным данным',note:'Даты срезов различаются. Динамика и изменение места не рассчитываются. Официальное место только при полном наборе обязательных применимых показателей.',sources:{...Object.fromEntries(Object.entries(mo).map(([k,v])=>[k,{period:v.period,date:v.date}])),physicians:physicians.periods,max:'СЭМД 40: 01.12–28.12; план декабря = накопительный план декабря минус план ноября',preventive:preventive.summary?.formula},rows:rows.map(({key,name,type,score,low,high,blocks,complete,coverage,available,total,passed,critical,status,metrics,place})=>({key,name,type,score,low,high,blocks,complete,coverage,available,total,passed,critical:critical.map(m=>m.id),status,metrics,place}))};
 fs.writeFileSync('app/rating/december-2026.json',JSON.stringify(output)+'\n');
 console.log({organizations:rows.length,complete:rows.filter(r=>r.complete).length,missing:rows.reduce((s,r)=>s+r.missing.length,0)});

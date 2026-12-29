@@ -42,3 +42,54 @@ test('MAX uses December activity and the December increment of the approved targ
   }
  }
 });
+
+import {calculateDecemberOrganization,decemberMetricFamily,resolveDecemberSmpOid,decemberSmpComponents} from '../lib/december-rating.js';
+import {createMoRegistryRuntime} from '../lib/mo-registry.js';
+const policy=JSON.parse(fs.readFileSync('config/december-rating-v2.json','utf8'));
+const makeMetric=(id,block,fact,status='available')=>({id,block,family:decemberMetricFamily(id,block),plan:100,denominator:100,fact,status});
+const calc=(...metrics)=>calculateDecemberOrganization({key:'test',metrics},policy);
+test('December weights are 60/30/10, independent of September',()=>{
+ assert.deepEqual(snapshot.policy.weights,{'agreement-regular':60,max:30,collegium:10});
+ assert.equal(calc(makeMetric('semd228','agreement-regular',100),makeMetric('visitMax','max',50),makeMetric('tvspStationary','collegium',0)).score,75);
+ const r=calc(makeMetric('semd228','agreement-regular',80),makeMetric('visitMax','max',null,'not_applicable'),makeMetric('tvspStationary','collegium',100));
+ assert.ok(Math.abs(r.score-82.85714285714286)<1e-8);
+ assert.ok(Math.abs(r.blocks['agreement-regular'].effectiveWeight-85.71428571428571)<1e-8);
+ assert.equal(r.blocks.max,null);
+});
+test('MAX caps each indicator before averaging, and missing values prevent ranking',()=>{
+ const r=calc(makeMetric('visitMax','max',200),makeMetric('tmkMaxCount','max',70),makeMetric('elnMaxCount','max',0));
+ assert.ok(Math.abs(r.score-170/3)<1e-8);
+ const partial=calc(makeMetric('semd228','agreement-regular',100),makeMetric('visitMax','max',null,'missing'));
+ assert.equal(partial.score,null);assert.equal(partial.complete,false);assert.equal(partial.high,100);
+});
+test('Collegium preserves three family weights, regardless of number of specialties',()=>{
+ const r=calc(makeMetric('tvspStationary','collegium',100),makeMetric('doctorsLevel3','collegium',60),makeMetric('doctor500_pediatrician','collegium',20),makeMetric('doctor500_therapist','collegium',20));
+ assert.equal(r.score,70);
+});
+test('All December metrics belong to their actual selected menu groups',()=>{
+ const catalog=JSON.parse(fs.readFileSync('app/rating/december-participation.json','utf8')).indicators;
+ const byMetric=new Map(catalog.filter(i=>i.metric).map(i=>[i.metric,i.group]));
+ for(const org of snapshot.rows){
+  for(const metric of org.metrics)assert.equal(metric.block,byMetric.get(metric.id));
+  const recalc=calculateDecemberOrganization(org,policy);
+  assert.equal(recalc.score,org.score);
+  assert.deepEqual(recalc.blocks,org.blocks);
+ }
+});
+test('SMP restores precisely the eligible source rows with verified components; a branch never scores for RKB',()=>{
+ const registry=JSON.parse(fs.readFileSync('app/mo-registry.json','utf8'));
+ const source=JSON.parse(fs.readFileSync('app/mo-data.json','utf8')).smp;
+ const runtime=createMoRegistryRuntime(registry);
+ const eligible=new Map(source.rows.map(r=>[resolveDecemberSmpOid(runtime,r),decemberSmpComponents(r)]));
+ const scored=snapshot.rows.flatMap(o=>o.metrics.filter(m=>m.id==='smp'&&m.status==='available').map(m=>[o.key,m]));
+ assert.equal(scored.length,40);
+ for(const [oid,m] of scored){
+  const r=eligible.get(oid);
+  assert.ok(r,oid);assert.equal(m.numerator,r.registered);assert.equal(m.denominator,r.volume);
+  assert.equal(m.plan,95);assert.equal(m.period,source.period);assert.equal(m.block,'agreement-regular');
+ }
+ const scoredKeys=new Set(scored.map(([oid])=>oid));
+ assert.equal(scoredKeys.has('1.2.643.5.1.13.13.12.2.16.1094'),false);
+ assert.equal(scoredKeys.has('1.2.643.5.1.13.13.12.2.16.1097'),true);
+ for(const row of snapshot.rows)if(eligible.get(row.key))assert.ok(scoredKeys.has(row.key),row.key);
+});
