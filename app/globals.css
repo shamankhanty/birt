@@ -1193,3 +1193,8 @@ body{font-size:14px}
 
 /* Readable source dates in every indicator header. */
 .titlePlan > span{font-size:14px;line-height:1.4;font-weight:600;color:#36564c}
+.decemberList{display:grid;gap:12px}
+.decemberOrganization{border:1px solid #dce8e2;border-radius:14px;background:white;padding:16px}
+.decemberOrganization>button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:transparent;text-align:left;color:#205d4b;cursor:pointer}
+.decemberOrganization>button span{font-size:12px;color:#57746a}
+.decemberOrganization>div{margin-top:12px}

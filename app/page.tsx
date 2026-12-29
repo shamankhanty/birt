@@ -19,6 +19,7 @@ import PlanTransitionStat from "./plan-transition-stat";
 import octoberMonthlyRaw from "./monthly-2026-10.json";
 import octoberPreventiveClosed from "./rating/october-preventive-closed.json";
 import SeptemberRating from "./september-rating";
+import DecemberRating from "./december-rating";
 import septemberRatingArchive from "./rating/september-v1.json";
 import spasskIdentity from "../config/rkb-spassk-branch.json";
 import { monthlyRatingBranchKeys, excludeMonthlyRatingBranches } from "../lib/monthly-rating-scope.js";
@@ -4052,7 +4053,7 @@ export default function Home() {
     ),
     [],
   );
-  const [ratingEdition, setRatingEdition] = useState("october");
+  const [ratingEdition, setRatingEdition] = useState("december");
   const [hearingLevel, setHearingLevel] = useState<
     "all" | "mandatory" | "control" | "heard"
   >("all");
@@ -7363,12 +7364,13 @@ export default function Home() {
           {tab === "ranking" && (
             <>
               <div className="septEdition" role="group" aria-label="Период рейтинга">
+                <button className={ratingEdition === "december" ? "active" : ""} onClick={() => setRatingEdition("december")}>Декабрь 2026</button>
                 <button className={ratingEdition === "october" ? "active" : ""} onClick={() => setRatingEdition("october")}>Октябрь 2026</button>
                 <button className={ratingEdition === "v2" ? "active" : ""} onClick={() => setRatingEdition("v2")}>Сентябрь · новая методика</button>
                 <button className={ratingEdition === "v1" ? "active" : ""} onClick={() => setRatingEdition("v1")}>Сентябрь · прежняя версия</button>
               </div>
-              <p className="sourceDataNote">ТМК и ЛВН МАХ в закрытых рейтингах сентября и октября — архив прежней методики. Декабрьские срезы по СЭМД 40 доступны в разделе 02 и не изменяют места закрытых месяцев.</p>
-              {ratingEdition === "october" ? <SeptemberRating october /> : ratingEdition === "v2" ? <SeptemberRating /> : <>
+              {ratingEdition !== "december" && <p className="sourceDataNote">ТМК и ЛВН МАХ в закрытых рейтингах сентября и октября — архив прежней методики. Декабрьские срезы по СЭМД 40 доступны в разделе 02 и не изменяют места закрытых месяцев.</p>}
+              {ratingEdition === "december" ? <DecemberRating /> : ratingEdition === "october" ? <SeptemberRating october /> : ratingEdition === "v2" ? <SeptemberRating /> : <>
               <p className="prototypeNote">Архив версии 1 за сентябрь. Содержит прежние правила, включая оперативный 500+ стоматологов. Для пересчёта используйте новую методику.</p>
               <div className="pageHead ratingHead">
                 <div>
