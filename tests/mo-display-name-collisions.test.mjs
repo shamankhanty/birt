@@ -76,7 +76,7 @@ const displayFunctions = new Function(
 const { displayReportMoName: displayReport, displayWaybillMoName: displayWaybill } = displayFunctions;
 
 test("operational GP No. 7 rows show the correct city from their OID", () => {
-  const rows = weekly.datasets.doctor500_dentist;
+  const rows = [...weekly.datasets.doctor500_dentist, ...weekly.previousDatasets.doctor500_dentist];
   const kazan = rows.find((row) => row.oid === "1.2.643.5.1.13.13.12.2.16.1153");
   const chelny = rows.find((row) => row.oid === "1.2.643.5.1.13.13.12.2.16.1115");
   assert.ok(kazan && chelny);

@@ -67,9 +67,10 @@ test('approved appointment plans stay intact and December uses the verified RMIA
   assert.equal(current.plannedMoFact-current.previousPlannedMoFact,1485);
   const totals=read('app/max-appointment-totals.json');
   assert.equal(totals.period,d.period);
-  assert.equal(totals.sourceTotal,1686318);
+  const audit=read('docs/update-20261229-source-audit.json');
+  assert.equal(totals.sourceTotal,audit.max.sourceTotal);
   assert.equal(totals.sourceRowCount,139);
-  assert.equal(Object.values(totals.totals).reduce((a,b)=>a+b,0),1686020);
+  assert.equal(Object.values(totals.totals).reduce((a,b)=>a+b,0),audit.max.uniqueOidTotal);
   assert.equal(totals.totals['1.2.643.5.1.13.13.12.2.16.15115'],undefined);
   assert.match(page,/matrixMetric === "visitMax" \? maxIndicatorMetricData\.sourceTotal/u);
   assert.ok(page.includes("maxAppointmentPlanRaw.december.period"));

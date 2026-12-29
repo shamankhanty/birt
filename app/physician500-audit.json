@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx",
+  "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx",
   "date": "28.12.2026",
   "period": "01.12.2026–28.12.2026",
   "statusSummary": {
-    "PASS": 18,
-    "WARN": 69,
+    "PASS": 14,
+    "WARN": 48,
     "FAIL": 0
   },
   "skippedDetailRows": 0,
@@ -18,15 +18,15 @@
       "reasonCode": "DETAIL_SCOPE_OR_SUM_AMBIGUOUS",
       "sourceCount": 2,
       "sourceVolume": 5,
-      "detailCountNoSum": 1,
-      "detailCountSummed": 1,
+      "detailCountNoSum": 2,
+      "detailCountSummed": 2,
       "detailVolume": 13,
       "thresholdAmbiguousWorkers": 0,
       "basis": "Детализация не подтверждает состав свода без дополнительных правил ФРМР или идентификаторов СЭМД",
-      "numeratorDeltaNoSum": -1,
+      "numeratorDeltaNoSum": 0,
       "denominatorDelta": 8,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ТЮЛЯЧИНСКАЯ ЦРБ\"",
@@ -44,7 +44,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"БУГУЛЬМИНСКАЯ ЦРБ\"",
@@ -62,25 +62,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №2\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1045",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 0,
-      "sourceVolume": 2,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"РКПД\"",
@@ -98,7 +80,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ВЫСОКОГОРСКАЯ ЦРБ\"",
@@ -116,7 +98,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 4,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ВЕРХНЕУСЛОНСКАЯ ЦРБ",
@@ -134,7 +116,7 @@
       "numeratorDeltaNoSum": 1,
       "denominatorDelta": 2,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "МУСЛЮМОВСКАЯ ЦРБ",
@@ -152,7 +134,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"МЕНДЕЛЕЕВСКАЯ ЦРБ\"",
@@ -170,61 +152,7 @@
       "numeratorDeltaNoSum": -1,
       "denominatorDelta": 3,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"КДМЦ\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1065",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 1,
-      "sourceVolume": 2,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №6\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1066",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 0,
-      "sourceVolume": 1,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №3\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1067",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 1,
-      "sourceVolume": 2,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ГОРОДСКАЯ БОЛЬНИЦА № 11\"",
@@ -242,7 +170,7 @@
       "numeratorDeltaNoSum": 1,
       "denominatorDelta": 10,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ЗАИНСКАЯ ЦРБ\"",
@@ -260,7 +188,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 2,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ЛЕНИНОГОРСКАЯ ЦРБ\"",
@@ -278,7 +206,7 @@
       "numeratorDeltaNoSum": -2,
       "denominatorDelta": 2,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"АТНИНСКАЯ ЦРБ\"",
@@ -296,7 +224,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"МКДЦ\"",
@@ -314,7 +242,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 14,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №18\"",
@@ -332,7 +260,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"БАЛТАСИНСКАЯ ЦРБ\"",
@@ -350,7 +278,7 @@
       "numeratorDeltaNoSum": 1,
       "denominatorDelta": 2,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "АЗНАКАЕВСКАЯ ЦРБ",
@@ -368,7 +296,7 @@
       "numeratorDeltaNoSum": -1,
       "denominatorDelta": 2,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"АЛЕКСЕЕВСКАЯ ЦРБ\"",
@@ -386,7 +314,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"АГРЫЗСКАЯ ЦРБ\"",
@@ -404,43 +332,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 3,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №5\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1089",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 0,
-      "sourceVolume": 1,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ГОРОДСКАЯ ДЕТСКАЯ ПОЛИКЛИНИКА № 6\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1090",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 0,
-      "sourceVolume": 3,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ЕЦРБ\"",
@@ -458,7 +350,7 @@
       "numeratorDeltaNoSum": -1,
       "denominatorDelta": 2,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"РКБ МЗ РТ\"",
@@ -476,7 +368,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 33,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"УРУССИНСКАЯ ЦРБ\"",
@@ -494,7 +386,7 @@
       "numeratorDeltaNoSum": -1,
       "denominatorDelta": 0,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"МЕНЗЕЛИНСКАЯ ЦРБ\"",
@@ -512,7 +404,7 @@
       "numeratorDeltaNoSum": -2,
       "denominatorDelta": 0,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"МАМАДЫШСКАЯ ЦРБ\"",
@@ -530,7 +422,7 @@
       "numeratorDeltaNoSum": 1,
       "denominatorDelta": 4,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ДРОЖЖАНОВСКАЯ ЦРБ\"",
@@ -548,7 +440,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"АЛЬМЕТЬЕВСКАЯ ЦРБ\"",
@@ -566,7 +458,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 10,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ПЕСТРЕЧИНСКАЯ ЦРБ\"",
@@ -584,43 +476,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 2,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ГОРОДСКАЯ БОЛЬНИЦА №5\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1112",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_SCOPE_OR_SUM_AMBIGUOUS",
-      "sourceCount": 4,
-      "sourceVolume": 6,
-      "detailCountNoSum": 4,
-      "detailCountSummed": 4,
-      "detailVolume": 17,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Детализация не подтверждает состав свода без дополнительных правил ФРМР или идентификаторов СЭМД",
-      "numeratorDeltaNoSum": 0,
-      "denominatorDelta": 11,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ГДП №7\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1113",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 2,
-      "sourceVolume": 3,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ГОРОДСКАЯ БОЛЬНИЦА №2\"",
@@ -638,7 +494,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 9,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"БУИНСКАЯ ЦРБ\"",
@@ -656,43 +512,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 2,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 4\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1122",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 0,
-      "sourceVolume": 2,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ДГКБ № 7\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1123",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 0,
-      "sourceVolume": 1,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"КЛИНИКА МЕДИЦИНСКОГО УНИВЕРСИТЕТА\"",
@@ -710,7 +530,7 @@
       "numeratorDeltaNoSum": 1,
       "denominatorDelta": 17,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"САБИНСКАЯ ЦРБ\"",
@@ -728,25 +548,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 2,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА №4 ИМ. Ф.Г. АХМЕРОВОЙ\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1127",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 0,
-      "sourceVolume": 2,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"БАВЛИНСКАЯ ЦРБ\"",
@@ -764,7 +566,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": -1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"РЫБНО-СЛОБОДСКАЯ ЦРБ\"",
@@ -782,7 +584,7 @@
       "numeratorDeltaNoSum": -1,
       "denominatorDelta": 1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ГОСПИТАЛЬ ДЛЯ ВЕТЕРАНОВ ВОЙН\" Г. КАЗАНИ",
@@ -800,7 +602,7 @@
       "numeratorDeltaNoSum": 1,
       "denominatorDelta": 10,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ГКБ №16\"",
@@ -818,7 +620,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 2,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"НУРЛАТСКАЯ ЦРБ\"",
@@ -836,7 +638,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 5,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ЗЕЛЕНОДОЛЬСКАЯ ЦРБ\"",
@@ -854,7 +656,7 @@
       "numeratorDeltaNoSum": -1,
       "denominatorDelta": 16,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ТУКАЕВСКАЯ ЦРБ\"",
@@ -872,7 +674,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": -1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"КУКМОРСКАЯ ЦРБ\"",
@@ -880,17 +682,17 @@
       "specialty": "doctor500_surgeon",
       "status": "WARN",
       "reasonCode": "DETAIL_SCOPE_OR_SUM_AMBIGUOUS",
-      "sourceCount": 3,
+      "sourceCount": 4,
       "sourceVolume": 4,
       "detailCountNoSum": 1,
-      "detailCountSummed": 2,
+      "detailCountSummed": 3,
       "detailVolume": 4,
-      "thresholdAmbiguousWorkers": 1,
+      "thresholdAmbiguousWorkers": 2,
       "basis": "Детализация не подтверждает состав свода без дополнительных правил ФРМР или идентификаторов СЭМД",
-      "numeratorDeltaNoSum": -2,
+      "numeratorDeltaNoSum": -3,
       "denominatorDelta": 0,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА №4 ИМ.Л.Н.ГАНИЕВОЙ\"",
@@ -908,43 +710,7 @@
       "numeratorDeltaNoSum": -1,
       "denominatorDelta": 0,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ГДБ № 1 ИМ. М.Ш.УРАЗАЕВОЙ\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1148",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 0,
-      "sourceVolume": 3,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ЛАИШЕВСКАЯ ЦРБ",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1149",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_SCOPE_OR_SUM_AMBIGUOUS",
-      "sourceCount": 3,
-      "sourceVolume": 4,
-      "detailCountNoSum": 3,
-      "detailCountSummed": 3,
-      "detailVolume": 6,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Детализация не подтверждает состав свода без дополнительных правил ФРМР или идентификаторов СЭМД",
-      "numeratorDeltaNoSum": 0,
-      "denominatorDelta": 2,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ЦГКБ № 18 ИМ. ПРОФ. К.Ш. ЗЫЯТДИНОВА\"",
@@ -962,7 +728,7 @@
       "numeratorDeltaNoSum": -2,
       "denominatorDelta": 17,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"АПАСТОВСКАЯ ЦРБ\"",
@@ -980,25 +746,7 @@
       "numeratorDeltaNoSum": -1,
       "denominatorDelta": 1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ДРКБ МЗ РТ\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1155",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 4,
-      "sourceVolume": 8,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"БАЗАРНО-МАТАКСКАЯ ЦРБ\"",
@@ -1016,7 +764,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 3,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ГКБ№7 ИМ. М.Н.САДЫКОВА\"",
@@ -1034,7 +782,7 @@
       "numeratorDeltaNoSum": 0,
       "denominatorDelta": 63,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"АРСКАЯ ЦРБ\"",
@@ -1052,25 +800,7 @@
       "numeratorDeltaNoSum": 1,
       "denominatorDelta": 2,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"КПРБ\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1165",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_SCOPE_OR_SUM_AMBIGUOUS",
-      "sourceCount": 1,
-      "sourceVolume": 3,
-      "detailCountNoSum": 1,
-      "detailCountSummed": 1,
-      "detailVolume": 2,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Детализация не подтверждает состав свода без дополнительных правил ФРМР или идентификаторов СЭМД",
-      "numeratorDeltaNoSum": 0,
-      "denominatorDelta": -1,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"САРМАНОВСКАЯ ЦРБ\"",
@@ -1078,71 +808,17 @@
       "specialty": "doctor500_surgeon",
       "status": "WARN",
       "reasonCode": "DETAIL_SCOPE_OR_SUM_AMBIGUOUS",
-      "sourceCount": 2,
+      "sourceCount": 3,
       "sourceVolume": 5,
-      "detailCountNoSum": 1,
-      "detailCountSummed": 1,
+      "detailCountNoSum": 2,
+      "detailCountSummed": 2,
       "detailVolume": 6,
       "thresholdAmbiguousWorkers": 0,
       "basis": "Детализация не подтверждает состав свода без дополнительных правил ФРМР или идентификаторов СЭМД",
       "numeratorDeltaNoSum": -1,
       "denominatorDelta": 1,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ НДРБ С ПЦ",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1171",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 2,
-      "sourceVolume": 2,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ГОРОДСКАЯ ПОЛИКЛИНИКА № 20\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1178",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_SCOPE_OR_SUM_AMBIGUOUS",
-      "sourceCount": 6,
-      "sourceVolume": 8,
-      "detailCountNoSum": 4,
-      "detailCountSummed": 4,
-      "detailVolume": 8,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Детализация не подтверждает состав свода без дополнительных правил ФРМР или идентификаторов СЭМД",
-      "numeratorDeltaNoSum": -2,
-      "denominatorDelta": 0,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ДГП № 2\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1182",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 0,
-      "sourceVolume": 2,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"НЦРМБ\"",
@@ -1160,7 +836,7 @@
       "numeratorDeltaNoSum": 2,
       "denominatorDelta": 18,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ДГП № 9\"",
@@ -1178,7 +854,7 @@
       "numeratorDeltaNoSum": null,
       "denominatorDelta": null,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     },
     {
       "medicalOrganization": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 10\"",
@@ -1196,61 +872,7 @@
       "numeratorDeltaNoSum": null,
       "denominatorDelta": null,
       "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ДЕТСКАЯ ГОРОДСКАЯ ПОЛИКЛИНИКА № 11\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.1200",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_UNAVAILABLE",
-      "sourceCount": 0,
-      "sourceVolume": 3,
-      "detailCountNoSum": null,
-      "detailCountSummed": null,
-      "detailVolume": null,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Нет строк детализации; отсутствие не заменено нулём",
-      "numeratorDeltaNoSum": null,
-      "denominatorDelta": null,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"ГКБ № 12\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.28030",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_SCOPE_OR_SUM_AMBIGUOUS",
-      "sourceCount": 2,
-      "sourceVolume": 3,
-      "detailCountNoSum": 2,
-      "detailCountSummed": 2,
-      "detailVolume": 13,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Детализация не подтверждает состав свода без дополнительных правил ФРМР или идентификаторов СЭМД",
-      "numeratorDeltaNoSum": 0,
-      "denominatorDelta": 10,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
-    },
-    {
-      "medicalOrganization": "ГАУЗ \"АЛЬМЕТЬЕВСКАЯ РМБ\"",
-      "moOid": "1.2.643.5.1.13.13.12.2.16.44921",
-      "specialty": "doctor500_surgeon",
-      "status": "WARN",
-      "reasonCode": "DETAIL_SCOPE_OR_SUM_AMBIGUOUS",
-      "sourceCount": 0,
-      "sourceVolume": 2,
-      "detailCountNoSum": 0,
-      "detailCountSummed": 0,
-      "detailVolume": 8,
-      "thresholdAmbiguousWorkers": 0,
-      "basis": "Детализация не подтверждает состав свода без дополнительных правил ФРМР или идентификаторов СЭМД",
-      "numeratorDeltaNoSum": 0,
-      "denominatorDelta": 6,
-      "period": "01.12.2026–28.12.2026",
-      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД_Декабрь(Выгрузка из BI 28.12.).xlsx"
+      "sourceFile": "Отчёт_по_врачам_сформировавших_СЭМД (38).xlsx"
     }
   ]
 }
