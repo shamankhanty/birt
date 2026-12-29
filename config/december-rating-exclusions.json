@@ -1,0 +1,15 @@
+{
+  "month": "2026-12",
+  "excludedMenuKeys": [
+    "agreement:10", "agreement:36",
+    "collegium:1.1", "collegium:1.1.1", "collegium:1.1.2", "collegium:1.2",
+    "collegium:1.15", "collegium:1.16", "collegium:1.18", "collegium:1.18.1",
+    "collegium:1.21", "collegium:1.22", "collegium:1.24", "collegium:1.25"
+  ],
+  "maxExcludedOids": [
+    "1.2.643.5.1.13.13.12.2.16.1094",
+    "1.2.643.5.1.13.13.12.2.16.1063",
+    "1.2.643.5.1.13.13.12.2.16.1049"
+  ],
+  "excludeUnconfirmedRows": ["birth", "death", "smp", "smpFederal", "tvspLaboratory", "tvspStationary", "tvspAmbulatory"]
+}

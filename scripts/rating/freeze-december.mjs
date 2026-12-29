@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import { isArchivedOrganizationOid } from '../../lib/mo-reorganization.js';
 import { monthlyRatingBranchKeys, excludeMonthlyRatingBranches } from '../../lib/monthly-rating-scope.js';
-import { applyPediatricTherapistReferencePolicy } from '../../lib/pediatric-rating-policy.js';
 import { calculateSeptemberOrganization } from '../../lib/september-rating.js';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const base=read('app/rating/september-v2-inputs.json'), mo=read('app/mo-data.json'),
@@ -16,11 +15,17 @@ const physicianRows=Object.fromEntries(Object.entries(physicians.datasets).map((
 const prevAudit=by(preventive.rows);
 const maxRows=Object.fromEntries(['tmk','eln'].map(k=>[k,by(maxDec.operational.metrics[k].sourceRows)]));
 const dateFor=id=>physicians.periods?.[id]?.period ?? (mo[id]?.period ? mo[id].period + (mo[id].period.includes(mo[id].date) ? '' : ' · срез ' + mo[id].date) : '');
+const participation=read('app/rating/december-participation.json');
+const metadata=read('config/indicator-registry.json').indicators;
+const exclusions=read('config/december-rating-exclusions.json');
+const excludedMetrics=new Set(participation.indicators.filter(i=>exclusions.excludedMenuKeys.includes(i.key)&&i.metric).map(i=>i.metric));
+const visitRows=by(read('app/max-appointment-plan.json').december.rows);
+const participationByMetric=new Map(participation.indicators.filter(i=>i.metric && i.complete).map(i=>[i.metric,i]));
 const keys=monthlyRatingBranchKeys(registry,branch);
 const organizations=excludeMonthlyRatingBranches(base.organizations,keys)
  .filter(o=>!isArchivedOrganizationOid(o.key,{date:'31.12.2026'}))
  .map(org=>{
-  const metrics=org.metrics.map(old=>{
+  const metrics=org.metrics.filter(old=>!['tmkMaxCount','elnMaxCount'].includes(old.id)).map(old=>{
    const {id,block,family,plan}=old;
    let n=null,d=null,status='missing',reason=null,period=dateFor(id);
    if(id.startsWith('doctor') && physicianRows[id]){
@@ -47,14 +52,59 @@ const organizations=excludeMonthlyRatingBranches(base.organizations,keys)
    return {id,name:old.name,block,family,plan,period,periodKind:old.periodKind,numerator:n,denominator:d,fact:n!==null&&d>0?100*n/d:null,status,reason};
   });
   const target=plans.organizationPlans[org.key];
-  for(const [id,k,name] of [['tmkMax','tmk','ТМК посредством МАХ — выполнение плана'],['elnMax','eln','ЛВН посредством МАХ — выполнение плана']]){
+  for(const [id,k,name] of [['tmkMaxCount','tmk','ТМК посредством МАХ — выполнение плана'],['elnMaxCount','eln','ЛВН посредством МАХ — выполнение плана']]){
    const decemberTarget=target?.[k]?.['2026-12'], novemberTarget=target?.[k]?.['2026-11'];
    const plan=Number.isFinite(decemberTarget)&&Number.isFinite(novemberTarget)?decemberTarget-novemberTarget:null;
    const dec=maxRows[k].get(org.key)?.fact;
    const status=!target||plan===0?'not_applicable':plan>0&&Number.isFinite(dec)?'available':'missing';
    metrics.push({id,name,block:'services',family:'services',plan:100,period:'01.12–28.12.2026',periodKind:'monthly',numerator:status==='available'?dec:null,denominator:plan>0?plan:null,fact:status==='available'?100*dec/plan:null,status,reason:status==='missing'?'Нет декабрьского факта или утверждённого месячного плана МО.':status==='not_applicable'?(target?'Декабрьский план равен нулю.':'Для МО не установлен план МАХ.'):null});
   }
-  return applyPediatricTherapistReferencePolicy({...org,metrics});
+  // Add source-backed indicators from the selected menu groups that were absent
+  // from the historical rating template. Unverified components remain missing.
+  for(const table of participation.indicators){
+   const id=table.metric;
+   if(!id || !table.complete || !table.members.includes(org.key) || metrics.some(m=>m.id===id)) continue;
+   const meta=metadata[id];
+   if(!meta?.rating?.block) continue;
+   const block=meta.rating.block;
+   const family=block==='readiness'?(id.startsWith('tvsp')?'tvsp':id.startsWith('doctor500_')?'500':'activity'):block;
+   const plan=id==='visitMax'?100:meta.plan?.value;
+   if(!(plan>0)) continue;
+   let n=null,d=null;
+   if(id==='visitMax'){
+    const r=visitRows.get(org.key);n=r?.fact??null;d=r?.plan??null;
+   } else if(physicianRows[id]){
+    const r=physicianRows[id].get(org.key);n=r?.count??null;d=r?.volume??null;
+   } else if(mo[id]){
+    const c=details[id]?.[org.key];n=c?.registered??null;d=c?.volume??null;
+   }
+   const valid=Number.isFinite(n)&&Number.isFinite(d)&&d>0&&n>=0;
+   // Cumulative physician activity cannot be inferred from an operational slice.
+   const reference=id==='doctorsAll';
+   const status=reference?'reference_only':valid?'available':'missing';
+   metrics.push({id,name:table.name,block,family,plan,period:table.period??'',periodKind:'source',
+    numerator:valid?n:null,denominator:valid?d:null,fact:valid?100*n/d:null,status,
+    reason:reference?'Нужен накопительный годовой срез уникальных подписантов.':valid?null:'Нет подтверждённых компонентов расчёта.'});
+  }
+  // The source table, including an explicit zero row, determines membership.
+  // Never infer non-applicability from an unavailable or partial table.
+  for(const metric of metrics){
+   const table=participationByMetric.get(metric.id);
+   if(!table) continue;
+   if(!table.members.includes(org.key)){
+    metric.status='not_applicable';metric.numerator=null;metric.denominator=null;metric.fact=null;
+    metric.reason='МО отсутствует в таблице показателя · '+table.source;
+   } else if(metric.status==='not_applicable'){
+    metric.status='missing';metric.reason='МО есть в таблице. Требуется подтверждение компонентов расчёта.';
+   }
+  }
+  for(const metric of metrics){
+   const reason=excludedMetrics.has(metric.id)?'Исключено из декабрьского рейтинга по решению руководителя.'
+    :exclusions.maxExcludedOids.includes(org.key)&&['visitMax','tmkMaxCount','elnMaxCount'].includes(metric.id)?'Для МО не установлен план МАХ.'
+    :metric.status==='missing'&&exclusions.excludeUnconfirmedRows.includes(metric.id)?'Строка исключена из декабрьского рейтинга: компоненты не подтверждены.':null;
+   if(reason){metric.status='not_applicable';metric.fact=null;metric.numerator=null;metric.denominator=null;metric.reason=reason;}
+  }
+  return {...org,metrics};
  });
 const rows=organizations.map(o=>calculateSeptemberOrganization(o,policy));
 for(const type of new Set(rows.map(r=>r.type))){
