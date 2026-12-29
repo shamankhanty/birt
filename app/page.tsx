@@ -5259,7 +5259,8 @@ export default function Home() {
   // Incoming applications compare the latest accepted raw source cuts, even
   // when the general operational trend requires at least five days.
   const isAttachmentMetric = matrixMetric === "egpu" || matrixMetric === "egpu2days";
-  const attachmentSourceDataset = activeMoDataRaw[matrixMetric];
+  // Compare original regional cuts before filtering active organization rows.
+  const attachmentSourceDataset = moDataRaw[matrixMetric];
   // An independent dated field from PR_2. Never substitute it into the
   // numerator/denominator of a different accepted operational snapshot.
   const showAttachmentOverTwoDays = matrixMetric === "egpu2days" && dynamicsMode === "operational";
@@ -9668,7 +9669,9 @@ export default function Home() {
                 </p>
               ) : selectedDataset.note && matrixMetric !== "semd228" && (
                 <p className="sourceDataNote">
-                  <b>Источник и ограничение:</b> {matrixMetric === "doctorsAll"
+                  <b>Источник и ограничение:</b> {isAttachmentMetric && attachmentMoInflow
+                    ? `ПР_2, ${attachmentMoInflow.previousDate} → ${attachmentMoInflow.currentDate}. Сопоставлено ${attachmentMoInflow.organizations} МО. Архивные OID и OID со снижением объёма исключены из сравнения. Региональный итог включает архивные записи.`
+                    : matrixMetric === "doctorsAll"
                     ? selectedDataset.note
                     : isOperationalPhysicianSnapshot
                     ? `Оперативный срез ${physicianWeeklySnapshot.periods?.[matrixMetric]?.period ?? physicianWeeklySnapshot.period}; источник — ${physicianWeeklySnapshot.periods?.[matrixMetric]?.source ?? physicianWeeklySnapshot.source}. Месячный результат: ${selectedDataset.period}. Рейтинг МО: ${ratingMonth.label}.`

@@ -90,3 +90,14 @@ test("latest three-day attachment cuts remain usable despite the five-day genera
     assert.equal(incoming.byOid["1.2.643.5.1.13.13.12.2.16.1092"].delta, 0);
   }
 });
+
+test("runtime reconciles original regional cuts before filtering active rows", () => {
+  for (const metric of ["egpu", "egpu2days"]) {
+    const result = buildAttachmentMoInflow(mo[metric], volume);
+    assert.equal(result?.organizations, 81);
+    assert.equal(result.count, 0);
+    assert.ok(Object.values(result.byOid).every(row => row.delta === 0));
+  }
+  const page = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /const attachmentSourceDataset = moDataRaw\[matrixMetric\];/u);
+});
