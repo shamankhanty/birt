@@ -21,9 +21,9 @@ export default function DecemberRating(){
   <div className="ratingFormula"><small>Период</small><strong>Декабрь 2026</strong><span>По доступным данным</span></div></div>
   <details className="ratingMethod" open><summary><span><b>Методика и полнота</b><small>70% / 20% / 10%</small></span><i>⌄</i></summary><div>
    <article><strong>70%</strong><b>Сопровождение случаев</b><p>Профилактические СЭМД 122/228 и стационарные эпикризы.</p></article>
-   <article><strong>20%</strong><b>Цифровые услуги</b><p>ЕПГУ и выполнение накопительного плана ТМК и ЛВН МАХ.</p></article>
+   <article><strong>20%</strong><b>Цифровые услуги</b><p>ЕПГУ и выполнение декабрьского плана ТМК и ЛВН МАХ.</p></article>
    <article><strong>10%</strong><b>Техническая готовность</b><p>ТВСП и врачи 500+ по применимым специальностям. Месячные данные врачей с ≥1 СЭМД справочные.</p></article>
-   <p>Баллы ограничены 100. При отсутствии обязательных данных показан диапазон возможных баллов. Место присваивается при полной оценке. ЕПГУ использует накопительный срез на 28.12. МАХ учитывается по СЭМД 40, к накопительному факту на 30.11 добавлен декабрь по 28.12.</p>
+   <p>Баллы ограничены 100. При отсутствии обязательных данных показан диапазон возможных баллов. Место присваивается при полной оценке. ЕПГУ использует накопительный срез на 28.12. МАХ учитывается по СЭМД 40 за 01–28.12. План декабря равен разнице накопительных планов декабря и ноября.</p>
   </div></details>
   <div className="ratingTypeTabs">{types.map(t=><button key={t} className={t===type?"active":""} onClick={()=>{setType(t);setSelected(null)}}><span>{t}</span><b>{organizations.filter(o=>o.type===t).length}</b></button>)}</div>
   <p><input aria-label="Поиск МО" placeholder="Поиск МО" value={query} onChange={e=>setQuery(e.target.value)}/></p>

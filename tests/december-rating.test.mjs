@@ -27,3 +27,18 @@ test('December places are ordered within organization types',()=>{
   for(let i=1;i<ranked.length;i++)assert.ok(ranked[i-1].score>=ranked[i].score-1e-9);
  }
 });
+test('MAX uses December activity and the December increment of the approved target',()=>{
+ const plans=JSON.parse(fs.readFileSync('config/max-targets-2026.json','utf8')).organizationPlans;
+ const source=JSON.parse(fs.readFileSync('app/max-semd40-current.json','utf8')).operational.metrics;
+ for(const [id,key] of [['tmkMax','tmk'],['elnMax','eln']]){
+  const values=new Map(source[key].sourceRows.map(r=>[r.oid,r.fact]));
+  for(const org of snapshot.rows){
+   const m=org.metrics.find(x=>x.id===id);
+   assert.equal(m.period,'01.12–28.12.2026');
+   if(m.status!=='available')continue;
+   const target=plans[org.key][key];
+   assert.equal(m.numerator,values.get(org.key));
+   assert.equal(m.denominator,target['2026-12']-target['2026-11']);
+  }
+ }
+});
