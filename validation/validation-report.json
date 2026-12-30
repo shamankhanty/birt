@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "baselineVersion": "5.4.5",
-  "dataDate": "29.12.2026",
+  "dataDate": "30.12.2026",
   "reportingPeriod": {
     "latestFullMonth": "октябрь 2026",
     "previousFullMonth": "сентябрь 2026",
     "hasPartialNewerMonth": true,
-    "latestObservedDate": "29.12.2026"
+    "latestObservedDate": "30.12.2026"
   },
   "overallStatus": "WARNING",
   "summary": {
@@ -19,7 +19,7 @@
   },
   "acknowledgedBaseline": {
     "unresolvedOrganizations": 140,
-    "percentageAnomalies": 22,
+    "percentageAnomalies": 21,
     "missingCurrentValues": 0
   },
   "checks": [
@@ -107,9 +107,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "975 ratio rows reconcile to numerator/denominator components",
+      "message": "971 ratio rows reconcile to numerator/denominator components",
       "details": {
-        "inspectedRows": 975,
+        "inspectedRows": 971,
         "tolerancePercentagePoints": 0.015
       },
       "issues": []
@@ -121,9 +121,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "1959 trend rows reconcile to fact minus previous",
+      "message": "1960 trend rows reconcile to fact minus previous",
       "details": {
-        "inspectedRows": 1959
+        "inspectedRows": 1960
       },
       "issues": []
     },
@@ -152,7 +152,7 @@
         "activeRatingIndicators": 16,
         "latestFullMonth": "октябрь 2026",
         "previousFullMonth": "сентябрь 2026",
-        "latestObservedDate": "29.12.2026",
+        "latestObservedDate": "30.12.2026",
         "hasPartialNewerMonth": true
       },
       "issues": [
@@ -253,10 +253,10 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "No new percentage anomalies beyond 22 acknowledged baseline cases",
+      "message": "No new percentage anomalies beyond 21 acknowledged baseline cases",
       "details": {
-        "currentAnomalyRows": 22,
-        "acknowledgedBaselineCases": 22
+        "currentAnomalyRows": 21,
+        "acknowledgedBaselineCases": 21
       },
       "issues": []
     }

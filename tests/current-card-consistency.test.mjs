@@ -110,6 +110,6 @@ test('unavailable object components stay missing instead of using old percentage
        assert.equal(runtime.assessFederalSummaryPlan(row).zone,'reference');
      }
      else if(id==='6') assert.equal(row.regionalPeriod,'01.01.2026–27.12.2026',id);
-     else assert.match(row.regionalPeriod,/2[3456789]\.12\.2026/u,id);
+     else assert.match(row.regionalPeriod,/(?:2[3456789]|30)\.12\.2026/u,id);
    }
  });

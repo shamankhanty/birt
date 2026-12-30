@@ -1,0 +1,12 @@
+{
+  "baseCommit": "f1d3cf798b37b8b3974655766f640434f573a1bf",
+  "sourceArchive": "Исходники 30.12.26.rar",
+  "sourceArchiveSha256": "afbd9c5ecb8492cb8844060cef1d235179f471034fc636d54ea503e358c36f9e",
+  "sourceCount": 22,
+  "publicationDisposition": "Пользователь поручил обновить прод. Подготовленные показатели публикуются, неподтверждённые сохранены. Исторический replay недоступен.",
+  "formalValidation": {
+    "fail": 0,
+    "blocking": 0
+  },
+  "historicalReplay": "UNAVAILABLE"
+}
