@@ -124,6 +124,17 @@ def main() -> None:
             fact = row.get("fact")
             if detail is None and isinstance(count, (int, float)) and isinstance(fact, (int, float)) and fact > 0:
                 detail = {"registered": count, "volume": round(count * 100 / fact)}
+            if metric == "ambulatoryCase" and row.get("sourceStatus") == "missing_numerator":
+                coverage = dataset.get("sourceCoverage", {})
+                if (
+                    detail is None and count is None and fact is None
+                    and isinstance(row.get("volume"), (int, float)) and row["volume"] > 0
+                    and oid in coverage.get("missingNumeratorOids", [])
+                    and bool(str(row.get("sourceWarning") or "").strip())
+                ):
+                    continue
+                errors.append(f"{metric}: несогласованный статус отсутствующего числителя для {name!r}")
+                continue
             if detail is None:
                 errors.append(f"{metric}: нет числителя/знаменателя для {name!r}")
                 continue
