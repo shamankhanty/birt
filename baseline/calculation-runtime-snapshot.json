@@ -4,16 +4,16 @@
   "rule": "Контрольный снимок подтверждённых расчётов. Каждый показатель сохраняет дату своего источника; опубликованный месячный рейтинг зафиксирован отдельно.",
   "allIndicators": {
     "ambulatoryCase": {
-      "fact": 93.64266454701747,
+      "fact": 93.0782831301243,
       "plan": 95,
-      "date": "26.12.2026",
+      "date": "28.12.2026",
       "previous": null,
       "trend": null,
-      "quantity": 16554522,
-      "numerator": 16554522,
-      "denominator": 17678397,
+      "quantity": 16617614,
+      "numerator": 16617614,
+      "denominator": 17853374,
       "method": "ratio_components",
-      "source": "mo-details"
+      "source": "mo-detail-oids"
     },
     "birth": {
       "fact": 99.36217676815282,
@@ -462,14 +462,14 @@
   },
   "regional": {
     "ambulatoryCase": {
-      "fact": 93.64266454701747,
+      "fact": 93.0782831301243,
       "plan": 95,
-      "date": "26.12.2026",
-      "quantity": 14707779,
-      "numerator": 14707779,
-      "denominator": 15873309,
+      "date": "28.12.2026",
+      "quantity": 16617614,
+      "numerator": 16617614,
+      "denominator": 17853374,
       "method": "ratio_components",
-      "source": "mo-details"
+      "source": "mo-detail-oids"
     },
     "birth": {
       "fact": 99.36217676815282,
@@ -753,5 +753,5 @@
     }
   },
   "approvedStaticVsRuntimeDivergences": [],
-  "sha256": "c7a4567545bf462a3952636faf124a673e1be0427ccc8182dcf302f1d453a49b"
+  "sha256": "d2e86c4c96cfbbcc71c86e7589b1a69728857d691b8962bf349696a00594b659"
 }
