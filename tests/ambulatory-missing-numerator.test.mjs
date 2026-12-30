@@ -8,7 +8,7 @@ test('Zelenodolsk dispensary is in source coverage without an invented numerator
  const row=dataset.rows.find(r=>r.oid===oid);
  const detail=read('app/mo-detail-oids.json').ambulatoryCase[oid];
  assert.equal(row.fact,null);assert.equal(row.count,null);
- assert.equal(detail.volume,457);assert.equal(detail.registered,null);
+ assert.equal(row.volume,457);assert.equal(detail,undefined);
  const c=dataset.sourceCoverage;
  assert.equal(c.sourceDenominatorIncludingMissing,c.confirmedDenominator+457);
  assert.equal(c.confirmedDenominator,dataset.denominator);
