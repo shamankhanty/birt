@@ -110,6 +110,10 @@ test('unavailable object components stay missing instead of using old percentage
        assert.equal(runtime.assessFederalSummaryPlan(row).zone,'reference');
      }
      else if(id==='6') assert.equal(row.regionalPeriod,'01.01.2026–27.12.2026',id);
+     else if(row.sourceNote?.startsWith('Статус «Достигнут» указан пользователем по данным Федерации')) {
+       assert.equal(row.regionalPeriod,'Решение на 31.12.2026',id);
+       assert.equal(runtime.assessFederalSummaryPlan(row).zone,'achieved',id);
+     }
      else assert.match(row.regionalPeriod,/(?:2[3456789]|30)\.12\.2026/u,id);
    }
  });
