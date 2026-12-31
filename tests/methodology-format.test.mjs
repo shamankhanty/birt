@@ -45,11 +45,13 @@ test('simple fractions retain exactly the extracted definition text apart from w
   }
 });
 
-test('method panel uses common readable renderer and keeps original extract available', () => {
+test('method panel uses a single readable methodology without raw duplicate', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /<FederalMethodologyText extract=\{official\.extract\} page=\{pageNumber\}/);
   assert.match(page, /<FederalMethodologyFormula extract=\{official\.extract\} page=\{pageNumber\} related=\{isRelated\}/);
-  assert.match(page, /Исходная текстовая выгрузка \(без изменений\)/);
+  assert.doesNotMatch(page, /Исходная текстовая выгрузка \(без изменений\)/);
+  assert.doesNotMatch(page, /rendered\.push\(<FederalFraction/);
+  assert.match(page, /Подробные условия расчёта/);
   assert.match(page, /<IndicatorExecutionRequirements metric=\{metric\} methodology=\{methodology\}/);
 });
 
