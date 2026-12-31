@@ -332,6 +332,13 @@ const federalControl = {
     ...row, ...semdOperationalLinkedFacts.patches[row.id],
     // The historical federal assessment is never overwritten by the regional snapshot.
     status: row.status,
+    // Preserve the explicitly approved federal-status decisions over operational patches.
+    ...(row.regionalManualStatus === "achieved" && row.sourceNote?.startsWith("Статус «Достигнут» указан пользователем по данным Федерации") ? {
+      regionalFact: row.regionalFact,
+      regionalPeriod: row.regionalPeriod,
+      regionalManualStatus: row.regionalManualStatus,
+      sourceNote: row.sourceNote,
+    } : {}),
     // The production snapshot is operational evidence only. The agreement names the test environment.
     ...(row.id === "7" && /РЭМД/iu.test(row.name) ? {
       regionalFact: "Нет данных",
