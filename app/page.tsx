@@ -333,7 +333,7 @@ const federalControl = {
     // The historical federal assessment is never overwritten by the regional snapshot.
     status: row.status,
     // Preserve the explicitly approved federal-status decisions over operational patches.
-    ...(row.regionalManualStatus === "achieved" && row.sourceNote?.startsWith("Статус «Достигнут» указан пользователем по данным Федерации") ? {
+    ...(row.regionalManualStatus === "achieved" && (row.sourceNote?.startsWith("Статус «Достигнут» указан пользователем по данным Федерации") || (row.id === "8" && row.sourceNote?.startsWith("Статус «Достигнут» указан пользователем 31.12.2026"))) ? {
       regionalFact: row.regionalFact,
       regionalPeriod: row.regionalPeriod,
       regionalManualStatus: row.regionalManualStatus,
@@ -2922,9 +2922,9 @@ function assessFederalPlan(row: FederalControlRow, regionalOverride?: Indicator,
       volume: null, shortage: null, warning,
     };
   }
-  if (manual === "achieved" && row.sourceNote?.startsWith("Статус «Достигнут» указан пользователем по данным Федерации") && value === null) {
+  if (manual === "achieved" && (row.sourceNote?.startsWith("Статус «Достигнут» указан пользователем по данным Федерации") || (row.id === "8" && row.sourceNote?.startsWith("Статус «Достигнут» указан пользователем 31.12.2026"))) && value === null) {
     return { ...otherwise("Не представлен"), zone: "achieved", score: null,
-      deviation: "Достигнут по сообщённому федеральному статусу; числовой факт не представлен" };
+      deviation: row.id === "8" ? "Достигнут по подтверждению МЗ РТ; числовой факт не представлен" : "Достигнут по сообщённому федеральному статусу; числовой факт не представлен" };
   }
   if (value === null || plan.value === null || unit !== plan.unit || plan.value <= 0) {
     return otherwise(file?.display ?? "—");
