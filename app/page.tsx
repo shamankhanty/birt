@@ -2906,6 +2906,10 @@ function assessFederalPlan(row: FederalControlRow, regionalOverride?: Indicator,
       volume: null, shortage: null, warning,
     };
   }
+  if (manual === "achieved" && row.sourceNote?.startsWith("Статус «Достигнут» указан пользователем по данным Федерации") && value === null) {
+    return { ...otherwise("Не представлен"), zone: "achieved", score: null,
+      deviation: "Достигнут по сообщённому федеральному статусу; числовой факт не представлен" };
+  }
   if (value === null || plan.value === null || unit !== plan.unit || plan.value <= 0) {
     return otherwise(file?.display ?? "—");
   }
