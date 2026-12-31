@@ -339,13 +339,29 @@ const federalControl = {
       regionalManualStatus: row.regionalManualStatus,
       sourceNote: row.sourceNote,
     } : {}),
-    // The production snapshot is operational evidence only. The agreement names the test environment.
-    ...(row.id === "7" && /РЭМД/iu.test(row.name) ? {
-      regionalFact: "Нет данных",
-      regionalPeriod: testRemdRaw.period ?? "Период тестового РЭМД не подтверждён",
-      regionalManualStatus: "reference",
-      status: "Нет расчёта",
-      sourceNote: "Федеральный критерий: успешная регистрация от ГИСЗ субъекта с прохождением ФЛК в тестовом РЭМД, не менее 100 документов каждого из 6 видов. Полная сопоставимая тестовая выгрузка отсутствует. Промышленный срез показан отдельно в таблице и не подтверждает тестовый результат.",
+    // Operational RT policy approved on 31.12: a production registration confirms implementation.
+    ...(row.id === "7" ? {
+      ...(() => {
+        const rows = semdOperationalLinkedFacts.references["federal:agreement:7"] ?? [];
+        const direction = semdSummaryRaw.items.filter(x => x.name === "Направление на госпитализацию для оказания высокотехнологичной медицинской помощи");
+        const specialized = semdSummaryRaw.items.filter(x => x.name === "Направление на госпитализацию для оказания специализированной медицинской помощи");
+        const directionCount = direction.length === 1 ? direction[0].count : null;
+        const specializedCount = specialized.length === 1 ? specialized[0].count : null;
+        const values = rows.map(x => x.oid === "331"
+          ? (directionCount !== null && specializedCount !== null ? Math.min(directionCount, specializedCount) : null)
+          : x.count);
+        const ready = values.filter(x => x !== null && x > 0).length;
+        const missing = values.filter(x => x === null).length;
+        const complete = rows.length === 6 && new Set(rows.map(x => x.oid)).size === 6 && ready === 6;
+        return {
+          regionalFact: (ready * 100 / 6).toLocaleString("ru-RU", {maximumFractionDigits:2}) + "% · " + ready + " из 6",
+          regionalPeriod: semdOperationalLinkedFacts.period,
+          regionalManualStatus: complete ? "achieved" : missing ? "reference" : "notAchieved",
+          sourceNote: "Оперативное решение РТ от 31.12.2026: наличие регистрации в промышленном РЭМД подтверждает внедрение. " +
+            "Источник: " + semdOperationalLinkedFacts.source + ". Для направления ВМП и СМП использованы отдельные строки ВМП (" + (directionCount ?? "нет данных") + ") и СМП (" + (specializedCount ?? "нет данных") + "); OID в сводке отсутствует. " +
+            "Федеральный критерий 100 документов каждого вида и условия передачи от ГИСЗ с ФЛК требуют отдельной проверки. Исторический федеральный результат сохранён.",
+        };
+      })(),
     } : {}),
   })),
 } as FederalControlData;
@@ -12687,7 +12703,7 @@ function SemdLinkedReference({metric}: {metric: string}) {
   const rows = semdLinkedFacts.references[metric];
   if (!rows?.length) return null;
   const operationalRows = semdOperationalLinkedFacts.references[metric] ?? [];
-  if (metric === "federal:agreement:7") return <SixSemdTypesTable november={rows} operational={operationalRows} novemberPeriod={semdLinkedFacts.period} operationalPeriod={semdOperationalLinkedFacts.period} novemberFormed={semdLinkedFacts.formed} operationalFormed={semdOperationalLinkedFacts.formed} />;
+  if (metric === "federal:agreement:7") return <SixSemdTypesTable directions={["Направление на госпитализацию для оказания высокотехнологичной медицинской помощи", "Направление на госпитализацию для оказания специализированной медицинской помощи"].map(name => semdSummaryRaw.items.find(x => x.name === name)?.count ?? null)}  november={rows} operational={operationalRows} novemberPeriod={semdLinkedFacts.period} operationalPeriod={semdOperationalLinkedFacts.period} novemberFormed={semdLinkedFacts.formed} operationalFormed={semdOperationalLinkedFacts.formed} />;
   return <details className="federalDetailAvailability" data-testid="semd-linked-reference">
     <summary><b>Регистрации СЭМД в РЭМД · ноябрьский и оперативный срезы</b></summary>
     <p>Накопительный ноябрьский срез: {semdLinkedFacts.period}, сформирован {semdLinkedFacts.formed}; не является итогом полного календарного месяца. Оперативный срез: {semdOperationalLinkedFacts.period}, сформирован {semdOperationalLinkedFacts.formed}. Промышленная сводка, сопоставление по названию без OID и детализации по МО. Для отдельных бинарных показателей используется как оперативный критерий регистрации; не заменяет федеральный числитель.</p>
