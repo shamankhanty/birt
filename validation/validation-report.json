@@ -121,9 +121,9 @@
       "status": "PASS",
       "blocking": false,
       "requiresAiReview": false,
-      "message": "1931 trend rows reconcile to fact minus previous",
+      "message": "1951 trend rows reconcile to fact minus previous",
       "details": {
-        "inspectedRows": 1931
+        "inspectedRows": 1951
       },
       "issues": []
     },
@@ -191,7 +191,7 @@
       "requiresAiReview": false,
       "message": "No new unresolved organizations beyond 140 acknowledged baseline rows",
       "details": {
-        "currentUnresolvedRows": 99,
+        "currentUnresolvedRows": 111,
         "acknowledgedBaselineRows": 140
       },
       "issues": []
