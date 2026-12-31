@@ -22,7 +22,7 @@ test('every noncomponent federal card resolves to an existing indicator or its o
     count++;
   }
   assert.equal(control.agreement.find(x => x.id === '9').regionalManualStatus, 'achieved');
-  assert.equal(control.agreement.find(x => x.id === '5').regionalManualStatus, 'reference');
+  assert.equal(control.agreement.find(x => x.id === '5').regionalManualStatus, 'notAchieved');
   assert.equal(count, 69);
   assert.equal(catalog.length, 43);
   assert.equal(catalog.filter(x => x.row.regionalFact).length, 32);
